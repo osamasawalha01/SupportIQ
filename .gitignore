@@ -1,0 +1,49 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Testing and code quality caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated data
+data/raw/
+data/processed/
+
+# AI model weights
+models/
+*.safetensors
+*.gguf
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Application logs
+logs/
+*.log
+
+# Local database storage
+qdrant_storage/
+postgres_data/
+
+# Operating system files
+.DS_Store
+Thumbs.db
