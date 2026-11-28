@@ -102,6 +102,12 @@ class BenchmarkScenario(Contract):
         return self
 
 
+_PILOT_TOPICS = (Topic.DNS, Topic.SSL_TLS, Topic.HTTP)
+_PILOT_OUTCOME_COUNTS_PER_TOPIC = (
+    (BenchmarkOutcome.ANSWERABLE, 5),
+    (BenchmarkOutcome.CLARIFICATION, 2),
+    (BenchmarkOutcome.UNSUPPORTED_IN_DOMAIN, 2),
+)
 _PILOT_COUNTS = {
     BenchmarkSplit.DEVELOPMENT: {
         BenchmarkOutcome.ANSWERABLE: 10,
@@ -135,7 +141,7 @@ class BenchmarkDataset(VersionedRecord):
         return self
 
     def validate_pilot(self) -> None:
-        """Check the initial release's split sizes, outcome mix, and topic coverage."""
+        """Check the frozen pilot split, outcome quotas, and topic coverage."""
 
         for split, expected_counts in _PILOT_COUNTS.items():
             split_scenarios = [
@@ -153,8 +159,24 @@ class BenchmarkDataset(VersionedRecord):
                 raise ValueError(f"{split} pilot outcome counts differ: {distribution}")
 
             present_topics = {scenario.topic for scenario in split_scenarios}
-            missing_topics = sorted(set(Topic) - present_topics)
+            missing_topics = [
+                topic for topic in _PILOT_TOPICS if topic not in present_topics
+            ]
             if missing_topics:
                 raise ValueError(
                     f"{split} pilot is missing topics: {', '.join(missing_topics)}"
                 )
+
+        outcomes_by_topic = Counter(
+            (scenario.topic, scenario.rubric.outcome)
+            for scenario in self.scenarios
+            if scenario.topic is not None
+        )
+        imbalances = ", ".join(
+            f"{topic}/{outcome}={outcomes_by_topic[topic, outcome]} (expected {expected})"
+            for topic in _PILOT_TOPICS
+            for outcome, expected in _PILOT_OUTCOME_COUNTS_PER_TOPIC
+            if outcomes_by_topic[topic, outcome] != expected
+        )
+        if imbalances:
+            raise ValueError(f"pilot topic outcome counts differ: {imbalances}")

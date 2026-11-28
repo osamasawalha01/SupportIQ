@@ -1,6 +1,8 @@
 """Contracts for normalized documents, chunks, and their source provenance."""
 
 from typing import Annotated, Self
+from unicodedata import category
+from urllib.parse import unquote
 
 from pydantic import (
     AfterValidator,
@@ -37,8 +39,36 @@ def _check_canonical_url(url: HttpUrl) -> HttpUrl:
     return url
 
 
+def _check_anchor(anchor: str) -> str:
+    # Inspect percent escapes for controls without changing the stored fragment.
+    try:
+        decoded = unquote(anchor, errors="strict")
+    except UnicodeDecodeError as error:
+        raise ValueError("anchor percent escapes must encode valid UTF-8") from error
+    if any(category(character) == "Cc" for character in decoded):
+        raise ValueError("anchor must omit control characters")
+    return anchor
+
+
 CanonicalUrl = Annotated[HttpUrl, AfterValidator(_check_canonical_url)]
-_Anchor = Annotated[str, StringConstraints(strict=True, pattern=r"^[^\s#]+$")]
+_Anchor = Annotated[
+    str,
+    StringConstraints(strict=True, pattern=r"^(?:[^#%\s]|%[0-9a-fA-F]{2})+$"),
+    AfterValidator(_check_anchor),
+]
+
+# Device names are reserved in every Windows directory, including with an extension.
+_WINDOWS_DEVICE_NAMES = frozenset(
+    {
+        "CON",
+        "PRN",
+        "AUX",
+        "NUL",
+        "CONIN$",
+        "CONOUT$",
+        *(f"{name}{digit}" for name in ("COM", "LPT") for digit in "123456789¹²³"),
+    }
+)
 
 
 class SourceFile(Contract):
@@ -51,11 +81,15 @@ class SourceFile(Contract):
     @field_validator("path")
     @classmethod
     def require_repository_relative_path(cls, path: str) -> str:
-        # Keep the Git path portable and reject traversal and Windows drive syntax.
         parts = path.split("/")
         if any(
             character in '<>:"\\|?*' or ord(character) < 32 for character in path
-        ) or any(not part or part.endswith((".", " ")) for part in parts):
+        ) or any(
+            not part
+            or part.endswith((".", " "))
+            or part.partition(".")[0].rstrip(" ").upper() in _WINDOWS_DEVICE_NAMES
+            for part in parts
+        ):
             raise ValueError("source path must be a portable repository-relative path")
         return path
 

@@ -1,6 +1,6 @@
 # SupportIQ architecture
 
-This document describes the approved direction and planned component boundaries. The repository is currently a Python and uv scaffold. Stage 1 begins with an offline data pipeline and a benchmark. Later stages add the runtime one boundary at a time.
+This document describes the approved direction and planned component boundaries. Stage 1.1 contains the versioned schema contracts and unit tests. The next approved scope uses an offline data pipeline and a benchmark. Acquisition starts after the project owner reviews the hardening results and confirms the revised shortlist.
 
 ## Offline data and release pipeline
 
@@ -17,7 +17,9 @@ Human-authored scenarios + frozen corpus release
 
 The ingestion manifest records the upstream commit and selected files. Extracted sections link back to a source path and location. Each chunk preserves its document identity, heading path, and source references. A citation can display a verified canonical URL and retain an immutable upstream revision and source locator for evaluation and debugging. Referenced partials that contribute evidence carry their own lineage. The roadmap defines the release and incremental rebuild checks. [Cloudflare docs repository conventions](https://github.com/cloudflare/cloudflare-docs/blob/production/AGENTS.md)
 
-The public knowledge release and benchmark are independent data products. Benchmark prompts, rubrics, and review records stay outside ingestion and search indexes. Assign the split at the scenario level so all four language variants move together. Evaluation runs identify the exact corpus and benchmark release used.
+Validate the full pipeline with 33 primary articles across the six approved categories. Expand to approximately 150 curated articles from the same pinned revision before comparing retrieval configurations. The acquisition categories describe the corpus. The original benchmark policy fixes DNS, SSL/TLS, and HTTP independently of future taxonomy growth. Plan immutable releases with manifest-based change and removal detection, and retain a verified prior release for rollback.
+
+The public knowledge release and benchmark are independent data products. Benchmark prompts, rubrics, and review records stay outside ingestion and search indexes. Preserve the versioned 30-scenario pilot and group the expanded benchmark's 100 scenarios by intent family, with 60 development and 40 untouched held-out groups. Keep all four language variants of a scenario together. Human reviewers verify expected behavior and source-level gold evidence anchored to a commit, path, and section or line range. A later release check maps that evidence to the active chunks. Evaluation runs identify the exact corpus and benchmark release used.
 
 ## Planned request path
 
@@ -40,6 +42,8 @@ The initial local workflow uses a server-configured public corpus scope. A deplo
 | Evaluation and monitoring | Use MLflow to track corpus and benchmark IDs, model revisions, retrieval and generation settings, measured metrics, and run artifacts. Surface AI quality, data quality, and system health in the dashboard. |
 | Delivery and deployment | Use Streamlit for the initial UI, then React and TypeScript. Use Docker Compose for a reproducible local deployment and GitHub Actions for automated checks. |
 
+The development RTX 3060 Laptop GPU has 6 GiB of VRAM. Profile embedding and generation separately, begin with single-request concurrency and bounded context, and select precision and model residency from measured quality, latency, and memory use.
+
 ## Trust boundaries
 
 - Separate public Cloudflare content from user requests, conversation state, telemetry, and feedback. If private corpora are introduced, assign each a scope and enforce it before retrieval across dense and lexical paths and through caches, persistence, exports, and review tools. Derive access scope on the server.
@@ -51,3 +55,5 @@ The initial local workflow uses a server-configured public corpus scope. A deplo
 ## Feedback and continuous monitoring
 
 Capture structured feedback with outcome, reason, run and corpus IDs, and evidence references. Route abstentions and unanswered cases into review after redaction. Cluster recurring issues, let reviewers distinguish missing documentation from retrieval or workflow failures, and record the resulting change and release. The dashboard will track quality by language and expected outcome, corpus validation and freshness, and operational measures such as latency and errors. Each metric will carry a definition, denominator, and evaluation or observation window.
+
+Integrity and security checks are release gates. AI quality and performance targets are provisional until measured on development data. Freeze the targets before evaluating the final held-out set. The roadmap assigns unit, component, integration, and end-to-end checks to the stages that own their boundaries.

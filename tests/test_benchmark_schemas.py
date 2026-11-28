@@ -3,6 +3,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from supportiq.schemas import benchmark as benchmark_schema
 from supportiq.schemas.benchmark import BenchmarkDataset, BenchmarkScenario
 
 
@@ -49,6 +50,34 @@ def _benchmark_payload(scenarios: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _validation_errors(
+    error: ValidationError,
+) -> list[tuple[tuple[str | int, ...], str]]:
+    return [(detail["loc"], detail["type"]) for detail in error.errors()]
+
+
+@pytest.fixture
+def rubrics(scenario_payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {
+        "answerable": scenario_payload["rubric"],
+        "clarification": {
+            "outcome": "clarification",
+            "missing_detail": "Request hostname.",
+            "question_goal": "Obtain the affected hostname.",
+        },
+        "unsupported_in_domain": {
+            "outcome": "unsupported_in_domain",
+            "missing_evidence": "No documented cause for the synthetic error.",
+            "coverage_check": "Synthetic coverage check for testing.",
+        },
+        "out_of_domain": {
+            "outcome": "out_of_domain",
+            "scope_boundary": "Outside Cloudflare troubleshooting.",
+            "expected_handling": "Explain the support scope.",
+        },
+    }
+
+
 def test_one_split_and_all_variants_survive_round_trip(
     scenario_payload: dict[str, Any],
 ) -> None:
@@ -78,8 +107,10 @@ def test_every_prompt_variant_is_required(
 ) -> None:
     del scenario_payload["variants"][language]
 
-    with pytest.raises(ValidationError, match=language):
+    with pytest.raises(ValidationError) as caught:
         BenchmarkScenario.model_validate(scenario_payload)
+
+    assert _validation_errors(caught.value) == [(("variants", language), "missing")]
 
 
 def test_variants_cannot_declare_their_own_split(
@@ -87,8 +118,21 @@ def test_variants_cannot_declare_their_own_split(
 ) -> None:
     scenario_payload["variants"]["split"] = "held_out"
 
-    with pytest.raises(ValidationError, match=r"variants\.split"):
+    with pytest.raises(ValidationError) as caught:
         BenchmarkScenario.model_validate(scenario_payload)
+
+    assert _validation_errors(caught.value) == [
+        (("variants", "split"), "extra_forbidden")
+    ]
+
+
+def test_scenario_rejects_unknown_partition(scenario_payload: dict[str, Any]) -> None:
+    scenario_payload["split"] = "test"
+
+    with pytest.raises(ValidationError) as caught:
+        BenchmarkScenario.model_validate(scenario_payload)
+
+    assert _validation_errors(caught.value) == [(("split",), "enum")]
 
 
 def test_dataset_rejects_duplicate_scenario_ids_across_splits(
@@ -108,8 +152,42 @@ def test_answerable_rubric_requires_facts_and_evidence(
 ) -> None:
     scenario_payload["rubric"][field] = []
 
-    with pytest.raises(ValidationError, match=field):
+    with pytest.raises(ValidationError) as caught:
         BenchmarkScenario.model_validate(scenario_payload)
+
+    assert _validation_errors(caught.value) == [
+        (("rubric", "answerable", field), "too_short")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("outcome", "field"),
+    [
+        ("answerable", "required_facts"),
+        ("answerable", "evidence"),
+        ("clarification", "missing_detail"),
+        ("clarification", "question_goal"),
+        ("unsupported_in_domain", "missing_evidence"),
+        ("unsupported_in_domain", "coverage_check"),
+        ("out_of_domain", "scope_boundary"),
+        ("out_of_domain", "expected_handling"),
+    ],
+)
+def test_rubric_requires_fields_for_its_outcome(
+    outcome: str,
+    field: str,
+    scenario_payload: dict[str, Any],
+    rubrics: dict[str, dict[str, Any]],
+) -> None:
+    scenario_payload["rubric"] = rubrics[outcome]
+    if outcome == "out_of_domain":
+        del scenario_payload["topic"]
+    del scenario_payload["rubric"][field]
+
+    with pytest.raises(ValidationError) as caught:
+        BenchmarkScenario.model_validate(scenario_payload)
+
+    assert _validation_errors(caught.value) == [(("rubric", outcome, field), "missing")]
 
 
 def test_in_domain_scenario_requires_a_topic(scenario_payload: dict[str, Any]) -> None:
@@ -121,37 +199,18 @@ def test_in_domain_scenario_requires_a_topic(scenario_payload: dict[str, Any]) -
 
 def test_out_of_domain_scenario_rejects_in_domain_topic(
     scenario_payload: dict[str, Any],
+    rubrics: dict[str, dict[str, Any]],
 ) -> None:
-    scenario_payload["rubric"] = {
-        "outcome": "out_of_domain",
-        "scope_boundary": "Outside Cloudflare troubleshooting.",
-        "expected_handling": "Explain the support scope.",
-    }
+    scenario_payload["rubric"] = rubrics["out_of_domain"]
 
     with pytest.raises(ValidationError, match="out-of-domain scenarios must omit"):
         BenchmarkScenario.model_validate(scenario_payload)
 
 
 @pytest.fixture
-def pilot_scenarios(scenario_payload: dict[str, Any]) -> list[dict[str, Any]]:
-    rubrics = {
-        "answerable": scenario_payload["rubric"],
-        "clarification": {
-            "outcome": "clarification",
-            "missing_detail": "Request hostname.",
-            "question_goal": "Obtain the affected hostname.",
-        },
-        "unsupported_in_domain": {
-            "outcome": "unsupported_in_domain",
-            "missing_evidence": "No documented cause for the synthetic error.",
-            "coverage_check": "Synthetic coverage check for testing.",
-        },
-        "out_of_domain": {
-            "outcome": "out_of_domain",
-            "scope_boundary": "Outside Cloudflare troubleshooting.",
-            "expected_handling": "Explain the support scope.",
-        },
-    }
+def pilot_scenarios(
+    scenario_payload: dict[str, Any], rubrics: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
     assignments = {
         "development": {
             "answerable": ["dns"] * 3 + ["ssl_tls"] * 3 + ["http"] * 4,
@@ -190,6 +249,16 @@ def test_pilot_accepts_approved_distribution(
     benchmark.validate_pilot()
 
 
+def test_pilot_keeps_original_topics_when_global_taxonomy_expands(
+    pilot_scenarios: list[dict[str, Any]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    benchmark = BenchmarkDataset.model_validate(_benchmark_payload(pilot_scenarios))
+    expanded_topics = (*benchmark_schema.Topic, "cdn_and_caching")
+    monkeypatch.setattr(benchmark_schema, "Topic", expanded_topics)
+
+    benchmark.validate_pilot()
+
+
 def test_general_schema_accepts_other_sizes_but_pilot_rejects_them(
     pilot_scenarios: list[dict[str, Any]],
 ) -> None:
@@ -199,6 +268,21 @@ def test_general_schema_accepts_other_sizes_but_pilot_rejects_them(
 
     with pytest.raises(ValueError, match="held_out pilot outcome counts differ"):
         benchmark.validate_pilot()
+
+
+def test_pilot_rejects_outcome_drift_with_the_correct_split_size(
+    pilot_scenarios: list[dict[str, Any]], rubrics: dict[str, dict[str, Any]]
+) -> None:
+    pilot_scenarios[0]["rubric"] = rubrics["clarification"]
+    benchmark = BenchmarkDataset.model_validate(_benchmark_payload(pilot_scenarios))
+
+    with pytest.raises(
+        ValueError, match="development pilot outcome counts differ"
+    ) as caught:
+        benchmark.validate_pilot()
+
+    assert "answerable=9 (expected 10)" in str(caught.value)
+    assert "clarification=5 (expected 4)" in str(caught.value)
 
 
 def test_pilot_requires_all_topics_in_both_partitions(
@@ -211,3 +295,16 @@ def test_pilot_requires_all_topics_in_both_partitions(
 
     with pytest.raises(ValueError, match="held_out pilot is missing topics: http"):
         benchmark.validate_pilot()
+
+
+def test_pilot_rejects_topic_imbalance_with_valid_splits(
+    pilot_scenarios: list[dict[str, Any]],
+) -> None:
+    pilot_scenarios[0]["topic"] = "http"
+    benchmark = BenchmarkDataset.model_validate(_benchmark_payload(pilot_scenarios))
+
+    with pytest.raises(ValueError, match="pilot topic outcome counts differ") as caught:
+        benchmark.validate_pilot()
+
+    assert "dns/answerable=4 (expected 5)" in str(caught.value)
+    assert "http/answerable=6 (expected 5)" in str(caught.value)

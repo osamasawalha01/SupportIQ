@@ -15,6 +15,11 @@ RAW_CHECKSUM = "b" * 64
 SOURCE_REVISION = "a" * 40
 
 
+def _assert_error(error: ValidationError, location: tuple[str, ...], code: str) -> None:
+    (detail,) = error.errors(include_input=False, include_url=False)
+    assert (detail["loc"], detail["type"]) == (location, code)
+
+
 @pytest.fixture
 def source_file() -> SourceFile:
     return SourceFile(
@@ -40,31 +45,25 @@ def document_metadata() -> DocumentMetadata:
     )
 
 
-def test_document_round_trips_without_altering_multilingual_technical_content(
+@pytest.fixture
+def document_payload(
     source_file: SourceFile,
     source_span: SourceSpan,
     document_metadata: DocumentMetadata,
-) -> None:
-    text = "# افحص سجلات DNS\n\n```sh\n  dig example.com\n```\n"
-    document = Document(
-        schema_version=1,
-        document_id="dns-example",
-        metadata=document_metadata,
-        source=source_file,
-        text=text,
-        source_spans=(source_span,),
-    )
-    decoded = Document.model_validate_json(document.model_dump_json())
-
-    assert decoded == document
-    assert decoded.text == text
-    assert decoded.model_dump(mode="json")["metadata"]["canonical_url"] == CANONICAL_URL
+) -> dict[str, object]:
+    return {
+        "schema_version": 1,
+        "document_id": "dns-example",
+        "metadata": document_metadata,
+        "source": source_file,
+        "text": "# افحص سجلات DNS\n\n```sh\n  dig example.com\n```\n",
+        "source_spans": (source_span,),
+    }
 
 
-def test_chunk_keeps_anchor_separate_from_page_and_supports_page_fallback(
-    source_span: SourceSpan,
-) -> None:
-    payload = {
+@pytest.fixture
+def chunk_payload(source_span: SourceSpan) -> dict[str, object]:
+    return {
         "schema_version": 1,
         "chunk_id": "dns-example-0",
         "document_id": "dns-example",
@@ -76,17 +75,98 @@ def test_chunk_keeps_anchor_separate_from_page_and_supports_page_fallback(
         "source_spans": [source_span],
     }
 
-    page_chunk = Chunk.model_validate(payload)
-    section_chunk = Chunk.model_validate({**payload, "anchor": "diagnostic-steps"})
+
+def test_document_round_trips_text_and_provenance(
+    document_payload: dict[str, object], source_span: SourceSpan
+) -> None:
+    partial = SourceFile(
+        path="src/content/partials/example.mdx", commit=SOURCE_REVISION, sha256="c" * 64
+    )
+    spans = (
+        source_span,
+        SourceSpan(source=source_span.source, start_line=9, end_line=12),
+        SourceSpan(source=partial, start_line=2, end_line=2),
+    )
+    document = Document.model_validate({**document_payload, "source_spans": spans})
+    decoded = Document.model_validate_json(document.model_dump_json())
+
+    assert decoded == document
+    assert decoded.text == document_payload["text"]
+    assert decoded.source_spans == spans
+    assert decoded.model_dump(mode="json")["metadata"]["canonical_url"] == CANONICAL_URL
+
+
+def test_chunk_keeps_anchor_separate_from_page_and_supports_page_fallback(
+    chunk_payload: dict[str, object],
+) -> None:
+    page_chunk = Chunk.model_validate(chunk_payload)
+    section_chunk = Chunk.model_validate(
+        {**chunk_payload, "anchor": "diagnostic-steps"}
+    )
+    decoded = Chunk.model_validate_json(section_chunk.model_dump_json())
 
     assert page_chunk.anchor is None
-    assert section_chunk.anchor == "diagnostic-steps"
-    assert str(section_chunk.canonical_url) == CANONICAL_URL
-    assert section_chunk.heading_path == ("Synthetic DNS example", "Diagnostic steps")
+    assert decoded == section_chunk
+    assert decoded.anchor == "diagnostic-steps"
+    assert str(decoded.canonical_url) == CANONICAL_URL
+    assert decoded.heading_path == ("Synthetic DNS example", "Diagnostic steps")
 
-    payload["schema_version"] = 2
-    with pytest.raises(ValidationError, match="schema_version"):
-        Chunk.model_validate(payload)
+
+@pytest.mark.parametrize("anchor", ["فحص-dns", "record%20%23", "%D9%81%D8%AD%D8%B5"])
+def test_chunk_preserves_valid_anchor(
+    chunk_payload: dict[str, object], anchor: str
+) -> None:
+    chunk = Chunk.model_validate({**chunk_payload, "anchor": anchor})
+
+    assert chunk.anchor == anchor
+
+
+@pytest.mark.parametrize(
+    ("anchor", "code"),
+    [
+        ("#diagnostic-steps", "string_pattern_mismatch"),
+        ("diagnostic steps", "string_pattern_mismatch"),
+        ("steps%2", "string_pattern_mismatch"),
+        ("steps%xx", "string_pattern_mismatch"),
+        ("records\x00", "value_error"),
+        ("records%7f", "value_error"),
+        ("records%C2%80", "value_error"),
+        ("records%FF", "value_error"),
+        ("records\ud800", "string_unicode"),
+    ],
+)
+def test_chunk_rejects_invalid_anchor(
+    chunk_payload: dict[str, object], anchor: str, code: str
+) -> None:
+    with pytest.raises(ValidationError) as error:
+        Chunk.model_validate({**chunk_payload, "anchor": anchor})
+    _assert_error(error.value, ("anchor",), code)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "code"),
+    [
+        ("text", " \n\t", "value_error"),
+        ("text", "bad\ud800", "value_error"),
+        ("ordinal", -1, "greater_than_equal"),
+        ("ordinal", True, "int_type"),
+        ("source_spans", (), "too_short"),
+    ],
+)
+def test_chunk_rejects_invalid_fields(
+    chunk_payload: dict[str, object], field: str, value: object, code: str
+) -> None:
+    with pytest.raises(ValidationError) as error:
+        Chunk.model_validate({**chunk_payload, field: value})
+    _assert_error(error.value, (field,), code)
+
+
+def test_document_rejects_empty_source_spans(
+    document_payload: dict[str, object],
+) -> None:
+    with pytest.raises(ValidationError) as error:
+        Document.model_validate({**document_payload, "source_spans": ()})
+    _assert_error(error.value, ("source_spans",), "too_short")
 
 
 @pytest.mark.parametrize(
@@ -104,32 +184,77 @@ def test_document_metadata_rejects_noncanonical_url(
     document_metadata: DocumentMetadata, url: str
 ) -> None:
     payload = document_metadata.model_dump(mode="json")
-    with pytest.raises(ValidationError, match="canonical URL"):
+    with pytest.raises(ValidationError) as error:
         DocumentMetadata.model_validate({**payload, "canonical_url": url})
+    _assert_error(error.value, ("canonical_url",), "value_error")
 
 
 @pytest.mark.parametrize(
-    "path", ["/absolute.mdx", "../escape.mdx", "C:/absolute.mdx", "a/.. /b.mdx"]
+    "path",
+    [
+        "/absolute.mdx",
+        "../escape.mdx",
+        "C:/absolute.mdx",
+        "a/.. /b.mdx",
+        "docs/NUL.mdx",
+        "AUX/LICENSE",
+        "docs/CoM¹.mdx",
+        "docs/LPT2 .mdx",
+    ],
 )
-def test_source_file_rejects_paths_outside_repository(path: str) -> None:
-    with pytest.raises(ValidationError, match="repository-relative"):
+def test_source_file_rejects_nonportable_repository_paths(path: str) -> None:
+    with pytest.raises(ValidationError) as error:
         SourceFile(path=path, commit=SOURCE_REVISION, sha256=RAW_CHECKSUM)
+    _assert_error(error.value, ("path",), "value_error")
 
 
-@pytest.mark.parametrize("start_line, end_line", [(0, 1), (7, 6), (True, 1)])
-def test_source_span_rejects_invalid_line_range(
-    source_file: SourceFile, start_line: int, end_line: int
+def test_source_file_accepts_names_that_only_resemble_devices() -> None:
+    path = "docs/NUL-safe/COM10.mdx"
+    source = SourceFile(path=path, commit=SOURCE_REVISION, sha256=RAW_CHECKSUM)
+
+    assert source.path == path
+
+
+@pytest.mark.parametrize(
+    ("field", "value"), [("commit", "a" * 39), ("sha256", "b" * 63 + "g")]
+)
+def test_source_file_rejects_malformed_digest(
+    source_file: SourceFile, field: str, value: str
 ) -> None:
-    with pytest.raises(ValidationError, match="start_line|end_line"):
-        SourceSpan(source=source_file, start_line=start_line, end_line=end_line)
+    with pytest.raises(ValidationError) as error:
+        SourceFile.model_validate({**source_file.model_dump(), field: value})
+    _assert_error(error.value, (field,), "string_pattern_mismatch")
 
 
-@pytest.mark.parametrize("include_primary_span", [False, True])
-def test_document_rejects_source_span_from_another_revision(
+@pytest.mark.parametrize(
+    ("start_line", "end_line", "location", "code"),
+    [
+        (0, 1, ("start_line",), "greater_than_equal"),
+        (1, 0, ("end_line",), "greater_than_equal"),
+        (7, 6, (), "value_error"),
+        (True, 1, ("start_line",), "int_type"),
+    ],
+)
+def test_source_span_rejects_invalid_line_range(
     source_file: SourceFile,
+    start_line: int,
+    end_line: int,
+    location: tuple[str, ...],
+    code: str,
+) -> None:
+    with pytest.raises(ValidationError) as error:
+        SourceSpan(source=source_file, start_line=start_line, end_line=end_line)
+    _assert_error(error.value, location, code)
+
+
+@pytest.mark.parametrize(
+    ("include_primary_span", "location"), [(False, ()), (True, ("source_spans",))]
+)
+def test_document_rejects_source_span_from_another_revision(
+    document_payload: dict[str, object],
     source_span: SourceSpan,
-    document_metadata: DocumentMetadata,
     include_primary_span: bool,
+    location: tuple[str, ...],
 ) -> None:
     partial = SourceFile(
         path="src/content/partials/example.mdx", commit="c" * 40, sha256=RAW_CHECKSUM
@@ -137,54 +262,33 @@ def test_document_rejects_source_span_from_another_revision(
     partial_span = SourceSpan(source=partial, start_line=1, end_line=2)
     spans = (source_span, partial_span) if include_primary_span else (partial_span,)
 
-    with pytest.raises(ValidationError, match="same revision"):
-        Document(
-            schema_version=1,
-            document_id="dns-example",
-            metadata=document_metadata,
-            source=source_file,
-            text="Review the sample DNS records.",
-            source_spans=spans,
-        )
+    with pytest.raises(ValidationError) as error:
+        Document.model_validate({**document_payload, "source_spans": spans})
+    _assert_error(error.value, location, "value_error")
 
 
 def test_document_rejects_inconsistent_primary_checksum(
-    source_file: SourceFile, document_metadata: DocumentMetadata
+    source_file: SourceFile, document_payload: dict[str, object]
 ) -> None:
     conflicting_source = SourceFile(
         path=source_file.path, commit=source_file.commit, sha256="c" * 64
     )
-    with pytest.raises(ValidationError, match="conflicting checksum"):
-        Document(
-            schema_version=1,
-            document_id="dns-example",
-            metadata=document_metadata,
-            source=source_file,
-            text="Review the sample DNS records.",
-            source_spans=(
-                SourceSpan(source=conflicting_source, start_line=4, end_line=7),
-            ),
-        )
+    spans = (SourceSpan(source=conflicting_source, start_line=4, end_line=7),)
+    with pytest.raises(ValidationError) as error:
+        Document.model_validate({**document_payload, "source_spans": spans})
+    _assert_error(error.value, (), "value_error")
 
 
 def test_chunk_rejects_conflicting_checksums_for_the_same_source_path(
-    source_span: SourceSpan,
+    source_span: SourceSpan, chunk_payload: dict[str, object]
 ) -> None:
     conflicting_source = SourceFile(
         path=source_span.source.path, commit=source_span.source.commit, sha256="c" * 64
     )
-    with pytest.raises(ValidationError, match="one checksum per revision"):
-        Chunk(
-            schema_version=1,
-            chunk_id="dns-example-0",
-            document_id="dns-example",
-            ordinal=0,
-            topic=Topic.DNS,
-            canonical_url=CANONICAL_URL,
-            heading_path=(),
-            text="Review the sample DNS records.",
-            source_spans=(
-                source_span,
-                SourceSpan(source=conflicting_source, start_line=8, end_line=10),
-            ),
-        )
+    spans = (
+        source_span,
+        SourceSpan(source=conflicting_source, start_line=8, end_line=10),
+    )
+    with pytest.raises(ValidationError) as error:
+        Chunk.model_validate({**chunk_payload, "source_spans": spans})
+    _assert_error(error.value, ("source_spans",), "value_error")

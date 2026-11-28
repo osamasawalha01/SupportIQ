@@ -6,15 +6,19 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 
-def _reject_blank(value: str) -> str:
+def _validate_text(value: str) -> str:
     if not value.strip():
         raise ValueError("text must contain a non-whitespace character")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValueError("text must be valid UTF-8") from error
     return value
 
 
 # Check for content without changing code indentation or multilingual punctuation.
 NonBlankText = Annotated[
-    str, StringConstraints(strict=True), AfterValidator(_reject_blank)
+    str, StringConstraints(strict=True), AfterValidator(_validate_text)
 ]
 RecordId = Annotated[
     str, StringConstraints(strict=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*$")

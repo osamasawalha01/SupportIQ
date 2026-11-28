@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# A raw acquisition is a byte-for-byte copy of the upstream Git blob.
+data/raw/** -text !eol

@@ -17,7 +17,13 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
+/coverage.json
+/coverage.xml
+/coverage.lcov
+/lcov.info
+/coverage/
 
 # Jupyter
 .ipynb_checkpoints/
