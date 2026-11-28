@@ -1,0 +1,997 @@
+{
+  "categories": [
+    {
+      "articles": 1,
+      "bytes": 14272,
+      "category": "cdn_caching",
+      "estimated_tokens": 3550,
+      "words": 2168
+    },
+    {
+      "articles": 10,
+      "bytes": 59593,
+      "category": "dns",
+      "estimated_tokens": 14888,
+      "words": 8742
+    },
+    {
+      "articles": 1,
+      "bytes": 26177,
+      "category": "general_diagnostics",
+      "estimated_tokens": 6542,
+      "words": 3986
+    },
+    {
+      "articles": 10,
+      "bytes": 31003,
+      "category": "http_origin",
+      "estimated_tokens": 7749,
+      "words": 4553
+    },
+    {
+      "articles": 1,
+      "bytes": 11676,
+      "category": "security_waf",
+      "estimated_tokens": 2919,
+      "words": 1716
+    },
+    {
+      "articles": 10,
+      "bytes": 60204,
+      "category": "ssl_tls",
+      "estimated_tokens": 15044,
+      "words": 8631
+    }
+  ],
+  "completeness": {
+    "missing_by_field": {
+      "article_id": [],
+      "blob_id": [],
+      "canonical_url": [],
+      "category": [],
+      "metadata.description": [],
+      "metadata.pcx_content_type": [],
+      "metadata.title": [],
+      "sha256": [],
+      "source_url": []
+    },
+    "primary_articles": 33
+  },
+  "coverage_signals": {
+    "cache_purge": {
+      "by_category": {
+        "cdn_caching": 1,
+        "dns": 1
+      },
+      "documents": 2
+    },
+    "cdn_cache_status": {
+      "by_category": {
+        "cdn_caching": 1,
+        "general_diagnostics": 1,
+        "http_origin": 1
+      },
+      "documents": 3
+    },
+    "client_mtls": {
+      "by_category": {},
+      "documents": 0
+    },
+    "diagnostic_evidence": {
+      "by_category": {
+        "general_diagnostics": 1,
+        "http_origin": 4
+      },
+      "documents": 5
+    },
+    "dns_delegation": {
+      "by_category": {
+        "dns": 5,
+        "ssl_tls": 2
+      },
+      "documents": 7
+    },
+    "dns_ttl_or_resolution_cache": {
+      "by_category": {
+        "cdn_caching": 1,
+        "dns": 5
+      },
+      "documents": 6
+    },
+    "dnssec_validation": {
+      "by_category": {
+        "dns": 4,
+        "ssl_tls": 1
+      },
+      "documents": 5
+    },
+    "origin_connectivity": {
+      "by_category": {
+        "general_diagnostics": 1,
+        "http_origin": 5,
+        "ssl_tls": 1
+      },
+      "documents": 7
+    },
+    "origin_tls_validation": {
+      "by_category": {
+        "general_diagnostics": 1,
+        "http_origin": 1,
+        "ssl_tls": 3
+      },
+      "documents": 5
+    },
+    "rate_limiting": {
+      "by_category": {
+        "http_origin": 1,
+        "security_waf": 1,
+        "ssl_tls": 1
+      },
+      "documents": 3
+    },
+    "secondary_dns_transfers": {
+      "by_category": {
+        "dns": 1
+      },
+      "documents": 1
+    },
+    "waf_block_or_challenge": {
+      "by_category": {
+        "dns": 1,
+        "http_origin": 3,
+        "security_waf": 1,
+        "ssl_tls": 1
+      },
+      "documents": 6
+    }
+  },
+  "dependencies": {
+    "articles_with_partials": 9,
+    "literal_references": 18,
+    "review_examples": [
+      {
+        "note": "line 119: external link",
+        "path": "src/content/docs/dns/dnssec/troubleshooting.mdx"
+      },
+      {
+        "note": "line 128: image or media reference",
+        "path": "src/content/docs/dns/dnssec/troubleshooting.mdx"
+      },
+      {
+        "note": "line 208: external link",
+        "path": "src/content/docs/dns/dnssec/troubleshooting.mdx"
+      },
+      {
+        "note": "line 222: dynamic MDX expression requires review",
+        "path": "src/content/docs/dns/dnssec/troubleshooting.mdx"
+      },
+      {
+        "note": "line 16: external link",
+        "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx"
+      },
+      {
+        "note": "line 27: external link",
+        "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx"
+      },
+      {
+        "note": "line 29: external link",
+        "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx"
+      },
+      {
+        "note": "line 30: external link",
+        "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx"
+      },
+      {
+        "note": "line 30: external link",
+        "path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx"
+      },
+      {
+        "note": "line 32: external link",
+        "path": "src/content/docs/dns/proxy-status/index.mdx"
+      },
+      {
+        "note": "line 126: external link",
+        "path": "src/content/docs/dns/proxy-status/index.mdx"
+      },
+      {
+        "note": "line 154: external link",
+        "path": "src/content/docs/dns/proxy-status/index.mdx"
+      },
+      {
+        "note": "line 70: external link",
+        "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+      },
+      {
+        "note": "line 96: external link",
+        "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+      },
+      {
+        "note": "line 97: external link",
+        "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+      },
+      {
+        "note": "line 98: external link",
+        "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+      },
+      {
+        "note": "line 99: external link",
+        "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+      },
+      {
+        "note": "line 41: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+      },
+      {
+        "note": "line 47: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+      },
+      {
+        "note": "line 62: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+      },
+      {
+        "note": "line 110: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+      },
+      {
+        "note": "line 114: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+      },
+      {
+        "note": "line 80: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx"
+      },
+      {
+        "note": "line 88: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx"
+      },
+      {
+        "note": "line 89: external link",
+        "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx"
+      },
+      {
+        "note": "line 26: external link",
+        "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx"
+      },
+      {
+        "note": "line 167: external link",
+        "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx"
+      },
+      {
+        "note": "line 78: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 140: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 141: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 158: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 160: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 166: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 188: external link",
+        "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+      },
+      {
+        "note": "line 27: external link",
+        "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+      },
+      {
+        "note": "line 66: dynamic MDX expression requires review",
+        "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx"
+      },
+      {
+        "note": "line 40: image or media reference",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 44: image or media reference",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 46: external link",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 62: external link",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 68: external link",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 69: external link",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 70: external link",
+        "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+      },
+      {
+        "note": "line 179: external link",
+        "path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx"
+      },
+      {
+        "note": "line 17: external link",
+        "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx"
+      },
+      {
+        "note": "line 56: external link",
+        "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx"
+      },
+      {
+        "note": "line 58: external link",
+        "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx"
+      },
+      {
+        "note": "line 80: image or media reference",
+        "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx"
+      },
+      {
+        "note": "line 61: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 74: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 80: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 84: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 130: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 140: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 144: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 146: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 152: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 160: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 170: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 202: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 233: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 234: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 246: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 271: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 294: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 316: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 364: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 505: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 513: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 514: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 539: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 559: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 562: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 581: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 582: external link",
+        "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+      },
+      {
+        "note": "line 13: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx"
+      },
+      {
+        "note": "line 21: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx"
+      },
+      {
+        "note": "line 39: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx"
+      },
+      {
+        "note": "line 16: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx"
+      },
+      {
+        "note": "line 34: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx"
+      },
+      {
+        "note": "line 31: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx"
+      },
+      {
+        "note": "line 43: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx"
+      },
+      {
+        "note": "line 49: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx"
+      },
+      {
+        "note": "line 19: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx"
+      },
+      {
+        "note": "line 22: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx"
+      },
+      {
+        "note": "line 42: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx"
+      },
+      {
+        "note": "line 12: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx"
+      },
+      {
+        "note": "line 27: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx"
+      },
+      {
+        "note": "line 28: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx"
+      },
+      {
+        "note": "line 31: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx"
+      },
+      {
+        "note": "line 25: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx"
+      },
+      {
+        "note": "line 27: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx"
+      },
+      {
+        "note": "line 39: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx"
+      },
+      {
+        "note": "line 30: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx"
+      },
+      {
+        "note": "line 35: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx"
+      },
+      {
+        "note": "line 49: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx"
+      },
+      {
+        "note": "line 20: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx"
+      },
+      {
+        "note": "line 40: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx"
+      },
+      {
+        "note": "line 34: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+      },
+      {
+        "note": "line 38: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+      },
+      {
+        "note": "line 40: image or media reference",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+      },
+      {
+        "note": "line 51: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+      },
+      {
+        "note": "line 54: external link",
+        "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+      },
+      {
+        "note": "line 66: image or media reference",
+        "path": "src/content/docs/waf/analytics/security-events.mdx"
+      },
+      {
+        "note": "line 102: image or media reference",
+        "path": "src/content/docs/waf/analytics/security-events.mdx"
+      },
+      {
+        "note": "line 126: image or media reference",
+        "path": "src/content/docs/waf/analytics/security-events.mdx"
+      },
+      {
+        "note": "line 6: external link",
+        "path": "src/content/partials/dns/a-aaaa-definition.mdx"
+      },
+      {
+        "note": "line 6: external link",
+        "path": "src/content/partials/dns/cname-definition.mdx"
+      },
+      {
+        "note": "line 6: external link",
+        "path": "src/content/partials/ssl/error-rate-limiting.mdx"
+      }
+    ],
+    "review_notes": [
+      {
+        "count": 2,
+        "files": 2,
+        "kind": "dynamic MDX expression requires review"
+      },
+      {
+        "count": 90,
+        "files": 29,
+        "kind": "external link"
+      },
+      {
+        "count": 17,
+        "files": 7,
+        "kind": "image or media reference"
+      }
+    ],
+    "shared_partials": [],
+    "unique_referenced": 18,
+    "unresolved_literal": []
+  },
+  "duplicates": {
+    "compared_pairs": 528,
+    "eligible_documents": 33,
+    "exact_group_count": 0,
+    "exact_groups": [],
+    "highest_pairs": [
+      {
+        "left": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+        "right": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+        "similarity": 0.14157973174366617
+      }
+    ],
+    "highest_similarity": 0.14157973174366617,
+    "near_match_count": 0,
+    "near_matches": []
+  },
+  "encoding": {
+    "bom": 0,
+    "control_characters": 0,
+    "line_endings": {
+      "lf": 33
+    },
+    "replacement_characters": 0
+  },
+  "inputs": {
+    "manifest_sha256": "a40bcf08c53eb7f95a2ee00d0b949ea4459ca0cb3e56883bb64de5b940ff91e3",
+    "selection_sha256": "83d47a7489d04c4dd085c8a8408aa5cf0ede198f08d3aa741e75b8774cd08763",
+    "software": {
+      "matplotlib": "3.11.2",
+      "pandas": "3.1.1"
+    }
+  },
+  "outliers": {
+    "bytes": {
+      "documents": [
+        {
+          "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+          "value": 14272
+        },
+        {
+          "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+          "value": 13808
+        },
+        {
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "value": 16482
+        },
+        {
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "value": 26177
+        }
+      ],
+      "iqr": 4239.0,
+      "lower": -3917.5,
+      "n": 33,
+      "q1": 2441.0,
+      "q3": 6680.0,
+      "upper": 13038.5
+    },
+    "characters": {
+      "documents": [
+        {
+          "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+          "value": 14200
+        },
+        {
+          "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+          "value": 13796
+        },
+        {
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "value": 16466
+        },
+        {
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "value": 26167
+        }
+      ],
+      "iqr": 4237.0,
+      "lower": -3914.5,
+      "n": 33,
+      "q1": 2441.0,
+      "q3": 6678.0,
+      "upper": 13033.5
+    },
+    "estimated_tokens": {
+      "documents": [
+        {
+          "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+          "value": 3550
+        },
+        {
+          "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+          "value": 3449
+        },
+        {
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "value": 4117
+        },
+        {
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "value": 6542
+        }
+      ],
+      "iqr": 1059.0,
+      "lower": -977.5,
+      "n": 33,
+      "q1": 611.0,
+      "q3": 1670.0,
+      "upper": 3258.5
+    },
+    "lines": {
+      "documents": [
+        {
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "value": 582
+        }
+      ],
+      "iqr": 92.0,
+      "lower": -96.0,
+      "n": 33,
+      "q1": 42.0,
+      "q3": 134.0,
+      "upper": 272.0
+    },
+    "words": {
+      "documents": [
+        {
+          "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+          "value": 2168
+        },
+        {
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "value": 2370
+        },
+        {
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "value": 3986
+        }
+      ],
+      "iqr": 613.0,
+      "lower": -559.5,
+      "n": 33,
+      "q1": 360.0,
+      "q3": 973.0,
+      "upper": 1892.5
+    }
+  },
+  "partial_structure": {
+    "code_blocks": {
+      "documents": 1,
+      "total": 1
+    },
+    "components": {
+      "documents": 3,
+      "total": 3
+    },
+    "heading_jumps": {
+      "documents": 0,
+      "total": 0
+    },
+    "headings": {
+      "documents": 0,
+      "total": 0
+    },
+    "links": {
+      "documents": 10,
+      "total": 19
+    },
+    "tables": {
+      "documents": 3,
+      "total": 4
+    },
+    "unclosed_fences": {
+      "documents": 0,
+      "total": 0
+    },
+    "warnings": {
+      "documents": 0,
+      "total": 0
+    }
+  },
+  "partial_technical": {
+    "commands": {
+      "host": 1
+    },
+    "configuration_examples": 0,
+    "error_codes": {
+      "429": 1
+    }
+  },
+  "schema_version": 1,
+  "settings": {
+    "chars_per_token": 4.0,
+    "commands": [
+      "curl",
+      "curl.exe",
+      "dig",
+      "openssl",
+      "nslookup",
+      "host",
+      "ping",
+      "traceroute",
+      "tracert",
+      "mtr",
+      "tcpdump",
+      "Resolve-DnsName",
+      "Test-NetConnection",
+      "wget",
+      "cloudflared",
+      "grep",
+      "jq"
+    ],
+    "iqr_multiplier": 1.5,
+    "minimum_similarity_words": 30,
+    "near_duplicate_threshold": 0.3,
+    "output_directory": "reports/eda/cloudflare-pilot",
+    "schema_version": 1,
+    "selection": "data/manifests/cloudflare-pilot.selection.json",
+    "shingle_words": 3,
+    "signals": {
+      "cache_purge": "\\b(?:cache purge|purge (?:the )?cache|purge by URL)\\b",
+      "cdn_cache_status": "\\b(?:CF-Cache-Status|cache eligibility|cache miss(?:es)?)\\b",
+      "client_mtls": "\\b(?:mTLS|mutual TLS|client certificates?)\\b",
+      "diagnostic_evidence": "\\b(?:Ray IDs?|HAR|MTR|traceroute|diagnostic headers?)\\b",
+      "dns_delegation": "\\b(?:nameservers?|delegation)\\b",
+      "dns_ttl_or_resolution_cache": "\\b(?:TTL|negative cach(?:e|ing)|stale (?:DNS )?responses?)\\b",
+      "dnssec_validation": "\\b(?:DNSSEC|DNSKEY|DS record)\\b",
+      "origin_connectivity": "\\b(?:connection refus(?:ed|al)|unreachable|connection timed out|origin connectivity)\\b",
+      "origin_tls_validation": "\\b(?:Full \\(strict\\)|origin certificates?|TLS handshake|SSL handshake)\\b",
+      "rate_limiting": "\\b(?:rate limit(?:s|ing)?|Retry-After)\\b",
+      "secondary_dns_transfers": "\\b(?:AXFR|IXFR|zone transfers?)\\b",
+      "waf_block_or_challenge": "\\b(?:WAF|Security Events?|managed challenge|custom rules?)\\b"
+    }
+  },
+  "snapshot": {
+    "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+    "id": "cloudflare-pilot",
+    "license_bytes": 21552,
+    "license_files": 3,
+    "partial_bytes": 8205,
+    "primary_articles": 33,
+    "primary_bytes": 202925,
+    "raw_sha256_verified": true,
+    "source_bytes": 232682,
+    "source_files": 54,
+    "supporting_partials": 18
+  },
+  "statistics": {
+    "bytes": {
+      "max": 26177,
+      "mean": 6149.242424242424,
+      "median": 4937.0,
+      "min": 1637,
+      "n": 33,
+      "p95": 15155.999999999996,
+      "q1": 2441.0,
+      "q3": 6680.0,
+      "std": 5286.220152613201,
+      "total": 202925
+    },
+    "characters": {
+      "max": 26167,
+      "mean": 6143.151515151515,
+      "median": 4937.0,
+      "min": 1625,
+      "n": 33,
+      "p95": 15106.399999999996,
+      "q1": 2441.0,
+      "q3": 6678.0,
+      "std": 5280.207815046275,
+      "total": 202724
+    },
+    "estimated_tokens": {
+      "max": 6542,
+      "mean": 1536.121212121212,
+      "median": 1235.0,
+      "min": 407,
+      "n": 33,
+      "p95": 3776.7999999999993,
+      "q1": 611.0,
+      "q3": 1670.0,
+      "std": 1320.0272667064437,
+      "total": 50692
+    },
+    "lines": {
+      "max": 582,
+      "mean": 107.78787878787878,
+      "median": 70.0,
+      "min": 30,
+      "n": 33,
+      "p95": 240.4,
+      "q1": 42.0,
+      "q3": 134.0,
+      "std": 105.20983722297477,
+      "total": 3557
+    },
+    "words": {
+      "max": 3986,
+      "mean": 902.9090909090909,
+      "median": 683.0,
+      "min": 225,
+      "n": 33,
+      "p95": 2248.7999999999997,
+      "q1": 360.0,
+      "q3": 973.0,
+      "std": 786.2671843764515,
+      "total": 29796
+    }
+  },
+  "structure": {
+    "code_blocks": {
+      "documents": 11,
+      "total": 61
+    },
+    "components": {
+      "documents": 16,
+      "total": 36
+    },
+    "heading_jumps": {
+      "documents": 1,
+      "total": 1
+    },
+    "headings": {
+      "documents": 33,
+      "total": 249
+    },
+    "links": {
+      "documents": 32,
+      "total": 517
+    },
+    "tables": {
+      "documents": 6,
+      "total": 10
+    },
+    "unclosed_fences": {
+      "documents": 0,
+      "total": 0
+    },
+    "warnings": {
+      "documents": 7,
+      "total": 11
+    }
+  },
+  "technical": {
+    "commands": {
+      "Resolve-DnsName": 1,
+      "cloudflared": 2,
+      "curl": 30,
+      "dig": 42,
+      "host": 6,
+      "mtr": 24,
+      "nslookup": 6,
+      "ping": 4,
+      "traceroute": 24,
+      "tracert": 2
+    },
+    "configuration_examples": 0,
+    "error_codes": {
+      "1001": 1,
+      "1014": 1,
+      "1093": 1,
+      "1097": 1,
+      "1101": 1,
+      "1105": 1,
+      "403": 1,
+      "429": 1,
+      "500": 6,
+      "502": 11,
+      "504": 2,
+      "520": 3,
+      "521": 3,
+      "522": 4,
+      "523": 2,
+      "524": 6,
+      "525": 3,
+      "526": 5,
+      "ERR_CERT_AUTHORITY_INVALID": 1,
+      "ERR_HTTP2_PROTOCOL_ERROR": 3,
+      "ERR_QUIC_PROTOCOL_ERROR": 3,
+      "ERR_SSL_VERSION_OR_CIPHER_MISMATCH": 7,
+      "ERR_TOO_MANY_REDIRECTS": 2,
+      "NXDOMAIN": 4,
+      "SERVFAIL": 8,
+      "SSL_ERROR_NO_CYPHER_OVERLAP": 4
+    }
+  }
+}

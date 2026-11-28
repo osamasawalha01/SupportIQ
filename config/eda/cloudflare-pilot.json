@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "selection": "data/manifests/cloudflare-pilot.selection.json",
+  "output_directory": "reports/eda/cloudflare-pilot",
+  "chars_per_token": 4,
+  "near_duplicate_threshold": 0.3,
+  "shingle_words": 3,
+  "minimum_similarity_words": 30,
+  "iqr_multiplier": 1.5,
+  "commands": [
+    "curl",
+    "curl.exe",
+    "dig",
+    "openssl",
+    "nslookup",
+    "host",
+    "ping",
+    "traceroute",
+    "tracert",
+    "mtr",
+    "tcpdump",
+    "Resolve-DnsName",
+    "Test-NetConnection",
+    "wget",
+    "cloudflared",
+    "grep",
+    "jq"
+  ],
+  "signals": {
+    "dns_delegation": "\\b(?:nameservers?|delegation)\\b",
+    "dnssec_validation": "\\b(?:DNSSEC|DNSKEY|DS record)\\b",
+    "dns_ttl_or_resolution_cache": "\\b(?:TTL|negative cach(?:e|ing)|stale (?:DNS )?responses?)\\b",
+    "secondary_dns_transfers": "\\b(?:AXFR|IXFR|zone transfers?)\\b",
+    "origin_tls_validation": "\\b(?:Full \\(strict\\)|origin certificates?|TLS handshake|SSL handshake)\\b",
+    "client_mtls": "\\b(?:mTLS|mutual TLS|client certificates?)\\b",
+    "origin_connectivity": "\\b(?:connection refus(?:ed|al)|unreachable|connection timed out|origin connectivity)\\b",
+    "cdn_cache_status": "\\b(?:CF-Cache-Status|cache eligibility|cache miss(?:es)?)\\b",
+    "cache_purge": "\\b(?:cache purge|purge (?:the )?cache|purge by URL)\\b",
+    "waf_block_or_challenge": "\\b(?:WAF|Security Events?|managed challenge|custom rules?)\\b",
+    "rate_limiting": "\\b(?:rate limit(?:s|ing)?|Retry-After)\\b",
+    "diagnostic_evidence": "\\b(?:Ray IDs?|HAR|MTR|traceroute|diagnostic headers?)\\b"
+  }
+}

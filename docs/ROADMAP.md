@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-The project owner approved and authorized committing Stage 1.1 hardening, then authorized acquisition of the pinned 33-article shortlist. Stage 1.2 ends with the raw snapshot, integrity checks, provenance, and acquisition report for review. Committing Stage 1.2, later stages, and architecture changes require project-owner approval.
+The project owner approved and authorized committing Stage 1.2 acquisition of the pinned 33-article shortlist. Stage 1.3 profiles the verified raw snapshot for review. Committing the EDA, starting preprocessing, and architecture changes require project-owner approval.
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |
@@ -30,14 +30,16 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 - Build an explicit acquisition operation that fetches the selected paths and approved dependencies from the official repository, stores original bytes locally, and records SHA-256 checksums. Use timeouts, bounded retries, and path validation. A missing selected file is an acquisition error. Retire a source only when the curated manifest intentionally removes it.
 - Track source inputs and release metadata under `data/manifests/`. Use the existing ignored `data/raw/` and `data/processed/` paths for snapshots and generated outputs. After acquisition, the build and fixture checks should run offline from saved inputs. Document how to restore the pinned snapshot and verify its hashes.
 
-#### 2. Profile, parse, and normalize the snapshot
+#### 2. Profile the verified snapshot
 
-- Produce a small EDA report with source counts by topic and content type, raw and normalized sizes, missing metadata, observed MDX constructs, duplicate candidates, and exclusions. After chunking, add chunk counts, size percentiles, and invalid or oversized record counts. Reconcile the counts from selected sources through final chunks.
+- Use a portable config to generate document-level records, summary metrics, charts, and a review report. Measure raw sizes, encoding, metadata completeness, MDX structure, flagged dependencies, lexical technical signals, and potential duplicates. Separate primary article statistics from partials and license notices. Verify the pinned raw snapshot before and after EDA.
+
+#### 3. Parse, normalize, and export after EDA review
 - Inspect representative files across the six acquisition categories before selecting a parser. Use a small Python extraction path that reads frontmatter, headings, lists, tables, callouts, code blocks, and useful link text and targets. Normalize whitespace without changing technical strings, error codes, code, or ordering. Preserve source locations even when content moves during normalization.
 - Handle a documented set of Cloudflare MDX constructs as data. Resolve reviewed literal partial references from the pinned snapshot and record their transitive dependency hashes and source spans. Record unmapped constructs with their locations and review their impact. Block release or substitute another article if omissions would remove or distort evidence. [Cloudflare MDX components](https://developers.cloudflare.com/style-guide/build-the-page/components/)
 - Classify each document by a reviewed primary topic and preserve upstream title, description, and content type where present. Add only metadata with an identifiable source or rule. Flag missing required metadata. Record exact byte and normalized-content duplicates, choose a canonical representative with alias provenance, and review near duplicates before merging or excluding anything. Keep distinct pages when their operational guidance differs.
 
-#### 3. Chunk, validate, and export the release
+##### Chunking and release validation
 
 - Validate normalized documents for required metadata, usable text, and source references before chunking. Split on the heading hierarchy and pack related blocks within sections. Set a documented, model-independent size measure and inspect its distribution. Preserve troubleshooting steps, warnings, tables, and fenced code as coherent blocks. Record exceptions when an intact block exceeds the size limit. Keep heading paths and document context with each chunk.
 - Define versioned source, document, and chunk record contracts. Include stable IDs, primary topic, canonical URL, source path and revision, raw hash, heading path and source spans, and a verified fragment when available. Save the reviewed route and fragment mappings as build inputs so the offline build uses the same citation targets. Use the canonical page when a published fragment cannot be verified and retain the pinned source locator. Derive document IDs from stable source identity and chunk IDs from deterministic section and content identity. Preserve IDs for unaffected documents and chunks across unrelated changes.

@@ -6,7 +6,7 @@ The project will validate the data pipeline on 33 primary Cloudflare MDX article
 
 ## Project status
 
-The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Stage 1.1 hardening is committed. The approved Stage 1.2 scope is the pinned 33-article pilot acquisition. Preprocessing and later stages follow review of the acquisition results. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
+The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Stage 1.2 acquisition is committed. Stage 1.3 explores the verified 33-article pilot. Preprocessing follows review of the EDA results. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
 
 From PowerShell at the repository root, these read-only commands check the scaffold and local tools.
 
@@ -85,6 +85,19 @@ uv run --locked python -m supportiq.data.acquire --selection data/manifests/clou
 ```
 
 The selection describes the permitted paths, exact upstream Git identities, and byte lengths. A new acquisition downloads those bytes, checks each Git blob ID and published route, and records an independent SHA-256. A repeat acquisition validates and reuses the existing snapshot. `--verify` checks the snapshot and exported artifacts without network access. The acquisition report records file counts, licenses, and MDX components for review. [Selection and acquisition details](docs/STAGE_1_2_ACQUISITION.md) · [Corpus manifest](data/manifests/cloudflare-pilot.corpus.json) · [Acquisition report](docs/CLOUDFLARE_PILOT_ACQUISITION_REPORT.md)
+
+## Run the Stage 1.3 EDA
+
+Run from the repository root using the Windows account that owns the raw snapshot.
+
+```powershell
+uv sync --locked --no-python-downloads
+uv run --locked --offline python -m supportiq.data.eda --config config/eda/cloudflare-pilot.json
+```
+
+`uv sync --locked` installs the tested development environment. The EDA command verifies the acquisition, profiles its pinned sources offline, and verifies the raw files again before exporting to `reports/eda/cloudflare-pilot/`. Pandas computes grouped statistics and quantiles. Matplotlib renders the PNGs without opening a window. The config controls the selection, output directory, similarity and outlier thresholds, and lexical rules. [EDA config](config/eda/cloudflare-pilot.json) · [EDA report](reports/eda/cloudflare-pilot/report.md)
+
+The output includes `documents.jsonl` for per-article and per-partial measurements and `summary.json` for machine-readable totals. License files contribute to archive verification and byte totals. Shared partials are counted once in their own role. Token estimates are character-based sizing proxies. Keyword matches and near-duplicate scores are leads for review. [Summary metrics](reports/eda/cloudflare-pilot/summary.json)
 
 ## Planned stack
 

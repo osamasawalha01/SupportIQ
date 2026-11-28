@@ -1,12 +1,13 @@
 # SupportIQ architecture
 
-This document describes the approved direction and component boundaries. Stage 1.1 contains the versioned schema contracts and unit tests. Stage 1.2 captures the approved shortlist as original pinned bytes, with a provenance manifest and component inventory. Processing and benchmark construction follow review of the acquisition results.
+This document describes the approved direction and component boundaries. Stage 1.1 contains versioned schema contracts and unit tests. Stage 1.2 captured the approved shortlist as original pinned bytes with a provenance manifest. Stage 1.3 reads those bytes to produce exploratory analysis for review before preprocessing.
 
 ## Offline data and release pipeline
 
 ```text
 Official Cloudflare MDX at a pinned commit + curated source manifest
-  -> verified raw snapshot -> parse, clean, classify, enrich, deduplicate
+  -> verified raw snapshot -> read-only EDA and review
+  -> parse, clean, classify, enrich, deduplicate
   -> validate documents -> chunk by structure -> validate JSONL and provenance
   -> versioned corpus release -> eligible input for retrieval indexing
 

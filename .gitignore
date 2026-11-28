@@ -26,6 +26,8 @@ htmlcov/
 /lcov.info
 /coverage/
 .acquisition-*/
+.eda-*/
+.eda-*.tmp
 
 # Jupyter
 .ipynb_checkpoints/
