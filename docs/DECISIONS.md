@@ -10,7 +10,7 @@ Approved entries summarize the project owner's requirements. When a decision cha
 | D002 | Ground the corpus in official Cloudflare MDX. The original approximately 30-article proposal focused on DNS, SSL/TLS, and HTTP troubleshooting. | D011 revises the corpus size and category targets. Preserve source history and record corpus transformations. |
 | D003 | Create 30 manually verified scenarios with English, MSA, Jordanian Arabic, and mixed Arabic–English variants. Split at the scenario-group level. | Supports multilingual evaluation and reduces leakage across translations. Include answerable, clarification, unsupported in-domain, and out-of-domain cases. |
 | D004 | Use modular provider boundaries, isolated data, versioned evaluation, structured feedback and review, and continuous monitoring. | Allows retrieval and generation changes to be measured while protecting user data and preserving traceability. |
-| D005 | Approve architecture changes and stage transitions with the project owner. | Stage 1.1 hardening is authorized. Stage 1.2 follows review of the hardening results and confirmation of the revised shortlist. |
+| D005 | Approve architecture changes and stage transitions with the project owner. | Stage 1.1 hardening is committed. The project owner authorized the pinned 33-article acquisition and will review Stage 1.2 before it is committed or processing begins. |
 
 ## Approved Stage 1 design
 
@@ -29,6 +29,6 @@ Cloudflare generally publishes its documentation under CC BY 4.0 and repository 
 
 ## Open decisions
 
-- Stage 1 will confirm the revised source selection, then decide the supported MDX constructs, parser, size limits, and benchmark evidence rubric after reviewing the source material.
+- Later Stage 1 work will decide the supported MDX constructs, parser, size limits, and benchmark evidence rubric after reviewing the acquired source material.
 - Stage 2 will select embedding and retrieval settings after measured development comparisons, including language-level quality, latency, and local resource use.
 - Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.

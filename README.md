@@ -6,7 +6,7 @@ The project will validate the data pipeline on 33 primary Cloudflare MDX article
 
 ## Project status
 
-The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. The [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan) includes schema hardening, a pipeline pilot, and corpus and benchmark expansion. Acquisition follows review of the hardening results and confirmation of the revised shortlist.
+The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Stage 1.1 hardening is committed. The approved Stage 1.2 scope is the pinned 33-article pilot acquisition. Preprocessing and later stages follow review of the acquisition results. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
 
 From PowerShell at the repository root, these read-only commands check the scaffold and local tools.
 
@@ -30,6 +30,15 @@ uv run --locked ruff format --check .
 ```
 
 `uv sync` installs the locked project and development tools into `.venv` using the existing Python. `--locked` makes a stale lockfile an error. `pytest` runs the schema tests with synthetic records. The Ruff commands check lint rules and formatting. [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
+
+If pytest reports a Windows permission error while opening or clearing its temporary directory, give this run a fresh path under the current user's temp directory.
+
+```powershell
+$testTemp = Join-Path ([IO.Path]::GetTempPath()) ('supportiq-pytest-' + [guid]::NewGuid().ToString('N'))
+uv run --locked pytest "--basetemp=$testTemp"
+```
+
+Use a new path for every run. pytest clears the directory supplied to `--basetemp`, so keep it dedicated to that run. This preserves the existing filesystem permissions. [pytest temporary directory configuration](https://docs.pytest.org/en/stable/how-to/tmp_path.html#temporary-directory-location-and-retention)
 
 Pydantic is the runtime dependency for typed validation and JSON serialization. Use `model_validate` to validate a Python dictionary, `model_validate_json` for JSON input, and `model_json_schema` to inspect the generated field contract. Python validators also check relationships such as line range order. The development group contains pytest, pytest-cov, and Ruff. uv's build backend installs the package from `src/supportiq` so tests import it the same way as other Python code. [Pydantic validators](https://pydantic.dev/docs/validation/latest/concepts/validators/) · [uv build backend](https://docs.astral.sh/uv/concepts/build-backend/)
 
@@ -65,6 +74,17 @@ if ($LASTEXITCODE -ne 0) { throw 'Schema branch coverage gate failed.' }
 | [Corpus contracts](src/supportiq/schemas/corpus.py) | Metadata, articles, and chunks. A source span identifies a file at a specific commit and records its byte hash and inclusive line range. |
 | [Benchmark contracts](src/supportiq/schemas/benchmark.py) | One split per scenario, four required prompts, and rubric fields selected by the expected outcome. `validate_pilot()` checks the approved split and outcome counts while the general dataset contract supports expansion. |
 | [Corpus tests](tests/test_corpus_schemas.py) and [benchmark tests](tests/test_benchmark_schemas.py) | Valid JSON round trips and rejection of malformed inputs, including split assignments within individual prompt variants. |
+
+## Verify the Stage 1.2 snapshot
+
+From the repository root, use the acquisition command to capture the approved selection and the verification command to check the resulting files offline.
+
+```powershell
+uv run --locked python -m supportiq.data.acquire --selection data/manifests/cloudflare-pilot.selection.json
+uv run --locked python -m supportiq.data.acquire --selection data/manifests/cloudflare-pilot.selection.json --verify
+```
+
+The selection describes the permitted paths, exact upstream Git identities, and byte lengths. A new acquisition downloads those bytes, checks each Git blob ID and published route, and records an independent SHA-256. A repeat acquisition validates and reuses the existing snapshot. `--verify` checks the snapshot and exported artifacts without network access. The acquisition report records file counts, licenses, and MDX components for review. [Selection and acquisition details](docs/STAGE_1_2_ACQUISITION.md) · [Corpus manifest](data/manifests/cloudflare-pilot.corpus.json) · [Acquisition report](docs/CLOUDFLARE_PILOT_ACQUISITION_REPORT.md)
 
 ## Planned stack
 

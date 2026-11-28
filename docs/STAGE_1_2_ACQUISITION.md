@@ -1,6 +1,6 @@
 # Stage 1.2 Cloudflare data acquisition proposal
 
-The approved pilot scope is 33 primary articles across six categories. The revised shortlist keeps 10 each for DNS, SSL/TLS, and HTTP and origin connectivity. It adds one each for CDN and caching, security and WAF, and general diagnostics. DNS Proxy Status, DNS TTL, and SSL/TLS Encryption Modes are included as primary articles. Confirm the exact shortlist and its revision before downloading corpus files or reviewed text dependencies.
+The approved pilot scope is 33 primary articles across six categories. The shortlist keeps 10 each for DNS, SSL/TLS, and HTTP and origin connectivity. It adds one each for CDN and caching, security and WAF, and general diagnostics. DNS Proxy Status, DNS TTL, and SSL/TLS Encryption Modes are included as primary articles. The project owner authorized acquisition at the pinned revision.
 
 ## Source and license
 
@@ -85,24 +85,24 @@ The shortlist favors pages with a distinct symptom or diagnostic decision and in
 | [Unexpected DNS records](https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/unexpected-dns-records/) | Focuses on a narrower set of automatically managed record types. Proxy Status and DNS TTL underpin more of the pilot's diagnostics. |
 | [ERR_SSL_PROTOCOL_ERROR](https://developers.cloudflare.com/ssl/troubleshooting/err-ssl-protocol-error/) | Covers a specific browser symptom with some overlap with retained certificate and protocol triage. Encryption Modes supplies context across redirects and origin TLS errors. |
 
-## Acquisition after approval
+## Acquisition procedure
 
-1. **Freeze the approved selection.** Record the precise repository, commit, tree, approved paths, canonical URLs, acquisition categories, rationales, expected Git blob IDs, and byte lengths. Reject repeated paths, routes, and blob IDs. Confirm each published URL resolves to the intended Cloudflare article and record the result. This makes the inputs reviewable and prevents newly published pages from entering the same snapshot.
+1. **Freeze the approved selection.** Record the precise repository, commit, tree, approved paths, canonical URLs, acquisition categories, rationales, expected Git blob IDs, and byte lengths. Reject repeated paths, routes, and blob IDs. Match each published URL to its expected article path and require HTTP 200 at that exact route. The HEAD request identifies SupportIQ in its user agent and reads response headers only. This makes the inputs reviewable and prevents newly published pages from entering the same snapshot.
 2. **Download original bytes.** Use Python’s standard library with HTTPS, a request timeout, bounded retries for transient errors, and requests limited to the approved Cloudflare repository and commit. Build destinations from validated repository-relative paths. Require a pinned regular file for every requested path. Save each response in binary mode with its original repository path to preserve encoding and line endings on Windows.
 3. **Verify bytes and record provenance.** Compare each file’s length and Git blob ID with the pinned tree, then compute its raw-byte SHA-256 and record it with the commit, upstream path, canonical URL, and license information. A Git blob ID binds a file to the upstream tree. The SHA-256 verifies SupportIQ’s local copy independently. Reuse the Stage 1.1 source file fields for path, commit, and checksum. [Git object storage](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects#_object_storage)
 4. **Inventory reusable MDX content.** Record imports and component usages with their article and source locations. For Cloudflare’s `Render` component, review literal product and file references against `src/content/partials/` in the pinned tree. Store only reviewed text dependencies, record which documents use them, and repeat the check for nested partials. Store each dependency once, with its own path, attribution, license, and checksum. Record callouts, tabs, and `Details` as presentation constructs, and flag dynamic expressions, generated data, and external assets for review. MDX stays inert throughout acquisition. Article links serve as references and do not expand the allowlist. [Cloudflare component catalog](https://developers.cloudflare.com/style-guide/build-the-page/components/) · [Render and partials](https://developers.cloudflare.com/style-guide/build-the-page/components/render/#inputs)
 5. **Verify and publish the raw snapshot.** Stage files together before publishing under the commit path. A missing or mismatched article fails acquisition, and an unresolved required dependency blocks completion until reviewed. Preserve any previous verified snapshot. Re-run the checksum checks from disk and reconcile every selected article and reviewed dependency with the manifest and report.
 
-## Planned repository files and commands
+## Repository files and commands
 
 | File or path | Purpose |
 | --- | --- |
 | `data/manifests/cloudflare-pilot.selection.json` | Reviewed allowlist with the source pin and expected Git identities. This is the acquisition input. |
-| `data/raw/cloudflare/<commit>/` | Git-ignored raw snapshot containing unmodified MDX, reviewed partials, and license notices. It mirrors upstream paths. |
+| `data/raw/cloudflare/<commit>/cloudflare-pilot/` | Git-ignored raw snapshot containing unmodified MDX, reviewed partials, and license notices at their upstream paths. The snapshot ID gives later selections at the same revision their own directories. |
 | `data/manifests/cloudflare-pilot.corpus.json` | Versioned acquisition result with stable article IDs, verified SHA-256 hashes, sizes, source and canonical references, licensing, and per-article dependency links. |
 | `docs/CLOUDFLARE_PILOT_ACQUISITION_REPORT.md` | Run date, counts by acquisition category and status, dependency and component inventory, license decisions, route checks, exclusions, and integrity results. |
-| `src/supportiq/data/acquire.py` and `tests/test_acquisition.py` | Planned fetch and verification entry point and offline fixtures for duplicate inputs, checksum mismatches, and incomplete runs. |
+| `src/supportiq/data/` and `tests/test_acquire.py` | Acquisition command, bounded transport, selection validation, static MDX inventory, and offline publication tests. |
 
-The planned entry point is `uv run --locked python -m supportiq.data.acquire --selection data/manifests/cloudflare-pilot.selection.json`. It would read the approved allowlist and produce the snapshot, manifest, and report using the locked environment. `Get-FileHash -Algorithm SHA256` provides a separate PowerShell spot check against the recorded checksum. pytest checks acquisition behavior with local fixtures, and Ruff checks the new Python files.
+The entry point is `uv run --locked python -m supportiq.data.acquire --selection data/manifests/cloudflare-pilot.selection.json`. It reads the approved allowlist and produces the snapshot, manifest, and report using the locked environment. Add `--inspect` for a fetch and inventory pass in memory, or `--verify` to validate the completed snapshot offline. `Get-FileHash -Algorithm SHA256` provides a separate PowerShell spot check against the recorded checksum. pytest checks acquisition behavior with local fixtures, and Ruff checks the new Python files.
 
 Stage 1.2 is complete when all 33 approved primary articles map to verified original files under one commit, every included dependency and license is accounted for, and the report reconciles the requested and acquired files by category. At handoff, the corpus consists of raw MDX and its provenance. The following stage owns exploratory analysis and preprocessing.

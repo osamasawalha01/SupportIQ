@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-The project owner approved Stage 1.1 hardening and the expanded data and evaluation plan. Stage 1.2 starts after review of the hardening results and confirmation of the revised shortlist. Each later stage requires approval before implementation, as do architecture changes.
+The project owner approved and authorized committing Stage 1.1 hardening, then authorized acquisition of the pinned 33-article shortlist. Stage 1.2 ends with the raw snapshot, integrity checks, provenance, and acquisition report for review. Committing Stage 1.2, later stages, and architecture changes require project-owner approval.
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |

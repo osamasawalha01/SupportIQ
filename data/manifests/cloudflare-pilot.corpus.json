@@ -1,0 +1,1258 @@
+{
+  "files": [
+    {
+      "blob_id": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+      "path": "LICENSE",
+      "role": "license_notice",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "size": 18656,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/LICENSE"
+    },
+    {
+      "blob_id": "5a1f5dc0751080169f0aecc870f448a8e1a40fb9",
+      "path": "LICENSE-CODE",
+      "role": "license_notice",
+      "sha256": "246b89de9b9621800e31db8422c53fdcb41b942a0cc1f7733dc6736fe49e6670",
+      "size": 1088,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/LICENSE-CODE"
+    },
+    {
+      "blob_id": "17dcf9197b01847c24cb7990ac33a17e2e6e1605",
+      "path": "README.md",
+      "role": "license_notice",
+      "sha256": "72af7df8c677e936f1dbde38d3e8609d37e25696988f2079a8812cc0498f8f06",
+      "size": 1808,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/README.md"
+    },
+    {
+      "article_id": "cf-33abdf7252aa66285b09",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "38d3b65b8eb456a026e4ed42cd3cd74e09113d2b",
+      "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/investigating-uncached-responses/",
+      "category": "cdn_caching",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose repeated cache misses and distinguish cache eligibility from origin response bypass.",
+      "review_notes": [],
+      "role": "primary_article",
+      "sha256": "2f88e4cab74acfe5710144adede35a4680f9942ea0e4bbf9b52519906539e77f",
+      "size": 14272,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-05baee8ae113560617ae",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "b1e12391b5ed8ef515ea67b2e109390383fe5a35",
+      "canonical_url": "https://developers.cloudflare.com/dns/dnssec/troubleshooting/",
+      "category": "dns",
+      "components": [
+        "APIRequest",
+        "Example"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "published_route_status": 200,
+      "rationale": "Trace validation failures to the parent DS and authoritative DNSKEY.",
+      "review_notes": [
+        "line 15: import APIRequest",
+        "line 15: import Example",
+        "line 25: component Example",
+        "line 42: component Example",
+        "line 60: component Example",
+        "line 87: component Example",
+        "line 119: external link",
+        "line 128: image or media reference",
+        "line 140: component Example",
+        "line 178: component Example",
+        "line 208: external link",
+        "line 222: component APIRequest",
+        "line 222: dynamic MDX expression requires review"
+      ],
+      "role": "primary_article",
+      "sha256": "e3372fc4ad0a8176fb2e0f7aa42b1570fd29b1134ed02d21da586985c52b70d5",
+      "size": 8499,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-a98f45e24413fcfe6ecd",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "41114679b9e211edac9d7b5b7bd08751a6aad602",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+      "category": "dns",
+      "components": [
+        "GlossaryTooltip"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+      "published_route_status": 200,
+      "rationale": "Explain how resolver caching affects DNS changes and distinguish TTL behavior for proxied and DNS-only records.",
+      "review_notes": [
+        "line 12: import GlossaryTooltip",
+        "line 16: external link",
+        "line 20: component GlossaryTooltip"
+      ],
+      "role": "primary_article",
+      "sha256": "3c36f5df5f4f5b22201da045fd76de7b1ff368ca9c83dbefe518ae098c1f53b0",
+      "size": 1963,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-88c6c9a332c2f8779ae1",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "d76de456e64ed234e2e055b05877ba2ca65d9a31",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/cname-domain-verification/",
+      "category": "dns",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose external verification failures involving proxying or flattening.",
+      "review_notes": [
+        "line 27: external link",
+        "line 29: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "c1c60a9f27385c2b7b10af71dd39641ab3a03eac17a04d939222b5ff011628b9",
+      "size": 2194,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-625fc0476c9680b9706f",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "72066a66a4d19478563454310d7ef2b570d217fc",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/records-with-same-name/",
+      "category": "dns",
+      "components": [
+        "Render"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+      "published_route_status": 200,
+      "rationale": "Resolve A, AAAA, and CNAME conflicts at the same record name.",
+      "review_notes": [
+        "line 14: import Render",
+        "line 30: external link",
+        "line 43: component Render",
+        "line 46: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "1858891730eb65d5116cbf34e0db34bd2282f90c5c6ca57af58ad3db15268156",
+      "size": 2304,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+      "text_dependencies": [
+        {
+          "line": 43,
+          "path": "src/content/partials/dns/cname-definition.mdx"
+        },
+        {
+          "line": 46,
+          "path": "src/content/partials/dns/a-aaaa-definition.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-890d9f425bae8bbfc59d",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "af6c0c89f3cb507dd7aca6f47aaed14a8b58d95e",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/stale-response/",
+      "category": "dns",
+      "components": [
+        "GlossaryTooltip"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx",
+      "published_route_status": 200,
+      "rationale": "Explain stale flattened answers when an upstream lookup fails.",
+      "review_notes": [
+        "line 12: import GlossaryTooltip",
+        "line 16: component GlossaryTooltip",
+        "line 30: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "3a02d98696e00f802cbcfdecf5ef95b04b88e84588e5208226cbbbe0fa8dccdf",
+      "size": 1784,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "75d4e89742318b8f7c980ba26888c1766190cfb6",
+      "canonical_url": "https://developers.cloudflare.com/dns/proxy-status/",
+      "category": "dns",
+      "components": [
+        "Details",
+        "Example",
+        "GlossaryTooltip",
+        "Render"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/proxy-status/index.mdx",
+      "published_route_status": 200,
+      "rationale": "Explain proxied and DNS-only records and identify which settings act on the HTTP request path.",
+      "review_notes": [
+        "line 14: import Details",
+        "line 14: import Example",
+        "line 14: import GlossaryTooltip",
+        "line 14: import Render",
+        "line 32: external link",
+        "line 42: component Render",
+        "line 55: component GlossaryTooltip",
+        "line 71: component Details",
+        "line 73: component Example",
+        "line 90: component Details",
+        "line 94: component Example",
+        "line 104: component Example",
+        "line 126: external link",
+        "line 154: external link",
+        "line 156: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc",
+      "size": 9995,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/proxy-status/index.mdx",
+      "text_dependencies": [
+        {
+          "line": 42,
+          "path": "src/content/partials/dns/proxy-status-dns-table.mdx"
+        },
+        {
+          "line": 156,
+          "path": "src/content/partials/dns/mix-proxied-and-unproxied.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-0f38cb2b90ac6dab0de8",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "5579e11c9f6561e9373065c88899c801e20f26b0",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/dns-issues/",
+      "category": "dns",
+      "components": [
+        "DashButton"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx",
+      "published_route_status": 200,
+      "rationale": "First checks for unresolved hostnames and recently changed records.",
+      "review_notes": [
+        "line 11: import DashButton",
+        "line 33: component DashButton",
+        "line 70: external link",
+        "line 96: external link",
+        "line 97: external link",
+        "line 98: external link",
+        "line 99: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "6cc4ac2af55bf33d1f8f389419fb0bfa10424edc20d605d5bcbe59b9fd53f9be",
+      "size": 6098,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/troubleshooting/dns-issues.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-1a973439c1f69696da15",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "8508bd394b4975344d9b6ed79e54118a1296ede8",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/email-issues/",
+      "category": "dns",
+      "components": [
+        "DashButton",
+        "Render"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+      "published_route_status": 200,
+      "rationale": "Check MX records, mail host proxy status, and authentication records.",
+      "review_notes": [
+        "line 15: import DashButton",
+        "line 15: import Render",
+        "line 31: component DashButton",
+        "line 75: component DashButton",
+        "line 101: component DashButton",
+        "line 107: component DashButton",
+        "line 115: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "805ad43dda415582f8b00846776b8aea0bf271061b6c78f970e68e6304b22fae",
+      "size": 6828,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/troubleshooting/email-issues.mdx",
+      "text_dependencies": [
+        {
+          "line": 115,
+          "path": "src/content/partials/learning-paths/email-record-origin-ip.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-c4be405fead6c7ffa698",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "4af12debe729e0a77edaec502e783b3dbb89ffb7",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/cannot-add-domain/",
+      "category": "dns",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose zone onboarding failures involving registration, apex resolution, or a zone hold.",
+      "review_notes": [
+        "line 41: external link",
+        "line 47: external link",
+        "line 62: external link",
+        "line 110: external link",
+        "line 114: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "34bba225c4e190e4baf11961373d67f55e8fb029d3a7dfdf7f820c8eb8669968",
+      "size": 6120,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-77352868d3d691776e0b",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "383cdf8ec272b3df97d2594b3983a97ee0478ab8",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+      "category": "dns",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose a zone awaiting delegation verification.",
+      "review_notes": [
+        "line 80: external link",
+        "line 88: external link",
+        "line 89: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35",
+      "size": 13808,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-bbfb4e9386232f6ba403",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "57d96950fc871ddc12bb0cb4ff1753c505831f83",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/",
+      "category": "ssl_tls",
+      "components": [
+        "DashButton",
+        "TabItem",
+        "Tabs"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+      "published_route_status": 200,
+      "rationale": "Cover persistent browser HTTPS enforcement and safe HSTS changes.",
+      "review_notes": [
+        "line 13: import DashButton",
+        "line 13: import TabItem",
+        "line 13: import Tabs",
+        "line 26: external link",
+        "line 59: component TabItem",
+        "line 59: component Tabs",
+        "line 65: component DashButton",
+        "line 73: component TabItem",
+        "line 91: component DashButton",
+        "line 167: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "bf310c2b093debe7f213d4d09ba30ac6712e21a328b21559e20757a1a97052a5",
+      "size": 5618,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "f3d4a77f366ade57e4e607ef78dc6a5146d8c145",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/",
+      "category": "ssl_tls",
+      "components": [
+        "GlossaryTooltip",
+        "Render",
+        "TabItem",
+        "Tabs"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+      "published_route_status": 200,
+      "rationale": "Investigate CAA and DNS or HTTP validation challenges.",
+      "review_notes": [
+        "line 14: import GlossaryTooltip",
+        "line 14: import Render",
+        "line 14: import TabItem",
+        "line 14: import Tabs",
+        "line 16: component GlossaryTooltip",
+        "line 47: component Render",
+        "line 78: external link",
+        "line 90: component Tabs",
+        "line 91: component TabItem",
+        "line 98: component TabItem",
+        "line 135: component Render",
+        "line 140: external link",
+        "line 141: external link",
+        "line 158: external link",
+        "line 160: external link",
+        "line 166: external link",
+        "line 188: external link",
+        "line 227: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93",
+      "size": 16482,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+      "text_dependencies": [
+        {
+          "line": 47,
+          "path": "src/content/partials/ssl/dcv-path-security.mdx"
+        },
+        {
+          "line": 135,
+          "path": "src/content/partials/ssl/error-rate-limiting.mdx"
+        },
+        {
+          "line": 227,
+          "path": "src/content/partials/ssl/http-to-txt-schedule.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-c9d85a76e8ea04977864",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "19838277212a2cacdb71cbba3bb7ecdaacce869c",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/troubleshooting/",
+      "category": "ssl_tls",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose stalled provisioning of managed edge certificates.",
+      "review_notes": [],
+      "role": "primary_article",
+      "sha256": "cc2a45c7cb1e58f571bd9419e16ea4eba43daaf6b18552e78500557ebcd30929",
+      "size": 2948,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-8a4934c08eda47d11936",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "4d3d923b91803fc19a48a30772c5fc1eb6464d65",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/troubleshooting/",
+      "category": "ssl_tls",
+      "components": [
+        "DashButton",
+        "GlossaryTooltip",
+        "Render"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+      "published_route_status": 200,
+      "rationale": "Explain browser trust errors when a client reaches the origin directly.",
+      "review_notes": [
+        "line 12: import DashButton",
+        "line 12: import GlossaryTooltip",
+        "line 12: import Render",
+        "line 20: component Render",
+        "line 27: component GlossaryTooltip",
+        "line 27: external link",
+        "line 67: component DashButton"
+      ],
+      "role": "primary_article",
+      "sha256": "d4db3bf0215a6d4b6806822031e48133457cc21f546e3c2c57aee2ce25ac1711",
+      "size": 3220,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+      "text_dependencies": [
+        {
+          "line": 20,
+          "path": "src/content/partials/ssl/origin-ca-pause-error.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "d914207fd292d04161de50988efc1fda16f0e9bb",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/",
+      "category": "ssl_tls",
+      "components": [
+        "APIRequest",
+        "DirectoryListing",
+        "Render",
+        "TabItem",
+        "Tabs"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "published_route_status": 200,
+      "rationale": "Explain encryption on the visitor and origin connections and when Cloudflare validates the origin certificate.",
+      "review_notes": [
+        "line 14: import APIRequest",
+        "line 14: import DirectoryListing",
+        "line 14: import Render",
+        "line 14: import TabItem",
+        "line 14: import Tabs",
+        "line 22: component Render",
+        "line 66: component APIRequest",
+        "line 66: dynamic MDX expression requires review",
+        "line 120: component DirectoryListing",
+        "line 124: component TabItem",
+        "line 124: component Tabs",
+        "line 126: component Render",
+        "line 128: component TabItem",
+        "line 130: component Render",
+        "line 134: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176",
+      "size": 6608,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "text_dependencies": [
+        {
+          "line": 22,
+          "path": "src/content/partials/ssl/encryption-mode-definition.mdx"
+        },
+        {
+          "line": 126,
+          "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx"
+        },
+        {
+          "line": 130,
+          "path": "src/content/partials/ssl/change-encryption-mode-api.mdx"
+        },
+        {
+          "line": 134,
+          "path": "src/content/partials/rules/configuration-rule-promotion.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-90181dfb47e24459252f",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "af6a428864beec2bbe82eac5dd53d1a42f652235",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/mixed-content-errors/",
+      "category": "ssl_tls",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "published_route_status": 200,
+      "rationale": "Identify insecure resources on an HTTPS page.",
+      "review_notes": [
+        "line 40: image or media reference",
+        "line 44: image or media reference",
+        "line 46: external link",
+        "line 62: external link",
+        "line 68: external link",
+        "line 69: external link",
+        "line 70: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "51242e89ed50d12b43ba3c79b41af6eb95bb6157164acc6d4a99f3111db6d3d1",
+      "size": 3869,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-e5714b782d542ef55897",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "6bdb214b2a14d1908ee77ff4785c33d5fb4b8dbb",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/",
+      "category": "ssl_tls",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx",
+      "published_route_status": 200,
+      "rationale": "Trace HTTPS loops to encryption mode or redirect rules.",
+      "review_notes": [
+        "line 179: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "d9b701eadd86882368ac09a46d7f38b9a67d53984d51d1187767bcffd818eb64",
+      "size": 6680,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/troubleshooting/too-many-redirects.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "3ffbddefe30f5221ad37869b68f61e3d008781c1",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/version-cipher-mismatch/",
+      "category": "ssl_tls",
+      "components": [
+        "Render",
+        "Stream"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "published_route_status": 200,
+      "rationale": "Check certificate coverage, proxy state, and certificate expiry for browser errors.",
+      "review_notes": [
+        "line 15: import Render",
+        "line 15: import Stream",
+        "line 17: component Stream",
+        "line 17: external link",
+        "line 50: component Render",
+        "line 56: external link",
+        "line 58: external link",
+        "line 80: image or media reference",
+        "line 94: component Render",
+        "line 98: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308",
+      "size": 4493,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "text_dependencies": [
+        {
+          "line": 50,
+          "path": "src/content/partials/ssl/universal-ssl-enable-full.mdx"
+        },
+        {
+          "line": 94,
+          "path": "src/content/partials/ssl/ussl-limitations-table.mdx"
+        },
+        {
+          "line": 98,
+          "path": "src/content/partials/ssl/ussl-limitations-solutions.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "0cd80330b4952ebc5a23dbe036746377759cc52e",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+      "category": "general_diagnostics",
+      "components": [
+        "Steps"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "published_route_status": 200,
+      "rationale": "Choose what evidence to collect for a symptom, including timestamps, Ray IDs, HTTP traces, and sanitized browser diagnostics.",
+      "review_notes": [
+        "line 10: import Steps",
+        "line 61: external link",
+        "line 74: image or media reference",
+        "line 80: image or media reference",
+        "line 84: image or media reference",
+        "line 130: image or media reference",
+        "line 140: image or media reference",
+        "line 144: image or media reference",
+        "line 146: external link",
+        "line 152: external link",
+        "line 160: external link",
+        "line 170: image or media reference",
+        "line 202: external link",
+        "line 233: external link",
+        "line 234: external link",
+        "line 246: external link",
+        "line 271: external link",
+        "line 294: external link",
+        "line 316: external link",
+        "line 364: external link",
+        "line 485: component Steps",
+        "line 505: external link",
+        "line 513: external link",
+        "line 514: external link",
+        "line 539: external link",
+        "line 559: external link",
+        "line 562: external link",
+        "line 581: external link",
+        "line 582: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa",
+      "size": 26177,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-32c4de27c159c1f0a1a7",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "14c76f124544bfdb140fcdf03e67f5bd29678e68",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-403/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx",
+      "published_route_status": 200,
+      "rationale": "Distinguish origin permissions from Cloudflare access controls.",
+      "review_notes": [
+        "line 13: external link",
+        "line 21: external link",
+        "line 39: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "a089b4462567832f668f8dd29d614c5ee87b2b52fbcf136404ea7f0917520277",
+      "size": 2441,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-e2bb626af64d688ee1a9",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "09476a96319f65950e0389d4187d5bc60a269a02",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-429/",
+      "category": "http_origin",
+      "components": [
+        "Render"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose request throttling and interpret Retry-After guidance.",
+      "review_notes": [
+        "line 10: import Render",
+        "line 16: external link",
+        "line 26: component Render",
+        "line 34: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "a4ff070b7a7312a7ca94ed7a613bc8f8048f68105dc569523a84644cee615782",
+      "size": 1721,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+      "text_dependencies": [
+        {
+          "line": 26,
+          "path": "src/content/partials/fundamentals/api-rate-limits.mdx"
+        }
+      ]
+    },
+    {
+      "article_id": "cf-743730ff73cf0866babd",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "a779ebc8f4fd453caf64a95300bb8b8966443618",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx",
+      "published_route_status": 200,
+      "rationale": "Triage server-side failures and identify when a Worker may be involved.",
+      "review_notes": [],
+      "role": "primary_article",
+      "sha256": "935bd9b11abb0c54f13996ca3f229cb60eca7507ca02026d5e1cac82a63b9188",
+      "size": 2716,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-c3ae40708e80221facc5",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "4e14250f5b0950652abcdf4e7fdc06c0ad583b80",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose gateway failures and identify where they originated.",
+      "review_notes": [
+        "line 31: image or media reference",
+        "line 43: image or media reference",
+        "line 49: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "b56441d370cfe50a1c30d705e807fe8ff362915abe88f3b93b36b8e6606d80e1",
+      "size": 5923,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-9ac1d5563b6dddbd7c59",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "dd05557d3382f3cec355c20c73488fbe27903b0c",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx",
+      "published_route_status": 200,
+      "rationale": "Investigate empty or unexpected responses from the origin.",
+      "review_notes": [
+        "line 19: external link",
+        "line 22: external link",
+        "line 42: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "e2c0e572eb0287456464f23e185acb5368ad7f7310a188d95bff4e7c3cf42769",
+      "size": 5069,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-0a7327327f1fc5b5c6fb",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "0aee6a528f9190ffc4eaf2a9ced307fe2455af3e",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+      "published_route_status": 200,
+      "rationale": "Investigate refused connections and check the origin listener or firewall.",
+      "review_notes": [
+        "line 12: external link",
+        "line 27: external link",
+        "line 28: external link",
+        "line 31: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "dd326cc9b242d02cf3a01506fb803a3789bd51a85393ef854100894be90cd735",
+      "size": 1888,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-98759c1ca5c9b263d17c",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "140b3bed44b6d46120814dde0e0cd1f74fc15379",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+      "published_route_status": 200,
+      "rationale": "Investigate origin connection timeouts.",
+      "review_notes": [
+        "line 25: external link",
+        "line 27: external link",
+        "line 39: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "41966deb5dd5dec430180d3cab1fe4c1c4163eba533396224fc53ed5acc3f6b7",
+      "size": 3831,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-a3ff106c23f9d73c8571",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "904a3bdff1be04824fec66ee1ef899e4be955c4c",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+      "published_route_status": 200,
+      "rationale": "Investigate unreachable origin addresses or routes.",
+      "review_notes": [
+        "line 30: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "02952da76ec30b8f5dac913dd8709c0f111afe2a287c357116f52d9647e75e7b",
+      "size": 1842,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-4a13e2af7d9af1ec2dfa",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "fcb3207233ed37a5c90c9bd65b9560dbd019d39d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose a timeout after the origin connection is established.",
+      "review_notes": [
+        "line 35: external link",
+        "line 49: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "259435edd1341b72c593b2a6e6973ee754463572888f8464308726cd310a32c0",
+      "size": 3935,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-135b312243492a47e7a9",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "ba20a4038b20bafe12c8ea51ae85d55dde17b8a9",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/",
+      "category": "ssl_tls",
+      "components": [
+        "GlossaryTooltip"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose a failed TLS handshake between Cloudflare and the origin.",
+      "review_notes": [
+        "line 10: import GlossaryTooltip",
+        "line 20: external link",
+        "line 34: component GlossaryTooltip",
+        "line 40: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "85d818ddabae39e3a11ccceca39cedfdb6b84f9e52d71e40ead545b27deb6fb7",
+      "size": 4937,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-c032dd9a78cfa2910fff",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "0a855d44203bb6b2a143ad39734361bbb1a50e97",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/",
+      "category": "ssl_tls",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "published_route_status": 200,
+      "rationale": "Diagnose Cloudflare’s origin certificate validation failure.",
+      "review_notes": [
+        "line 34: external link",
+        "line 38: external link",
+        "line 40: image or media reference",
+        "line 51: external link",
+        "line 54: external link"
+      ],
+      "role": "primary_article",
+      "sha256": "4f628a870834f48edaa5392b3481636177b2e243e9e18f02f3ce628351bca14c",
+      "size": 5349,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-ec9a03a2257650373034",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "f0c29b1fb117d8a519aa511fe5e67c4bc35d0e1f",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-error-headers/",
+      "category": "http_origin",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+      "published_route_status": 200,
+      "rationale": "Use response headers to identify Cloudflare-generated error pages.",
+      "review_notes": [],
+      "role": "primary_article",
+      "sha256": "22e245e91f8c32ce3cf6c44b31cee2c724282d0aa1b73528cf248e627ba9f233",
+      "size": 1637,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+      "text_dependencies": []
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "337fb6a02f29333a81ed8056e82a90c77894e79b",
+      "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-events/",
+      "category": "security_waf",
+      "components": [
+        "DashButton",
+        "GlossaryTooltip",
+        "Render",
+        "Steps"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "published_route_status": 200,
+      "rationale": "Identify the security feature and action behind a blocked or challenged request and investigate false positives.",
+      "review_notes": [
+        "line 14: import DashButton",
+        "line 14: import GlossaryTooltip",
+        "line 14: import Render",
+        "line 14: import Steps",
+        "line 21: component GlossaryTooltip",
+        "line 54: component DashButton",
+        "line 60: component DashButton",
+        "line 66: image or media reference",
+        "line 74: component Steps",
+        "line 102: image or media reference",
+        "line 126: image or media reference",
+        "line 155: component GlossaryTooltip",
+        "line 199: component Render"
+      ],
+      "role": "primary_article",
+      "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def",
+      "size": 11676,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/docs/waf/analytics/security-events.mdx",
+      "text_dependencies": [
+        {
+          "line": 199,
+          "path": "src/content/partials/waf/analytics-dataset-limits.mdx"
+        }
+      ]
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "382543d232d07153d5b3ba0e07a10e87bd9b56de",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/dns/a-aaaa-definition.mdx",
+      "review_notes": [
+        "line 6: external link"
+      ],
+      "role": "text_dependency",
+      "sha256": "aa24b8e47304538c8c47b07679f11f266a66c0d054060b5e1c6a6b83d527f38d",
+      "size": 164,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/dns/a-aaaa-definition.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "ac977bc79ea7fe98347a233c43c73bf4e250f9eb",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/dns/cname-definition.mdx",
+      "review_notes": [
+        "line 6: external link"
+      ],
+      "role": "text_dependency",
+      "sha256": "25cdb79a5d786574cfeb464dde9a99f9b594d7a4a72f2df21ed677c9cde9ee02",
+      "size": 236,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/dns/cname-definition.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "8b12a1d041c6e54e890db34cd7b4eedf95fdb5d8",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/dns/mix-proxied-and-unproxied.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "e515ec8e82ba83975fa7e442478dcd1c26d35b6366989cda1372255e34a5bd7f",
+      "size": 195,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/dns/mix-proxied-and-unproxied.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "0b4963cdcc842182a6bde89b017b49ecb7b91226",
+      "components": [
+        "Example"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/dns/proxy-status-dns-table.mdx",
+      "review_notes": [
+        "line 6: import Example",
+        "line 8: component Example"
+      ],
+      "role": "text_dependency",
+      "sha256": "48608e39cc71585f3b9dffc85c6c4d66a496d3e03d1175552a372a3afc4a0fbf",
+      "size": 503,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/dns/proxy-status-dns-table.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "fa83e912e63838412f3898d34f52b0edb6319099",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/fundamentals/api-rate-limits.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "08d21ab9183a470540b087612de61ebbf516e955c33a841b042328857c6348f5",
+      "size": 1523,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/fundamentals/api-rate-limits.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "94b82b3791865f7ca390a9121fa95bd55f111731",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/learning-paths/email-record-origin-ip.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "0ed9eee64b0c2acd9976fc726d995667ffdb62f52cbacdbde203f469fe3145d9",
+      "size": 303,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/learning-paths/email-record-origin-ip.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "3ae68e3cf154e68c98a0d571c268fbd08a903a41",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/rules/configuration-rule-promotion.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "c17d9a7789ee73cb5cceae2c4e000917967fc447cd76400675bb66a7ee975e53",
+      "size": 167,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/rules/configuration-rule-promotion.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "56ae28c0a1ced82301f06ca3a265ddf87c0aed52",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0",
+      "size": 300,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/change-encryption-mode-api.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "e7e6afa2c5c97409d2689937143eaf61775d2c27",
+      "components": [
+        "DashButton"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+      "review_notes": [
+        "line 6: import DashButton",
+        "line 12: component DashButton"
+      ],
+      "role": "text_dependency",
+      "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0",
+      "size": 261,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/change-encryption-mode-dash.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "5501d6eb5a3f7346a1595f54c1f62969a49ac516",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/dcv-path-security.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "8d94b676a7c6af7ee9578533f55f37bcc8afb63efed383e229a3be1d830524cf",
+      "size": 195,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/dcv-path-security.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "691d0601cbaabdc05ad33431e0a404199f6a427a",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/encryption-mode-definition.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "3cd7adadeb4213636e02a8c3796dbc0fa6438d99e65bc91ef447e5901443a74a",
+      "size": 355,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/encryption-mode-definition.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "ba85796a11af00488f212f9c25d947022e319eca",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/error-rate-limiting.mdx",
+      "review_notes": [
+        "line 6: external link"
+      ],
+      "role": "text_dependency",
+      "sha256": "046933c9682cee540a6289f6042176ba47c44cec4f646f787c5e99165320f7bf",
+      "size": 678,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/error-rate-limiting.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "7081625d611011445b99d4aa74d769cd451221ae",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/http-to-txt-schedule.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "da3296355a6240a16ed41570e73162ec86bfa38a129f3c09bf4c5771b12993c2",
+      "size": 160,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/http-to-txt-schedule.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "a3d2919fcdfbca304fbc0dab8667b6cf6a97bea3",
+      "components": [
+        "GlossaryTooltip"
+      ],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+      "review_notes": [
+        "line 6: import GlossaryTooltip",
+        "line 8: component GlossaryTooltip"
+      ],
+      "role": "text_dependency",
+      "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779",
+      "size": 451,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/origin-ca-pause-error.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "ccc7dd4e0694511d334aa85bf871c83a2b97f17a",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/universal-ssl-enable-full.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "0f955d880b50efe91f170b7b589dbeadd7de64d2a9747c751777246a523dd7d1",
+      "size": 727,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/universal-ssl-enable-full.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "ee503a418a8aacda101722bc0b3365da2e7bcf35",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/ussl-limitations-solutions.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "2b0cbad5e05e6cbb9c24d607e0d819f332a2291bff98ba64691c31d12b131961",
+      "size": 608,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/ussl-limitations-solutions.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "f2f932a5a2b1a7eca7921f501a1896ff0f20d295",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/ssl/ussl-limitations-table.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "0d211b45bd8dc1647f2e28620bcc54db7824d2c84682c3ad1a8d3977db9099d8",
+      "size": 630,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/ssl/ussl-limitations-table.mdx",
+      "text_dependencies": []
+    },
+    {
+      "attribution": "Cloudflare and contributors",
+      "blob_id": "4d449d1db81dd2e24230e432c3a160cf30351926",
+      "components": [],
+      "license": "CC-BY-4.0",
+      "path": "src/content/partials/waf/analytics-dataset-limits.mdx",
+      "review_notes": [],
+      "role": "text_dependency",
+      "sha256": "738eda04f0bf3bfc73164ebbfa78d0f67cbb0b39fa8816395441e7197c5bf7c5",
+      "size": 749,
+      "source_url": "https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/src/content/partials/waf/analytics-dataset-limits.mdx",
+      "text_dependencies": []
+    }
+  ],
+  "license_policy": {
+    "documentation": "CC-BY-4.0",
+    "license_notice_paths": [
+      "LICENSE",
+      "LICENSE-CODE",
+      "README.md"
+    ],
+    "upstream_code": "MIT"
+  },
+  "raw_snapshot_path": "data/raw/cloudflare/be75601da344ef0b015d0c3b6d31b97b26f684cd/cloudflare-pilot",
+  "schema_version": 1,
+  "selection_sha256": "83d47a7489d04c4dd085c8a8408aa5cf0ede198f08d3aa741e75b8774cd08763",
+  "snapshot_id": "cloudflare-pilot",
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+  "upstream_repository": "https://github.com/cloudflare/cloudflare-docs"
+}

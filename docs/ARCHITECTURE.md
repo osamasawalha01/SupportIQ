@@ -1,6 +1,6 @@
 # SupportIQ architecture
 
-This document describes the approved direction and planned component boundaries. Stage 1.1 contains the versioned schema contracts and unit tests. The next approved scope uses an offline data pipeline and a benchmark. Acquisition starts after the project owner reviews the hardening results and confirms the revised shortlist.
+This document describes the approved direction and component boundaries. Stage 1.1 contains the versioned schema contracts and unit tests. Stage 1.2 captures the approved shortlist as original pinned bytes, with a provenance manifest and component inventory. Processing and benchmark construction follow review of the acquisition results.
 
 ## Offline data and release pipeline
 
