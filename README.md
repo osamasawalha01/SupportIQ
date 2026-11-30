@@ -132,6 +132,14 @@ uv run --locked --offline python -m supportiq.data.enrichment --config config/en
 
 The command verifies the prepared bundle and adds source-mapped metadata in a separate output directory. The taxonomy defines which terms qualify, and the reference review defines the scope of the reported precision and recall. [Taxonomy and reproducibility](docs/STAGE_1_5_ENRICHMENT.md) · [Pilot quality report](reports/enrichment/cloudflare-pilot/report.md)
 
+## Run Stage 1.6 chunking
+
+```powershell
+uv run --locked --offline python -m supportiq.data.chunking --config config/chunking/cloudflare-pilot.json
+```
+
+The build validates the enriched articles and writes exact, source-mapped excerpts into a separate JSONL dataset. [Chunking design and reproducibility](docs/STAGE_1_6_CHUNKING.md) · [Pilot quality report](reports/chunking/cloudflare-pilot/report.md)
+
 ## Planned stack
 
 | Area | Technologies |
