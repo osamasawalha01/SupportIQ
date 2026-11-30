@@ -1,11 +1,11 @@
 # SupportIQ repository guide
 
-SupportIQ is a bilingual Arabic–English technical support copilot grounded in official Cloudflare documentation. The project owner approved preprocessing the pinned 33-article pilot after verifying the Stage 1.3 commit. [Roadmap](docs/ROADMAP.md)
+SupportIQ is a bilingual Arabic–English technical support copilot grounded in official Cloudflare documentation. The project owner approved classification and metadata enrichment of the pinned 33-article pilot after Stage 1.4 was committed. [Roadmap](docs/ROADMAP.md)
 
 ## Working agreement
 
 - Work one approved stage at a time. Ask the project owner before changing the approved architecture or starting another stage. Read [the architecture](docs/ARCHITECTURE.md), [the roadmap](docs/ROADMAP.md), and [the decision log](docs/DECISIONS.md) before making changes.
-- Stage 1.4 covers parsing, cleaning, and preprocessing of the verified pilot. Keep the raw snapshot read-only. Wait for the project owner's review before committing the preprocessing changes or beginning the next stage.
+- Stage 1.5 covers classification and metadata enrichment of the verified prepared pilot. Keep raw and prepared input files read-only. Wait for the project owner's review before committing these changes or beginning the next stage.
 - Use Python 3.12 and uv. After implementation is approved, keep dependencies minimal, update the lockfile when dependency declarations change, and explain important commands and decisions briefly. Use pytest and Ruff for the checks introduced by the active stage.
 - Keep domain records and business rules independent of model, retrieval, persistence, and UI frameworks. Add provider adapters at their stage boundary and keep core paths runnable locally with free components and without external LLM API keys.
 

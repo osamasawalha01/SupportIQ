@@ -124,6 +124,14 @@ if ($differences) { $differences; throw 'Artifact hashes differ.' }
 
 Stage 1.4 uses PyYAML's safe loader with extra checks for duplicate keys, anchors, aliases, and excessive nesting. The CommonMark parser in markdown-it-py supplies fenced code, headings, tables, and link tokens with HTML rendering disabled. MDX conversion uses explicit source-mapped rules, and the dependency resolver expands only literal partials declared in the verified snapshot. [Implementation notes and check commands](docs/STAGE_1_4_PREPROCESSING.md)
 
+## Run Stage 1.5 enrichment
+
+```powershell
+uv run --locked --offline python -m supportiq.data.enrichment --config config/enrichment/cloudflare-pilot.json
+```
+
+The command verifies the prepared bundle and adds source-mapped metadata in a separate output directory. The taxonomy defines which terms qualify, and the reference review defines the scope of the reported precision and recall. [Taxonomy and reproducibility](docs/STAGE_1_5_ENRICHMENT.md) · [Pilot quality report](reports/enrichment/cloudflare-pilot/report.md)
+
 ## Planned stack
 
 | Area | Technologies |

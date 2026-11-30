@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "version": "cloudflare-pilot-v1",
+  "content_types": {
+    "troubleshooting": "troubleshooting",
+    "reference": "reference",
+    "how-to": "configuration",
+    "concept": "concept"
+  },
+  "title_overrides": {
+    "Gathering information for troubleshooting sites": "diagnostic_guide"
+  },
+  "secondary_signals": {
+    "dns": [
+      "dns",
+      "dns_record",
+      "proxy_status",
+      "dns_nameserver",
+      "dnssec",
+      "cname",
+      "mx"
+    ],
+    "ssl_tls": [
+      "tls_handshake",
+      "tls",
+      "ssl",
+      "certificate",
+      "hsts",
+      "cipher_suite"
+    ],
+    "http_origin": [
+      "http",
+      "https",
+      "origin_server",
+      "status_header",
+      "status_525",
+      "status_526"
+    ],
+    "cdn_caching": [
+      "edge_cache",
+      "cache_control"
+    ],
+    "security_waf": [
+      "waf",
+      "security_events"
+    ],
+    "general_diagnostics": [
+      "packet_capture",
+      "har",
+      "console_log",
+      "ray_id"
+    ]
+  },
+  "terms": [
+    {
+      "label": "dns",
+      "kind": "protocol",
+      "pattern": "\\bDNS\\b"
+    },
+    {
+      "label": "dnssec",
+      "kind": "protocol",
+      "pattern": "\\bDNSSEC\\b"
+    },
+    {
+      "label": "http",
+      "kind": "protocol",
+      "pattern": "\\bHTTP(?:/[\\d.]+)?\\b"
+    },
+    {
+      "label": "https",
+      "kind": "protocol",
+      "pattern": "\\bHTTPS\\b"
+    },
+    {
+      "label": "tls",
+      "kind": "protocol",
+      "pattern": "\\bTLS(?:[ \\t]1\\.[0-3])?\\b"
+    },
+    {
+      "label": "ssl",
+      "kind": "protocol",
+      "pattern": "\\bSSL\\b"
+    },
+    {
+      "label": "tcp",
+      "kind": "protocol",
+      "pattern": "\\bTCP\\b"
+    },
+    {
+      "label": "udp",
+      "kind": "protocol",
+      "pattern": "\\bUDP\\b"
+    },
+    {
+      "label": "icmp",
+      "kind": "protocol",
+      "pattern": "\\bICMP\\b"
+    },
+    {
+      "label": "smtp",
+      "kind": "protocol",
+      "pattern": "\\bSMTP\\b"
+    },
+    {
+      "label": "quic",
+      "kind": "protocol",
+      "pattern": "\\bQUIC\\b"
+    },
+    {
+      "label": "ipv4",
+      "kind": "protocol",
+      "pattern": "\\bIPv4\\b"
+    },
+    {
+      "label": "ipv6",
+      "kind": "protocol",
+      "pattern": "\\bIPv6\\b"
+    },
+    {
+      "label": "dns_record",
+      "kind": "entity",
+      "pattern": "\\b(?:DNS records?|A/AAAA records?)\\b"
+    },
+    {
+      "label": "dnskey",
+      "kind": "entity",
+      "pattern": "\\bDNSKEY\\b"
+    },
+    {
+      "label": "rrsig",
+      "kind": "entity",
+      "pattern": "\\bRRSIG\\b"
+    },
+    {
+      "label": "ds_record",
+      "kind": "entity",
+      "pattern": "\\bDS(?:[ \\t]+records?)\\b"
+    },
+    {
+      "label": "cname",
+      "kind": "entity",
+      "pattern": "\\bCNAME\\b"
+    },
+    {
+      "label": "cname_flattening",
+      "kind": "entity",
+      "pattern": "(?i)\\bCNAME flattening\\b"
+    },
+    {
+      "label": "mx",
+      "kind": "entity",
+      "pattern": "\\bMX\\b"
+    },
+    {
+      "label": "ns_record",
+      "kind": "entity",
+      "pattern": "\\bNS (?:records?|queries)\\b"
+    },
+    {
+      "label": "caa",
+      "kind": "entity",
+      "pattern": "\\bCAA\\b"
+    },
+    {
+      "label": "soa",
+      "kind": "entity",
+      "pattern": "\\bSOA\\b"
+    },
+    {
+      "label": "ttl",
+      "kind": "entity",
+      "pattern": "\\bTTL\\b"
+    },
+    {
+      "label": "dns_nameserver",
+      "kind": "entity",
+      "pattern": "(?i)\\bnameservers?\\b"
+    },
+    {
+      "label": "proxy_status",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:proxied (?:DNS )?records?|proxy status|DNS-only)\\b"
+    },
+    {
+      "label": "spf",
+      "kind": "entity",
+      "pattern": "\\bSPF\\b"
+    },
+    {
+      "label": "dkim",
+      "kind": "entity",
+      "pattern": "\\bDKIM\\b"
+    },
+    {
+      "label": "dmarc",
+      "kind": "entity",
+      "pattern": "\\bDMARC\\b"
+    },
+    {
+      "label": "hsts",
+      "kind": "entity",
+      "pattern": "\\b(?:HSTS|Strict-Transport-Security)\\b"
+    },
+    {
+      "label": "sni",
+      "kind": "entity",
+      "pattern": "\\bSNI\\b"
+    },
+    {
+      "label": "dcv",
+      "kind": "entity",
+      "pattern": "\\bDCV\\b"
+    },
+    {
+      "label": "certificate",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:universal SSL|origin CA(?: certificate)?|certificates?|certificate authority)\\b"
+    },
+    {
+      "label": "cipher_suite",
+      "kind": "entity",
+      "pattern": "(?i)\\bcipher suites?\\b"
+    },
+    {
+      "label": "tls_handshake",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:SSL|TLS) handshake\\b"
+    },
+    {
+      "label": "ocsp",
+      "kind": "entity",
+      "pattern": "\\bOCSP\\b"
+    },
+    {
+      "label": "origin_server",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:origin (?:web )?servers?|origin connectivity|origin analytics|origin IP(?: address)?)\\b"
+    },
+    {
+      "label": "status_header",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:cf-error-type|OriginResponseStatus|Retry-After|cf-error-origin)\\b"
+    },
+    {
+      "label": "edge_cache",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:edge cache|cache rules|cache key|cache status|cache bypass|cache eligibility|uncached responses|cache misses)\\b"
+    },
+    {
+      "label": "cache_control",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:Cache-Control|CF-Cache-Status|Set-Cookie)\\b"
+    },
+    {
+      "label": "waf",
+      "kind": "entity",
+      "pattern": "\\bWAF\\b"
+    },
+    {
+      "label": "security_events",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:security events|sampled logs|managed rules)\\b"
+    },
+    {
+      "label": "rate_limit",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:rate limits?|rate limiting)\\b"
+    },
+    {
+      "label": "ray_id",
+      "kind": "entity",
+      "pattern": "(?i)\\b(?:CF-Ray|Ray IDs?)\\b"
+    },
+    {
+      "label": "har",
+      "kind": "entity",
+      "pattern": "\\bHAR\\b"
+    },
+    {
+      "label": "packet_capture",
+      "kind": "entity",
+      "pattern": "(?i)\\bpacket captures?\\b"
+    },
+    {
+      "label": "console_log",
+      "kind": "entity",
+      "pattern": "(?i)\\bconsole logs?\\b"
+    },
+    {
+      "label": "stale_dns",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:stale (?:DNS )?responses?|serve[- ]stale)\\b"
+    },
+    {
+      "label": "redirect_loop",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:redirect loops?|too many redirects)\\b"
+    },
+    {
+      "label": "mixed_content",
+      "kind": "symptom",
+      "pattern": "(?i)\\bmixed content\\b"
+    },
+    {
+      "label": "pending_validation",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:pending validation|stuck in pending)\\b"
+    },
+    {
+      "label": "pending_nameservers",
+      "kind": "symptom",
+      "pattern": "(?i)\\bpending nameserver update\\b"
+    },
+    {
+      "label": "certificate_untrusted",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:untrusted certificates?|certificate (?:is )?not trusted|invalid SSL certificate|self-signed certificate)\\b"
+    },
+    {
+      "label": "handshake_failure",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:SSL|TLS) handshake fail(?:ed|ures?)\\b"
+    },
+    {
+      "label": "origin_timeout",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:connection timed out|gateway timeout|read timeout|write timeout|timeout occurred)\\b"
+    },
+    {
+      "label": "origin_unreachable",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:origin (?:is )?unreachable|connection (?:is )?refused|web server is down)\\b"
+    },
+    {
+      "label": "cache_miss",
+      "kind": "symptom",
+      "pattern": "(?i)\\b(?:repeated MISS|cache miss(?:es)?)\\b"
+    },
+    {
+      "label": "status_400",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>400)\\b"
+    },
+    {
+      "label": "status_401",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>401)\\b"
+    },
+    {
+      "label": "status_403",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>403)\\b"
+    },
+    {
+      "label": "status_404",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>404)\\b"
+    },
+    {
+      "label": "status_408",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>408)\\b"
+    },
+    {
+      "label": "status_421",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>421)\\b"
+    },
+    {
+      "label": "status_429",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>429)\\b"
+    },
+    {
+      "label": "status_500",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>500)\\b"
+    },
+    {
+      "label": "status_502",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>502)\\b"
+    },
+    {
+      "label": "status_503",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>503)\\b"
+    },
+    {
+      "label": "status_504",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>504)\\b"
+    },
+    {
+      "label": "status_520",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>520)\\b"
+    },
+    {
+      "label": "status_521",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>521)\\b"
+    },
+    {
+      "label": "status_522",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>522)\\b"
+    },
+    {
+      "label": "status_523",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>523)\\b"
+    },
+    {
+      "label": "status_524",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>524)\\b"
+    },
+    {
+      "label": "status_525",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>525)\\b"
+    },
+    {
+      "label": "status_526",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>526)\\b"
+    },
+    {
+      "label": "status_530",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>530)\\b"
+    },
+    {
+      "label": "status_1000",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>1000)\\b"
+    },
+    {
+      "label": "status_1015",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>1015)\\b"
+    },
+    {
+      "label": "status_1016",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>1016)\\b"
+    },
+    {
+      "label": "status_1018",
+      "kind": "error_code",
+      "pattern": "(?i)(?:\\b(?:HTTP(?:/\\d+(?:\\.\\d+)?)?|error(?: code)?|status(?: code)?)[ \\t]+[(`*]*|^[ \\t]*#{1,6}[ \\t]+[(`*]*)(?P<value>1018)\\b"
+    },
+    {
+      "label": "nxdomain",
+      "kind": "error_code",
+      "pattern": "\\bNXDOMAIN\\b"
+    },
+    {
+      "label": "servfail",
+      "kind": "error_code",
+      "pattern": "\\bSERVFAIL\\b"
+    },
+    {
+      "label": "refused_dns",
+      "kind": "error_code",
+      "pattern": "\\bDNS REFUSED\\b"
+    },
+    {
+      "label": "err_redirects",
+      "kind": "error_code",
+      "pattern": "\\bERR_TOO_MANY_REDIRECTS\\b"
+    },
+    {
+      "label": "err_cipher",
+      "kind": "error_code",
+      "pattern": "\\bERR_SSL_VERSION_OR_CIPHER_MISMATCH\\b"
+    },
+    {
+      "label": "err_cert_authority",
+      "kind": "error_code",
+      "pattern": "\\b(?:NET::)?ERR_CERT_AUTHORITY_INVALID\\b"
+    },
+    {
+      "label": "err_cert_date",
+      "kind": "error_code",
+      "pattern": "\\b(?:NET::)?ERR_CERT_DATE_INVALID\\b"
+    },
+    {
+      "label": "ssl_no_cipher",
+      "kind": "error_code",
+      "pattern": "\\bSSL_ERROR_NO_CYPHER_OVERLAP\\b"
+    },
+    {
+      "label": "dig",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)dig(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "nslookup",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)nslookup(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "traceroute",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)traceroute(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "tracert",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)tracert(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "mtr",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)mtr(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "resolve-dnsname",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)Resolve-DnsName(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "test-netconnection",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)Test-NetConnection(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "ping",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)ping(?=$|[ \\t])(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "openssl_s_client",
+      "kind": "diagnostic_command",
+      "pattern": "(?i)openssl[ \\t]+s_client\\b(?:[ \\t]+.*\\S)?"
+    },
+    {
+      "label": "curl",
+      "kind": "diagnostic_command",
+      "pattern": "curl(?=[ \\t])(?!.*(?:--request|-X|--data|-d)(?:[ \\t]|=))(?=.*(?:[ \\t]-(?:[a-z]*[vIiws][a-z]*)(?:[ \\t]|$)|[ \\t]--(?:head|verbose|write-out|include)\\b))[ \\t]+.*\\S"
+    }
+  ]
+}

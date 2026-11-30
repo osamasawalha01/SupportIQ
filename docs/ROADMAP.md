@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-Stages 1.2 and 1.3 are committed for the pinned 33-article pilot. The project owner authorized Stage 1.4 parsing, cleaning, and preprocessing. Its commit, later stages, and architecture changes require project-owner approval. [Stage 1.4 scope and review](STAGE_1_4_PREPROCESSING.md)
+Stages 1.2 through 1.4 are committed for the pinned 33-article pilot. The project owner authorized Stage 1.5 classification and metadata enrichment. Its commit, later stages, and architecture changes require project-owner approval. [Stage 1.5 scope and review](STAGE_1_5_ENRICHMENT.md)
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |

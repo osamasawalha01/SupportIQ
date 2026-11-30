@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "input_directory": "data/processed/cloudflare-pilot",
+  "output_directory": "data/processed/enrichment/cloudflare-pilot",
+  "report_directory": "reports/enrichment/cloudflare-pilot",
+  "taxonomy": "config/enrichment/cloudflare-pilot.taxonomy.json",
+  "reference_review": "config/enrichment/cloudflare-pilot.review.json"
+}

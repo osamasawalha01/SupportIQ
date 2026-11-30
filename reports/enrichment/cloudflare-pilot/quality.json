@@ -1,0 +1,839 @@
+{
+  "articles": [
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-33abdf7252aa66285b09",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+      "requires_additional_evidence": false,
+      "review": "Cache eligibility, response headers, and repeat misses define the troubleshooting scope.",
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cf-cache-status",
+        "cache_miss": "Repeated MISS",
+        "edge_cache": "Cache key",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ray_id": "cf-ray",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-05baee8ae113560617ae",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "requires_additional_evidence": true,
+      "review": "Signing chain and delegation checks are supported by commands. The excluded DNSViz image and generated client example remain restricted.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig www.cloudflare.com +short",
+        "dns": "DNS",
+        "dns_nameserver": "nameserver",
+        "dns_record": "DNS records",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record",
+        "mx": "MX",
+        "rrsig": "RRSIG",
+        "servfail": "SERVFAIL",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-a98f45e24413fcfe6ecd",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+      "requires_additional_evidence": false,
+      "review": "TTL and proxy settings describe resolver behavior. This is distinct from HTTP cache expiry.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_nameserver": "Nameserver",
+        "dns_record": "DNS records",
+        "ns_record": "NS records",
+        "proxy_status": "Proxied records",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-88c6c9a332c2f8779ae1",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+      "requires_additional_evidence": false,
+      "review": "The verification issue concerns CNAME flattening and proxying.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "ns_record": "NS record",
+        "proxy_status": "proxy status"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-625fc0476c9680b9706f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+      "requires_additional_evidence": false,
+      "review": "A/AAAA and CNAME conflicts remain distinct from DNSSEC validation.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-890d9f425bae8bbfc59d",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx",
+      "requires_additional_evidence": false,
+      "review": "Served stale DNS answers and resolver failures are the focus.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "proxy_status": "DNS-only",
+        "servfail": "SERVFAIL",
+        "stale_dns": "stale DNS responses"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-ac116434847b3522ff16",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/proxy-status/index.mdx",
+      "requires_additional_evidence": false,
+      "review": "Compares proxied and DNS-only behavior. HTTP caching references are supporting context.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Universal SSL",
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dkim": "DKIM",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mx": "MX",
+        "origin_server": "origin server",
+        "origin_timeout": "Read Timeout",
+        "proxy_status": "Proxied records",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "ttl": "TTL",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": "Names and record presence, authoritative checks, and DNSSEC failures support general DNS triage.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig +noall +answer +authority mynewrecord.example.com",
+        "dns": "DNS",
+        "dns_nameserver": "Nameservers",
+        "dns_record": "DNS records",
+        "dnssec": "DNSSEC",
+        "nxdomain": "NXDOMAIN",
+        "soa": "SOA",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-1a973439c1f69696da15",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": "MX and mail authentication records anchor the article; DNS proxying is a contributing factor.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dig": "dig example.com mx +short",
+        "dkim": "DKIM",
+        "dmarc": "DMARC",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "mx": "MX",
+        "proxy_status": "proxy status",
+        "smtp": "SMTP",
+        "spf": "SPF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-c4be405fead6c7ffa698",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx",
+      "requires_additional_evidence": false,
+      "review": "Checks for registration, apex DNS, and DNSSEC are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "dig": "dig +short ns cloudflare.com",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "servfail": "SERVFAIL",
+        "soa": "SOA"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-77352868d3d691776e0b",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+      "requires_additional_evidence": false,
+      "review": "Distinguishes delegation states and includes both dig and nslookup.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig +trace example.com NS +noall +authority +nodnssec",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS records",
+        "nslookup": "nslookup -type=ns -debug example.com",
+        "pending_nameservers": "Pending Nameserver Update",
+        "rrsig": "RRSIG",
+        "servfail": "SERVFAIL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-bbfb4e9386232f6ba403",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+      "requires_additional_evidence": false,
+      "review": "Explicit enable and disable procedures accompany the protected HSTS settings table.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "hsts": "HSTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-34ae112e257fc9d20846",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Certificate validation troubleshooting crosses into DNS records and CAA with platform-specific commands.",
+      "secondary_categories": [
+        "dns",
+        "http_origin"
+      ],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "Certificate",
+        "cname": "CNAME",
+        "dcv": "DCV",
+        "dig": "dig example.com CAA +short",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "dnssec": "DNSSEC",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ipv6": "IPv6",
+        "ns_record": "NS record",
+        "nxdomain": "NXDOMAIN",
+        "pending_validation": "Pending Validation",
+        "rate_limit": "Rate limiting",
+        "resolve-dnsname": "Resolve-DnsName -Name example.com -Type CAA",
+        "servfail": "SERVFAIL",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-c9d85a76e8ea04977864",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Issuance and renewal states concern certificates, not an origin handshake symptom.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dcv": "DCV",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "hsts": "HSTS",
+        "https": "HTTPS",
+        "origin_timeout": "timeout occurred",
+        "proxy_status": "Proxy status",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-8a4934c08eda47d11936",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Origin CA trust and the exact browser certificate error are documented.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "certificate_untrusted": "certificate is not trusted",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "err_cert_authority": "NET::ERR_CERT_AUTHORITY_INVALID",
+        "origin_server": "origin server",
+        "proxy_status": "proxy status",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-a57d860f38efd64bfd67",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "requires_additional_evidence": true,
+      "review": "Explains available modes and opt-out guidance. The API curl examples are configuration activity, with two complementary-evidence restrictions.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-90181dfb47e24459252f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "requires_additional_evidence": false,
+      "review": "Mixed content and browser console evidence anchor the page.",
+      "secondary_categories": [
+        "general_diagnostics"
+      ],
+      "tags": {
+        "certificate": "certificates",
+        "console_log": "Console logs",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-e5714b782d542ef55897",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx",
+      "requires_additional_evidence": false,
+      "review": "The exact browser error, redirect loops, and HSTS are explicitly discussed.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "err_redirects": "ERR_TOO_MANY_REDIRECTS",
+        "hsts": "HSTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content",
+        "origin_server": "origin web server",
+        "redirect_loop": "redirect loop",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-f1171117c7c211d24cdd",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "requires_additional_evidence": false,
+      "review": "Exact Chrome and Firefox errors, certificate checks and a DNS proxy-status procedure are explicit.",
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "certificate": "Certificate",
+        "cipher_suite": "cipher suite",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "err_cipher": "ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+        "proxy_status": "Proxied DNS records",
+        "ssl": "SSL",
+        "ssl_no_cipher": "SSL_ERROR_NO_CYPHER_OVERLAP",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "document_type": "diagnostic_guide",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "requires_additional_evidence": false,
+      "review": "HAR, packet captures, curl and network-path tests span several diagnostic domains.",
+      "secondary_categories": [
+        "http_origin",
+        "ssl_tls"
+      ],
+      "tags": {
+        "cache_control": "CF-Cache-Status",
+        "cache_miss": "Cache misses",
+        "certificate": "certificates",
+        "console_log": "Console Log",
+        "curl": "curl -svo /dev/null http://www.example.com/",
+        "dns": "DNS",
+        "edge_cache": "Cache misses",
+        "handshake_failure": "SSL handshake failures",
+        "har": "HAR",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "icmp": "ICMP",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "mtr": "mtr -rw <dest_hostname> e.g.: mtr -rw one.one.one.one",
+        "origin_server": "origin server",
+        "packet_capture": "packet capture",
+        "quic": "QUIC",
+        "ray_id": "CF-RAY",
+        "ssl": "SSL",
+        "tcp": "TCP",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake",
+        "traceroute": "traceroute www.example.com",
+        "tracert": "tracert www.example.com",
+        "udp": "UDP"
+      },
+      "type_basis": "title"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-32c4de27c159c1f0a1a7",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx",
+      "requires_additional_evidence": false,
+      "review": "The primary status is explicit. Context distinguishes the branded response and origin permissions.",
+      "secondary_categories": [],
+      "tags": {
+        "origin_server": "origin web server",
+        "security_events": "Managed Rules",
+        "sni": "SNI",
+        "status_403": "403",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-e2bb626af64d688ee1a9",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+      "requires_additional_evidence": false,
+      "review": "The primary status and rate limiting diagnostics are explicit. Other numeric quotas are not error codes.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "rate_limit": "rate limits",
+        "status_429": "429",
+        "status_header": "Retry-After"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-743730ff73cf0866babd",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx",
+      "requires_additional_evidence": false,
+      "review": "HTTP 500 is the article subject. Provider and Workers references are diagnostic context.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "status_500": "500"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-c3ae40708e80221facc5",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "requires_additional_evidence": false,
+      "review": "Both statuses are documented, including the distinction between response sources.",
+      "secondary_categories": [],
+      "tags": {
+        "cache_miss": "cache MISS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "origin_timeout": "gateway timeout",
+        "status_502": "502",
+        "status_504": "504"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-9ac1d5563b6dddbd7c59",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx",
+      "requires_additional_evidence": false,
+      "review": "The status and OriginResponseStatus values are explicit. Zero is a field value.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "har": "HAR",
+        "http": "HTTP",
+        "origin_server": "origin connectivity",
+        "proxy_status": "DNS-only",
+        "ray_id": "cf-ray",
+        "status_520": "520",
+        "status_header": "OriginResponseStatus",
+        "tcp": "TCP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-0a7327327f1fc5b5c6fb",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and refused origin connection are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Certificate",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "origin_unreachable": "web server is down",
+        "ssl": "SSL",
+        "status_521": "521",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-98759c1ca5c9b263d17c",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and timeout apply to origin connectivity.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "origin_timeout": "connection timed out",
+        "status_522": "522",
+        "tcp": "TCP",
+        "tls": "TLS",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-a3ff106c23f9d73c8571",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status, unreachable origin and DNS checks are distinct signals.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "origin_server": "origin web server",
+        "origin_unreachable": "origin is unreachable",
+        "status_523": "523"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-4a13e2af7d9af1ec2dfa",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and later-stage origin timeout are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "origin_timeout": "timeout occurred",
+        "proxy_status": "DNS-only",
+        "status_524": "524"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-135b312243492a47e7a9",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+      "requires_additional_evidence": false,
+      "review": "An HTTP status article curated under SSL/TLS. The named status and TLS handshake failure are both meaningful.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cipher_suite": "cipher suites",
+        "dns": "DNS",
+        "handshake_failure": "SSL handshake failed",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "sni": "SNI",
+        "ssl": "SSL",
+        "status_525": "525",
+        "status_header": "originResponseStatus",
+        "tls": "TLS",
+        "tls_handshake": "SSL handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-c032dd9a78cfa2910fff",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "requires_additional_evidence": false,
+      "review": "An HTTP status article curated under SSL/TLS. Certificate trust and the named status remain distinct.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "certificate_untrusted": "invalid SSL certificate",
+        "cipher_suite": "cipher suites",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "ssl": "SSL",
+        "status_526": "526",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [
+        "http: expected tag missing"
+      ],
+      "document_id": "cf-ec9a03a2257650373034",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+      "requires_additional_evidence": false,
+      "review": "Documents HTTP response header semantics and cites an inline curl command. HTTP is implied by the response context. A status mentioned in an example does not change the reference type.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "curl": "curl -v https://example.com",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "har": "HAR",
+        "origin_server": "origin server",
+        "status_521": "521",
+        "status_header": "cf-error-type"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-efae15bfbe581cf7733e",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "requires_additional_evidence": false,
+      "review": "Explains event filtering, displays and limits. Sampled logs are not an exhaustive request log.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "rate_limit": "Rate limiting",
+        "security_events": "Sampled logs",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    }
+  ],
+  "articles_with_evidence_restrictions": 2,
+  "document_type_evaluation": {
+    "accuracy": 1.0,
+    "correct": 33,
+    "reviewed": 33
+  },
+  "document_types": {
+    "concept": 2,
+    "configuration": 1,
+    "diagnostic_guide": 1,
+    "reference": 3,
+    "troubleshooting": 26
+  },
+  "documents": 33,
+  "missing_metadata": {},
+  "schema_version": 1,
+  "tag_evaluation": {
+    "by_kind": {
+      "diagnostic_command": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 3,
+        "true_positive": 13
+      },
+      "entity": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 15,
+        "true_positive": 48
+      },
+      "error_code": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 13,
+        "true_positive": 17
+      },
+      "protocol": {
+        "false_negative": 1,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "true_negative": 0,
+        "true_positive": 13
+      },
+      "symptom": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 2,
+        "true_positive": 13
+      }
+    },
+    "overall": {
+      "false_negative": 1,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 0.9904761904761905,
+      "true_negative": 33,
+      "true_positive": 104
+    },
+    "scope": "Only explicitly judged label/article pairs are scored."
+  },
+  "taxonomy_version": "cloudflare-pilot-v1"
+}
