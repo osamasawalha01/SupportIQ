@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "cloudflare-pilot",
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+  "exclusions": [
+    {
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "start_line": 128,
+      "end_line": 128,
+      "kind": "image",
+      "impact": "support_critical",
+      "rationale": "The missing-RRSIG example is visual. Use verified DNSViz evidence for claims about the example's visual indicators or output."
+    },
+    {
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "start_line": 222,
+      "end_line": 222,
+      "kind": "APIRequest",
+      "impact": "support_critical",
+      "rationale": "The method and endpoint remain. Use the pinned API documentation for a complete executable DNSSEC removal request and authentication details."
+    },
+    {
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "start_line": 66,
+      "end_line": 75,
+      "kind": "APIRequest",
+      "impact": "support_critical",
+      "rationale": "The PATCH template and literal body and parameter remain. Verify authorization and a complete runnable single-zone opt-out request against the pinned API evidence."
+    },
+    {
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "start_line": 120,
+      "end_line": 120,
+      "kind": "DirectoryListing",
+      "impact": "support_critical",
+      "rationale": "The generated Custom SSL/TLS list includes links and descriptions. Verify the mode inventory and comparisons using the published section and pinned mode articles."
+    },
+    {
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "start_line": 40,
+      "end_line": 40,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The warning behavior and browser-tool guidance are stated in the adjoining prose."
+    },
+    {
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "start_line": 44,
+      "end_line": 44,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The blocked-resource behavior and browser-tool guidance are stated in the adjoining prose."
+    },
+    {
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "start_line": 17,
+      "end_line": 17,
+      "kind": "Stream",
+      "impact": "supplementary",
+      "rationale": "The title remains and the decision tree and written sections independently cover the documented troubleshooting steps. Video-only details remain unverified."
+    },
+    {
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "start_line": 80,
+      "end_line": 80,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The surrounding text gives the DNS-only to Proxied change and the affected record types."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 74,
+      "end_line": 74,
+      "kind": "image",
+      "impact": "decorative",
+      "rationale": "The preceding step names the Network tab and states where DevTools opens."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 80,
+      "end_line": 80,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The step names the record action. The image illustrates the control."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 84,
+      "end_line": 84,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The step identifies Export HAR and its location. The image illustrates it."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 130,
+      "end_line": 130,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The steps provide the device inspector URL, Remote Target label, and next action."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 140,
+      "end_line": 140,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The mobile steps name the record action. The image illustrates the control."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 144,
+      "end_line": 144,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The adjoining mobile step gives the exact Save all as HAR with Content label."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "start_line": 170,
+      "end_line": 170,
+      "kind": "image",
+      "impact": "decorative",
+      "rationale": "The preceding numbered steps already identify the Console tab and the full export sequence."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "start_line": 31,
+      "end_line": 31,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The adjoining text independently explains the branded origin-error case and gives its troubleshooting steps."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "start_line": 43,
+      "end_line": 43,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The adjoining text independently explains the unbranded case and gives its diagnostic checks."
+    },
+    {
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "start_line": 40,
+      "end_line": 40,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The surrounding text gives the validator URL and certificate checks. The image illustrates tool output."
+    },
+    {
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "start_line": 66,
+      "end_line": 66,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The caption names the Block action and the next subsection gives the manual filter sequence."
+    },
+    {
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "start_line": 102,
+      "end_line": 102,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The following sentence states the Filter and Exclude controls and the hover interaction."
+    },
+    {
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "start_line": 126,
+      "end_line": 126,
+      "kind": "image",
+      "impact": "supplementary",
+      "rationale": "The next paragraphs explain event granularity, expanding details, filtering, and export."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ htmlcov/
 .acquisition-*/
 .eda-*/
 .eda-*.tmp
+.preprocess-*.tmp
 
 # Jupyter
 .ipynb_checkpoints/

@@ -1,0 +1,341 @@
+{
+  "edges": [
+    {
+      "article_id": "cf-1a973439c1f69696da15",
+      "depth": 1,
+      "location": {
+        "end_line": 115,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+          "sha256": "805ad43dda415582f8b00846776b8aea0bf271061b6c78f970e68e6304b22fae"
+        },
+        "start_line": 115
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/learning-paths/email-record-origin-ip.mdx",
+        "sha256": "0ed9eee64b0c2acd9976fc726d995667ffdb62f52cbacdbde203f469fe3145d9"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 47,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 47
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/dcv-path-security.mdx",
+        "sha256": "8d94b676a7c6af7ee9578533f55f37bcc8afb63efed383e229a3be1d830524cf"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 135,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 135
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/error-rate-limiting.mdx",
+        "sha256": "046933c9682cee540a6289f6042176ba47c44cec4f646f787c5e99165320f7bf"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 227,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 227
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/http-to-txt-schedule.mdx",
+        "sha256": "da3296355a6240a16ed41570e73162ec86bfa38a129f3c09bf4c5771b12993c2"
+      }
+    },
+    {
+      "article_id": "cf-625fc0476c9680b9706f",
+      "depth": 1,
+      "location": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+          "sha256": "1858891730eb65d5116cbf34e0db34bd2282f90c5c6ca57af58ad3db15268156"
+        },
+        "start_line": 43
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/cname-definition.mdx",
+        "sha256": "25cdb79a5d786574cfeb464dde9a99f9b594d7a4a72f2df21ed677c9cde9ee02"
+      }
+    },
+    {
+      "article_id": "cf-625fc0476c9680b9706f",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+          "sha256": "1858891730eb65d5116cbf34e0db34bd2282f90c5c6ca57af58ad3db15268156"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/a-aaaa-definition.mdx",
+        "sha256": "aa24b8e47304538c8c47b07679f11f266a66c0d054060b5e1c6a6b83d527f38d"
+      }
+    },
+    {
+      "article_id": "cf-8a4934c08eda47d11936",
+      "depth": 1,
+      "location": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+          "sha256": "d4db3bf0215a6d4b6806822031e48133457cc21f546e3c2c57aee2ce25ac1711"
+        },
+        "start_line": 20
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+        "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 22,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 22
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/encryption-mode-definition.mdx",
+        "sha256": "3cd7adadeb4213636e02a8c3796dbc0fa6438d99e65bc91ef447e5901443a74a"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 126,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 126
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 130,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 130
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 134,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 134
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/rules/configuration-rule-promotion.mdx",
+        "sha256": "c17d9a7789ee73cb5cceae2c4e000917967fc447cd76400675bb66a7ee975e53"
+      }
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "depth": 1,
+      "location": {
+        "end_line": 42,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/index.mdx",
+          "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+        },
+        "start_line": 42
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/proxy-status-dns-table.mdx",
+        "sha256": "48608e39cc71585f3b9dffc85c6c4d66a496d3e03d1175552a372a3afc4a0fbf"
+      }
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "depth": 1,
+      "location": {
+        "end_line": 156,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/index.mdx",
+          "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+        },
+        "start_line": 156
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/mix-proxied-and-unproxied.mdx",
+        "sha256": "e515ec8e82ba83975fa7e442478dcd1c26d35b6366989cda1372255e34a5bd7f"
+      }
+    },
+    {
+      "article_id": "cf-e2bb626af64d688ee1a9",
+      "depth": 1,
+      "location": {
+        "end_line": 26,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+          "sha256": "a4ff070b7a7312a7ca94ed7a613bc8f8048f68105dc569523a84644cee615782"
+        },
+        "start_line": 26
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/fundamentals/api-rate-limits.mdx",
+        "sha256": "08d21ab9183a470540b087612de61ebbf516e955c33a841b042328857c6348f5"
+      }
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "depth": 1,
+      "location": {
+        "end_line": 199,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-events.mdx",
+          "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+        },
+        "start_line": 199
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/analytics-dataset-limits.mdx",
+        "sha256": "738eda04f0bf3bfc73164ebbfa78d0f67cbb0b39fa8816395441e7197c5bf7c5"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 50
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/universal-ssl-enable-full.mdx",
+        "sha256": "0f955d880b50efe91f170b7b589dbeadd7de64d2a9747c751777246a523dd7d1"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 94,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 94
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ussl-limitations-table.mdx",
+        "sha256": "0d211b45bd8dc1647f2e28620bcc54db7824d2c84682c3ad1a8d3977db9099d8"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 98,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 98
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ussl-limitations-solutions.mdx",
+        "sha256": "2b0cbad5e05e6cbb9c24d607e0d819f332a2291bff98ba64691c31d12b131961"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "snapshot": {
+    "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+    "id": "cloudflare-pilot",
+    "license": "CC-BY-4.0"
+  },
+  "summary": {
+    "affected_articles": 9,
+    "max_depth": 1,
+    "references": 18,
+    "shared_targets": [],
+    "unique_targets": 18
+  }
+}

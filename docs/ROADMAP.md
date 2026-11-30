@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-The project owner approved and authorized committing Stage 1.2 acquisition of the pinned 33-article shortlist. Stage 1.3 profiles the verified raw snapshot for review. Committing the EDA, starting preprocessing, and architecture changes require project-owner approval.
+Stages 1.2 and 1.3 are committed for the pinned 33-article pilot. The project owner authorized Stage 1.4 parsing, cleaning, and preprocessing. Its commit, later stages, and architecture changes require project-owner approval. [Stage 1.4 scope and review](STAGE_1_4_PREPROCESSING.md)
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |
@@ -94,3 +94,5 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 | Incremental processing | An unchanged run performs zero per-document transforms. Tests demonstrate correct updates for modified and added pages, shared partials, metadata or pipeline settings, and removals. The incremental output matches a clean rebuild byte for byte for the same inputs. Invalid input or acquisition failure leaves the previous valid release available, and a rollback drill restores it. |
 | Benchmark integrity and review | Preserve the reviewed 30-scenario, 20/10 pilot with its three-topic quotas. The expanded release contains 100 reviewed groups and 400 reviewed prompts with a 60/40 grouped split. Exact matching and human semantic review find zero unresolved cross-partition duplicates. Every answerable rubric resolves to frozen source evidence, with a verified chunk mapping, and every other rubric specifies the reason for its expected action. |
 | Handoff | The documented commands work on Windows. The agreed pytest and Ruff checks pass. The project owner receives the corpus manifest, EDA report, benchmark review record, and verification results. Stage 2 remains behind its approval gate. |
+
+Before publishing the expanded retrieval-ready corpus, validate and promote all release artifacts as one bundle. Verify that an interrupted promotion leaves the previous release usable, then demonstrate rollback to that verified release. Preserve and enforce evidence restrictions in downstream artifacts and sufficiency checks. [Stage 1.4 evidence review](STAGE_1_4_CONTENT_REVIEW.md)

@@ -271,13 +271,14 @@ def _verify_snapshot(snapshot: Path, selection: Selection) -> tuple[bytes, bytes
     return manifest, safe_path(snapshot, _REPORT).read_bytes()
 
 
-def verify(root: Path, selection: Selection) -> None:
-    """Check the complete snapshot and exported artifacts offline."""
+def verify(root: Path, selection: Selection) -> bytes:
+    """Check the snapshot offline and return the regenerated manifest bytes."""
     snapshot = safe_path(root, _snapshot_path(selection))
     exports = _verify_snapshot(snapshot, selection)
     for path, expected in zip(_export_paths(root, selection), exports, strict=True):
         if not path.is_file() or path.read_bytes() != expected:
             raise AcquisitionError(f"exported acquisition artifact differs: {path}")
+    return exports[0]
 
 
 def acquire(

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "selection": "data/manifests/cloudflare-pilot.selection.json",
+  "eda_summary": "reports/eda/cloudflare-pilot/summary.json",
+  "evidence_review": "config/preprocess/cloudflare-pilot.evidence-review.json",
+  "output_directory": "data/processed/cloudflare-pilot",
+  "report_directory": "reports/preprocessing/cloudflare-pilot",
+  "max_dependency_depth": 8,
+  "max_render_references": 512,
+  "max_expanded_lines": 20000,
+  "max_expanded_bytes": 2097152
+}

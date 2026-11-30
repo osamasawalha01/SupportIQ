@@ -6,7 +6,7 @@ The project will validate the data pipeline on 33 primary Cloudflare MDX article
 
 ## Project status
 
-The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Stage 1.2 acquisition is committed. Stage 1.3 explores the verified 33-article pilot. Preprocessing follows review of the EDA results. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
+The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Acquisition and EDA are committed for the verified 33-article pilot. Stage 1.4 prepares reviewable documents from that same snapshot. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
 
 From PowerShell at the repository root, these read-only commands check the scaffold and local tools.
 
@@ -98,6 +98,31 @@ uv run --locked --offline python -m supportiq.data.eda --config config/eda/cloud
 `uv sync --locked` installs the tested development environment. The EDA command verifies the acquisition, profiles its pinned sources offline, and verifies the raw files again before exporting to `reports/eda/cloudflare-pilot/`. Pandas computes grouped statistics and quantiles. Matplotlib renders the PNGs without opening a window. The config controls the selection, output directory, similarity and outlier thresholds, and lexical rules. [EDA config](config/eda/cloudflare-pilot.json) · [EDA report](reports/eda/cloudflare-pilot/report.md)
 
 The output includes `documents.jsonl` for per-article and per-partial measurements and `summary.json` for machine-readable totals. License files contribute to archive verification and byte totals. Shared partials are counted once in their own role. Token estimates are character-based sizing proxies. Keyword matches and near-duplicate scores are leads for review. [Summary metrics](reports/eda/cloudflare-pilot/summary.json)
+
+## Run Stage 1.4 preprocessing
+
+From the repository root, use the Windows account that owns the verified raw snapshot.
+
+```powershell
+uv sync --locked --no-python-downloads
+uv run --locked --offline python -m supportiq.data.preprocess --config config/preprocess/cloudflare-pilot.json
+```
+
+The command verifies the raw snapshot, builds source-mapped documents offline, and checks the snapshot again before exporting. It writes `documents.jsonl` and a checksum manifest to `data/processed/cloudflare-pilot/`. The report directory contains the quality summary, the dependency and unresolved-content ledgers, and one preservation record per primary article. [Build config](config/preprocess/cloudflare-pilot.json) · [Quality report](reports/preprocessing/cloudflare-pilot/quality.md)
+
+To verify reproducibility, run the builder twice with the same config and compare hashes for both output directories. Matching filenames and hashes mean both file sets contain the same bytes.
+
+```powershell
+$preprocessPaths = @('data/processed/cloudflare-pilot', 'reports/preprocessing/cloudflare-pilot')
+$first = Get-ChildItem -Path $preprocessPaths -File | Get-FileHash -Algorithm SHA256
+uv run --locked --offline python -m supportiq.data.preprocess --config config/preprocess/cloudflare-pilot.json
+if ($LASTEXITCODE -ne 0) { throw 'Preprocessing failed.' }
+$second = Get-ChildItem -Path $preprocessPaths -File | Get-FileHash -Algorithm SHA256
+$differences = Compare-Object $first $second -Property Path, Hash
+if ($differences) { $differences; throw 'Artifact hashes differ.' }
+```
+
+Stage 1.4 uses PyYAML's safe loader with extra checks for duplicate keys, anchors, aliases, and excessive nesting. The CommonMark parser in markdown-it-py supplies fenced code, headings, tables, and link tokens with HTML rendering disabled. MDX conversion uses explicit source-mapped rules, and the dependency resolver expands only literal partials declared in the verified snapshot. [Implementation notes and check commands](docs/STAGE_1_4_PREPROCESSING.md)
 
 ## Planned stack
 

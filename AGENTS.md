@@ -1,11 +1,11 @@
 # SupportIQ repository guide
 
-SupportIQ is a bilingual Arabic–English technical support copilot grounded in official Cloudflare documentation. The project owner approved Stage 1.2 acquisition and authorized Stage 1.3 exploratory analysis for the pinned 33-article pilot in [the roadmap](docs/ROADMAP.md).
+SupportIQ is a bilingual Arabic–English technical support copilot grounded in official Cloudflare documentation. The project owner approved preprocessing the pinned 33-article pilot after verifying the Stage 1.3 commit. [Roadmap](docs/ROADMAP.md)
 
 ## Working agreement
 
 - Work one approved stage at a time. Ask the project owner before changing the approved architecture or starting another stage. Read [the architecture](docs/ARCHITECTURE.md), [the roadmap](docs/ROADMAP.md), and [the decision log](docs/DECISIONS.md) before making changes.
-- Stage 1.3 covers exploratory analysis of the verified pilot and its review artifacts. Keep the raw snapshot read-only. Wait for the project owner's review before committing the EDA or beginning preprocessing.
+- Stage 1.4 covers parsing, cleaning, and preprocessing of the verified pilot. Keep the raw snapshot read-only. Wait for the project owner's review before committing the preprocessing changes or beginning the next stage.
 - Use Python 3.12 and uv. After implementation is approved, keep dependencies minimal, update the lockfile when dependency declarations change, and explain important commands and decisions briefly. Use pytest and Ruff for the checks introduced by the active stage.
 - Keep domain records and business rules independent of model, retrieval, persistence, and UI frameworks. Add provider adapters at their stage boundary and keep core paths runnable locally with free components and without external LLM API keys.
 
@@ -20,5 +20,5 @@ SupportIQ is a bilingual Arabic–English technical support copilot grounded in 
 ## Verification and handoff
 
 - Use reproducible commands that work on Windows. For data jobs, verify deterministic output, valid references, and safe recovery before declaring a release complete.
-- Treat deterministic integrity and security requirements as strict gates. Apply an initial 85% branch-only minimum to deterministic schema modules and test critical paths explicitly. Calibrate provisional AI quality and performance thresholds on development data, then freeze them before final held-out evaluation.
+- Treat deterministic integrity and security requirements as strict gates. Apply the 85% minimum to measured branch destinations in the enrolled deterministic schema and data modules. Test critical paths explicitly. Calibrate provisional AI quality and performance thresholds on development data, then freeze them before final held-out evaluation.
 - State what changed, what checks ran, and what remains unverified. Present acceptance evidence at the end of each stage and wait for approval before advancing.

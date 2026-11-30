@@ -1,0 +1,162 @@
+{
+  "articles": {
+    "outliers": 4,
+    "outliers_retained": 4,
+    "recorded_issues": 22,
+    "retained": 33,
+    "reviewed": 33
+  },
+  "categories": {
+    "cdn_caching": {
+      "after_bytes": 14012,
+      "before_bytes": 14272,
+      "recorded_issues": 0,
+      "retained": 1,
+      "reviewed": 1
+    },
+    "dns": {
+      "after_bytes": 57241,
+      "before_bytes": 59593,
+      "recorded_issues": 2,
+      "retained": 10,
+      "reviewed": 10
+    },
+    "general_diagnostics": {
+      "after_bytes": 25480,
+      "before_bytes": 26177,
+      "recorded_issues": 7,
+      "retained": 1,
+      "reviewed": 1
+    },
+    "http_origin": {
+      "after_bytes": 30793,
+      "before_bytes": 31003,
+      "recorded_issues": 2,
+      "retained": 10,
+      "reviewed": 10
+    },
+    "security_waf": {
+      "after_bytes": 11896,
+      "before_bytes": 11676,
+      "recorded_issues": 3,
+      "retained": 1,
+      "reviewed": 1
+    },
+    "ssl_tls": {
+      "after_bytes": 60349,
+      "before_bytes": 60204,
+      "recorded_issues": 8,
+      "retained": 10,
+      "reviewed": 10
+    }
+  },
+  "counts": {
+    "after": {
+      "bytes": 199771,
+      "code_blocks": 66,
+      "headings": 249,
+      "lines": 3361,
+      "links": 547,
+      "list_items": 494,
+      "tables": 17,
+      "warnings": 11
+    },
+    "before": {
+      "bytes": 202925,
+      "code_blocks": 61,
+      "headings": 249,
+      "lines": 3231,
+      "links": 518,
+      "list_items": 481,
+      "tables": 12,
+      "warnings": 11
+    },
+    "delta": {
+      "bytes": -3154,
+      "code_blocks": 5,
+      "headings": 0,
+      "lines": 130,
+      "links": 29,
+      "list_items": 13,
+      "tables": 5,
+      "warnings": 0
+    }
+  },
+  "dependencies": {
+    "affected_articles": 9,
+    "max_depth": 1,
+    "references": 18,
+    "shared_targets": [],
+    "unique_targets": 18
+  },
+  "duplicates": {
+    "normalized_exact_groups": [],
+    "policy": "retain provenance; report candidates without removing articles",
+    "raw_eda_similarity": {
+      "compared_pairs": 528,
+      "eligible_documents": 33,
+      "exact_group_count": 0,
+      "exact_groups": [],
+      "highest_pairs": [
+        {
+          "left": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+          "right": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+          "similarity": 0.14157973174366617
+        }
+      ],
+      "highest_similarity": 0.14157973174366617,
+      "near_match_count": 0,
+      "near_matches": []
+    },
+    "raw_exact_groups": []
+  },
+  "eda_before": {
+    "primary_articles": 33,
+    "primary_bytes": 202925
+  },
+  "evidence_checks": {
+    "code_preserved": 33,
+    "markdown_preserved": 33,
+    "source_map_verified": 33
+  },
+  "missing_optional_metadata": {},
+  "schema_version": 1,
+  "snapshot": {
+    "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+    "id": "cloudflare-pilot",
+    "license": "CC-BY-4.0"
+  },
+  "transformations": {
+    "api_request": 18,
+    "dashboard_link": 11,
+    "indented_partial": 6,
+    "omit_navigation": 1,
+    "preserve_glossary_text": 9,
+    "preserve_image_description": 17,
+    "preserve_line_break": 6,
+    "preserve_strong_emphasis": 2,
+    "preserve_video_title": 1,
+    "remove_import": 19,
+    "unwrap_presentation": 56
+  },
+  "unresolved": {
+    "affected_articles": 9,
+    "by_disposition": {
+      "excluded": 21,
+      "retained": 1
+    },
+    "by_evidence_impact": {
+      "decorative": 2,
+      "supplementary": 15,
+      "support_critical": 4
+    },
+    "by_kind": {
+      "APIRequest": 2,
+      "DirectoryListing": 1,
+      "Stream": 1,
+      "html_table": 1,
+      "image": 17
+    },
+    "total": 22
+  }
+}

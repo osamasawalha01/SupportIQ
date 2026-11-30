@@ -1,6 +1,8 @@
 # SupportIQ architecture
 
-This document describes the approved direction and component boundaries. Stage 1.1 contains versioned schema contracts and unit tests. Stage 1.2 captured the approved shortlist as original pinned bytes with a provenance manifest. Stage 1.3 reads those bytes to produce exploratory analysis for review before preprocessing.
+This document describes the approved direction and component boundaries. Stage 1.1 contains versioned schema contracts and unit tests. Stage 1.2 captured the approved shortlist as original pinned bytes with a provenance manifest. The committed Stage 1.3 analysis informs Stage 1.4, which prepares whole articles with source maps and review artifacts.
+
+Stage 1.4 uses the verified acquisition artifact as its trust boundary. It expands literal, allowlisted partials at the same revision and records which output lines came from which source file and inclusive line range. The prepared document contract carries the acquisition category and preserves compatibility with the existing v1 document and benchmark contracts. [Preprocessing design and commands](STAGE_1_4_PREPROCESSING.md)
 
 ## Offline data and release pipeline
 
