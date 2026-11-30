@@ -1,0 +1,1597 @@
+{
+  "articles": [
+    {
+      "blob_id": "5579e11c9f6561e9373065c88899c801e20f26b0",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/dns-issues/",
+      "category": "dns",
+      "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx",
+      "rationale": "First checks for unresolved hostnames and recently changed records.",
+      "size": 6098
+    },
+    {
+      "blob_id": "75d4e89742318b8f7c980ba26888c1766190cfb6",
+      "canonical_url": "https://developers.cloudflare.com/dns/proxy-status/",
+      "category": "dns",
+      "path": "src/content/docs/dns/proxy-status/index.mdx",
+      "rationale": "Explain proxied and DNS-only records and identify which settings act on the HTTP request path.",
+      "size": 9995
+    },
+    {
+      "blob_id": "41114679b9e211edac9d7b5b7bd08751a6aad602",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+      "rationale": "Explain how resolver caching affects DNS changes and distinguish TTL behavior for proxied and DNS-only records.",
+      "size": 1963
+    },
+    {
+      "blob_id": "b1e12391b5ed8ef515ea67b2e109390383fe5a35",
+      "canonical_url": "https://developers.cloudflare.com/dns/dnssec/troubleshooting/",
+      "category": "dns",
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "rationale": "Trace validation failures to the parent DS and authoritative DNSKEY.",
+      "size": 8499
+    },
+    {
+      "blob_id": "383cdf8ec272b3df97d2594b3983a97ee0478ab8",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+      "rationale": "Diagnose a zone awaiting delegation verification.",
+      "size": 13808
+    },
+    {
+      "blob_id": "4af12debe729e0a77edaec502e783b3dbb89ffb7",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/cannot-add-domain/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx",
+      "rationale": "Diagnose zone onboarding failures involving registration, apex resolution, or a zone hold.",
+      "size": 6120
+    },
+    {
+      "blob_id": "72066a66a4d19478563454310d7ef2b570d217fc",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/records-with-same-name/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+      "rationale": "Resolve A, AAAA, and CNAME conflicts at the same record name.",
+      "size": 2304
+    },
+    {
+      "blob_id": "d76de456e64ed234e2e055b05877ba2ca65d9a31",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/cname-domain-verification/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+      "rationale": "Diagnose external verification failures involving proxying or flattening.",
+      "size": 2194
+    },
+    {
+      "blob_id": "af6c0c89f3cb507dd7aca6f47aaed14a8b58d95e",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/stale-response/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx",
+      "rationale": "Explain stale flattened answers when an upstream lookup fails.",
+      "size": 1784
+    },
+    {
+      "blob_id": "8508bd394b4975344d9b6ed79e54118a1296ede8",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/email-issues/",
+      "category": "dns",
+      "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+      "rationale": "Check MX records, mail host proxy status, and authentication records.",
+      "size": 6828
+    },
+    {
+      "blob_id": "d914207fd292d04161de50988efc1fda16f0e9bb",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "rationale": "Explain encryption on the visitor and origin connections and when Cloudflare validates the origin certificate.",
+      "size": 6608
+    },
+    {
+      "blob_id": "6bdb214b2a14d1908ee77ff4785c33d5fb4b8dbb",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx",
+      "rationale": "Trace HTTPS loops to encryption mode or redirect rules.",
+      "size": 6680
+    },
+    {
+      "blob_id": "af6a428864beec2bbe82eac5dd53d1a42f652235",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/mixed-content-errors/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "rationale": "Identify insecure resources on an HTTPS page.",
+      "size": 3869
+    },
+    {
+      "blob_id": "3ffbddefe30f5221ad37869b68f61e3d008781c1",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/version-cipher-mismatch/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "rationale": "Check certificate coverage, proxy state, and certificate expiry for browser errors.",
+      "size": 4493
+    },
+    {
+      "blob_id": "19838277212a2cacdb71cbba3bb7ecdaacce869c",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/troubleshooting/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx",
+      "rationale": "Diagnose stalled provisioning of managed edge certificates.",
+      "size": 2948
+    },
+    {
+      "blob_id": "f3d4a77f366ade57e4e607ef78dc6a5146d8c145",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+      "rationale": "Investigate CAA and DNS or HTTP validation challenges.",
+      "size": 16482
+    },
+    {
+      "blob_id": "4d3d923b91803fc19a48a30772c5fc1eb6464d65",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/troubleshooting/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+      "rationale": "Explain browser trust errors when a client reaches the origin directly.",
+      "size": 3220
+    },
+    {
+      "blob_id": "57d96950fc871ddc12bb0cb4ff1753c505831f83",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+      "rationale": "Cover persistent browser HTTPS enforcement and safe HSTS changes.",
+      "size": 5618
+    },
+    {
+      "blob_id": "ba20a4038b20bafe12c8ea51ae85d55dde17b8a9",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+      "rationale": "Diagnose a failed TLS handshake between Cloudflare and the origin.",
+      "size": 4937
+    },
+    {
+      "blob_id": "0a855d44203bb6b2a143ad39734361bbb1a50e97",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "rationale": "Diagnose Cloudflare’s origin certificate validation failure.",
+      "size": 5349
+    },
+    {
+      "blob_id": "14c76f124544bfdb140fcdf03e67f5bd29678e68",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-403/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx",
+      "rationale": "Distinguish origin permissions from Cloudflare access controls.",
+      "size": 2441
+    },
+    {
+      "blob_id": "09476a96319f65950e0389d4187d5bc60a269a02",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-429/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+      "rationale": "Diagnose request throttling and interpret Retry-After guidance.",
+      "size": 1721
+    },
+    {
+      "blob_id": "a779ebc8f4fd453caf64a95300bb8b8966443618",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx",
+      "rationale": "Triage server-side failures and identify when a Worker may be involved.",
+      "size": 2716
+    },
+    {
+      "blob_id": "4e14250f5b0950652abcdf4e7fdc06c0ad583b80",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "rationale": "Diagnose gateway failures and identify where they originated.",
+      "size": 5923
+    },
+    {
+      "blob_id": "dd05557d3382f3cec355c20c73488fbe27903b0c",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx",
+      "rationale": "Investigate empty or unexpected responses from the origin.",
+      "size": 5069
+    },
+    {
+      "blob_id": "0aee6a528f9190ffc4eaf2a9ced307fe2455af3e",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+      "rationale": "Investigate refused connections and check the origin listener or firewall.",
+      "size": 1888
+    },
+    {
+      "blob_id": "140b3bed44b6d46120814dde0e0cd1f74fc15379",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+      "rationale": "Investigate origin connection timeouts.",
+      "size": 3831
+    },
+    {
+      "blob_id": "904a3bdff1be04824fec66ee1ef899e4be955c4c",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+      "rationale": "Investigate unreachable origin addresses or routes.",
+      "size": 1842
+    },
+    {
+      "blob_id": "fcb3207233ed37a5c90c9bd65b9560dbd019d39d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+      "rationale": "Diagnose a timeout after the origin connection is established.",
+      "size": 3935
+    },
+    {
+      "blob_id": "f0c29b1fb117d8a519aa511fe5e67c4bc35d0e1f",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-error-headers/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+      "rationale": "Use response headers to identify Cloudflare-generated error pages.",
+      "size": 1637
+    },
+    {
+      "blob_id": "38d3b65b8eb456a026e4ed42cd3cd74e09113d2b",
+      "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/investigating-uncached-responses/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+      "rationale": "Diagnose repeated cache misses and distinguish cache eligibility from origin response bypass.",
+      "size": 14272
+    },
+    {
+      "blob_id": "337fb6a02f29333a81ed8056e82a90c77894e79b",
+      "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-events/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "rationale": "Identify the security feature and action behind a blocked or challenged request and investigate false positives.",
+      "size": 11676
+    },
+    {
+      "blob_id": "0cd80330b4952ebc5a23dbe036746377759cc52e",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "rationale": "Choose what evidence to collect for a symptom, including timestamps, Ray IDs, HTTP traces, and sanitized browser diagnostics.",
+      "size": 26177
+    },
+    {
+      "blob_id": "0db030e785bdf39eb108413cefc7b653dcd592e5",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/dns-probe-finished-nxdomain/",
+      "category": "dns",
+      "path": "src/content/docs/dns/troubleshooting/dns-probe-finished-nxdomain.mdx",
+      "rationale": "Distinguish a missing or undelegated DNS name from local resolver cache and browser symptoms.",
+      "size": 1459
+    },
+    {
+      "blob_id": "4be71d9a0d2738e8d1e5ac0477ef5bb2d7a64838",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/dns-probe-possible/",
+      "category": "dns",
+      "path": "src/content/docs/dns/troubleshooting/dns-probe-possible.mdx",
+      "rationale": "Diagnose DNS probe failures involving resolver reachability or name resolution.",
+      "size": 955
+    },
+    {
+      "blob_id": "7b70537c871b222e87460e0145777fda98101051",
+      "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/dns-debug-endpoints/",
+      "category": "dns",
+      "path": "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx",
+      "rationale": "Use Cloudflare’s diagnostic DNS endpoints to inspect authoritative or resolver behavior.",
+      "size": 1688
+    },
+    {
+      "blob_id": "965c2ba60da75be9bfb9296793737571002267ef",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx",
+      "rationale": "Add and edit routine DNS records with type, name, value and proxy mode checks.",
+      "size": 5041
+    },
+    {
+      "blob_id": "115c06fb29de7c073c862d25203ba00e45013f68",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-subdomain/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx",
+      "rationale": "Make a hostname resolve under an existing zone and understand its proxy settings.",
+      "size": 1000
+    },
+    {
+      "blob_id": "2b0273d5850cebf13b346eeec70ffce4ec7d1d24",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-zone-apex/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-zone-apex.mdx",
+      "rationale": "Configure the zone apex and distinguish an apex record from a named subdomain.",
+      "size": 2335
+    },
+    {
+      "blob_id": "20500d8b83bcdce65dd5fb4d7372a4af755e1b65",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+      "rationale": "Troubleshoot zone file imports, record format and migration verification.",
+      "size": 8890
+    },
+    {
+      "blob_id": "90787ddaf5038b63f7214a3915d06a81748282d2",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+      "rationale": "Choose record types and compare constraints when correcting DNS configurations.",
+      "size": 20544
+    },
+    {
+      "blob_id": "e02f596041c1f6c88e4ec9806ed17f9d00c39048",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+      "rationale": "Diagnose wildcard resolution and precedence when exact names or deeper labels exist.",
+      "size": 4741
+    },
+    {
+      "blob_id": "0b77c9d9f0bda57a23c9e880b279569e3f6e86ea",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/reference/shadowed-records.mdx",
+      "rationale": "Explain why overlapping names can hide expected DNS answers.",
+      "size": 11156
+    },
+    {
+      "blob_id": "27a285369e52df941f9b79ff847771be87e851c9",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/existing-ns-record/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/existing-ns-record.mdx",
+      "rationale": "Resolve nameserver record conflicts that block a record at the same name.",
+      "size": 1404
+    },
+    {
+      "blob_id": "2abc708b8e738ad4e0eaf2f24a0333872171e434",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/exposed-ip-address/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/exposed-ip-address.mdx",
+      "rationale": "Investigate an unintentionally exposed origin address through DNS record configuration.",
+      "size": 2757
+    },
+    {
+      "blob_id": "1a6c2755dd64ea0ee31be051ae74cf99fc5150f1",
+      "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/unexpected-dns-records/",
+      "category": "dns",
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx",
+      "rationale": "Explain unexpected answers and identify whether a Cloudflare product is generating them.",
+      "size": 5907
+    },
+    {
+      "blob_id": "bb4543ad1ae4a0069efb555152d32ba32b7c2cb6",
+      "canonical_url": "https://developers.cloudflare.com/dns/proxy-status/limitations/",
+      "category": "dns",
+      "path": "src/content/docs/dns/proxy-status/limitations.mdx",
+      "rationale": "Check proxy eligibility and why certain protocols or hostnames must stay DNS-only.",
+      "size": 3972
+    },
+    {
+      "blob_id": "675a692b4527d825bf4c0f7b8a106b2075de6c4e",
+      "canonical_url": "https://developers.cloudflare.com/dns/cname-flattening/set-up-cname-flattening/",
+      "category": "dns",
+      "path": "src/content/docs/dns/cname-flattening/set-up-cname-flattening.mdx",
+      "rationale": "Set flattening deliberately and diagnose failures where a literal CNAME is required.",
+      "size": 3003
+    },
+    {
+      "blob_id": "5b40526a38a65453e3fecb4d8e739617e238fc69",
+      "canonical_url": "https://developers.cloudflare.com/dns/dnssec/dnssec-states/",
+      "category": "dns",
+      "path": "src/content/docs/dns/dnssec/dnssec-states.mdx",
+      "rationale": "Interpret DNSSEC transition states before changes or recovery.",
+      "size": 3384
+    },
+    {
+      "blob_id": "26303227d584fc8869c3501b20464d8cdfc95666",
+      "canonical_url": "https://developers.cloudflare.com/dns/dnssec/dnssec-active-migration/",
+      "category": "dns",
+      "path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx",
+      "rationale": "Plan an active-zone migration while preserving the DNSSEC signing chain.",
+      "size": 6475
+    },
+    {
+      "blob_id": "83711e5a34916e7bb8bd40c42dfa131c097027da",
+      "canonical_url": "https://developers.cloudflare.com/dns/dnssec/validation-and-key-management/",
+      "category": "dns",
+      "path": "src/content/docs/dns/dnssec/validation-and-key-management.mdx",
+      "rationale": "Explain key management and validation behavior behind DS or DNSKEY mismatches.",
+      "size": 2289
+    },
+    {
+      "blob_id": "89700f9cbbcb366c138fb04018ea170ca375f740",
+      "canonical_url": "https://developers.cloudflare.com/dns/nameservers/update-nameservers/",
+      "category": "dns",
+      "path": "src/content/docs/dns/nameservers/update-nameservers.mdx",
+      "rationale": "Apply assigned nameservers at the registrar and verify delegation updates.",
+      "size": 4854
+    },
+    {
+      "blob_id": "5232f84c031fe48ef7ceeab782362e68715cbb65",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/full-setup/troubleshooting/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/full-setup/troubleshooting.mdx",
+      "rationale": "Handle activation failures and constraints specific to full DNS setup.",
+      "size": 1567
+    },
+    {
+      "blob_id": "45952ff6ebee99e9f8fc36cd22d8dc71cd3dee25",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/partial-setup/dns-resolution/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/partial-setup/dns-resolution.mdx",
+      "rationale": "Explain which DNS provider answers a hostname in CNAME-based partial setup.",
+      "size": 5449
+    },
+    {
+      "blob_id": "2d26b5684dba1b2e111ca9a0ea22138b25a0f7cf",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/reference/domain-status/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/reference/domain-status.mdx",
+      "rationale": "Interpret active, pending, moved, and related zone lifecycle states.",
+      "size": 9086
+    },
+    {
+      "blob_id": "283a362ee3474e23f340f8e2db8ebbb8b66d4bb6",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/troubleshooting/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/troubleshooting.mdx",
+      "rationale": "Diagnose failures in primary or secondary DNS zone transfers.",
+      "size": 1231
+    },
+    {
+      "blob_id": "04e35bf0970f7d23280d3869f74a57e3b15bded5",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+      "rationale": "Configure Cloudflare secondary DNS and establish the data flow needed for transfer triage.",
+      "size": 6320
+    },
+    {
+      "blob_id": "854dcfad6b2831abe3d38e1263ba145f228a98c4",
+      "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria/",
+      "category": "dns",
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria.mdx",
+      "rationale": "Check the conditions under which a secondary receives updated zone data from Cloudflare.",
+      "size": 2150
+    },
+    {
+      "blob_id": "0eb2cf34920ed7745072676ccc0b740307053609",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/err-ssl-protocol-error/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx",
+      "rationale": "Diagnose a browser SSL protocol error and distinguish likely client or certificate causes.",
+      "size": 6344
+    },
+    {
+      "blob_id": "e7e9028c7ed7c8e7e95d9c9241ec521d3f2bb0ec",
+      "canonical_url": "https://developers.cloudflare.com/ssl/troubleshooting/general-ssl-errors/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx",
+      "rationale": "Use general SSL symptoms to choose the certificate, protocol, or origin troubleshooting path.",
+      "size": 8188
+    },
+    {
+      "blob_id": "0a99af3f6489e61b9c1535ff24dc82581b51fad9",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/always-use-https.mdx",
+      "rationale": "Configure edge HTTPS redirects and reason about conflicting origin redirects.",
+      "size": 1936
+    },
+    {
+      "blob_id": "423684026d2ae695f59c52fca8736bda3c85810a",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/automatic-https-rewrites/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx",
+      "rationale": "Check the limits of rewriting insecure page resources when troubleshooting mixed content.",
+      "size": 3582
+    },
+    {
+      "blob_id": "710040afecd58026aa6487ea4203d66ac35e37a3",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx",
+      "rationale": "Set the minimum visitor TLS version and identify legacy client compatibility effects.",
+      "size": 4882
+    },
+    {
+      "blob_id": "6c11794d2723f73f4ab59a4e94398df02149bbb2",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/tls-13/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx",
+      "rationale": "Check TLS 1.3 availability and the scope of the edge setting.",
+      "size": 2288
+    },
+    {
+      "blob_id": "1aadbb0ddbe89815f169fb5aa2b72796d71cc530",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx",
+      "rationale": "Diagnose clients failing after a change to the edge cipher configuration.",
+      "size": 3408
+    },
+    {
+      "blob_id": "7aae1bb58f1bbd914c8a9021ce9040579705e844",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx",
+      "rationale": "Check the supported suite inventory when isolating handshake mismatches.",
+      "size": 6130
+    },
+    {
+      "blob_id": "81472be5e1532d4c462eb8ca246b6aaffd5a8ebd",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/caa-records/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/caa-records.mdx",
+      "rationale": "Determine whether CAA policy authorizes Cloudflare’s issuing certificate authorities.",
+      "size": 2966
+    },
+    {
+      "blob_id": "4990f3dde7caae305004ea8952b83799d05afce3",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule.mdx",
+      "rationale": "Explain retries and waiting periods after a validation attempt fails.",
+      "size": 9696
+    },
+    {
+      "blob_id": "b555a993482e8e6e1e8c46cf8779519192b0e591",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv.mdx",
+      "rationale": "Diagnose delegated validation and the CNAME records it requires.",
+      "size": 5781
+    },
+    {
+      "blob_id": "bfb86e0d9b2d5cc1f3ddfaa98ab9acabad300736",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx",
+      "rationale": "Distinguish Universal SSL coverage from unsupported hostnames or setups.",
+      "size": 5437
+    },
+    {
+      "blob_id": "bc378c98ac7d36c1e271ecc4df06411722ac51cc",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/troubleshooting/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx",
+      "rationale": "Troubleshoot issues specific to uploaded custom certificates.",
+      "size": 11264
+    },
+    {
+      "blob_id": "cc1c3b4df79dbed1f8fde1310b67af86b5fc897f",
+      "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/bundling-methodologies/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/edge-certificates/custom-certificates/bundling-methodologies.mdx",
+      "rationale": "Choose a certificate chain bundle when issuer or compatibility checks fail.",
+      "size": 2555
+    },
+    {
+      "blob_id": "e6f50bf0844e1e6694a5e3a4178e0d64dd5d39aa",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+      "rationale": "Diagnose Flexible mode’s origin connection and redirect implications.",
+      "size": 2720
+    },
+    {
+      "blob_id": "9bc6d5264753b9e633bc325e35034e2763e555c0",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+      "rationale": "Explain Full mode’s encrypted origin connection and diagnostic constraints.",
+      "size": 2536
+    },
+    {
+      "blob_id": "85d3a5ad01695f8d890f37dad6245c060c3b461a",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+      "rationale": "Verify the origin certificate prerequisites for Full (strict).",
+      "size": 2437
+    },
+    {
+      "blob_id": "5fa83500606409cc7ee3ff90f3fe26b90a8bafef",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/off/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx",
+      "rationale": "Document the effect of disabling SSL and distinguish this configuration from an encrypted mode.",
+      "size": 1845
+    },
+    {
+      "blob_id": "59d5dd703997402e3dce8f2a880a885d69412774",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+      "rationale": "Distinguish the HTTPS-only origin connection behavior from other SSL modes.",
+      "size": 2039
+    },
+    {
+      "blob_id": "26dc1b56596cc38e108946794187273afd4ad530",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx",
+      "rationale": "Verify where Origin CA trust applies and how origin certificates are installed or managed.",
+      "size": 8538
+    },
+    {
+      "blob_id": "c3d056d72a4dc7fb1fd432b4d11de9cd3c582736",
+      "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/explanation/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx",
+      "rationale": "Distinguish origin-side client authentication from certificate trust and encryption mode.",
+      "size": 3872
+    },
+    {
+      "blob_id": "62af252e521ca49304e4d43c29bf1e583acc096a",
+      "canonical_url": "https://developers.cloudflare.com/ssl/reference/certificate-statuses/",
+      "category": "ssl_tls",
+      "path": "src/content/docs/ssl/reference/certificate-statuses.mdx",
+      "rationale": "Interpret certificate status values before troubleshooting issuance, deployment or renewal.",
+      "size": 4820
+    },
+    {
+      "blob_id": "794f5b16e2da2f9b5d6d28d933dcba23966bd1eb",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-400/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-400.mdx",
+      "rationale": "Triage malformed requests and request parsing errors before investigating the origin.",
+      "size": 1677
+    },
+    {
+      "blob_id": "23ccd1dec17f1527f922b27816b2211374fbeb54",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-401/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-401.mdx",
+      "rationale": "Distinguish an authentication-required response from access denial.",
+      "size": 2575
+    },
+    {
+      "blob_id": "3c216ae7286691f68f2588cf8a9c5b877403c6da",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-408/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-408.mdx",
+      "rationale": "Distinguish a request timeout from the origin connection and response timeouts in the pilot.",
+      "size": 1424
+    },
+    {
+      "blob_id": "07ec5e7420ae11bcda0e6d4c2ead4e13e231ec31",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-413.mdx",
+      "rationale": "Diagnose rejected uploads by checking request-size limits.",
+      "size": 2811
+    },
+    {
+      "blob_id": "51c0446483f101f22b80bc2f18f2ea9f440d4c22",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-421/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-421.mdx",
+      "rationale": "Investigate misdirected requests and the intended HTTP authority or host.",
+      "size": 2409
+    },
+    {
+      "blob_id": "421913c975e808e8832aa9c463c90d07064e8cc0",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-499/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx",
+      "rationale": "Recognize client-closed requests when interpreting logs and timeout symptoms.",
+      "size": 11055
+    },
+    {
+      "blob_id": "f03079632ed610b39034bc23f2155071dd86995d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx",
+      "rationale": "Separate service unavailability at the origin from a Cloudflare-generated response.",
+      "size": 3609
+    },
+    {
+      "blob_id": "62dd030348e352d5ec7575f6f4c5b3d28fe57339",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-530/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-530.mdx",
+      "rationale": "Read the companion error code when the HTTP 530 wrapper points to a host resolution issue.",
+      "size": 721
+    },
+    {
+      "blob_id": "ed56fe2d03d4b5c95a788542b55291903030fd8d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1000/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1000.mdx",
+      "rationale": "Diagnose a proxied hostname pointed at a prohibited address, including Cloudflare address loops.",
+      "size": 2222
+    },
+    {
+      "blob_id": "637a8ea06c06805149b513d6e94a5214345c1126",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1014/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1014.mdx",
+      "rationale": "Identify a prohibited cross-account CNAME when routing traffic to a hostname on another account.",
+      "size": 2054
+    },
+    {
+      "blob_id": "3220262a2fa687aec2545d025d5ba0060c68fc65",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/",
+      "category": "http_origin",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016.mdx",
+      "rationale": "Diagnose a failing origin DNS resolution on the HTTP request path.",
+      "size": 3634
+    },
+    {
+      "blob_id": "26106b3e3ce1b30712ea5e6751b588ff4245476f",
+      "canonical_url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors/",
+      "category": "http_origin",
+      "path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx",
+      "rationale": "Distinguish connector connectivity failures from a tunnel’s inability to reach its origin.",
+      "size": 5576
+    },
+    {
+      "blob_id": "ee80f31c2296a784b0f145029ab318bc391f992d",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/http-headers/",
+      "category": "http_origin",
+      "path": "src/content/docs/fundamentals/reference/http-headers.mdx",
+      "rationale": "Interpret Cloudflare request and response headers when comparing the edge with the origin.",
+      "size": 14133
+    },
+    {
+      "blob_id": "0e520cab4454e378d6e373c97001846720002825",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/network-ports/",
+      "category": "http_origin",
+      "path": "src/content/docs/fundamentals/reference/network-ports.mdx",
+      "rationale": "Check whether a requested HTTP or HTTPS port is compatible with Cloudflare proxying.",
+      "size": 3309
+    },
+    {
+      "blob_id": "cb72b4ff982f19fe6e5bc61fdd18db5e349508ad",
+      "canonical_url": "https://developers.cloudflare.com/network/websockets/",
+      "category": "http_origin",
+      "path": "src/content/docs/network/websockets.mdx",
+      "rationale": "Triage WebSocket upgrade and connection behavior through the proxy.",
+      "size": 6391
+    },
+    {
+      "blob_id": "9c968fbbdb0f0fa5898921542887d68d541842dd",
+      "canonical_url": "https://developers.cloudflare.com/speed/optimization/protocol/http2-to-origin/",
+      "category": "http_origin",
+      "path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx",
+      "rationale": "Isolate issues specific to HTTP/2 on the Cloudflare-to-origin leg.",
+      "size": 11353
+    },
+    {
+      "blob_id": "8ef04379dc756567064bd361895484d46a3b4d24",
+      "canonical_url": "https://developers.cloudflare.com/rules/origin-rules/parameters/",
+      "category": "http_origin",
+      "path": "src/content/docs/rules/origin-rules/parameters.mdx",
+      "rationale": "Understand Host, port, SNI and DNS overrides when triaging unexpected backend routing.",
+      "size": 2472
+    },
+    {
+      "blob_id": "d38cfdaa83f4b50e71be3a0175b7acbac2f4c7b0",
+      "canonical_url": "https://developers.cloudflare.com/rules/origin-rules/faq/",
+      "category": "http_origin",
+      "path": "src/content/docs/rules/origin-rules/faq.mdx",
+      "rationale": "Check origin-rule limitations and precedence in routing troubleshooting.",
+      "size": 3461
+    },
+    {
+      "blob_id": "4c9bf4d990ab26bf16038ab28b647982371405b2",
+      "canonical_url": "https://developers.cloudflare.com/rules/transform/troubleshooting/",
+      "category": "http_origin",
+      "path": "src/content/docs/rules/transform/troubleshooting.mdx",
+      "rationale": "Explain why HTTP request or response transformations appear to be missing or misapplied.",
+      "size": 1487
+    },
+    {
+      "blob_id": "7ffe8722eecdd47bc9ccf1787c457ef71e0f9235",
+      "canonical_url": "https://developers.cloudflare.com/speed/optimization/content/troubleshooting/content-encoding-issues/",
+      "category": "http_origin",
+      "path": "src/content/docs/speed/optimization/content/troubleshooting/content-encoding-issues.mdx",
+      "rationale": "Investigate mismatches in compression or content-encoding across the origin and edge.",
+      "size": 2101
+    },
+    {
+      "blob_id": "6f8b34617f093aae95a0c8cd2371faaa3dc27268",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/default-cache-behavior.mdx",
+      "rationale": "Establish what the edge caches by default before adding explicit cache rules.",
+      "size": 6469
+    },
+    {
+      "blob_id": "31bf789bb01eb18e278ee053038e8c23bf9dec74",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/cache-responses/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/cache-responses.mdx",
+      "rationale": "Interpret cache response status and age indicators in observed headers.",
+      "size": 9762
+    },
+    {
+      "blob_id": "f7ad014bfd2ccd9b9fa51c3778a037f505f75157",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/cache-control/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/cache-control.mdx",
+      "rationale": "Interpret origin cache directives, cookies and eligibility when edge behavior is unexpected.",
+      "size": 21416
+    },
+    {
+      "blob_id": "81e86ba54273c847f4a1452621d8e492c43721e0",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/cdn-cache-control/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/cdn-cache-control.mdx",
+      "rationale": "Distinguish CDN-specific cache directives from browser-facing Cache-Control.",
+      "size": 6638
+    },
+    {
+      "blob_id": "1148870b16f91caa816f6917f83c061644cda94c",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/retention-vs-freshness/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/retention-vs-freshness.mdx",
+      "rationale": "Separate eviction or retention from freshness and configured TTL.",
+      "size": 2495
+    },
+    {
+      "blob_id": "b8a348663e28c22528ab24196346782ed723f8fa",
+      "canonical_url": "https://developers.cloudflare.com/cache/concepts/revalidation/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/concepts/revalidation.mdx",
+      "rationale": "Diagnose revalidation, conditional requests and serve-stale behavior.",
+      "size": 7358
+    },
+    {
+      "blob_id": "e28fe79748723965e8598a14d1777ea2ff313043",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-keys/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/cache-keys.mdx",
+      "rationale": "Determine why two requests hit different cache entries or share one unexpectedly.",
+      "size": 10590
+    },
+    {
+      "blob_id": "c072f2185048378c5b7831948125e35d7b424ba4",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-rules/settings/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/cache-rules/settings.mdx",
+      "rationale": "Check interactions among cache eligibility, edge TTL, browser TTL and cache settings.",
+      "size": 25879
+    },
+    {
+      "blob_id": "40377bc15fa11450ad7cbc913b9ab83527b4d273",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-rules/order/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/cache-rules/order.mdx",
+      "rationale": "Identify which Cache Rules setting wins when multiple expressions match.",
+      "size": 1946
+    },
+    {
+      "blob_id": "3af6c776d5d16f12e4f76409e4b69ea928b1556c",
+      "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/dynamic-content-and-login-issues/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/troubleshooting/dynamic-content-and-login-issues.mdx",
+      "rationale": "Troubleshoot login or dynamic-content problems caused by incorrect caching.",
+      "size": 4505
+    },
+    {
+      "blob_id": "cbe50e125338ea3e39f2440e99b4c3832f86c776",
+      "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/edge-vs-cache-response-bytes/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx",
+      "rationale": "Interpret edge and cache byte metrics without treating them as interchangeable.",
+      "size": 2054
+    },
+    {
+      "blob_id": "0fed62a86dcfc09023f1d79f76f0f8b88fd03acd",
+      "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/investigating-tiered-cache-latency/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx",
+      "rationale": "Isolate tiered-cache lookup latency from origin and edge effects.",
+      "size": 4715
+    },
+    {
+      "blob_id": "52babcf71bf36ad34b88452c1e64d54bf410862f",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx",
+      "rationale": "Purge a specific URL and reason about case, variants and custom key requirements.",
+      "size": 7503
+    },
+    {
+      "blob_id": "e49de9c3f5c12a073664d33a23fa66b3c6517c5e",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx",
+      "rationale": "Invalidate related content by tag when a single URL purge is insufficient.",
+      "size": 4061
+    },
+    {
+      "blob_id": "831850a380c6d9f4de83a22a588f490c960f605c",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-cache-key/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx",
+      "rationale": "Verify that a purge targets the cache key or relevant variants in use.",
+      "size": 2525
+    },
+    {
+      "blob_id": "fcaf35844aa8d001f9378492c95528426d947b89",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/set-browser-ttl/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx",
+      "rationale": "Check how browser cache lifetime differs from edge configuration.",
+      "size": 2064
+    },
+    {
+      "blob_id": "3a3edc11e242cbdcfc380986f418ff1b07a8a53e",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/tiered-cache/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+      "rationale": "Verify tiered-cache selection and configuration before diagnosing latency.",
+      "size": 9202
+    },
+    {
+      "blob_id": "c6f9d879d1f7baf92066b2fb78b62ea4671899d1",
+      "canonical_url": "https://developers.cloudflare.com/cache/reference/development-mode/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/reference/development-mode.mdx",
+      "rationale": "Use the temporary cache bypass in controlled troubleshooting and understand its effects.",
+      "size": 1069
+    },
+    {
+      "blob_id": "18ff9a40c4865da8b1ada4e4f3e4b78262fdfb72",
+      "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/",
+      "category": "cdn_caching",
+      "path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx",
+      "rationale": "Inspect eligibility and directive changes applied by response-phase cache rules.",
+      "size": 8161
+    },
+    {
+      "blob_id": "75bf761377832d7f896f7f87690fccaccc6901fb",
+      "canonical_url": "https://developers.cloudflare.com/waf/managed-rules/troubleshooting/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/managed-rules/troubleshooting.mdx",
+      "rationale": "Identify managed rule matches and investigate false-positive blocking.",
+      "size": 6915
+    },
+    {
+      "blob_id": "64985fc74d833fbf86bca500fd6ead860c5c3dd5",
+      "canonical_url": "https://developers.cloudflare.com/waf/managed-rules/waf-exceptions/define-dashboard/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/managed-rules/waf-exceptions/define-dashboard.mdx",
+      "rationale": "Scope a managed-rule exception to the affected traffic with a supported dashboard procedure.",
+      "size": 5739
+    },
+    {
+      "blob_id": "ae7bb03953dca7273b1b73bf2d604d9acc478f3c",
+      "canonical_url": "https://developers.cloudflare.com/waf/custom-rules/create-dashboard/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/custom-rules/create-dashboard.mdx",
+      "rationale": "Create and check expression and action choices for a custom security rule.",
+      "size": 2161
+    },
+    {
+      "blob_id": "a8046a895cc67872c07f13a0094b02fae3d75004",
+      "canonical_url": "https://developers.cloudflare.com/waf/custom-rules/skip/options/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/custom-rules/skip/options.mdx",
+      "rationale": "Understand the effect and scope of Skip when diagnosing security rule interactions.",
+      "size": 3777
+    },
+    {
+      "blob_id": "1640046fc9c8dd118304eafe4f50a2bb22d2986d",
+      "canonical_url": "https://developers.cloudflare.com/waf/rate-limiting-rules/troubleshooting/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/rate-limiting-rules/troubleshooting.mdx",
+      "rationale": "Diagnose rate limiting rules that trigger unexpectedly or fail to count requests.",
+      "size": 3871
+    },
+    {
+      "blob_id": "3cb21280f80d056361cd5c82ba7397f4560d87de",
+      "canonical_url": "https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+      "rationale": "Select thresholds and match criteria that reduce unintended blocking.",
+      "size": 38480
+    },
+    {
+      "blob_id": "b66e1fee977b82cec6e004232ef7438e30ec01f8",
+      "canonical_url": "https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx",
+      "rationale": "Check counting characteristics, periods and mitigation timeout when explaining a throttle.",
+      "size": 23536
+    },
+    {
+      "blob_id": "591cd7ec37d4dfce0a7570a6e43a8eae3d7fd4d5",
+      "canonical_url": "https://developers.cloudflare.com/waf/troubleshooting/phase-interactions/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx",
+      "rationale": "Trace interaction among WAF and other request-processing phases.",
+      "size": 4371
+    },
+    {
+      "blob_id": "ed46cc8382c74d724923735584c7c67aadf439fa",
+      "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-analytics/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/analytics/security-analytics.mdx",
+      "rationale": "Inspect incoming traffic and compare it with the subset shown in Security Events.",
+      "size": 14369
+    },
+    {
+      "blob_id": "cdb0de9fcf8febfeba374efd0f2bfc9e3693be4a",
+      "canonical_url": "https://developers.cloudflare.com/waf/tools/ip-access-rules/create/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/tools/ip-access-rules/create.mdx",
+      "rationale": "Set and review IP access rules while checking their scope and applicable actions.",
+      "size": 2032
+    },
+    {
+      "blob_id": "3109f5fa1076530973784714edd85dda9668dcb7",
+      "canonical_url": "https://developers.cloudflare.com/cloudflare-challenges/troubleshooting/challenge-solve-issues/",
+      "category": "security_waf",
+      "path": "src/content/docs/cloudflare-challenges/troubleshooting/challenge-solve-issues.mdx",
+      "rationale": "Identify browser, network and client conditions behind a persistent challenge.",
+      "size": 5077
+    },
+    {
+      "blob_id": "ee928f8c0cf56e2f96ff3213feae0682a8eb6453",
+      "canonical_url": "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage/",
+      "category": "security_waf",
+      "path": "src/content/docs/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage.mdx",
+      "rationale": "Explain a repeat challenge using the site’s passage setting and its scope.",
+      "size": 1907
+    },
+    {
+      "blob_id": "791f07b4718a5289eaeefc3df7fb7fc8e8f25a0d",
+      "canonical_url": "https://developers.cloudflare.com/cloudflare-challenges/concepts/clearance/",
+      "category": "security_waf",
+      "path": "src/content/docs/cloudflare-challenges/concepts/clearance.mdx",
+      "rationale": "Explain clearance-cookie behavior across challenge levels and supported contexts.",
+      "size": 8133
+    },
+    {
+      "blob_id": "377e7ac13199bff11c7a37d6eae50260a0790efa",
+      "canonical_url": "https://developers.cloudflare.com/bots/troubleshooting/false-positives/",
+      "category": "security_waf",
+      "path": "src/content/docs/bots/troubleshooting/false-positives.mdx",
+      "rationale": "Investigate expected legitimate traffic classified as bot traffic.",
+      "size": 2388
+    },
+    {
+      "blob_id": "abf114eb73547692049f196c00e204a47c764d3d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/",
+      "category": "security_waf",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010.mdx",
+      "rationale": "Identify a browser-signature access denial and find the responsible security setting.",
+      "size": 2803
+    },
+    {
+      "blob_id": "dd1ffbb9a32073e18da04c1db70136113135af13",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/",
+      "category": "security_waf",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx",
+      "rationale": "Distinguish a Cloudflare rate limit from a generic HTTP 429 status.",
+      "size": 1498
+    },
+    {
+      "blob_id": "3627d82a768c43933156972b47b4f27bc1c3e5e1",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1020/",
+      "category": "security_waf",
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1020.mdx",
+      "rationale": "Triage access denied using Ray ID, timestamp and the configured security rules.",
+      "size": 2109
+    },
+    {
+      "blob_id": "55bcf17d0b6d1a7bc3a67acdd0870b7fdf22d437",
+      "canonical_url": "https://developers.cloudflare.com/waf/managed-rules/reference/owasp-core-ruleset/concepts/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/managed-rules/reference/owasp-core-ruleset/concepts.mdx",
+      "rationale": "Interpret anomaly scores and thresholds when reviewing OWASP rule outcomes.",
+      "size": 2811
+    },
+    {
+      "blob_id": "cd16da79f61fe6cf8c08e4f1cd731d1da7906f68",
+      "canonical_url": "https://developers.cloudflare.com/waf/payload-logging/configure/",
+      "category": "security_waf",
+      "path": "src/content/docs/waf/payload-logging/configure.mdx",
+      "rationale": "Configure managed WAF payload logging to collect match evidence during false-positive triage, subject to plan and data-handling constraints.",
+      "size": 1583
+    },
+    {
+      "blob_id": "b9a6aa0ab2c15b93b159e47282565300342e230d",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx",
+      "rationale": "Collect and correlate Ray IDs across browser responses, logs and support evidence.",
+      "size": 2643
+    },
+    {
+      "blob_id": "1ac459d5abe6896e618c6a695c32aedad7ff83d4",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/manage-domains/pause-cloudflare/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/fundamentals/manage-domains/pause-cloudflare.mdx",
+      "rationale": "Understand the effect of pausing proxying for a controlled edge versus origin comparison.",
+      "size": 2082
+    },
+    {
+      "blob_id": "f1b15f7ee9bdbf6f07ad0fc3085adf61fbe05439",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/api/troubleshooting/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/fundamentals/api/troubleshooting.mdx",
+      "rationale": "Triage API failures through response errors, credentials, permissions and request details.",
+      "size": 1613
+    },
+    {
+      "blob_id": "b7d79cb2068d5ef73160a8f47bd8293dc1521433",
+      "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/cdn-cgi-endpoint/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/fundamentals/reference/cdn-cgi-endpoint.mdx",
+      "rationale": "Identify Cloudflare-managed diagnostic endpoints and avoid confusing them with origin routes.",
+      "size": 3628
+    },
+    {
+      "blob_id": "e0fb09762c57078c1f052a7d04fa16f92420e9ec",
+      "canonical_url": "https://developers.cloudflare.com/rules/reference/troubleshooting/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/rules/reference/troubleshooting.mdx",
+      "rationale": "Diagnose rule evaluation and precedence with the documented troubleshooting tools.",
+      "size": 5362
+    },
+    {
+      "blob_id": "3a81d5514edb8f90f55201080731fef33553f40d",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/service-disruption/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/service-disruption.mdx",
+      "rationale": "Check whether an incident reflects a broader Cloudflare disruption and collect the right evidence.",
+      "size": 1313
+    },
+    {
+      "blob_id": "ea73a39729eadc8851de9176eaa14930750d985b",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/potential-isp-blocking/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx",
+      "rationale": "Distinguish ISP-specific failures from a site-wide or origin connection problem.",
+      "size": 4865
+    },
+    {
+      "blob_id": "56a8af84e42dc366cb480e7fd4c0d0cedfffaefe",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/geographic-traffic-routing/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx",
+      "rationale": "Investigate why traffic from a region reaches an unexpected Cloudflare location.",
+      "size": 8832
+    },
+    {
+      "blob_id": "72c4260a1cabbcc6872666b7af2b27bc401a98a0",
+      "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/third-party-load-balancers/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/third-party-load-balancers.mdx",
+      "rationale": "Isolate failures caused by a third-party load balancer on the origin path.",
+      "size": 3070
+    },
+    {
+      "blob_id": "625550c0d951200c00b15ed71dcfe255bfccf847",
+      "canonical_url": "https://developers.cloudflare.com/speed/origin-analytics/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/speed/origin-analytics.mdx",
+      "rationale": "Use origin metrics to check whether errors or latency cluster by origin or time.",
+      "size": 5160
+    },
+    {
+      "blob_id": "1e949a95bf62696fbc065cb309e2feebfe4484e0",
+      "canonical_url": "https://developers.cloudflare.com/speed/troubleshooting/slow-website/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/speed/troubleshooting/slow-website.mdx",
+      "rationale": "Triage whether slowness comes from the network, origin, or site performance.",
+      "size": 21555
+    },
+    {
+      "blob_id": "18121649aad2a22406a862836a1b31cec1adcc70",
+      "canonical_url": "https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx",
+      "rationale": "Find the correct zone-level views when investigating traffic and error changes.",
+      "size": 6815
+    },
+    {
+      "blob_id": "ce5299faa9407b8bc2fe54880cf0403901054e1e",
+      "canonical_url": "https://developers.cloudflare.com/analytics/graphql-api/sampling/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/analytics/graphql-api/sampling.mdx",
+      "rationale": "Account for sampling when explaining why analytics and raw event counts differ.",
+      "size": 4159
+    },
+    {
+      "blob_id": "bf62945a425d29e2b1dcd98be7ef2270dac707d1",
+      "canonical_url": "https://developers.cloudflare.com/logs/faq/504-origin-status-0/",
+      "category": "general_diagnostics",
+      "path": "src/content/docs/logs/faq/504-origin-status-0.mdx",
+      "rationale": "Interpret logged 504 responses with origin status zero in diagnostic datasets.",
+      "size": 11015
+    }
+  ],
+  "dependencies": [
+    {
+      "blob_id": "21b0eac17b2505998d134485ac82aec2997237ca",
+      "path": "src/content/partials/analytics/case-sensitivity-note.mdx",
+      "size": 140
+    },
+    {
+      "blob_id": "207bbda9d1f29ee988bc256b8c52bce54bae1a4c",
+      "path": "src/content/partials/bots/flexible-sbfm.mdx",
+      "size": 498
+    },
+    {
+      "blob_id": "c190c97304a3c3fd8974425fb2fcb3f2610abbcb",
+      "path": "src/content/partials/cache/edge-ttl.mdx",
+      "size": 481
+    },
+    {
+      "blob_id": "2da23da74a44c6f993378d0285a67f0add061012",
+      "path": "src/content/partials/cache/regional-tiered-cache.mdx",
+      "size": 464
+    },
+    {
+      "blob_id": "f7feae4ba341a370a0024bdb131253d79be0113a",
+      "path": "src/content/partials/cache/smart-tiered-cache.mdx",
+      "size": 1998
+    },
+    {
+      "blob_id": "215cf537cc883256b99b031cc0c39cc8aff5894b",
+      "path": "src/content/partials/cloudflare-challenges/cf-clearance-cookie.mdx",
+      "size": 226
+    },
+    {
+      "blob_id": "b67d638cef7b32a7810fdfac3f9de46509c14a4d",
+      "path": "src/content/partials/cloudflare-one/tunnel/1033-error.mdx",
+      "size": 1091
+    },
+    {
+      "blob_id": "00cae82bee665bdb5ad645a3c69bc8f1e3777ca4",
+      "path": "src/content/partials/cloudflare-one/tunnel/common-errors.mdx",
+      "size": 12766
+    },
+    {
+      "blob_id": "8a064cc58d399743f597ecc72e503882c7aee749",
+      "path": "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx",
+      "size": 3494
+    },
+    {
+      "blob_id": "382543d232d07153d5b3ba0e07a10e87bd9b56de",
+      "path": "src/content/partials/dns/a-aaaa-definition.mdx",
+      "size": 164
+    },
+    {
+      "blob_id": "6751169d5c787780a00c1ea35eec08cd83dc332a",
+      "path": "src/content/partials/dns/aname-alias-callout.mdx",
+      "size": 501
+    },
+    {
+      "blob_id": "af7ea90d28101b240b338ebf139ea5f51b1bb7db",
+      "path": "src/content/partials/dns/api-field-definitions.mdx",
+      "size": 206
+    },
+    {
+      "blob_id": "ac977bc79ea7fe98347a233c43c73bf4e250f9eb",
+      "path": "src/content/partials/dns/cname-definition.mdx",
+      "size": 236
+    },
+    {
+      "blob_id": "030fec534c89c49bc28be942dcaa7b41fda95a9a",
+      "path": "src/content/partials/dns/cname-flattening-callout.mdx",
+      "size": 309
+    },
+    {
+      "blob_id": "e2b7a95da47ba30ba51fe26bf70cbef349106b06",
+      "path": "src/content/partials/dns/create-peer-server.mdx",
+      "size": 1118
+    },
+    {
+      "blob_id": "45f7c7c80f75c1c9db61d22938135fab8a739329",
+      "path": "src/content/partials/dns/create-subdomain-record.mdx",
+      "size": 1574
+    },
+    {
+      "blob_id": "9dfa15e76d1dfa60b803305808248045d1341beb",
+      "path": "src/content/partials/dns/dns-errors-ts-action.mdx",
+      "size": 785
+    },
+    {
+      "blob_id": "cb332968acfcf3d455c503680810335abdf125c5",
+      "path": "src/content/partials/dns/dns-errors-ts-intro.mdx",
+      "size": 394
+    },
+    {
+      "blob_id": "058a0bf5c7cacfd0df5e75777d0317c50311c6b3",
+      "path": "src/content/partials/dns/dns-record-steps.mdx",
+      "size": 2238
+    },
+    {
+      "blob_id": "1f8697f19614b357f75afc13bcae959530dac095",
+      "path": "src/content/partials/dns/export-dns-records.mdx",
+      "size": 599
+    },
+    {
+      "blob_id": "07cf4abcd9e4cc38e8684dfdae678afa11e8d9aa",
+      "path": "src/content/partials/dns/linked-peers-limit.mdx",
+      "size": 64
+    },
+    {
+      "blob_id": "8b12a1d041c6e54e890db34cd7b4eedf95fdb5d8",
+      "path": "src/content/partials/dns/mix-proxied-and-unproxied.mdx",
+      "size": 195
+    },
+    {
+      "blob_id": "efdd668bfb70fc7307f66aeb46a6ff0b4570b062",
+      "path": "src/content/partials/dns/nameservers-registrar-callout.mdx",
+      "size": 423
+    },
+    {
+      "blob_id": "0cc8f27c5e44a8751432cf6f573c8f4618a9b3ac",
+      "path": "src/content/partials/dns/ns-delegation-name-limit.mdx",
+      "size": 1468
+    },
+    {
+      "blob_id": "710b0efb36211f1fe684002783bfd713cc6ce564",
+      "path": "src/content/partials/dns/ns-update-providers.mdx",
+      "size": 3513
+    },
+    {
+      "blob_id": "cd609c994c7516f68965759266e99bf63c13206a",
+      "path": "src/content/partials/dns/onboard-warning.mdx",
+      "size": 261
+    },
+    {
+      "blob_id": "0b4963cdcc842182a6bde89b017b49ecb7b91226",
+      "path": "src/content/partials/dns/proxy-status-dns-table.mdx",
+      "size": 503
+    },
+    {
+      "blob_id": "ed33e8cf7fea2e3fd990dabd26bd9874b8beff5f",
+      "path": "src/content/partials/dns/records-name-field.mdx",
+      "size": 701
+    },
+    {
+      "blob_id": "3479cba6efadd24225913836c6895db6c1b0be7d",
+      "path": "src/content/partials/dns/secondary-dns-override.mdx",
+      "size": 284
+    },
+    {
+      "blob_id": "7509364e5359f30964c5f087215f5fe8b497c0aa",
+      "path": "src/content/partials/dns/ssltls-subdomains.mdx",
+      "size": 640
+    },
+    {
+      "blob_id": "b3d2fc5d81bd5a3fb319c871bbd1bb532fc846b6",
+      "path": "src/content/partials/dns/subdomain-customization.mdx",
+      "size": 765
+    },
+    {
+      "blob_id": "0ca5c0a9ba3903e015e88cb6e37c400efdf4f074",
+      "path": "src/content/partials/dns/tsig-create-api.mdx",
+      "size": 151
+    },
+    {
+      "blob_id": "b93345590415a34235cedf93c0227898d83e5024",
+      "path": "src/content/partials/dns/tsig-create-dash.mdx",
+      "size": 740
+    },
+    {
+      "blob_id": "74fe88b3a4ddd3aa8c41589ccfcdf459719b569a",
+      "path": "src/content/partials/dns/tsig-definition.mdx",
+      "size": 254
+    },
+    {
+      "blob_id": "ffaa6bc70ebfc62108165d940935b82b8bb703b0",
+      "path": "src/content/partials/dns/tsig-name-match.mdx",
+      "size": 190
+    },
+    {
+      "blob_id": "4873764d6189ff095b8be97a26945fcc578944f5",
+      "path": "src/content/partials/dns/zone-file-size-limit.mdx",
+      "size": 65
+    },
+    {
+      "blob_id": "fa83e912e63838412f3898d34f52b0edb6319099",
+      "path": "src/content/partials/fundamentals/api-rate-limits.mdx",
+      "size": 1523
+    },
+    {
+      "blob_id": "8339d260cd8f0fdc74d55c9ad65c5c65097d9f61",
+      "path": "src/content/partials/fundamentals/pseudo-ipv4-warning.mdx",
+      "size": 246
+    },
+    {
+      "blob_id": "94b82b3791865f7ca390a9121fa95bd55f111731",
+      "path": "src/content/partials/learning-paths/email-record-origin-ip.mdx",
+      "size": 303
+    },
+    {
+      "blob_id": "cfef6ea96e23861a578fad850d2720da1b0eef14",
+      "path": "src/content/partials/rules/challenge-issues.mdx",
+      "size": 224
+    },
+    {
+      "blob_id": "3ae68e3cf154e68c98a0d571c268fbd08a903a41",
+      "path": "src/content/partials/rules/configuration-rule-promotion.mdx",
+      "size": 167
+    },
+    {
+      "blob_id": "a32fb3c1c993d6abf6610dbf40402b095edb70a0",
+      "path": "src/content/partials/rules/product-execution-order.mdx",
+      "size": 1030
+    },
+    {
+      "blob_id": "c86c83507c32722fb1f7f0e33941d43803ee82db",
+      "path": "src/content/partials/ruleset-engine/rule-terminating-actions.mdx",
+      "size": 866
+    },
+    {
+      "blob_id": "15c3e70be832e5ac4fa0030e8008dedb7e7a4b9b",
+      "path": "src/content/partials/smart-shield/smart-shield-callout.mdx",
+      "size": 164
+    },
+    {
+      "blob_id": "d094939273ece507ad61e47166d7b26c63a9208d",
+      "path": "src/content/partials/ssl/caa-records-added-by-cf.mdx",
+      "size": 1784
+    },
+    {
+      "blob_id": "0154a3d0a0fc6b41b5e5c5a4499728b92140100a",
+      "path": "src/content/partials/ssl/caa-records-definition.mdx",
+      "size": 285
+    },
+    {
+      "blob_id": "56ae28c0a1ced82301f06ca3a265ddf87c0aed52",
+      "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+      "size": 300
+    },
+    {
+      "blob_id": "e7e6afa2c5c97409d2689937143eaf61775d2c27",
+      "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+      "size": 261
+    },
+    {
+      "blob_id": "582c9ba7773759b98d15d358d1a522f6d1a8c9d1",
+      "path": "src/content/partials/ssl/dcv-conflicting-records.mdx",
+      "size": 1602
+    },
+    {
+      "blob_id": "d705eaac712405c184b62764162ee6bddacfd025",
+      "path": "src/content/partials/ssl/dcv-invalid-token-situations.mdx",
+      "size": 195
+    },
+    {
+      "blob_id": "5501d6eb5a3f7346a1595f54c1f62969a49ac516",
+      "path": "src/content/partials/ssl/dcv-path-security.mdx",
+      "size": 195
+    },
+    {
+      "blob_id": "57b4b746c02285a134616c5b64feaefa3128c6f7",
+      "path": "src/content/partials/ssl/enable-always-use-https.mdx",
+      "size": 1148
+    },
+    {
+      "blob_id": "691d0601cbaabdc05ad33431e0a404199f6a427a",
+      "path": "src/content/partials/ssl/encryption-mode-definition.mdx",
+      "size": 355
+    },
+    {
+      "blob_id": "ba85796a11af00488f212f9c25d947022e319eca",
+      "path": "src/content/partials/ssl/error-rate-limiting.mdx",
+      "size": 678
+    },
+    {
+      "blob_id": "3b0d90e3ed1e0e2e813c45e6ad1fe84fc20c312c",
+      "path": "src/content/partials/ssl/hpkp-not-supported.mdx",
+      "size": 240
+    },
+    {
+      "blob_id": "7081625d611011445b99d4aa74d769cd451221ae",
+      "path": "src/content/partials/ssl/http-to-txt-schedule.mdx",
+      "size": 160
+    },
+    {
+      "blob_id": "a3d2919fcdfbca304fbc0dab8667b6cf6a97bea3",
+      "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+      "size": 451
+    },
+    {
+      "blob_id": "c506b1aaf0cbe6b7d5427745e5f2892f26726d63",
+      "path": "src/content/partials/ssl/partial-zone-acm-dcv-wildcard.mdx",
+      "size": 1119
+    },
+    {
+      "blob_id": "6c4766d72ecd2c25344b1945631d60303009fad8",
+      "path": "src/content/partials/ssl/ssl-mode-errors.mdx",
+      "size": 224
+    },
+    {
+      "blob_id": "4818962513eef71b79511b07862d7612bc3fc845",
+      "path": "src/content/partials/ssl/ssl-mode-no-aop.mdx",
+      "size": 222
+    },
+    {
+      "blob_id": "610dd99b691b6f968d520651e93bf563478e9714",
+      "path": "src/content/partials/ssl/test-tls-version.mdx",
+      "size": 723
+    },
+    {
+      "blob_id": "40fff440b9fdfbee5975b4a5afbe80a6a37715aa",
+      "path": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx",
+      "size": 488
+    },
+    {
+      "blob_id": "ccc7dd4e0694511d334aa85bf871c83a2b97f17a",
+      "path": "src/content/partials/ssl/universal-ssl-enable-full.mdx",
+      "size": 727
+    },
+    {
+      "blob_id": "ee503a418a8aacda101722bc0b3365da2e7bcf35",
+      "path": "src/content/partials/ssl/ussl-limitations-solutions.mdx",
+      "size": 608
+    },
+    {
+      "blob_id": "f2f932a5a2b1a7eca7921f501a1896ff0f20d295",
+      "path": "src/content/partials/ssl/ussl-limitations-table.mdx",
+      "size": 630
+    },
+    {
+      "blob_id": "4e5b0a232868dfdcf74e8d6d05e453fdc3825731",
+      "path": "src/content/partials/turnstile/siteverify-warning.mdx",
+      "size": 486
+    },
+    {
+      "blob_id": "9a004284607cd8d48c120b4d5b91f6b2dc5f9439",
+      "path": "src/content/partials/turnstile/troubleshooting-steps.mdx",
+      "size": 1364
+    },
+    {
+      "blob_id": "4d449d1db81dd2e24230e432c3a160cf30351926",
+      "path": "src/content/partials/waf/analytics-dataset-limits.mdx",
+      "size": 749
+    },
+    {
+      "blob_id": "c8502ac5d1eb1dfeac25c570fa59e56d05c02c02",
+      "path": "src/content/partials/waf/custom-response-blocked-requests.mdx",
+      "size": 951
+    },
+    {
+      "blob_id": "98358a33d289ffdccae3f9f930672a7a4d70f356",
+      "path": "src/content/partials/waf/open-ports-blocked-traffic.mdx",
+      "size": 677
+    },
+    {
+      "blob_id": "5f059b73120f923e06055b9b71949b03c021c37d",
+      "path": "src/content/partials/waf/rate-limiting-best-practices.mdx",
+      "size": 1025
+    }
+  ],
+  "license_files": [
+    {
+      "blob_id": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+      "path": "LICENSE",
+      "size": 18656
+    },
+    {
+      "blob_id": "5a1f5dc0751080169f0aecc870f448a8e1a40fb9",
+      "path": "LICENSE-CODE",
+      "size": 1088
+    },
+    {
+      "blob_id": "17dcf9197b01847c24cb7990ac33a17e2e6e1605",
+      "path": "README.md",
+      "size": 1808
+    }
+  ],
+  "schema_version": 1,
+  "snapshot_id": "cloudflare-expanded",
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd"
+}

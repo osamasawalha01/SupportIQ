@@ -52,9 +52,18 @@ def _capture(selection: Selection, read_blob: _ReadBlob) -> dict[str, CapturedFi
     for source in _sources(selection):
         content = read_blob(selection.upstream_commit, source.path, source.size)
         digest = verify_blob(content, source.size, source.blob_id)
-        inventory = (
-            inspect_mdx(content, source.path) if source.path.endswith(".mdx") else None
-        )
+        if source.path.endswith(".mdx"):
+            inventory = inspect_mdx(
+                content, source.path, upstream_commit=selection.upstream_commit
+            )
+        else:
+            try:
+                content.decode("utf-8-sig")
+            except UnicodeDecodeError as error:
+                raise AcquisitionError(
+                    f"license or attribution file is not valid UTF-8: {source.path}"
+                ) from error
+            inventory = None
         captured[source.path] = CapturedFile(source, content, digest, inventory)
     return captured
 
@@ -175,7 +184,9 @@ def _report(selection: Selection, captured: dict[str, CapturedFile]) -> bytes:
         }
     )
     lines = [
-        "# Cloudflare pilot acquisition report",
+        "# Cloudflare pilot acquisition report"
+        if selection.snapshot_id == "cloudflare-pilot"
+        else f"# {selection.snapshot_id} acquisition report",
         "",
         f"Captured at {datetime.now(UTC).isoformat(timespec='seconds')} (UTC).",
         f"Pinned Cloudflare commit {selection.upstream_commit}.",
@@ -281,6 +292,33 @@ def verify(root: Path, selection: Selection) -> bytes:
     return exports[0]
 
 
+def verified_blob_reader(
+    root: Path, previous: Selection, *, fallback: _ReadBlob = fetch_blob
+) -> _ReadBlob:
+    """Reuse verified bytes from the same commit and recheck each read."""
+    manifest = json.loads(verify(root, previous))
+    snapshot = safe_path(root, _snapshot_path(previous))
+    records = {record["path"]: record for record in manifest["files"]}
+
+    def read(commit: str, path: str, size: int) -> bytes:
+        record = records.get(path)
+        if commit != previous.upstream_commit or record is None:
+            return fallback(commit, path, size)
+        if size != record["size"]:
+            raise AcquisitionError(
+                f"source size disagrees with verified snapshot: {path}"
+            )
+        with safe_path(snapshot, path).open("rb") as stream:
+            content = stream.read(size + 1)
+        if verify_blob(content, size, record["blob_id"]) != record["sha256"]:
+            raise AcquisitionError(
+                f"source SHA-256 disagrees with verified snapshot: {path}"
+            )
+        return content
+
+    return read
+
+
 def acquire(
     root: Path,
     selection: Selection,
@@ -322,6 +360,9 @@ def acquire(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", required=True, type=Path)
+    parser.add_argument(
+        "--reuse-selection", type=Path, help="Reuse bytes from a verified snapshot"
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--inspect", action="store_true", help="Review approved sources in memory"
@@ -330,6 +371,8 @@ def main(argv: list[str] | None = None) -> int:
         "--verify", action="store_true", help="Verify a published snapshot offline"
     )
     options = parser.parse_args(argv)
+    if options.reuse_selection and (options.inspect or options.verify):
+        parser.error("--reuse-selection is available for acquisition only")
     try:
         selection = Selection.model_validate_json(options.selection.read_bytes())
         if options.inspect:
@@ -353,7 +396,13 @@ def main(argv: list[str] | None = None) -> int:
             verify(Path.cwd(), selection)
             print(f"Verified {selection.snapshot_id} offline.")
         else:
-            destination = acquire(Path.cwd(), selection)
+            reader = fetch_blob
+            if options.reuse_selection is not None:
+                previous = Selection.model_validate_json(
+                    options.reuse_selection.read_bytes()
+                )
+                reader = verified_blob_reader(Path.cwd(), previous, fallback=reader)
+            destination = acquire(Path.cwd(), selection, read_blob=reader)
             print(
                 f"Acquired {len(selection.articles)} primary articles at {destination}."
             )

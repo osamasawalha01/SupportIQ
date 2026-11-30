@@ -165,6 +165,10 @@ const config = { license: "example value" };
         (b'<Render file={choose()} product="dns" />', "requires safe literal"),
         (b'<Render file="example" product={kind} />', "requires safe literal"),
         (b'<Render file="../outside" product="dns" />', "requires safe literal"),
+        (b'<Render file="nested/../outside" product="dns" />', "requires safe literal"),
+        (b'<Render file="nested//file" product="dns" />', "requires safe literal"),
+        (b'<Render file="/nested/file" product="dns" />', "requires safe literal"),
+        (rb'<Render file="nested\file" product="dns" />', "requires safe literal"),
         (b'<Render file="example" product="../ssl" />', "requires safe literal"),
         (b'<Render file="example.mdx" product="dns" />', "requires safe literal"),
         (b'<Render file="%2e%2e%2foutside" product="dns" />', "requires safe literal"),
@@ -197,3 +201,29 @@ def test_unresolved_render_ref_fails_with_source_location(
 def test_inventory_fails_closed_for_invalid_utf8() -> None:
     with pytest.raises(MdxInventoryError, match=rf"{SOURCE}: invalid UTF-8"):
         inspect_mdx(b"Text \xff", SOURCE)
+
+
+def test_nested_literal_and_legacy_partial_parameters_have_source_locations() -> None:
+    text = b'---\ninputParameters: logsURL\n---\n<Render file="tunnel/tunnel-status" product="cloudflare-one" />\n'
+    result = inspect_mdx(text, SOURCE)
+    assert result.partials == (
+        PartialReference(
+            "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx", 4
+        ),
+    )
+    assert "line 2: partial params require review" in result.review_notes
+
+
+def test_known_render_slug_alias_is_revision_bound() -> None:
+    text = b'<Render file="tls-13-cipher-limitations" product="ssl" />'
+    resolved = inspect_mdx(
+        text, SOURCE, upstream_commit="be75601da344ef0b015d0c3b6d31b97b26f684cd"
+    )
+    other = inspect_mdx(text, SOURCE, upstream_commit="a" * 40)
+    assert resolved.partials == (
+        PartialReference("src/content/partials/ssl/tls-1.3-cipher-limitations.mdx", 1),
+    )
+    assert "line 1: pinned Render slug alias" in resolved.review_notes
+    assert other.partials == (
+        PartialReference("src/content/partials/ssl/tls-13-cipher-limitations.mdx", 1),
+    )

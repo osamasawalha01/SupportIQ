@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from supportiq.data.eda_report import write_report
+from supportiq.data.eda_report import _markdown, write_report
 
 
 def _summary() -> dict:
@@ -113,6 +113,22 @@ def _summary() -> dict:
             "highest_pairs": [{"left": article, "right": second, "similarity": 0.6}],
         },
     }
+
+
+def test_expanded_report_labels_the_snapshot_and_bounds_manual_review_examples() -> (
+    None
+):
+    summary = _summary()
+    summary["snapshot"]["id"] = "cloudflare-expanded"
+    summary["dependencies"]["review_examples"] = [
+        {"path": "fixture.mdx", "note": f"line {index}: generated content"}
+        for index in range(1, 42)
+    ]
+    report = _markdown(summary)
+    assert report.startswith("# cloudflare-expanded exploratory data analysis")
+    assert "first 40 locations" in report
+    assert "line 40: generated content" in report
+    assert "line 41: generated content" not in report
 
 
 def test_report_links_reproducible_charts_and_prioritizes_observed_issues(

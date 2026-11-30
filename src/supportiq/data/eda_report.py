@@ -273,8 +273,11 @@ def _markdown(summary: dict) -> str:
     technical = summary["technical"]
     supporting = summary.get("partial_technical", {})
     nearest_pairs = duplicates["near_matches"] or duplicates["highest_pairs"]
+    review_examples = dependencies["review_examples"]
     lines = [
-        "# Cloudflare pilot exploratory data analysis",
+        "# Cloudflare pilot exploratory data analysis"
+        if snapshot["id"] == "cloudflare-pilot"
+        else f"# {snapshot['id']} exploratory data analysis",
         "",
         f"Snapshot `{snapshot['id']}` at commit `{snapshot['commit']}`. Raw SHA-256 verification: **{'passed' if snapshot['raw_sha256_verified'] else 'unconfirmed'}**.",
         "This report and its figures summarize Cloudflare Developer Documentation by Cloudflare and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). "
@@ -504,11 +507,23 @@ def _markdown(summary: dict) -> str:
                 for row in dependencies["review_notes"]
             ),
         ),
+        *(
+            [
+                "The table shows the first 40 locations. The full inventory is in [summary.json](summary.json) and [documents.jsonl](documents.jsonl).",
+                "",
+            ]
+            if snapshot["id"] != "cloudflare-pilot" and len(review_examples) > 40
+            else []
+        ),
         *_table(
             ("Source", "Review example"),
             (
                 (f"`{row['path']}`", row["note"])
-                for row in dependencies["review_examples"]
+                for row in (
+                    review_examples
+                    if snapshot["id"] == "cloudflare-pilot"
+                    else review_examples[:40]
+                )
             ),
         ),
         "## Duplicate and overlap screening",

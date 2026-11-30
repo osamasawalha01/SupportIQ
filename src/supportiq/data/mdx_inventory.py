@@ -49,6 +49,13 @@ _TOKENS = re.compile(rf"{_QUOTED}|[{{}}<>]", re.DOTALL)
 _STRING = re.compile(_QUOTED, re.DOTALL)
 _PROPERTY = re.compile(r"\s+([A-Za-z_$][\w$:-]*)(?:\s*(=)\s*)?")
 _PARTIAL_NAME = re.compile(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*")
+# These pinned articles reference a collection ID rather than the spelling
+# of the source filename. Keep the mapping revision-bound and reviewable.
+_PINNED_PARTIAL_ALIASES = {
+    "be75601da344ef0b015d0c3b6d31b97b26f684cd": {
+        "src/content/partials/ssl/tls-13-cipher-limitations.mdx": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx",
+    },
+}
 _ASSET = re.compile(
     r"!\[[^\]]*\][(\[]|<(?:img|Image|iframe|video|audio|source|script)(?=[\s/>])"
 )
@@ -157,7 +164,7 @@ def _read_render(attributes: str, location: str) -> tuple[str, set[str]]:
     if (
         not file
         or not product
-        or not _PARTIAL_NAME.fullmatch(file)
+        or not all(_PARTIAL_NAME.fullmatch(segment) for segment in file.split("/"))
         or not _PARTIAL_NAME.fullmatch(product)
         or file.casefold().endswith(".mdx")
     ):
@@ -167,7 +174,9 @@ def _read_render(attributes: str, location: str) -> tuple[str, set[str]]:
     return f"src/content/partials/{product}/{file}.mdx", notes
 
 
-def inspect_mdx(content: bytes, path: str) -> Inventory:
+def inspect_mdx(
+    content: bytes, path: str, *, upstream_commit: str | None = None
+) -> Inventory:
     """Collect literal Render dependencies and review flags with one-based lines."""
 
     try:
@@ -185,7 +194,7 @@ def inspect_mdx(content: bytes, path: str) -> Inventory:
     frontmatter = _FRONTMATTER.match(text)
     if frontmatter:
         for line, value in enumerate(frontmatter[0].split("\n"), 1):
-            if re.match(r"^params\s*:", value):
+            if re.match(r"^(?:params|inputParameters)\s*:", value):
                 notes.add((line, "partial params require review"))
         text = _mask(frontmatter[0]) + text[frontmatter.end() :]
     text = _COMMENT.sub(lambda match: _mask(match[0]), text)
@@ -241,6 +250,12 @@ def inspect_mdx(content: bytes, path: str) -> Inventory:
             if end is None:
                 raise MdxInventoryError(f"{location}: unclosed Render tag")
             dependency, flags = _read_render(text[tag.end() : end], location)
+            physical = _PINNED_PARTIAL_ALIASES.get(upstream_commit, {}).get(
+                dependency, dependency
+            )
+            if physical != dependency:
+                notes.add((line, "pinned Render slug alias"))
+                dependency = physical
             partials.append(PartialReference(path=dependency, line=line))
             notes.update((line, flag) for flag in flags)
         if end is not None:

@@ -6,7 +6,7 @@ from typing import NoReturn
 
 import pytest
 
-from supportiq.data.acquire import acquire, main, verify
+from supportiq.data.acquire import acquire, main, verified_blob_reader, verify
 from supportiq.data.acquisition_io import AcquisitionError
 from supportiq.data.selection import Selection
 
@@ -524,3 +524,47 @@ def test_cli_verifies_a_published_snapshot_offline(
     output = capsys.readouterr()
     assert output.out == "Verified fixture offline.\n"
     assert output.err == ""
+
+
+def test_reuse_rechecks_pinned_bytes_and_rejects_post_verification_tampering(
+    tmp_path: Path, source_bytes: dict[str, bytes]
+) -> None:
+    selection = _selection(source_bytes)
+    snapshot = acquire(
+        tmp_path, selection, read_blob=_reader(source_bytes), check_route=_accept_route
+    )
+    requests = []
+
+    def fallback(commit: str, path: str, size: int) -> bytes:
+        requests.append((commit, path, size))
+        return b"remote fixture"
+
+    read = verified_blob_reader(tmp_path, selection, fallback=fallback)
+    original = source_bytes[_PARTIAL]
+    assert read(_REVISION, _PARTIAL, len(original)) == original
+    assert not requests
+    assert read("b" * 40, _PARTIAL, len(original)) == b"remote fixture"
+    assert read(_REVISION, "a-new-file", 2) == b"remote fixture"
+    assert len(requests) == 2
+    with pytest.raises(AcquisitionError, match="size disagrees"):
+        read(_REVISION, _PARTIAL, len(original) + 1)
+    (snapshot / _PARTIAL).write_bytes(b"x" + original[1:])
+    with pytest.raises(AcquisitionError, match="Git blob ID mismatch"):
+        read(_REVISION, _PARTIAL, len(original))
+    assert len(requests) == 2
+
+
+def test_invalid_license_utf8_blocks_snapshot(
+    tmp_path: Path, source_bytes: dict[str, bytes]
+) -> None:
+    source_bytes["LICENSE"] = b"Invalid UTF-8 \xff"
+    with pytest.raises(
+        AcquisitionError, match="license or attribution file is not valid UTF-8"
+    ):
+        acquire(
+            tmp_path,
+            _selection(source_bytes),
+            read_blob=_reader(source_bytes),
+            check_route=_accept_route,
+        )
+    _assert_not_published(tmp_path)
