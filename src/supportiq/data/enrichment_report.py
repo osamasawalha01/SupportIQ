@@ -3,6 +3,7 @@
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, StrictBool
 
@@ -29,6 +30,7 @@ class ReferenceReview(VersionedRecord):
     snapshot_id: NonBlankText
     upstream_commit: GitCommit
     articles: dict[NonBlankText, ArticleReference] = Field(min_length=1)
+    scope: Literal["complete", "sample"] = "complete"
 
 
 def _scores(count: Counter) -> dict:
@@ -48,9 +50,12 @@ def report_metrics(
 ) -> dict:
     references = review.articles if review is not None else {}
     identities = {row.document.source.path for row in articles}
-    if review is not None and references.keys() != identities:
+    if review is not None and (
+        not references.keys() <= identities
+        or (review.scope == "complete" and references.keys() != identities)
+    ):
         raise AcquisitionError(
-            "reference review must cover each prepared article exactly once"
+            "reference review must cover each prepared article exactly once unless a sample is declared"
         )
     vocabulary = {term.label: term.kind for term in taxonomy.terms}
     by_kind = defaultdict(Counter)
@@ -153,7 +158,9 @@ def write_report(directory: Path, quality: dict, snapshot_id: str, commit: str) 
     typed = quality["document_type_evaluation"]
     metrics = quality["tag_evaluation"]
     lines = [
-        "# Pilot metadata quality review",
+        "# Expanded metadata quality review"
+        if snapshot_id == "cloudflare-expanded"
+        else "# Pilot metadata quality review",
         "",
         f"The offline build enriched {quality['documents']} primary articles in `{snapshot_id}` at `{commit}`.",
         f"Document type agreed with review for {typed['correct']} of {typed['reviewed']} reviewed articles.",
@@ -162,7 +169,12 @@ def write_report(directory: Path, quality: dict, snapshot_id: str, commit: str) 
         "## Reviewed labels",
         "",
         "Scores cover explicitly judged label and article pairs. Unjudged predictions are outside the denominator. "
-        "The review is a pilot spot check on the same corpus used to develop the rules.",
+        + (
+            f"The sample covers {typed['reviewed']} of {quality['documents']} articles. "
+            "Extraction accuracy for the rest remains unmeasured."
+            if typed["reviewed"] < quality["documents"]
+            else "The review is a pilot spot check on the same corpus used to develop the rules."
+        ),
         "",
         "| Scope | TP | FP | FN | TN | Precision | Recall |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",

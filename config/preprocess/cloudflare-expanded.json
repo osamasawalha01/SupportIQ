@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "selection": "data/manifests/cloudflare-expanded.selection.json",
+  "eda_summary": "reports/eda/cloudflare-expanded/summary.json",
+  "evidence_review": "config/preprocess/cloudflare-expanded.evidence-review.json",
+  "output_directory": "data/processed/cloudflare-expanded",
+  "report_directory": "reports/preprocessing/cloudflare-expanded",
+  "max_dependency_depth": 8,
+  "max_render_references": 512,
+  "max_expanded_lines": 20000,
+  "max_expanded_bytes": 2097152,
+  "extended_mdx": true
+}

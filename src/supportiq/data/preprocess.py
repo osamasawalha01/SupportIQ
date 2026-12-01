@@ -6,7 +6,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
@@ -27,8 +27,14 @@ from .evidence_review import (
     annotate_issues,
     review_index,
 )
-from .mdx_inventory import _read_render, _tag_end
-from .mdx_normalize import ContentIssue, MappedLine, normalize_lines
+from .mdx_inventory import _read_render, _tag_end, resolve_render_path
+from .mdx_normalize import (
+    ContentIssue,
+    MappedLine,
+    _attributes,
+    literal_render_parameters,
+    normalize_lines,
+)
 from .preprocess_models import OutputSpan, PreparedDocument
 from .preprocess_report import write_review
 from .selection import Selection
@@ -40,6 +46,7 @@ from .source_parse import (
 )
 
 _RENDER = re.compile(r"^([ \t]*)<([A-Za-z][\w.:]*)(?=[\s/>]|$)")
+_INLINE_RENDER = re.compile(r"<Render(?=[\s/>]|$)")
 
 
 class PreprocessConfig(VersionedRecord):
@@ -50,6 +57,7 @@ class PreprocessConfig(VersionedRecord):
     report_directory: str
     eda_summary: str | None = None
     evidence_review: str | None = None
+    extended_mdx: bool = Field(default=False, strict=True)
     max_dependency_depth: int = Field(default=8, strict=True, ge=0, le=32)
     max_render_references: int = Field(default=512, strict=True, gt=0)
     max_expanded_lines: int = Field(default=20_000, strict=True, gt=0)
@@ -118,18 +126,25 @@ class _Render:
     source: SourceSpan
     indent: str
     next_index: int
+    prefix: str
+    suffix: str
+    parameters: dict[str, str]
 
 
 def _render(
     lines: tuple[MappedLine, ...],
     index: int,
     target: str,
+    *,
+    extended: bool = False,
 ) -> _Render:
     """Recognize a literal block at a manifest-declared location, including multiline tags."""
     first = lines[index]
     path = first.source.source.path
     location = f"{path}:{first.source.start_line}"
     match = _RENDER.match(first.text)
+    if match is None and extended:
+        match = _INLINE_RENDER.search(first.text)
     if match is None:
         raise AcquisitionError(f"{location}: Render must start on its own line")
     # A bounded JSX opener can span multiple consecutive physical lines.
@@ -140,10 +155,14 @@ def _render(
         raise AcquisitionError(f"{location}: unclosed or oversized Render tag")
     attr = text[match.end() : end]
     actual, flags = _read_render(attr, location)
-    if actual != target or flags or not attr.rstrip().endswith("/"):
+    physical = (
+        resolve_render_path(actual, first.source.source.commit) if extended else actual
+    )
+    allowed = {"Render params requires review"} if extended else set()
+    if physical != target or flags - allowed or not attr.rstrip().endswith("/"):
         raise AcquisitionError(f"{location}: unexpected Render target or properties")
     remainder = text[end + 1 :].partition("\n")[0]
-    if remainder.strip():
+    if remainder.strip() and not extended:
         raise AcquisitionError(f"{location}: unexpected text after Render")
     last_index = index + text.count("\n", 0, end)
     span = SourceSpan(
@@ -151,7 +170,20 @@ def _render(
         start_line=first.source.start_line,
         end_line=lines[last_index].source.end_line,
     )
-    return _Render(target, span, match[1], last_index + 1)
+    prefix = text[: match.start()] if extended else ""
+    indent = first.text[: len(first.text) - len(first.text.lstrip(" \t"))]
+    parameters = {}
+    if flags:
+        _, expressions = _attributes(attr)
+        if set(expressions) != {"params"}:
+            raise AcquisitionError(
+                f"{location}: Render params must be a literal object"
+            )
+        try:
+            parameters = literal_render_parameters(expressions["params"])
+        except ValueError as error:
+            raise AcquisitionError(f"{location}: {error}") from error
+    return _Render(target, span, indent, last_index + 1, prefix, remainder, parameters)
 
 
 @dataclass
@@ -162,6 +194,7 @@ class _Expansion:
     article_id: str
     edges: list[dict]
     issues: list[dict]
+    render_context: dict[tuple[str, int], str] = field(default_factory=dict)
 
     def record_issue(self, issue: ContentIssue) -> None:
         self.issues.append(
@@ -179,6 +212,7 @@ class _Expansion:
         path: str,
         parents: tuple[str, ...] = (),
         indent: str = "",
+        parameters: dict[str, str] | None = None,
     ) -> Iterator[MappedLine]:
         if path in parents:
             raise AcquisitionError(
@@ -193,7 +227,11 @@ class _Expansion:
                 f"multiple Render calls on the same source line: {path}"
             )
         normalized, issues = normalize_lines(
-            source.parsed.lines, source.file, render_lines=frozenset(refs)
+            source.parsed.lines,
+            source.file,
+            render_lines=frozenset(refs),
+            extended=self.config.extended_mdx,
+            parameters=parameters,
         )
         for issue in issues:
             self.record_issue(issue)
@@ -217,18 +255,38 @@ class _Expansion:
                 raise AcquisitionError(
                     f"Render target is outside verified partials: {target}"
                 )
-            render = _render(normalized, index, target)
+            render = _render(
+                normalized, index, target, extended=self.config.extended_mdx
+            )
             if len(self.edges) >= self.config.max_render_references:
                 raise AcquisitionError(f"maximum Render references exceeded: {path}")
-            self.edges.append(
-                {
-                    "article_id": self.article_id,
-                    "location": render.source.model_dump(mode="json"),
-                    "target": self.sources[target].file.model_dump(mode="json"),
-                    "depth": len(parents) + 1,
-                }
+            edge = {
+                "article_id": self.article_id,
+                "location": render.source.model_dump(mode="json"),
+                "target": self.sources[target].file.model_dump(mode="json"),
+                "depth": len(parents) + 1,
+            }
+            if render.parameters:
+                edge["literal_parameters"] = render.parameters
+            self.edges.append(edge)
+            if render.prefix.strip() or render.suffix.strip():
+                self.render_context[(path, render.source.start_line)] = (
+                    render.prefix.rstrip() + "\n" + render.suffix.lstrip()
+                )
+            if render.prefix.strip():
+                yield MappedLine(
+                    indent + render.prefix.rstrip(), render.source, "render_context"
+                )
+            child_indent = indent + render.indent
+            if re.match(r"^\s*(?:[-+*]|\d+\.)\s", render.prefix):
+                child_indent += "  "
+            yield from self.expand(
+                target, (*parents, path), child_indent, render.parameters
             )
-            yield from self.expand(target, (*parents, path), indent + render.indent)
+            if render.suffix.strip():
+                yield MappedLine(
+                    indent + render.suffix.lstrip(), render.source, "render_context"
+                )
             index = render.next_index
         if refs:
             raise AcquisitionError(
@@ -315,7 +373,10 @@ def _review_article(
     # Markdown can interpret an MDX tag directly under a footnote definition
     # as a reference destination. Resolved Render openers are not Markdown.
     primary = "\n".join(
-        "" if line.number in render_lines else line.text for line in parsed.lines
+        expansion.render_context.get((path, line.number), "")
+        if line.number in render_lines
+        else line.text
+        for line in parsed.lines
     )
     before = markdown_metrics(primary)
     after = markdown_metrics(document.text)
@@ -552,7 +613,9 @@ def run_preprocessing(root: Path, config: PreprocessConfig) -> Path:
         "acquisition_manifest_sha256": manifest_digest,
         "eda_summary_sha256": eda_digest,
         "evidence_review_sha256": review_digest,
-        "config": config.model_dump(mode="json"),
+        "config": config.model_dump(
+            mode="json", exclude=set() if config.extended_mdx else {"extended_mdx"}
+        ),
         "parser_versions": {
             name: version(name) for name in ("markdown-it-py", "PyYAML")
         },

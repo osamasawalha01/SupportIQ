@@ -104,7 +104,9 @@ def write_report(
     (directory / "summary.json").write_bytes((blob + "\n").encode("utf-8"))
     distribution = stats["size_estimated_tokens"]
     lines = [
-        "# Pilot chunking quality report",
+        "# Expanded chunking quality report"
+        if snapshot == "cloudflare-expanded"
+        else "# Pilot chunking quality report",
         "",
         f"Snapshot `{snapshot}` at `{commit}` produced {len(chunks)} validated chunks from {len(documents)} articles.",
         f"The non-overlapping cores represent all {source_chars:,} prepared characters in order.",

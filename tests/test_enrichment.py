@@ -391,6 +391,47 @@ def test_scoring_only_counts_judged_pairs(
     )
 
 
+def test_reference_sample_scores_only_members_and_rejects_outside_paths(
+    prepared: tuple[Path, EnrichmentConfig], taxonomy: Taxonomy
+) -> None:
+    source = PreparedDocument.model_validate_json(
+        (prepared[0] / "documents.jsonl").read_bytes()
+    )
+    row = Extractor(taxonomy).enrich(source)
+    other_payload = source.model_dump(mode="json")
+    other_path = _ARTICLE.replace("fixture.mdx", "another.mdx")
+    other_payload.update(
+        document_id="cf-other",
+        source_url=source.source_url.replace("fixture.mdx", "another.mdx"),
+        canonical_url="https://developers.cloudflare.com/dns/another/",
+        evidence_restrictions=[],
+    )
+    other_payload["source"]["path"] = other_path
+    for span in other_payload["source_map"]:
+        span["source"]["source"]["path"] = other_path
+    another = Extractor(taxonomy).enrich(PreparedDocument.model_validate(other_payload))
+    reviewed = {
+        "document_type": "troubleshooting",
+        "labels": {"dig": True},
+        "note": "One reviewed item.",
+    }
+    reference = ReferenceReview.model_validate(
+        {
+            "schema_version": 1,
+            "snapshot_id": "fixture",
+            "upstream_commit": _PIN,
+            "scope": "sample",
+            "articles": {_ARTICLE: reviewed},
+        }
+    )
+    result = report_metrics([row, another], taxonomy, reference)
+    assert result["document_type_evaluation"]["reviewed"] == 1
+    assert result["documents"] == 2
+    assert result["tag_evaluation"]["overall"]["true_positive"] == 1
+    with pytest.raises(AcquisitionError, match="reference review"):
+        report_metrics([another], taxonomy, reference)
+
+
 @pytest.mark.parametrize(
     "defect", ["duplicate", "category", "bad_regex", "empty_match"]
 )

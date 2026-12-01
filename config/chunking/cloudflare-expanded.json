@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "input_directory": "data/processed/enrichment/cloudflare-expanded",
+  "output_directory": "data/processed/chunks/cloudflare-expanded",
+  "report_directory": "reports/chunking/cloudflare-expanded",
+  "sizing": {
+    "target_tokens": 512,
+    "soft_max_tokens": 768,
+    "overlap_tokens": 64,
+    "chars_per_token": 4,
+    "small_chunk_tokens": 64
+  }
+}

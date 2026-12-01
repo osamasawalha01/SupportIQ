@@ -1,0 +1,1381 @@
+{
+  "issues": [
+    {
+      "article_id": "cf-017a81ebd6a564afabab",
+      "disposition": "excluded",
+      "evidence_impact": "decorative",
+      "kind": "DirectoryListing",
+      "reason": "Generated navigation excluded.",
+      "requires_additional_evidence": false,
+      "review_rationale": "The generated list provides links to related pages. The surrounding configuration steps remain.",
+      "source": {
+        "end_line": 130,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx",
+          "sha256": "69d1d4bb802a172c5d9a32167d79e809fb834bda51c4a38cc6ff59f3e7d81fdc"
+        },
+        "start_line": 130
+      }
+    },
+    {
+      "article_id": "cf-04cb657763f70e1e4dd3",
+      "disposition": "excluded",
+      "evidence_impact": "decorative",
+      "kind": "DirectoryListing",
+      "reason": "Generated navigation excluded.",
+      "requires_additional_evidence": false,
+      "review_rationale": "The generated list provides links to related pages. The surrounding configuration steps remain.",
+      "source": {
+        "end_line": 74,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/nameservers/update-nameservers.mdx",
+          "sha256": "1a5281414f1a6bdd28aa44447649ce0ac83c96c6f59f3f1f73bdf24671d1b2e4"
+        },
+        "start_line": 74
+      }
+    },
+    {
+      "article_id": "cf-05baee8ae113560617ae",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/troubleshoot_dnssec-example_no_rrsig.png",
+      "requires_additional_evidence": true,
+      "review_rationale": "The missing-RRSIG example is visual. Use verified DNSViz evidence for claims about the example's visual indicators or output.",
+      "source": {
+        "end_line": 128,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+          "sha256": "e3372fc4ad0a8176fb2e0f7aa42b1570fd29b1134ed02d21da586985c52b70d5"
+        },
+        "start_line": 128
+      }
+    },
+    {
+      "article_id": "cf-05baee8ae113560617ae",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "The method and endpoint remain. Use the pinned API documentation for a complete executable DNSSEC removal request and authentication details.",
+      "source": {
+        "end_line": 222,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+          "sha256": "e3372fc4ad0a8176fb2e0f7aa42b1570fd29b1134ed02d21da586985c52b70d5"
+        },
+        "start_line": 222
+      }
+    },
+    {
+      "article_id": "cf-085decdaabfac6a5341d",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 51,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx",
+          "sha256": "22b8feed22e35ac4e7ee6408f19823fdde35a3411740488b9a7db13874693eae"
+        },
+        "start_line": 45
+      }
+    },
+    {
+      "article_id": "cf-085decdaabfac6a5341d",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 61,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx",
+          "sha256": "22b8feed22e35ac4e7ee6408f19823fdde35a3411740488b9a7db13874693eae"
+        },
+        "start_line": 55
+      }
+    },
+    {
+      "article_id": "cf-085decdaabfac6a5341d",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 83,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx",
+          "sha256": "22b8feed22e35ac4e7ee6408f19823fdde35a3411740488b9a7db13874693eae"
+        },
+        "start_line": 69
+      }
+    },
+    {
+      "article_id": "cf-17093220e9246914306f",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/dnssec/dnssec-states.mdx",
+          "sha256": "74f802ae319dec123a472c4647623e404932a38bcf3fa153b8935f0470fb2e1d"
+        },
+        "start_line": 14
+      }
+    },
+    {
+      "article_id": "cf-1a973439c1f69696da15",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 93,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+          "sha256": "805ad43dda415582f8b00846776b8aea0bf271061b6c78f970e68e6304b22fae"
+        },
+        "start_line": 88
+      }
+    },
+    {
+      "article_id": "cf-2426fb7dc20e9fce8406",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 69,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+          "sha256": "789db74cc67b08c918c13af057ad504e8154181df83a4bcf66ef5e344acb2bcf"
+        },
+        "start_line": 66
+      }
+    },
+    {
+      "article_id": "cf-2426fb7dc20e9fce8406",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 84,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+          "sha256": "789db74cc67b08c918c13af057ad504e8154181df83a4bcf66ef5e344acb2bcf"
+        },
+        "start_line": 81
+      }
+    },
+    {
+      "article_id": "cf-2d5e2498f4c470c0716a",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/fundamentals/ray-id.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The article names the Ray ID and sampled-log workflow. The screenshot demonstrates its visual location. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 27,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx",
+          "sha256": "6e72c59d2f37ce1196f265284eb5b40688d2596959649365edb887056f45d309"
+        },
+        "start_line": 27
+      }
+    },
+    {
+      "article_id": "cf-2d5e2498f4c470c0716a",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/events-add-filter.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The filter action and field are described in text. The dashboard screenshot is an illustration. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 31,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx",
+          "sha256": "6e72c59d2f37ce1196f265284eb5b40688d2596959649365edb887056f45d309"
+        },
+        "start_line": 31
+      }
+    },
+    {
+      "article_id": "cf-3283cfa27d9931d19a50",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/custom-rules/firewall-custom-rule-create.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The numbered dashboard steps preserve the create-rule procedure. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 29,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/custom-rules/create-dashboard.mdx",
+          "sha256": "5343c954e09ff44bd06c5f5937ddd213613ab0fc0b8913398d9c9939d3886be8"
+        },
+        "start_line": 29
+      }
+    },
+    {
+      "article_id": "cf-3629f770154a2dd64a04",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx",
+          "sha256": "b6760e23f7add8ddd0d94cc97136c24b82ddce3b5ff6dc3465b626509aec9a4d"
+        },
+        "start_line": 19
+      }
+    },
+    {
+      "article_id": "cf-57d07c87a5157d4d6463",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 76,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-challenges/concepts/clearance.mdx",
+          "sha256": "b933e81eaa9a6c83ccee3667c329a62ff1274b07d3e7d3d5c79fbf70b00af005"
+        },
+        "start_line": 73
+      }
+    },
+    {
+      "article_id": "cf-6d3f0567aeac53e6e031",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 74,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx",
+          "sha256": "c824c3aa4601fc0fcbe16106cf0f6b7c50b6406f11071d495731680164a509d0"
+        },
+        "start_line": 64
+      }
+    },
+    {
+      "article_id": "cf-6d3f0567aeac53e6e031",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 100,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx",
+          "sha256": "c824c3aa4601fc0fcbe16106cf0f6b7c50b6406f11071d495731680164a509d0"
+        },
+        "start_line": 91
+      }
+    },
+    {
+      "article_id": "cf-77352868d3d691776e0b",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 30,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+          "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35"
+        },
+        "start_line": 25
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/cache/tiered_cache_topology.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The written topology selection and settings remain. Confirm any on-screen control detail from separately reviewed media. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 95,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 95
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 107,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 101
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 120,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 114
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 134,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 128
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 162,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 159
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 174,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 166
+      }
+    },
+    {
+      "article_id": "cf-8dc8c3f1d1c925bbe788",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/ssl/client-auth-tls-standard.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The prose and preserved comparison diagrams explain standard TLS. The asset illustrates a detailed handshake. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx",
+          "sha256": "553db8641d5a1c8f60f5291aa28e89f08d62d22e8fbaa8699dd28025737553f4"
+        },
+        "start_line": 46
+      }
+    },
+    {
+      "article_id": "cf-8dc8c3f1d1c925bbe788",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/ssl/client-auth-tls-handshake.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The prose and preserved comparison diagrams explain client authentication. The asset illustrates the handshake. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx",
+          "sha256": "553db8641d5a1c8f60f5291aa28e89f08d62d22e8fbaa8699dd28025737553f4"
+        },
+        "start_line": 50
+      }
+    },
+    {
+      "article_id": "cf-8f42d9aa28ef50a06d5c",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 67,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx",
+          "sha256": "e98cc9f93c474cdbb51f91ad6420271b6e297f407ee024a3a3bcd9eeea065d34"
+        },
+        "start_line": 46
+      }
+    },
+    {
+      "article_id": "cf-8f42d9aa28ef50a06d5c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/rate-limiting-rules/behavior-apply-action-for-duration.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The prose retains the duration-based behavior and the positive mitigation_timeout condition. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 214,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx",
+          "sha256": "e98cc9f93c474cdbb51f91ad6420271b6e297f407ee024a3a3bcd9eeea065d34"
+        },
+        "start_line": 214
+      }
+    },
+    {
+      "article_id": "cf-8f42d9aa28ef50a06d5c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/rate-limiting-rules/behavior-throttle.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The prose retains the throttling behavior and mitigation_timeout value of zero. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 218,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx",
+          "sha256": "e98cc9f93c474cdbb51f91ad6420271b6e297f407ee024a3a3bcd9eeea065d34"
+        },
+        "start_line": 218
+      }
+    },
+    {
+      "article_id": "cf-90181dfb47e24459252f",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/hc-import-mixed_content_warning.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The warning behavior and browser-tool guidance are stated in the adjoining prose.",
+      "source": {
+        "end_line": 40,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+          "sha256": "51242e89ed50d12b43ba3c79b41af6eb95bb6157164acc6d4a99f3111db6d3d1"
+        },
+        "start_line": 40
+      }
+    },
+    {
+      "article_id": "cf-90181dfb47e24459252f",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/hc-import-mixed_content_error.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The blocked-resource behavior and browser-tool guidance are stated in the adjoining prose.",
+      "source": {
+        "end_line": 44,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+          "sha256": "51242e89ed50d12b43ba3c79b41af6eb95bb6157164acc6d4a99f3111db6d3d1"
+        },
+        "start_line": 44
+      }
+    },
+    {
+      "article_id": "cf-91dd4045dc6ce479f40e",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/analytics/graphql-api/sampling.mdx",
+          "sha256": "b00ac18086c410e63973a2cc005c07d22e4791bffabb56ca36f2d92f89bbd84e"
+        },
+        "start_line": 43
+      }
+    },
+    {
+      "article_id": "cf-961061e95e7fd033059b",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "Stream",
+      "reason": "Video asset excluded. Source attributes: id=f407072cb5b4837c8c3a58a69cde90b5, thumbnail=https://imagedelivery.net/xDOJvHcv1KwTQn6S-BGFIw/28f00d39-6aee-4a42-c688-e37021bcb000/public.",
+      "requires_additional_evidence": false,
+      "review_rationale": "The adjacent prose retains the configuration decision. Claims about the video workflow require the separately rights-reviewed asset.",
+      "source": {
+        "end_line": 29,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+          "sha256": "596b22194278f9d59a9cc1250cf94b84bbc3ad8303e9fd9e7323e7601073e7d4"
+        },
+        "start_line": 25
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "decorative",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/gathering_har_file_network.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The preceding step names the Network tab and states where DevTools opens.",
+      "source": {
+        "end_line": 74,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 74
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/gathering_har_file_record.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The step names the record action. The image illustrates the control.",
+      "source": {
+        "end_line": 80,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 80
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/export_har_chrome.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The step identifies Export HAR and its location. The image illustrates it.",
+      "source": {
+        "end_line": 84,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 84
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/step_1.jpg",
+      "requires_additional_evidence": false,
+      "review_rationale": "The steps provide the device inspector URL, Remote Target label, and next action.",
+      "source": {
+        "end_line": 130,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 130
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/step_2_-_better.jpg",
+      "requires_additional_evidence": false,
+      "review_rationale": "The mobile steps name the record action. The image illustrates the control.",
+      "source": {
+        "end_line": 140,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 140
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/step_3.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The adjoining mobile step gives the exact Save all as HAR with Content label.",
+      "source": {
+        "end_line": 144,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 144
+      }
+    },
+    {
+      "article_id": "cf-9c1d0c9175b57ca3f86c",
+      "disposition": "excluded",
+      "evidence_impact": "decorative",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/console_snapshot.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The preceding numbered steps already identify the Console tab and the full export sequence.",
+      "source": {
+        "end_line": 170,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+          "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+        },
+        "start_line": 170
+      }
+    },
+    {
+      "article_id": "cf-a0469e09dde01b6cfeec",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 52,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+          "sha256": "62abe1c16b68ce0d96d3bf5b91f8c3465a6b59fac3e3286918683b33c51a5c09"
+        },
+        "start_line": 46
+      }
+    },
+    {
+      "article_id": "cf-a0469e09dde01b6cfeec",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 75,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+          "sha256": "62abe1c16b68ce0d96d3bf5b91f8c3465a6b59fac3e3286918683b33c51a5c09"
+        },
+        "start_line": 70
+      }
+    },
+    {
+      "article_id": "cf-a0469e09dde01b6cfeec",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 23,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/dns/export-dns-records.mdx",
+          "sha256": "45016c6d871617a2638393ada315b74cda4ee9e15e967653244acead9a1c3e94"
+        },
+        "start_line": 23
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "The PATCH template and literal body and parameter remain. Verify authorization and a complete runnable single-zone opt-out request against the pinned API evidence.",
+      "source": {
+        "end_line": 75,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 66
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "DirectoryListing",
+      "reason": "Generated navigation excluded.",
+      "requires_additional_evidence": true,
+      "review_rationale": "The generated Custom SSL/TLS list includes links and descriptions. Verify the mode inventory and comparisons using the published section and pinned mode articles.",
+      "source": {
+        "end_line": 120,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 120
+      }
+    },
+    {
+      "article_id": "cf-a8c5a4fbd37e0793c149",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 114,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx",
+          "sha256": "7350953034b853dd1edf67508afa0e990b2240cbabb7e90eb4442ef5095e0a01"
+        },
+        "start_line": 108
+      }
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 110,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/index.mdx",
+          "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+        },
+        "start_line": 108
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 120,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 112
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 132,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 124
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 144,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 136
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 184,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 176
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 307,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 299
+      }
+    },
+    {
+      "article_id": "cf-b1d54469587c1815ce83",
+      "disposition": "retained",
+      "kind": "html_table",
+      "reason": "Raw HTML table retained verbatim for inert indexing and manual review.",
+      "source": {
+        "end_line": 110,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/concepts/cdn-cache-control.mdx",
+          "sha256": "a820a17a922a1cbdc6ac4cf93cbcb7ecc93f097a5879464c8faac3a76df112be"
+        },
+        "start_line": 61
+      }
+    },
+    {
+      "article_id": "cf-b1d54469587c1815ce83",
+      "disposition": "retained",
+      "kind": "html_table",
+      "reason": "Raw HTML table retained verbatim for inert indexing and manual review.",
+      "source": {
+        "end_line": 157,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/concepts/cdn-cache-control.mdx",
+          "sha256": "a820a17a922a1cbdc6ac4cf93cbcb7ecc93f097a5879464c8faac3a76df112be"
+        },
+        "start_line": 124
+      }
+    },
+    {
+      "article_id": "cf-baa365064aa2f74bd56a",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "Stream",
+      "reason": "Video asset excluded. Source attributes: id=a1e79096a2b042e0525a8543c232279a, thumbnail=https://imagedelivery.net/xDOJvHcv1KwTQn6S-BGFIw/c0c41f09-2d73-4ee5-8b71-dbb271ed1800/public.",
+      "requires_additional_evidence": false,
+      "review_rationale": "The adjacent prose retains the configuration decision. Claims about the video workflow require the separately rights-reviewed asset.",
+      "source": {
+        "end_line": 22,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+          "sha256": "549e87a1e6725c89cb65171c210f8fbb81fdfe9a97967c7fbd3dd99e21b8c458"
+        },
+        "start_line": 18
+      }
+    },
+    {
+      "article_id": "cf-bbfb4e9386232f6ba403",
+      "disposition": "retained",
+      "kind": "html_table",
+      "reason": "Raw HTML table retained verbatim for inert indexing and manual review.",
+      "source": {
+        "end_line": 158,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+          "sha256": "bf310c2b093debe7f213d4d09ba30ac6712e21a328b21559e20757a1a97052a5"
+        },
+        "start_line": 100
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 10,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx",
+          "sha256": "7a95389c487458ef3be7f4bd320313a6645f89026dadf3e899ff1cd1a69934cc"
+        },
+        "start_line": 5
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 10,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx",
+          "sha256": "7a95389c487458ef3be7f4bd320313a6645f89026dadf3e899ff1cd1a69934cc"
+        },
+        "start_line": 5
+      }
+    },
+    {
+      "article_id": "cf-c032dd9a78cfa2910fff",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/hc-import-troubleshooting_5xx_errors_sslshopper_output.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The surrounding text gives the validator URL and certificate checks. The image illustrates tool output.",
+      "source": {
+        "end_line": 40,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+          "sha256": "4f628a870834f48edaa5392b3481636177b2e243e9e18f02f3ce628351bca14c"
+        },
+        "start_line": 40
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 79,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 66
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 183,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 170
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 293,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 280
+      }
+    },
+    {
+      "article_id": "cf-c3ae40708e80221facc5",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/image1.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The adjoining text independently explains the branded origin-error case and gives its troubleshooting steps.",
+      "source": {
+        "end_line": 31,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+          "sha256": "b56441d370cfe50a1c30d705e807fe8ff362915abe88f3b93b36b8e6606d80e1"
+        },
+        "start_line": 31
+      }
+    },
+    {
+      "article_id": "cf-c3ae40708e80221facc5",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/support/image5.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The adjoining text independently explains the unbranded case and gives its diagnostic checks.",
+      "source": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+          "sha256": "b56441d370cfe50a1c30d705e807fe8ff362915abe88f3b93b36b8e6606d80e1"
+        },
+        "start_line": 43
+      }
+    },
+    {
+      "article_id": "cf-c3aee9c11450e9d65f02",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 159,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/concepts/cache-control.mdx",
+          "sha256": "10d7356abf603051c4c3b4ebdf8d98f4fcbc69b3f124ee715516e90e1a73e3e9"
+        },
+        "start_line": 147
+      }
+    },
+    {
+      "article_id": "cf-c3aee9c11450e9d65f02",
+      "disposition": "retained",
+      "kind": "html_table",
+      "reason": "Raw HTML table retained verbatim for inert indexing and manual review.",
+      "source": {
+        "end_line": 221,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/concepts/cache-control.mdx",
+          "sha256": "10d7356abf603051c4c3b4ebdf8d98f4fcbc69b3f124ee715516e90e1a73e3e9"
+        },
+        "start_line": 165
+      }
+    },
+    {
+      "article_id": "cf-cf70eff9b6aa42d49b11",
+      "disposition": "retained",
+      "kind": "markdown_table",
+      "reason": "Table cells retained verbatim to preserve rows and technical literals.",
+      "source": {
+        "end_line": 158,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx",
+          "sha256": "76f218e079aa9555aafc66d42baa892bbac3e27cd3059232dc05336c8e8f2946"
+        },
+        "start_line": 153
+      }
+    },
+    {
+      "article_id": "cf-d44d770973c1c7d07e54",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/security-analytics/security-analytics-sampled-logs.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The article explains sampled logs and expanded event details in text. The screenshot supplements the workflow. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 192,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-analytics.mdx",
+          "sha256": "2baa0c930b61ba2b0630b23ec00a57b3557867540c878a34675e7a8cc4dc4b8d"
+        },
+        "start_line": 192
+      }
+    },
+    {
+      "article_id": "cf-db1face655009bebb788",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 40,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx",
+          "sha256": "806a776f925ffad9ed32f572d8991ad1458fdf2058e8723e21b61cc44a26f7b9"
+        },
+        "start_line": 27
+      }
+    },
+    {
+      "article_id": "cf-db1face655009bebb788",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 59,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx",
+          "sha256": "806a776f925ffad9ed32f572d8991ad1458fdf2058e8723e21b61cc44a26f7b9"
+        },
+        "start_line": 46
+      }
+    },
+    {
+      "article_id": "cf-db1face655009bebb788",
+      "disposition": "excluded",
+      "evidence_impact": "support_critical",
+      "kind": "APIRequest",
+      "reason": "Website-generated API samples excluded. Literal request inputs are retained.",
+      "requires_additional_evidence": true,
+      "review_rationale": "Literal HTTP request inputs remain. Verify a complete runnable request, including applicable authentication and client-specific invocation, against the pinned API reference.",
+      "source": {
+        "end_line": 78,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx",
+          "sha256": "806a776f925ffad9ed32f572d8991ad1458fdf2058e8723e21b61cc44a26f7b9"
+        },
+        "start_line": 65
+      }
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/events-add-filter.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The caption names the Block action and the next subsection gives the manual filter sequence.",
+      "source": {
+        "end_line": 66,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-events.mdx",
+          "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+        },
+        "start_line": 66
+      }
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/events-summary.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The following sentence states the Filter and Exclude controls and the hover interaction.",
+      "source": {
+        "end_line": 102,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-events.mdx",
+          "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+        },
+        "start_line": 102
+      }
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/events-sampled-logs.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The next paragraphs explain event granularity, expanding details, filtering, and export.",
+      "source": {
+        "end_line": 126,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-events.mdx",
+          "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+        },
+        "start_line": 126
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "Stream",
+      "reason": "Video asset excluded. Source attributes: id=03e51d8a6f9a15e16969b8cc117d9225, thumbnail=https://imagedelivery.net/xDOJvHcv1KwTQn6S-BGFIw/5183edaa-5d65-4344-adda-37f2cbe69c00/public.",
+      "requires_additional_evidence": false,
+      "review_rationale": "The title remains and the decision tree and written sections independently cover the documented troubleshooting steps. Video-only details remain unverified.",
+      "source": {
+        "end_line": 17,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 17
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/dns/proxy-status-screenshot.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The surrounding text gives the DNS-only to Proxied change and the affected record types.",
+      "source": {
+        "end_line": 80,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 80
+      }
+    },
+    {
+      "article_id": "cf-faa0fe2f22392d8a7611",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/waf-exception-create.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The surrounding procedure describes the exception settings. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/managed-rules/waf-exceptions/define-dashboard.mdx",
+          "sha256": "b2b7bec860678b5da28c52a0af895e4306ae7d20e08efc2811c90b28069c3e92"
+        },
+        "start_line": 50
+      }
+    },
+    {
+      "article_id": "cf-faa0fe2f22392d8a7611",
+      "disposition": "excluded",
+      "evidence_impact": "supplementary",
+      "kind": "image",
+      "reason": "Media asset excluded: ~/assets/images/waf/waf-exception-select-all-rules.png",
+      "requires_additional_evidence": false,
+      "review_rationale": "The written rule-selection steps state the all-rules option. The asset is excluded pending rights review.",
+      "source": {
+        "end_line": 76,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/managed-rules/waf-exceptions/define-dashboard.mdx",
+          "sha256": "b2b7bec860678b5da28c52a0af895e4306ae7d20e08efc2811c90b28069c3e92"
+        },
+        "start_line": 76
+      }
+    }
+  ],
+  "schema_version": 1,
+  "snapshot": {
+    "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+    "id": "cloudflare-expanded",
+    "license": "CC-BY-4.0"
+  },
+  "summary": {
+    "affected_articles": 39,
+    "by_disposition": {
+      "excluded": 55,
+      "retained": 24
+    },
+    "by_evidence_impact": {
+      "decorative": 4,
+      "supplementary": 28,
+      "support_critical": 23
+    },
+    "by_kind": {
+      "APIRequest": 21,
+      "DirectoryListing": 3,
+      "Stream": 3,
+      "html_table": 4,
+      "image": 28,
+      "markdown_table": 20
+    },
+    "total": 79
+  }
+}

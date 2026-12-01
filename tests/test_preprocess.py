@@ -630,6 +630,54 @@ def test_render_rejects_unsupported_parameters_or_trailing_text(
     assert not (tmp_path / config.output_directory).exists()
 
 
+def test_extended_inline_and_nested_render_preserve_context_and_caller_provenance(
+    tmp_path: Path,
+) -> None:
+    sources = _fixture_sources()
+    sources[_ARTICLE] = (
+        b"---\ntitle: Fixture\n---\n# Procedures\n\n"
+        b'- Start with [the reference](/dns/). <Render product="dns" file="fixture-note" />- Continue.\n'
+    )
+    sources[_PARTIAL] = (
+        b'Additional DNS context.\n\n<Render file="fixture-leaf" product="dns" params={{code:"ERR_EXACT"}} />\n'
+    )
+    sources[_NESTED] = b"Use <code>{props.code}</code> for this step.\n"
+    _, config = _acquire_fixture(tmp_path, sources)
+    result = run_preprocessing(
+        tmp_path, config.model_copy(update={"extended_mdx": True})
+    )
+    rows = [
+        json.loads(line)
+        for line in (result / "documents.jsonl").read_bytes().splitlines()
+    ]
+    article = next(row for row in rows if row["source"]["path"] == _ARTICLE)
+    assert "Start with [the reference](/dns/)." in article["text"]
+    assert "  Use `ERR_EXACT` for this step." in article["text"]
+    assert "- Continue." in article["text"]
+    report = json.loads(
+        (tmp_path / config.report_directory / "dependencies.json").read_bytes()
+    )
+    edge = next(row for row in report["edges"] if row["target"]["path"] == _NESTED)
+    assert edge["literal_parameters"] == {"code": "ERR_EXACT"}
+    assert edge["location"]["source"]["path"] == _PARTIAL
+    assert any(
+        row["source"]["source"]["path"] == _NESTED for row in article["source_map"]
+    )
+
+
+def test_extended_render_aborts_instead_of_running_a_dynamic_parameter(
+    tmp_path: Path,
+) -> None:
+    sources = _fixture_sources()
+    sources[_PARTIAL] = (
+        b'<Render file="fixture-leaf" product="dns" params={{code:getValue()}} />\n'
+    )
+    _, config = _acquire_fixture(tmp_path, sources)
+    with pytest.raises(AcquisitionError, match="unique, unescaped string literals"):
+        run_preprocessing(tmp_path, config.model_copy(update={"extended_mdx": True}))
+    assert not (tmp_path / config.output_directory).exists()
+
+
 def test_identical_prepared_text_reports_duplicates_without_discarding_sources(
     tmp_path: Path,
 ) -> None:

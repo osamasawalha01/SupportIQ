@@ -1,0 +1,2198 @@
+{
+  "edges": [
+    {
+      "article_id": "cf-04cb657763f70e1e4dd3",
+      "depth": 1,
+      "location": {
+        "end_line": 15,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/nameservers/update-nameservers.mdx",
+          "sha256": "1a5281414f1a6bdd28aa44447649ce0ac83c96c6f59f3f1f73bdf24671d1b2e4"
+        },
+        "start_line": 15
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/nameservers-registrar-callout.mdx",
+        "sha256": "8249d1c604b1f99564506d5390db6ec5bc5ec1074fdbca9d6dfd928abc32ad75"
+      }
+    },
+    {
+      "article_id": "cf-04cb657763f70e1e4dd3",
+      "depth": 1,
+      "location": {
+        "end_line": 35,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/nameservers/update-nameservers.mdx",
+          "sha256": "1a5281414f1a6bdd28aa44447649ce0ac83c96c6f59f3f1f73bdf24671d1b2e4"
+        },
+        "start_line": 35
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/ns-update-providers.mdx",
+        "sha256": "09064c27011d4df24a23a1eaa65e1a0b4fb6f12273abdeb327178423220541e6"
+      }
+    },
+    {
+      "article_id": "cf-05c9af8c1d60fe10fb9b",
+      "depth": 1,
+      "location": {
+        "end_line": 38,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule.mdx",
+          "sha256": "b6f78ca583f3f5170ba643d1f2b7ef2dc154f13344acc7a1b96cfb15569ef752"
+        },
+        "start_line": 38
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/dcv-invalid-token-situations.mdx",
+        "sha256": "62457747f66d9cc7efc9610b966772df40bcf9feb5a50c8032efdbce2e023704"
+      }
+    },
+    {
+      "article_id": "cf-0b8a973a8896f5b6e9b2",
+      "depth": 1,
+      "location": {
+        "end_line": 33,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+          "sha256": "f05cbb53c50d52baedeb0c6636329b52ca5ae5fbc56540675daeb38c6a2b7edc"
+        },
+        "start_line": 33
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-errors.mdx",
+        "sha256": "87e4ad5999d7c98ea43b2d23d3a422007450d42b14311bee8586c7596d3dd908"
+      }
+    },
+    {
+      "article_id": "cf-0b8a973a8896f5b6e9b2",
+      "depth": 1,
+      "location": {
+        "end_line": 39,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+          "sha256": "f05cbb53c50d52baedeb0c6636329b52ca5ae5fbc56540675daeb38c6a2b7edc"
+        },
+        "start_line": 39
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-0b8a973a8896f5b6e9b2",
+      "depth": 1,
+      "location": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+          "sha256": "f05cbb53c50d52baedeb0c6636329b52ca5ae5fbc56540675daeb38c6a2b7edc"
+        },
+        "start_line": 43
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-0b8a973a8896f5b6e9b2",
+      "depth": 1,
+      "location": {
+        "end_line": 61,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+          "sha256": "f05cbb53c50d52baedeb0c6636329b52ca5ae5fbc56540675daeb38c6a2b7edc"
+        },
+        "start_line": 61
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-no-aop.mdx",
+        "sha256": "117841c7a69796e45ce3d4ff91e925c70667888cf61202c1f684cf64867443b0"
+      }
+    },
+    {
+      "article_id": "cf-0f4c804e953b4d7f2ff6",
+      "depth": 1,
+      "location": {
+        "end_line": 52,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/limitations.mdx",
+          "sha256": "d9d4c9586adb3f2f1f1fe3393ec871c13d639bd97f541d6007ef1509ff0e3fc5"
+        },
+        "start_line": 52
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/onboard-warning.mdx",
+        "sha256": "e31b40e76aeaee6377bb45618e1330b127b80c1ce9200a2502b8031f599765ee"
+      }
+    },
+    {
+      "article_id": "cf-0f735d2a170c224e7e60",
+      "depth": 1,
+      "location": {
+        "end_line": 15,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/caa-records.mdx",
+          "sha256": "ac64f3814c81025d4cf72b0aa63a2e10e31bbfac9defb67f0d774d7ae0ccf0e2"
+        },
+        "start_line": 15
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/caa-records-definition.mdx",
+        "sha256": "380613fddefd0bb2aa0b1a5274f9d1cdde8a06ce3ba1fc4b3993005d49aca068"
+      }
+    },
+    {
+      "article_id": "cf-0f735d2a170c224e7e60",
+      "depth": 1,
+      "location": {
+        "end_line": 36,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/caa-records.mdx",
+          "sha256": "ac64f3814c81025d4cf72b0aa63a2e10e31bbfac9defb67f0d774d7ae0ccf0e2"
+        },
+        "start_line": 36
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/caa-records-added-by-cf.mdx",
+        "sha256": "8479867e0068c1b9aba8d6886457e09bc98149b4feae5ab9ab3aa4be336da24a"
+      }
+    },
+    {
+      "article_id": "cf-1a973439c1f69696da15",
+      "depth": 1,
+      "location": {
+        "end_line": 115,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+          "sha256": "805ad43dda415582f8b00846776b8aea0bf271061b6c78f970e68e6304b22fae"
+        },
+        "start_line": 115
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/learning-paths/email-record-origin-ip.mdx",
+        "sha256": "0ed9eee64b0c2acd9976fc726d995667ffdb62f52cbacdbde203f469fe3145d9"
+      }
+    },
+    {
+      "article_id": "cf-1e464ddab00c292db7d2",
+      "depth": 1,
+      "location": {
+        "end_line": 62,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx",
+          "sha256": "42eb0cf34b1470659356177b34b5b0e5ef252f78170de02aafc7f7035a6f07d1"
+        },
+        "start_line": 62
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx",
+        "sha256": "1512d667f85a2b7208d0cad31976411d26c6cfad9a8a78b86c586d01d4990f7a"
+      }
+    },
+    {
+      "article_id": "cf-2362717aa37adac4f6a7",
+      "depth": 1,
+      "location": {
+        "end_line": 42,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/always-use-https.mdx",
+          "sha256": "c81ed4c8d36a935276be80e6828680bdf0941e3085bf5f6066dfd0c2b1e1db59"
+        },
+        "start_line": 42
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/enable-always-use-https.mdx",
+        "sha256": "e4ea735bc8a4fa982b3e99242ba24e0d23aa41ef8957666df062ffa1b1d37d95"
+      }
+    },
+    {
+      "article_id": "cf-2426fb7dc20e9fce8406",
+      "depth": 1,
+      "location": {
+        "end_line": 101,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+          "sha256": "789db74cc67b08c918c13af057ad504e8154181df83a4bcf66ef5e344acb2bcf"
+        },
+        "start_line": 101
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/partial-zone-acm-dcv-wildcard.mdx",
+        "sha256": "e9a4928910e8863137ada10f03393b0432d04b45458badfe2eeeb58c4e2506a9"
+      }
+    },
+    {
+      "article_id": "cf-3283cfa27d9931d19a50",
+      "depth": 1,
+      "literal_parameters": {
+        "defaultStatusCode": "403",
+        "maxBodySize": "2 KB",
+        "responseType": "WAF block"
+      },
+      "location": {
+        "end_line": 57,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/custom-rules/create-dashboard.mdx",
+          "sha256": "5343c954e09ff44bd06c5f5937ddd213613ab0fc0b8913398d9c9939d3886be8"
+        },
+        "start_line": 49
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/custom-response-blocked-requests.mdx",
+        "sha256": "43b279d4600a793a8e68da89b4736d08f39fe9a966138d0b224749b63c6d4c65"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 47,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 47
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/dcv-path-security.mdx",
+        "sha256": "8d94b676a7c6af7ee9578533f55f37bcc8afb63efed383e229a3be1d830524cf"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 135,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 135
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/error-rate-limiting.mdx",
+        "sha256": "046933c9682cee540a6289f6042176ba47c44cec4f646f787c5e99165320f7bf"
+      }
+    },
+    {
+      "article_id": "cf-34ae112e257fc9d20846",
+      "depth": 1,
+      "location": {
+        "end_line": 227,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+          "sha256": "7a0d577d6f8d37655cc34168c504d84854e960b36be215f80b23fe9ed7d07c93"
+        },
+        "start_line": 227
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/http-to-txt-schedule.mdx",
+        "sha256": "da3296355a6240a16ed41570e73162ec86bfa38a129f3c09bf4c5771b12993c2"
+      }
+    },
+    {
+      "article_id": "cf-3d7529f3a9d819af7b1b",
+      "depth": 1,
+      "location": {
+        "end_line": 53,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-challenges/troubleshooting/challenge-solve-issues.mdx",
+          "sha256": "3705c96edfb46dc4171134b53da5cbdc70d55d43d9379a1d11ed4a9f40cbb420"
+        },
+        "start_line": 53
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/turnstile/troubleshooting-steps.mdx",
+        "sha256": "8ba7d5c34a48cf2b71261c46e4112f58665f4e46ad6bfbe833af831dbf47f742"
+      }
+    },
+    {
+      "article_id": "cf-4075b41be25a60b75ab8",
+      "depth": 1,
+      "location": {
+        "end_line": 48,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/fundamentals/reference/http-headers.mdx",
+          "sha256": "0889516059ceda6758316266b4447b98365bd571c205649bd5c04b91f2cf361f"
+        },
+        "start_line": 48
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/fundamentals/pseudo-ipv4-warning.mdx",
+        "sha256": "15e0c0cc95cd34262b46203e9c36d4d988d8842c9829551f38879819a0f50e5b"
+      }
+    },
+    {
+      "article_id": "cf-57d07c87a5157d4d6463",
+      "depth": 1,
+      "location": {
+        "end_line": 67,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-challenges/concepts/clearance.mdx",
+          "sha256": "b933e81eaa9a6c83ccee3667c329a62ff1274b07d3e7d3d5c79fbf70b00af005"
+        },
+        "start_line": 67
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/turnstile/siteverify-warning.mdx",
+        "sha256": "db30694daa3cb37951e6640a2039c15c9c5825a8ad067aed123713ee3316e0ea"
+      }
+    },
+    {
+      "article_id": "cf-57d07c87a5157d4d6463",
+      "depth": 1,
+      "location": {
+        "end_line": 119,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-challenges/concepts/clearance.mdx",
+          "sha256": "b933e81eaa9a6c83ccee3667c329a62ff1274b07d3e7d3d5c79fbf70b00af005"
+        },
+        "start_line": 119
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cloudflare-challenges/cf-clearance-cookie.mdx",
+        "sha256": "d69c864839cfd9836387d3bcbcd468c268d147561590897fd39f92ede01d5835"
+      }
+    },
+    {
+      "article_id": "cf-5c9324593af5b7c175bd",
+      "depth": 1,
+      "location": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx",
+          "sha256": "b6fe7df801b23fabace1959d9dde85e92fe0eb379db5303b2254af3bec9480b2"
+        },
+        "start_line": 43
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/analytics/case-sensitivity-note.mdx",
+        "sha256": "467571f25cbd5f0993550941f29542c390192065a744198323ca3e9a4c1e018b"
+      }
+    },
+    {
+      "article_id": "cf-5cef73070c155346bc0c",
+      "depth": 1,
+      "location": {
+        "end_line": 79,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/fundamentals/reference/network-ports.mdx",
+          "sha256": "9a61d60c47a649b955861084666e38f44be81bf64ee057f25bfead01671c5d7c"
+        },
+        "start_line": 79
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/open-ports-blocked-traffic.mdx",
+        "sha256": "943dc736281b81dc26a72961f4ea0e07c21d6ab816bf59712a9a2588dcdd8bee"
+      }
+    },
+    {
+      "article_id": "cf-6063bdd24f8bb975f67e",
+      "depth": 1,
+      "location": {
+        "end_line": 93,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx",
+          "sha256": "fa9e680866dcae732c905720de31780e32463414d6ec71e09c2c9174cc437018"
+        },
+        "start_line": 93
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/hpkp-not-supported.mdx",
+        "sha256": "af827f5181a8563ace53b4b35570627c9a06f3ae4b444a96954679e5e04cdb2c"
+      }
+    },
+    {
+      "article_id": "cf-625fc0476c9680b9706f",
+      "depth": 1,
+      "location": {
+        "end_line": 43,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+          "sha256": "1858891730eb65d5116cbf34e0db34bd2282f90c5c6ca57af58ad3db15268156"
+        },
+        "start_line": 43
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/cname-definition.mdx",
+        "sha256": "25cdb79a5d786574cfeb464dde9a99f9b594d7a4a72f2df21ed677c9cde9ee02"
+      }
+    },
+    {
+      "article_id": "cf-625fc0476c9680b9706f",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+          "sha256": "1858891730eb65d5116cbf34e0db34bd2282f90c5c6ca57af58ad3db15268156"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/a-aaaa-definition.mdx",
+        "sha256": "aa24b8e47304538c8c47b07679f11f266a66c0d054060b5e1c6a6b83d527f38d"
+      }
+    },
+    {
+      "article_id": "cf-6d3f0567aeac53e6e031",
+      "depth": 1,
+      "location": {
+        "end_line": 109,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx",
+          "sha256": "c824c3aa4601fc0fcbe16106cf0f6b7c50b6406f11071d495731680164a509d0"
+        },
+        "start_line": 109
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/test-tls-version.mdx",
+        "sha256": "7fdbf74595b19422a858872fb6d4cc139e32de020ff4a0c42b20c5f9db6ac294"
+      }
+    },
+    {
+      "article_id": "cf-6d4bde3e423f187e41ce",
+      "depth": 1,
+      "location": {
+        "end_line": 19,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-zone-apex.mdx",
+          "sha256": "24b95e886d16fb383796566fdbc6c9206df2a859680d962d2ecfd109ff57f782"
+        },
+        "start_line": 19
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/aname-alias-callout.mdx",
+        "sha256": "643dc7b34b7dc2d5af9d6a62ec49b420aaf893947677395d14b8d138649d792e"
+      }
+    },
+    {
+      "article_id": "cf-6d4bde3e423f187e41ce",
+      "depth": 1,
+      "literal_parameters": {
+        "example": "@",
+        "name": "your zone apex"
+      },
+      "location": {
+        "end_line": 40,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-zone-apex.mdx",
+          "sha256": "24b95e886d16fb383796566fdbc6c9206df2a859680d962d2ecfd109ff57f782"
+        },
+        "start_line": 33
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-record-steps.mdx",
+        "sha256": "4b209b8951d492aa927a116a2b1907e1fc2d59cae777868384931e1443897962"
+      }
+    },
+    {
+      "article_id": "cf-6d4bde3e423f187e41ce",
+      "depth": 2,
+      "location": {
+        "end_line": 25,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/dns/dns-record-steps.mdx",
+          "sha256": "4b209b8951d492aa927a116a2b1907e1fc2d59cae777868384931e1443897962"
+        },
+        "start_line": 25
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "depth": 1,
+      "location": {
+        "end_line": 28,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 28
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/smart-shield/smart-shield-callout.mdx",
+        "sha256": "71c21245cc6555543c0bb62117c7e3bf898fd49e7ddcb674750c6b06d4c14754"
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "depth": 1,
+      "location": {
+        "end_line": 30,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 30
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cache/smart-tiered-cache.mdx",
+        "sha256": "0db59e98f85c485ff2e0ef5dc304fc06ab93763c55fd19a8b9f62f5a6eb2244b"
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/smart-shield/smart-shield-callout.mdx",
+        "sha256": "71c21245cc6555543c0bb62117c7e3bf898fd49e7ddcb674750c6b06d4c14754"
+      }
+    },
+    {
+      "article_id": "cf-7905c935199e93b607c4",
+      "depth": 1,
+      "location": {
+        "end_line": 48,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+          "sha256": "52fd4c284711285f607af5e92054bf87795a90223b9e141b02f0ecd4f2e05386"
+        },
+        "start_line": 48
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cache/regional-tiered-cache.mdx",
+        "sha256": "f7866b5e924310190095863789d530d58dd63a4b4adc7b473ca0cc819e28a8f5"
+      }
+    },
+    {
+      "article_id": "cf-80b481a593395b97b139",
+      "depth": 1,
+      "location": {
+        "end_line": 22,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/bots/troubleshooting/false-positives.mdx",
+          "sha256": "11ba0f184e41f6ee8fb4c47d1f7373b650bcb3bad480809566876b5449ba0f60"
+        },
+        "start_line": 22
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/bots/flexible-sbfm.mdx",
+        "sha256": "35d77ed236afccf9f72dee433f35b9d95c5bfa6d4e1285f677a04cb6f077fa45"
+      }
+    },
+    {
+      "article_id": "cf-81e19762bbfefc4910e2",
+      "depth": 1,
+      "literal_parameters": {
+        "conditional": "dedicated-cache-tile"
+      },
+      "location": {
+        "end_line": 71,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/concepts/default-cache-behavior.mdx",
+          "sha256": "aea84e657fdbaaa238c2e931fcdc21adb96e419625142892cc7ef8d8ccdebe0b"
+        },
+        "start_line": 65
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cache/edge-ttl.mdx",
+        "sha256": "5be180e722e675fdd31342e0a0d7c1930c877c045c074c52a7cbbb0618f1f68c"
+      }
+    },
+    {
+      "article_id": "cf-8a4934c08eda47d11936",
+      "depth": 1,
+      "location": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+          "sha256": "d4db3bf0215a6d4b6806822031e48133457cc21f546e3c2c57aee2ce25ac1711"
+        },
+        "start_line": 20
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+        "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779"
+      }
+    },
+    {
+      "article_id": "cf-934b46ce3ee517942768",
+      "depth": 1,
+      "location": {
+        "end_line": 14,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx",
+          "sha256": "eb490348242df0aeda6636297fb090787cc8cc0586f6036a0e33ab79a4377bf5"
+        },
+        "start_line": 14
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/create-subdomain-record.mdx",
+        "sha256": "ab823d0bd5d4037894178a06915ad6d16aa958130c5da6ad155f39d28ce97524"
+      }
+    },
+    {
+      "article_id": "cf-934b46ce3ee517942768",
+      "depth": 1,
+      "location": {
+        "end_line": 26,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx",
+          "sha256": "eb490348242df0aeda6636297fb090787cc8cc0586f6036a0e33ab79a4377bf5"
+        },
+        "start_line": 26
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/ssltls-subdomains.mdx",
+        "sha256": "396134e3e0e443d5da2ef5ed5179277c4c00f10f00320dd4e209287b141fe85f"
+      }
+    },
+    {
+      "article_id": "cf-934b46ce3ee517942768",
+      "depth": 1,
+      "location": {
+        "end_line": 30,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx",
+          "sha256": "eb490348242df0aeda6636297fb090787cc8cc0586f6036a0e33ab79a4377bf5"
+        },
+        "start_line": 30
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/subdomain-customization.mdx",
+        "sha256": "e6291dee8cfe4f9c64d6f9d77ec4b4c2f67938ff4724ba86f45d34705626cd4a"
+      }
+    },
+    {
+      "article_id": "cf-934b46ce3ee517942768",
+      "depth": 2,
+      "literal_parameters": {
+        "example": "blog",
+        "name": "your subdomain"
+      },
+      "location": {
+        "end_line": 30,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/dns/create-subdomain-record.mdx",
+          "sha256": "ab823d0bd5d4037894178a06915ad6d16aa958130c5da6ad155f39d28ce97524"
+        },
+        "start_line": 27
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-record-steps.mdx",
+        "sha256": "4b209b8951d492aa927a116a2b1907e1fc2d59cae777868384931e1443897962"
+      }
+    },
+    {
+      "article_id": "cf-934b46ce3ee517942768",
+      "depth": 3,
+      "location": {
+        "end_line": 25,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/dns/dns-record-steps.mdx",
+          "sha256": "4b209b8951d492aa927a116a2b1907e1fc2d59cae777868384931e1443897962"
+        },
+        "start_line": 25
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-961061e95e7fd033059b",
+      "depth": 1,
+      "location": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+          "sha256": "596b22194278f9d59a9cc1250cf94b84bbc3ad8303e9fd9e7323e7601073e7d4"
+        },
+        "start_line": 50
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-961061e95e7fd033059b",
+      "depth": 1,
+      "location": {
+        "end_line": 54,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+          "sha256": "596b22194278f9d59a9cc1250cf94b84bbc3ad8303e9fd9e7323e7601073e7d4"
+        },
+        "start_line": 54
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-961061e95e7fd033059b",
+      "depth": 1,
+      "location": {
+        "end_line": 60,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+          "sha256": "596b22194278f9d59a9cc1250cf94b84bbc3ad8303e9fd9e7323e7601073e7d4"
+        },
+        "start_line": 60
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-errors.mdx",
+        "sha256": "87e4ad5999d7c98ea43b2d23d3a422007450d42b14311bee8586c7596d3dd908"
+      }
+    },
+    {
+      "article_id": "cf-9d2604fdaa0c9363a648",
+      "depth": 1,
+      "location": {
+        "end_line": 29,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cache/how-to/cache-rules/order.mdx",
+          "sha256": "c7c7fa7dbc27a651b2197015cb8b538ec1dd3b77b72836a8134a9eb90e1e9b83"
+        },
+        "start_line": 29
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/rules/product-execution-order.mdx",
+        "sha256": "7499d23b82462f9c4dab3eba0147caa36a85264447c01338fc265191a55a99d8"
+      }
+    },
+    {
+      "article_id": "cf-9d2604fdaa0c9363a648",
+      "depth": 2,
+      "location": {
+        "end_line": 22,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/rules/product-execution-order.mdx",
+          "sha256": "7499d23b82462f9c4dab3eba0147caa36a85264447c01338fc265191a55a99d8"
+        },
+        "start_line": 22
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ruleset-engine/rule-terminating-actions.mdx",
+        "sha256": "d3c7dcb7406faca7d45464a913995f13eaf4d603039fffdb030fe5914270e0fc"
+      }
+    },
+    {
+      "article_id": "cf-9d2604fdaa0c9363a648",
+      "depth": 2,
+      "literal_parameters": {
+        "featureName": "Rules features"
+      },
+      "location": {
+        "end_line": 28,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/rules/product-execution-order.mdx",
+          "sha256": "7499d23b82462f9c4dab3eba0147caa36a85264447c01338fc265191a55a99d8"
+        },
+        "start_line": 24
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/rules/challenge-issues.mdx",
+        "sha256": "6d1682b887ebcb2fc434484ffaf57125aaeb8e589213649ef75402e65fbc30d2"
+      }
+    },
+    {
+      "article_id": "cf-a0469e09dde01b6cfeec",
+      "depth": 1,
+      "location": {
+        "end_line": 19,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+          "sha256": "62abe1c16b68ce0d96d3bf5b91f8c3465a6b59fac3e3286918683b33c51a5c09"
+        },
+        "start_line": 19
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/zone-file-size-limit.mdx",
+        "sha256": "65c8d4f8127362f21a2098f196eb8084a8417dac48de8813635ccb3f6bdc8a75"
+      }
+    },
+    {
+      "article_id": "cf-a0469e09dde01b6cfeec",
+      "depth": 1,
+      "location": {
+        "end_line": 62,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+          "sha256": "62abe1c16b68ce0d96d3bf5b91f8c3465a6b59fac3e3286918683b33c51a5c09"
+        },
+        "start_line": 62
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/export-dns-records.mdx",
+        "sha256": "45016c6d871617a2638393ada315b74cda4ee9e15e967653244acead9a1c3e94"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 22,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 22
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/encryption-mode-definition.mdx",
+        "sha256": "3cd7adadeb4213636e02a8c3796dbc0fa6438d99e65bc91ef447e5901443a74a"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 126,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 126
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 130,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 130
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-a57d860f38efd64bfd67",
+      "depth": 1,
+      "location": {
+        "end_line": 134,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+          "sha256": "f67d2b71721d1a3ca9445f2ea817669e7c02efdf75b731f92cbd1c3089dec176"
+        },
+        "start_line": 134
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/rules/configuration-rule-promotion.mdx",
+        "sha256": "c17d9a7789ee73cb5cceae2c4e000917967fc447cd76400675bb66a7ee975e53"
+      }
+    },
+    {
+      "article_id": "cf-a6f3ffb9546f44ff8db8",
+      "depth": 1,
+      "location": {
+        "end_line": 28,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx",
+          "sha256": "9139dc7ad189f651d4c6aae4adf730c814fe0c963070cc33de81e4feff00483f"
+        },
+        "start_line": 28
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/test-tls-version.mdx",
+        "sha256": "7fdbf74595b19422a858872fb6d4cc139e32de020ff4a0c42b20c5f9db6ac294"
+      }
+    },
+    {
+      "article_id": "cf-a6f3ffb9546f44ff8db8",
+      "depth": 1,
+      "location": {
+        "end_line": 48,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx",
+          "sha256": "9139dc7ad189f651d4c6aae4adf730c814fe0c963070cc33de81e4feff00483f"
+        },
+        "start_line": 48
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx",
+        "sha256": "1512d667f85a2b7208d0cad31976411d26c6cfad9a8a78b86c586d01d4990f7a"
+      }
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "depth": 1,
+      "location": {
+        "end_line": 42,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/index.mdx",
+          "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+        },
+        "start_line": 42
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/proxy-status-dns-table.mdx",
+        "sha256": "48608e39cc71585f3b9dffc85c6c4d66a496d3e03d1175552a372a3afc4a0fbf"
+      }
+    },
+    {
+      "article_id": "cf-ac116434847b3522ff16",
+      "depth": 1,
+      "location": {
+        "end_line": 156,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/proxy-status/index.mdx",
+          "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+        },
+        "start_line": 156
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/mix-proxied-and-unproxied.mdx",
+        "sha256": "e515ec8e82ba83975fa7e442478dcd1c26d35b6366989cda1372255e34a5bd7f"
+      }
+    },
+    {
+      "article_id": "cf-b10287d6782569231adc",
+      "depth": 1,
+      "location": {
+        "end_line": 27,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+          "sha256": "b9296cc1ae93282bbdb5874b6bced682d1605de0442f3319a946d4fef2f2a9f6"
+        },
+        "start_line": 27
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/rate-limiting-best-practices.mdx",
+        "sha256": "e5345fd61babcf01b68bc96b1411539b82d3d278c10fad6d89aef1e3f678abc7"
+      }
+    },
+    {
+      "article_id": "cf-b24422d892707129fad0",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/cname-flattening/set-up-cname-flattening.mdx",
+          "sha256": "a0cba0a2d566fc2a23f18b14ed66aa188c9daae12ee13b31950dfdc1459cebfc"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/cname-flattening-callout.mdx",
+        "sha256": "440990ea88a7e0077867582583d466c4ea576f7c0da1093b39ef37e0ecc00404"
+      }
+    },
+    {
+      "article_id": "cf-b309842f9d024aaeac0e",
+      "depth": 1,
+      "location": {
+        "end_line": 51,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx",
+          "sha256": "775a1060164b4e057fab0aad4d5d5ca95ee2b27e473fddb52c70b0aa4c30c90e"
+        },
+        "start_line": 51
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/rules/configuration-rule-promotion.mdx",
+        "sha256": "c17d9a7789ee73cb5cceae2c4e000917967fc447cd76400675bb66a7ee975e53"
+      }
+    },
+    {
+      "article_id": "cf-baa365064aa2f74bd56a",
+      "depth": 1,
+      "location": {
+        "end_line": 40,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+          "sha256": "549e87a1e6725c89cb65171c210f8fbb81fdfe9a97967c7fbd3dd99e21b8c458"
+        },
+        "start_line": 40
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-errors.mdx",
+        "sha256": "87e4ad5999d7c98ea43b2d23d3a422007450d42b14311bee8586c7596d3dd908"
+      }
+    },
+    {
+      "article_id": "cf-baa365064aa2f74bd56a",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+          "sha256": "549e87a1e6725c89cb65171c210f8fbb81fdfe9a97967c7fbd3dd99e21b8c458"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-baa365064aa2f74bd56a",
+      "depth": 1,
+      "location": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+          "sha256": "549e87a1e6725c89cb65171c210f8fbb81fdfe9a97967c7fbd3dd99e21b8c458"
+        },
+        "start_line": 50
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "depth": 1,
+      "location": {
+        "end_line": 21,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx",
+          "sha256": "2270fd35bed1f0aa3cd574063cf53dd43dbc1f6f7000d929155cdd1d8ae162fd"
+        },
+        "start_line": 21
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx",
+        "sha256": "7a95389c487458ef3be7f4bd320313a6645f89026dadf3e899ff1cd1a69934cc"
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "depth": 1,
+      "literal_parameters": {
+        "caPoolURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#capool",
+        "configFileURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/",
+        "httpsOriginURL": "/tunnel/troubleshooting/https-origins/",
+        "logsURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/logs/",
+        "noTLSVerifyURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#notlsverify",
+        "originServerNameURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#originservername",
+        "protocolURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/protocols/",
+        "ulimitsURL": "/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability/system-requirements/#ulimits"
+      },
+      "location": {
+        "end_line": 48,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx",
+          "sha256": "2270fd35bed1f0aa3cd574063cf53dd43dbc1f6f7000d929155cdd1d8ae162fd"
+        },
+        "start_line": 28
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cloudflare-one/tunnel/common-errors.mdx",
+        "sha256": "2cb17d11e2d9877eb7ad946c72170e2a7616b23716057723001adcc72c352046"
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "depth": 2,
+      "location": {
+        "end_line": 60,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/cloudflare-one/tunnel/common-errors.mdx",
+          "sha256": "2cb17d11e2d9877eb7ad946c72170e2a7616b23716057723001adcc72c352046"
+        },
+        "start_line": 60
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cloudflare-one/tunnel/1033-error.mdx",
+        "sha256": "52fccef152f7329979e4b3217cd6b33b425652874674326df2a7315da6402fde"
+      }
+    },
+    {
+      "article_id": "cf-be24efb04c88244b15d1",
+      "depth": 3,
+      "location": {
+        "end_line": 12,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/cloudflare-one/tunnel/1033-error.mdx",
+          "sha256": "52fccef152f7329979e4b3217cd6b33b425652874674326df2a7315da6402fde"
+        },
+        "start_line": 12
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/cloudflare-one/tunnel/tunnel-status.mdx",
+        "sha256": "7a95389c487458ef3be7f4bd320313a6645f89026dadf3e899ff1cd1a69934cc"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 35,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 35
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/a-aaaa-definition.mdx",
+        "sha256": "aa24b8e47304538c8c47b07679f11f266a66c0d054060b5e1c6a6b83d527f38d"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 39,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 39
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/records-name-field.mdx",
+        "sha256": "246881b57433e5022ad86a25274f59d29b6acd7f781ff69709cc50e9c0d52595"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 64,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 64
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 110,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 110
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/cname-definition.mdx",
+        "sha256": "25cdb79a5d786574cfeb464dde9a99f9b594d7a4a72f2df21ed677c9cde9ee02"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 114,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 114
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/records-name-field.mdx",
+        "sha256": "246881b57433e5022ad86a25274f59d29b6acd7f781ff69709cc50e9c0d52595"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 168,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 168
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 227,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 227
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 264,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 264
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 270,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 270
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 278,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 278
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 381,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 381
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 389,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 389
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 459,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 459
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 467,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 467
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/ns-delegation-name-limit.mdx",
+        "sha256": "7eb07055179d636478acd1d3b010db5c5af77991d651afef450c19f15bdf9122"
+      }
+    },
+    {
+      "article_id": "cf-c076750b32c841f6368e",
+      "depth": 1,
+      "location": {
+        "end_line": 475,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+          "sha256": "709728da155aaa334c502351fe5b456e0f632d0b77b77577c3d8a7c350158ac5"
+        },
+        "start_line": 475
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/api-field-definitions.mdx",
+        "sha256": "ea12e664988fbb34bb6873e9eb0fe975b52fa0f2ef3316ae60edeee0d9f5189f"
+      }
+    },
+    {
+      "article_id": "cf-cf70eff9b6aa42d49b11",
+      "depth": 1,
+      "location": {
+        "end_line": 116,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx",
+          "sha256": "76f218e079aa9555aafc66d42baa892bbac3e27cd3059232dc05336c8e8f2946"
+        },
+        "start_line": 116
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+        "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779"
+      }
+    },
+    {
+      "article_id": "cf-cfabbdf45e12a34a3687",
+      "depth": 1,
+      "literal_parameters": {
+        "one": "DNS_PROBE_FINISHED_NXDOMAIN"
+      },
+      "location": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/dns-probe-finished-nxdomain.mdx",
+          "sha256": "47e19aeef66f2f843743dd3705f31649739fa5f96c5a0633d55ea640b6320ec0"
+        },
+        "start_line": 16
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-errors-ts-intro.mdx",
+        "sha256": "99d22089804995d48b125f6b1548e3ed70bdbeed3d3a4845e99082da9f273ae4"
+      }
+    },
+    {
+      "article_id": "cf-cfabbdf45e12a34a3687",
+      "depth": 1,
+      "literal_parameters": {
+        "one": "DNS_PROBE_FINISHED_NXDOMAIN"
+      },
+      "location": {
+        "end_line": 34,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/dns-probe-finished-nxdomain.mdx",
+          "sha256": "47e19aeef66f2f843743dd3705f31649739fa5f96c5a0633d55ea640b6320ec0"
+        },
+        "start_line": 30
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-errors-ts-action.mdx",
+        "sha256": "eb11b64db3450bcba0829849519246e5e0262c8ff04a12a6850f6b132d001e44"
+      }
+    },
+    {
+      "article_id": "cf-d44d770973c1c7d07e54",
+      "depth": 1,
+      "location": {
+        "end_line": 72,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-analytics.mdx",
+          "sha256": "2baa0c930b61ba2b0630b23ec00a57b3557867540c878a34675e7a8cc4dc4b8d"
+        },
+        "start_line": 72
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/analytics/case-sensitivity-note.mdx",
+        "sha256": "467571f25cbd5f0993550941f29542c390192065a744198323ca3e9a4c1e018b"
+      }
+    },
+    {
+      "article_id": "cf-d44d770973c1c7d07e54",
+      "depth": 1,
+      "location": {
+        "end_line": 241,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-analytics.mdx",
+          "sha256": "2baa0c930b61ba2b0630b23ec00a57b3557867540c878a34675e7a8cc4dc4b8d"
+        },
+        "start_line": 241
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/analytics-dataset-limits.mdx",
+        "sha256": "738eda04f0bf3bfc73164ebbfa78d0f67cbb0b39fa8816395441e7197c5bf7c5"
+      }
+    },
+    {
+      "article_id": "cf-d4912cdb7ba1ba08c209",
+      "depth": 1,
+      "location": {
+        "end_line": 80,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv.mdx",
+          "sha256": "53ccc3a06fdf6e1314ff547b15a9718b4c5e78cb6fffb9f373db2ec9ee901982"
+        },
+        "start_line": 80
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/dcv-conflicting-records.mdx",
+        "sha256": "89671ac174b92038453bb416a8c8591b32aa5fda5467c1fe20e6e18ded069a80"
+      }
+    },
+    {
+      "article_id": "cf-d6561859dc5e7ee017e8",
+      "depth": 1,
+      "location": {
+        "end_line": 56,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+          "sha256": "fe422e7c165eaab1e3da312b89999e5037c7b92021d048e76d768e623de01377"
+        },
+        "start_line": 56
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-d6561859dc5e7ee017e8",
+      "depth": 1,
+      "location": {
+        "end_line": 60,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+          "sha256": "fe422e7c165eaab1e3da312b89999e5037c7b92021d048e76d768e623de01377"
+        },
+        "start_line": 60
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-d6561859dc5e7ee017e8",
+      "depth": 1,
+      "location": {
+        "end_line": 66,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+          "sha256": "fe422e7c165eaab1e3da312b89999e5037c7b92021d048e76d768e623de01377"
+        },
+        "start_line": 66
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-errors.mdx",
+        "sha256": "87e4ad5999d7c98ea43b2d23d3a422007450d42b14311bee8586c7596d3dd908"
+      }
+    },
+    {
+      "article_id": "cf-e2bb626af64d688ee1a9",
+      "depth": 1,
+      "location": {
+        "end_line": 26,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+          "sha256": "a4ff070b7a7312a7ca94ed7a613bc8f8048f68105dc569523a84644cee615782"
+        },
+        "start_line": 26
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/fundamentals/api-rate-limits.mdx",
+        "sha256": "08d21ab9183a470540b087612de61ebbf516e955c33a841b042328857c6348f5"
+      }
+    },
+    {
+      "article_id": "cf-ed7dbfb7f42c4ca5f0aa",
+      "depth": 1,
+      "location": {
+        "end_line": 33,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx",
+          "sha256": "d00cd903692dd465aedfb1e2029967a3f254c0b851601e7433113ffed590e366"
+        },
+        "start_line": 33
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx",
+        "sha256": "dbd25e6ddc74ad25cbf4c215563cbc5b6b0ece74d0bbd2ae7ecfad95d5fb75f0"
+      }
+    },
+    {
+      "article_id": "cf-ed7dbfb7f42c4ca5f0aa",
+      "depth": 1,
+      "location": {
+        "end_line": 37,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx",
+          "sha256": "d00cd903692dd465aedfb1e2029967a3f254c0b851601e7433113ffed590e366"
+        },
+        "start_line": 37
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx",
+        "sha256": "eb0a631e2d43973b720755d1646d04c5fb0f99192f83324ac8d566842b447aa0"
+      }
+    },
+    {
+      "article_id": "cf-ed7dbfb7f42c4ca5f0aa",
+      "depth": 1,
+      "location": {
+        "end_line": 53,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx",
+          "sha256": "d00cd903692dd465aedfb1e2029967a3f254c0b851601e7433113ffed590e366"
+        },
+        "start_line": 53
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ssl-mode-no-aop.mdx",
+        "sha256": "117841c7a69796e45ce3d4ff91e925c70667888cf61202c1f684cf64867443b0"
+      }
+    },
+    {
+      "article_id": "cf-efae15bfbe581cf7733e",
+      "depth": 1,
+      "location": {
+        "end_line": 199,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/waf/analytics/security-events.mdx",
+          "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+        },
+        "start_line": 199
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/waf/analytics-dataset-limits.mdx",
+        "sha256": "738eda04f0bf3bfc73164ebbfa78d0f67cbb0b39fa8816395441e7197c5bf7c5"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 50,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 50
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/universal-ssl-enable-full.mdx",
+        "sha256": "0f955d880b50efe91f170b7b589dbeadd7de64d2a9747c751777246a523dd7d1"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 94,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 94
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ussl-limitations-table.mdx",
+        "sha256": "0d211b45bd8dc1647f2e28620bcc54db7824d2c84682c3ad1a8d3977db9099d8"
+      }
+    },
+    {
+      "article_id": "cf-f1171117c7c211d24cdd",
+      "depth": 1,
+      "location": {
+        "end_line": 98,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+          "sha256": "6b86d29c72e7331579278fada2c9f4b0cd65783c9ddf40f1e5aa97b25ea74308"
+        },
+        "start_line": 98
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/ssl/ussl-limitations-solutions.mdx",
+        "sha256": "2b0cbad5e05e6cbb9c24d607e0d819f332a2291bff98ba64691c31d12b131961"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 20
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/secondary-dns-override.mdx",
+        "sha256": "47382172027cb7f5202af3a002140dd50dfec3e5b520bc98a35ecb8d561d1ec7"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 46,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 46
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/tsig-name-match.mdx",
+        "sha256": "f4fc12efba59526df539d9234db81476b50881b05444d141bbf0d83069165cd7"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 64,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 64
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/tsig-definition.mdx",
+        "sha256": "1b32f052bc6dc0229bf52a309939be020fcb927a25ec3f6bf8abaf23827876d1"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 68,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 68
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/tsig-create-dash.mdx",
+        "sha256": "f7ea489f76431c0fb561c36b44652d6c59ee31baec59fc4b5bda65a604d7babc"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 72,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 72
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/tsig-create-api.mdx",
+        "sha256": "dae4f11447d4a372affc9db63435b9e7bf728ccd4b891706c87b92a7d78e895c"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 78,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 78
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/create-peer-server.mdx",
+        "sha256": "a549068466912336154904a04376c5e1526709891ff0f9985a6e0f050bc91eeb"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 97,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 97
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/linked-peers-limit.mdx",
+        "sha256": "0c4936bbf614137031d86a0ee957b49d8bc8667110b75922c23e40b8e664d19e"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 1,
+      "location": {
+        "end_line": 124,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+          "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+        },
+        "start_line": 124
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/secondary-dns-override.mdx",
+        "sha256": "47382172027cb7f5202af3a002140dd50dfec3e5b520bc98a35ecb8d561d1ec7"
+      }
+    },
+    {
+      "article_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "depth": 2,
+      "location": {
+        "end_line": 10,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/partials/dns/tsig-definition.mdx",
+          "sha256": "1b32f052bc6dc0229bf52a309939be020fcb927a25ec3f6bf8abaf23827876d1"
+        },
+        "start_line": 10
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/tsig-name-match.mdx",
+        "sha256": "f4fc12efba59526df539d9234db81476b50881b05444d141bbf0d83069165cd7"
+      }
+    },
+    {
+      "article_id": "cf-fb3ef3655b74953bd630",
+      "depth": 1,
+      "literal_parameters": {
+        "one": "DNS_PROBE_POSSIBLE"
+      },
+      "location": {
+        "end_line": 20,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/dns-probe-possible.mdx",
+          "sha256": "e55da2fc7feb8f652af678c93f1b13e04614d131aeb4575a4c7f24054592ae52"
+        },
+        "start_line": 16
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-errors-ts-intro.mdx",
+        "sha256": "99d22089804995d48b125f6b1548e3ed70bdbeed3d3a4845e99082da9f273ae4"
+      }
+    },
+    {
+      "article_id": "cf-fb3ef3655b74953bd630",
+      "depth": 1,
+      "literal_parameters": {
+        "one": "DNS_PROBE_POSSIBLE"
+      },
+      "location": {
+        "end_line": 34,
+        "source": {
+          "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+          "path": "src/content/docs/dns/troubleshooting/dns-probe-possible.mdx",
+          "sha256": "e55da2fc7feb8f652af678c93f1b13e04614d131aeb4575a4c7f24054592ae52"
+        },
+        "start_line": 30
+      },
+      "target": {
+        "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+        "path": "src/content/partials/dns/dns-errors-ts-action.mdx",
+        "sha256": "eb11b64db3450bcba0829849519246e5e0262c8ff04a12a6850f6b132d001e44"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "snapshot": {
+    "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+    "id": "cloudflare-expanded",
+    "license": "CC-BY-4.0"
+  },
+  "summary": {
+    "affected_articles": 48,
+    "max_depth": 3,
+    "references": 112,
+    "shared_targets": [
+      {
+        "article_ids": [
+          "cf-5c9324593af5b7c175bd",
+          "cf-d44d770973c1c7d07e54"
+        ],
+        "path": "src/content/partials/analytics/case-sensitivity-note.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-625fc0476c9680b9706f",
+          "cf-c076750b32c841f6368e"
+        ],
+        "path": "src/content/partials/dns/a-aaaa-definition.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-6d4bde3e423f187e41ce",
+          "cf-934b46ce3ee517942768",
+          "cf-c076750b32c841f6368e"
+        ],
+        "path": "src/content/partials/dns/api-field-definitions.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-625fc0476c9680b9706f",
+          "cf-c076750b32c841f6368e"
+        ],
+        "path": "src/content/partials/dns/cname-definition.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-cfabbdf45e12a34a3687",
+          "cf-fb3ef3655b74953bd630"
+        ],
+        "path": "src/content/partials/dns/dns-errors-ts-action.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-cfabbdf45e12a34a3687",
+          "cf-fb3ef3655b74953bd630"
+        ],
+        "path": "src/content/partials/dns/dns-errors-ts-intro.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-6d4bde3e423f187e41ce",
+          "cf-934b46ce3ee517942768"
+        ],
+        "path": "src/content/partials/dns/dns-record-steps.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-a57d860f38efd64bfd67",
+          "cf-b309842f9d024aaeac0e"
+        ],
+        "path": "src/content/partials/rules/configuration-rule-promotion.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-0b8a973a8896f5b6e9b2",
+          "cf-961061e95e7fd033059b",
+          "cf-a57d860f38efd64bfd67",
+          "cf-baa365064aa2f74bd56a",
+          "cf-d6561859dc5e7ee017e8",
+          "cf-ed7dbfb7f42c4ca5f0aa"
+        ],
+        "path": "src/content/partials/ssl/change-encryption-mode-api.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-0b8a973a8896f5b6e9b2",
+          "cf-961061e95e7fd033059b",
+          "cf-a57d860f38efd64bfd67",
+          "cf-baa365064aa2f74bd56a",
+          "cf-d6561859dc5e7ee017e8",
+          "cf-ed7dbfb7f42c4ca5f0aa"
+        ],
+        "path": "src/content/partials/ssl/change-encryption-mode-dash.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-8a4934c08eda47d11936",
+          "cf-cf70eff9b6aa42d49b11"
+        ],
+        "path": "src/content/partials/ssl/origin-ca-pause-error.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-0b8a973a8896f5b6e9b2",
+          "cf-961061e95e7fd033059b",
+          "cf-baa365064aa2f74bd56a",
+          "cf-d6561859dc5e7ee017e8"
+        ],
+        "path": "src/content/partials/ssl/ssl-mode-errors.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-0b8a973a8896f5b6e9b2",
+          "cf-ed7dbfb7f42c4ca5f0aa"
+        ],
+        "path": "src/content/partials/ssl/ssl-mode-no-aop.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-6d3f0567aeac53e6e031",
+          "cf-a6f3ffb9546f44ff8db8"
+        ],
+        "path": "src/content/partials/ssl/test-tls-version.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-1e464ddab00c292db7d2",
+          "cf-a6f3ffb9546f44ff8db8"
+        ],
+        "path": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx"
+      },
+      {
+        "article_ids": [
+          "cf-d44d770973c1c7d07e54",
+          "cf-efae15bfbe581cf7733e"
+        ],
+        "path": "src/content/partials/waf/analytics-dataset-limits.mdx"
+      }
+    ],
+    "unique_targets": 71
+  }
+}

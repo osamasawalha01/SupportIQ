@@ -174,6 +174,11 @@ def _read_render(attributes: str, location: str) -> tuple[str, set[str]]:
     return f"src/content/partials/{product}/{file}.mdx", notes
 
 
+def resolve_render_path(path: str, upstream_commit: str | None) -> str:
+    """Return the physical file for a reviewed collection ID."""
+    return _PINNED_PARTIAL_ALIASES.get(upstream_commit, {}).get(path, path)
+
+
 def inspect_mdx(
     content: bytes, path: str, *, upstream_commit: str | None = None
 ) -> Inventory:
@@ -250,9 +255,7 @@ def inspect_mdx(
             if end is None:
                 raise MdxInventoryError(f"{location}: unclosed Render tag")
             dependency, flags = _read_render(text[tag.end() : end], location)
-            physical = _PINNED_PARTIAL_ALIASES.get(upstream_commit, {}).get(
-                dependency, dependency
-            )
+            physical = resolve_render_path(dependency, upstream_commit)
             if physical != dependency:
                 notes.add((line, "pinned Render slug alias"))
                 dependency = physical

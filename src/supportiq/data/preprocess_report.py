@@ -171,7 +171,9 @@ def _markdown(quality: dict, documents: list[dict]) -> str:
     eda = quality["eda_before"]
     reviewed = articles["reviewed"]
     lines = [
-        "# Cloudflare pilot preprocessing quality review",
+        "# Cloudflare expanded preprocessing quality review"
+        if snapshot["id"] == "cloudflare-expanded"
+        else "# Cloudflare pilot preprocessing quality review",
         "",
         f"Snapshot `{snapshot['id']}` uses Cloudflare commit `{snapshot['commit']}`. "
         f"The source documentation license is `{snapshot['license']}`. Prepared material carries Cloudflare and contributors attribution. "

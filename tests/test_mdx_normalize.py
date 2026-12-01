@@ -1,4 +1,6 @@
-from supportiq.data.mdx_normalize import normalize_lines
+import pytest
+
+from supportiq.data.mdx_normalize import literal_render_parameters, normalize_lines
 from supportiq.data.source_parse import SourceLine
 from supportiq.schemas.corpus import SourceFile
 
@@ -37,6 +39,90 @@ def _markdown(*texts: str) -> tuple[SourceLine, ...]:
         SourceLine(text=text, number=number, kind="markdown")
         for number, text in enumerate(texts, 1)
     )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "props.input",
+        "{ key: call() }",
+        '{ key: "one", key: "two" }',
+        '{ key: "one" other: "two" }',
+        '{ key: "escape\\n" }',
+    ],
+)
+def test_render_parameters_reject_expressions_and_ambiguous_literals(
+    value: str,
+) -> None:
+    with pytest.raises(ValueError, match="Render params"):
+        literal_render_parameters(value)
+
+
+def test_static_template_fields_and_waf_identifiers_preserve_literals() -> None:
+    identifier = "abcdef0123456789abcdef0123456789"
+    lines = _markdown(
+        "<a href={props.href}>Open `QUIC` guide</a> for <code>{props.error}</code>.",
+        f'<RuleID id="{identifier}" /> requires <Type text="Array<String>" />.',
+        "Use {props.error} as the troubleshooting key.",
+    )
+    mapped, issues = normalize_lines(
+        lines,
+        _SOURCE,
+        extended=True,
+        parameters=literal_render_parameters(
+            '{href:"/guide/#quic",error:"ERR_EXACT",}'
+        ),
+    )
+    assert [line.text for line in mapped] == [
+        "[Open `QUIC` guide](https://developers.cloudflare.com/guide/#quic) for `ERR_EXACT`.",
+        f"`{identifier}` requires `Array<String>`.",
+        "Use ERR_EXACT as the troubleshooting key.",
+    ]
+    assert not issues
+    assert [line.source.start_line for line in mapped] == [1, 2, 3]
+
+
+def test_unsafe_parameter_link_is_not_materialized() -> None:
+    mapped, issues = normalize_lines(
+        _markdown("<a href={props.href}>User guide</a>"),
+        _SOURCE,
+        extended=True,
+        parameters={"href": "javascript:alert(1)"},
+    )
+    assert "User guide" in mapped[0].text
+    assert "javascript:" not in mapped[0].text
+    assert issues and all(issue.disposition == "review_required" for issue in issues)
+
+
+def test_extended_tables_preserve_escaped_identifiers_and_flag_active_markup() -> None:
+    table = (
+        "| Cipher | Detail |",
+        "| --- | --- |",
+        r"| TLS 1.3<br /> | \{0x13,0x01} |",
+    )
+    lines, issues = normalize_lines(_markdown(*table), _SOURCE, extended=True)
+    assert tuple(line.text for line in lines) == table
+    assert [(issue.kind, issue.disposition) for issue in issues] == [
+        ("markdown_table", "retained")
+    ]
+    _, risks = normalize_lines(
+        _markdown(*table[:2], "| active | <script>example()</script> |"),
+        _SOURCE,
+        extended=True,
+    )
+    assert risks[0].disposition == "review_required"
+
+
+def test_expanded_api_example_preserves_form_without_generating_client_code() -> None:
+    source = _markdown(
+        '<APIRequest path="/zones/{zone_id}/dns_records/import" method="POST" form={{file:"@fixture.txt"}} code={{mark:[2,3]}} />'
+    )
+    lines, issues = normalize_lines(source, _SOURCE, extended=True)
+    text = "\n".join(line.text for line in lines)
+    assert 'file:"@fixture.txt"' in text
+    assert "**Request form as written**" in text
+    assert "mark:[2,3]" not in text
+    assert [issue.disposition for issue in issues] == ["excluded"]
 
 
 def test_comments_and_imports_are_removed_without_losing_prose() -> None:

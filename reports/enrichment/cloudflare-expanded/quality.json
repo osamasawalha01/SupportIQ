@@ -1,0 +1,3227 @@
+{
+  "articles": [
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-5c9324593af5b7c175bd",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "dns": "DNS",
+        "edge_cache": "Cache status",
+        "http": "HTTP",
+        "origin_server": "origin servers",
+        "rate_limit": "Rate Limiting",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-91dd4045dc6ce479f40e",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/analytics/graphql-api/sampling.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "security_events": "Security Events"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-80b481a593395b97b139",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/bots/troubleshooting/false-positives.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-c3aee9c11450e9d65f02",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/cache-control.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Cache-control",
+        "edge_cache": "Edge Cache",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "stale_dns": "serve stale",
+        "status_500": "500",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-2169821a1fbf4c2f89da",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/cache-responses.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "CF-Cache-Status",
+        "edge_cache": "cache status",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "ttl": "TTL",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-b1d54469587c1815ce83",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/cdn-cache-control.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Cache-Control",
+        "edge_cache": "Edge Cache",
+        "origin_server": "Origin Server",
+        "stale_dns": "serve stale",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-81e19762bbfefc4910e2",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/default-cache-behavior.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Cache-Control",
+        "cache_miss": "cache miss",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "edge_cache": "Edge Cache",
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "origin_timeout": "read timeout",
+        "proxy_status": "DNS-only",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-e8a9545747d8e19f1216",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/retention-vs-freshness.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cache-control",
+        "edge_cache": "Cache Rules",
+        "origin_server": "origin server",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-40c36ab5d2445e97342a",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/concepts/revalidation.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Cache-Control",
+        "edge_cache": "Cache Rules",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "stale_dns": "Serve stale",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-731616bc0c4428332856",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/cache-keys.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "ssl_tls"
+      ],
+      "tags": {
+        "cache_control": "cache-control",
+        "edge_cache": "Cache Key",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "ray_id": "cf-ray",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-ed6f8c56b24ca2eea7f1",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Set-Cookie",
+        "http": "HTTP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-9d2604fdaa0c9363a648",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/cache-rules/order.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "edge_cache": "Cache rules",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-fb55d4b83a6c12997640",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/cache-rules/settings.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cache-control",
+        "edge_cache": "Cache eligibility",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "origin_timeout": "Read Timeout",
+        "ssl": "SSL",
+        "stale_dns": "Serve stale",
+        "status_524": "524",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-fa94f7b34ca003b5c221",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Cache-Control",
+        "edge_cache": "Edge Cache",
+        "origin_server": "origin web server",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-046e707f7046c28d8771",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cf-cache-status",
+        "curl": "curl -Ls -o /dev/null -w \"%{url_effective}",
+        "edge_cache": "Cache Rules",
+        "origin_server": "origin web server",
+        "rate_limit": "rate limits"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-a150ce24777ef16f6299",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "cache_control": "CF-Cache-Status",
+        "cache_miss": "cache MISS",
+        "edge_cache": "cache status",
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "rate_limit": "rate limits"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-db1face655009bebb788",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "edge_cache": "Cache Key"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-7905c935199e93b607c4",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cache/how-to/tiered-cache.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "edge_cache": "cache eligibility",
+        "origin_server": "origin server"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-830816b83b64d6fa3c53",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/cache/reference/development-mode.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "edge_cache": "Cache Rules"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-d87afa20dd0847c0c803",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/cache/troubleshooting/dynamic-content-and-login-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "Set-Cookie",
+        "rate_limit": "rate limiting",
+        "ttl": "TTL",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-037984984f000d37b0c8",
+      "document_type": "troubleshooting",
+      "missing": [
+        "description"
+      ],
+      "path": "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx",
+      "requires_additional_evidence": false,
+      "review": "The text resolves a response byte metric discrepancy. Upstream description is absent.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-5f86fd1f3350aac33e60",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cf-cache-status",
+        "cache_miss": "cache misses",
+        "edge_cache": "cache misses",
+        "http": "HTTP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "cdn_caching",
+      "deviations": [],
+      "document_id": "cf-33abdf7252aa66285b09",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx",
+      "requires_additional_evidence": false,
+      "review": "Cache eligibility, response headers, and repeat misses define the troubleshooting scope.",
+      "secondary_categories": [],
+      "tags": {
+        "cache_control": "cf-cache-status",
+        "cache_miss": "Repeated MISS",
+        "edge_cache": "Cache key",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ray_id": "cf-ray",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-fcf2da7b9607f8c6cd44",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "rate limiting",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-57d07c87a5157d4d6463",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/cloudflare-challenges/concepts/clearance.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "Rate Limiting",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-3d7529f3a9d819af7b1b",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/cloudflare-challenges/troubleshooting/challenge-solve-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "console_log": "console log",
+        "dns": "DNS",
+        "har": "HAR",
+        "http": "HTTP",
+        "ray_id": "Ray ID",
+        "status_401": "401"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [
+        "Document type expected troubleshooting; found reference."
+      ],
+      "document_id": "cf-be24efb04c88244b15d1",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx",
+      "requires_additional_evidence": false,
+      "review": "The structure organizes troubleshooting by symptoms even though upstream front matter says reference.",
+      "secondary_categories": [
+        "dns",
+        "ssl_tls"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "curl": "curl -v http://localhost:8080",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "err_cipher": "ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+        "err_redirects": "ERR_TOO_MANY_REDIRECTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "icmp": "ICMP",
+        "origin_server": "origin server",
+        "origin_unreachable": "connection refused",
+        "quic": "QUIC",
+        "ssl": "SSL",
+        "status_1033": "1033",
+        "tls": "TLS",
+        "udp": "UDP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-b24422d892707129fad0",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/dns/cname-flattening/set-up-cname-flattening.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "proxy_status": "DNS-only"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-085decdaabfac6a5341d",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dig": "dig <ZONE_NAME> dnskey @<CLOUDFLARE_NAMESERVER> +noall +answer | grep 256",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-17093220e9246914306f",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/dnssec/dnssec-states.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record",
+        "rrsig": "RRSIG"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-05baee8ae113560617ae",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/dnssec/troubleshooting.mdx",
+      "requires_additional_evidence": true,
+      "review": "Signing chain and delegation checks are supported by commands. The excluded DNSViz image and generated client example remain restricted.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig www.cloudflare.com +short",
+        "dns": "DNS",
+        "dns_nameserver": "nameserver",
+        "dns_record": "DNS records",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record",
+        "mx": "MX",
+        "rrsig": "RRSIG",
+        "servfail": "SERVFAIL",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-e2a224825d5a9abe80b6",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/dnssec/validation-and-key-management.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-017a81ebd6a564afabab",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "origin_server": "origin IP address",
+        "proxy_status": "Proxy status",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-934b46ce3ee517942768",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "ssl_tls"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "origin_server": "origin server",
+        "proxy_status": "Proxy status",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [
+        "Document type expected configuration; found reference."
+      ],
+      "document_id": "cf-6d4bde3e423f187e41ce",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/how-to/create-zone-apex.mdx",
+      "requires_additional_evidence": false,
+      "review": "The title and step sequence describe a configuration task even though upstream front matter says reference.",
+      "secondary_categories": [
+        "ssl_tls"
+      ],
+      "tags": {
+        "certificate": "certificates",
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "proxy_status": "Proxy status",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-a0469e09dde01b6cfeec",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx",
+      "requires_additional_evidence": true,
+      "review": "The article gives record import and export procedures.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "mx": "MX",
+        "proxy_status": "proxied DNS records",
+        "rate_limit": "rate limit",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-c076750b32c841f6368e",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "certificates",
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dkim": "DKIM",
+        "dmarc": "DMARC",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "dnskey": "DNSKEY",
+        "dnssec": "DNSSEC",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "mx": "MX",
+        "ns_record": "NS records",
+        "origin_server": "origin server",
+        "proxy_status": "DNS-only",
+        "soa": "SOA",
+        "spf": "SPF",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-c681ced0538c274d5d58",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/reference/shadowed-records.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "caa": "CAA",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "https": "HTTPS",
+        "mx": "MX"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-a98f45e24413fcfe6ecd",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+      "requires_additional_evidence": false,
+      "review": "TTL and proxy settings describe resolver behavior. This is distinct from HTTP cache expiry.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_nameserver": "Nameserver",
+        "dns_record": "DNS records",
+        "ns_record": "NS records",
+        "proxy_status": "Proxied records",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-2426fb7dc20e9fce8406",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "cname": "CNAME",
+        "dcv": "DCV",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "ipv4": "IPv4",
+        "proxy_status": "DNS-only",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-88c6c9a332c2f8779ae1",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+      "requires_additional_evidence": false,
+      "review": "The verification issue concerns CNAME flattening and proxying.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "ns_record": "NS record",
+        "proxy_status": "proxy status"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-bfc079518c771a0e59a1",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/existing-ns-record.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-3ab9701625480cec2646",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/exposed-ip-address.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "proxy_status": "DNS-only"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-625fc0476c9680b9706f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx",
+      "requires_additional_evidence": false,
+      "review": "A/AAAA and CNAME conflicts remain distinct from DNSSEC validation.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-890d9f425bae8bbfc59d",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx",
+      "requires_additional_evidence": false,
+      "review": "Served stale DNS answers and resolver failures are the focus.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "proxy_status": "DNS-only",
+        "servfail": "SERVFAIL",
+        "stale_dns": "stale DNS responses"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-d923fefac977514f425e",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dcv": "DCV",
+        "dig": "dig example.com mx +short",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "mx": "MX",
+        "origin_server": "origin IP address",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-04cb657763f70e1e4dd3",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/nameservers/update-nameservers.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_nameserver": "nameserver",
+        "dns_record": "DNS records"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-ac116434847b3522ff16",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/proxy-status/index.mdx",
+      "requires_additional_evidence": false,
+      "review": "Compares proxied and DNS-only behavior. HTTP caching references are supporting context.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Universal SSL",
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dkim": "DKIM",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mx": "MX",
+        "origin_server": "origin server",
+        "origin_timeout": "Read Timeout",
+        "proxy_status": "Proxied records",
+        "ssl": "SSL",
+        "status_1014": "1014",
+        "tls": "TLS",
+        "ttl": "TTL",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-0f4c804e953b4d7f2ff6",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/dns/proxy-status/limitations.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "dnssec": "DNSSEC",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "proxy_status": "DNS-only",
+        "tcp": "TCP",
+        "udp": "UDP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-5172a268ed8edb335514",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dig": "dig @alex.ns.cloudflare.com chaos txt myip.cloudflare +short",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/dns-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": "Names and record presence, authoritative checks, and DNSSEC failures support general DNS triage.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig +noall +answer +authority mynewrecord.example.com",
+        "dns": "DNS",
+        "dns_nameserver": "Nameservers",
+        "dns_record": "DNS records",
+        "dnssec": "DNSSEC",
+        "nxdomain": "NXDOMAIN",
+        "soa": "SOA",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-cfabbdf45e12a34a3687",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/dns-probe-finished-nxdomain.mdx",
+      "requires_additional_evidence": false,
+      "review": "The resolver returned a negative result for the domain and the full browser error is visible.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_probe_finished_nxdomain": "DNS_PROBE_FINISHED_NXDOMAIN",
+        "dns_record": "DNS records",
+        "nxdomain": "NXDOMAIN",
+        "origin_server": "origin IP address"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-fb3ef3655b74953bd630",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/dns-probe-possible.mdx",
+      "requires_additional_evidence": false,
+      "review": "Resolver failure is described using the separate browser error string.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_probe_possible": "DNS_PROBE_POSSIBLE",
+        "dns_record": "DNS records",
+        "origin_server": "origin IP address"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-1a973439c1f69696da15",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": "MX and mail authentication records anchor the article; DNS proxying is a contributing factor.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dig": "dig example.com mx +short",
+        "dkim": "DKIM",
+        "dmarc": "DMARC",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "mx": "MX",
+        "proxy_status": "proxy status",
+        "smtp": "SMTP",
+        "spf": "SPF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-71028ee5f3749e64f480",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/full-setup/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS record",
+        "pending_nameservers": "Pending Nameserver Update",
+        "pending_validation": "stuck in Pending"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-39d9581b1e336092500b",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/partial-setup/dns-resolution.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "origin_server": "origin server"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-c2f659bf0cf9e19e2746",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/reference/domain-status.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_nameserver": "Nameserver",
+        "dns_record": "DNS records",
+        "pending_nameservers": "Pending Nameserver Update",
+        "soa": "SOA"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-c4be405fead6c7ffa698",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx",
+      "requires_additional_evidence": false,
+      "review": "Checks for registration, apex DNS, and DNSSEC are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "dig": "dig +short ns cloudflare.com",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "servfail": "SERVFAIL",
+        "soa": "SOA"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-77352868d3d691776e0b",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+      "requires_additional_evidence": false,
+      "review": "Distinguishes delegation states and includes both dig and nslookup.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dig": "dig +trace example.com NS +noall +authority +nodnssec",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "ds_record": "DS records",
+        "nslookup": "nslookup -type=ns -debug example.com",
+        "pending_nameservers": "Pending Nameserver Update",
+        "rrsig": "RRSIG",
+        "servfail": "SERVFAIL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-d69aa94f66102d39ae6e",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "cname_flattening": "CNAME flattening",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "proxy_status": "Proxied records",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-f9dc7a0ceec8ca7e5e2d",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dnssec": "DNSSEC",
+        "soa": "SOA",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "dns",
+      "deviations": [],
+      "document_id": "cf-3bb448ca779f126d90e3",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/dns/zone-setups/zone-transfers/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns_nameserver": "nameservers"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-ee39b6ba41a7c974ec3a",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/api/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {},
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-535a230c7d1a88cb6332",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/manage-domains/pause-cloudflare.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "certificate": "certificates",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "origin_server": "origin web server",
+        "proxy_status": "Proxy Status",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-0e89a18839ceecff85cb",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/reference/cdn-cgi-endpoint.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "hsts": "HSTS",
+        "http": "HTTP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-2d5e2498f4c470c0716a",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "security_waf"
+      ],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "ray_id": "Ray IDs",
+        "security_events": "Security events"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/reference/http-headers.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "cdn_caching",
+        "general_diagnostics"
+      ],
+      "tags": {
+        "cache_control": "Cf-Cache-Status",
+        "certificate": "certificate",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "origin_server": "origin web server",
+        "ray_id": "Cf-Ray",
+        "ssl": "SSL",
+        "tcp": "TCP",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-5cef73070c155346bc0c",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/fundamentals/reference/network-ports.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "security_events": "managed rules",
+        "tcp": "TCP",
+        "udp": "UDP",
+        "waf": "WAF",
+        "waf_rule_id": "8e361ee4328f4a3caf6caf3e664ed6fe"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-0f5173daa1cb7a2aef55",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/logs/faq/504-origin-status-0.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "cache_miss": "cache MISS",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "status_502": "502",
+        "status_header": "OriginResponseStatus",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-57bc7bdfa4d1082dec1c",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/network/websockets.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "rate_limit": "rate limiting",
+        "security_events": "managed rules",
+        "ssl": "SSL",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-1645251644b05ddebffd",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/rules/origin-rules/faq.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS record"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-e87263bd55a41f483306",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/rules/origin-rules/parameters.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "http": "HTTP",
+        "sni": "SNI"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-fab2e55a4a83cd3744e8",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/rules/reference/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "cache_control": "cache-control",
+        "dcv": "DCV",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "proxy_status": "proxied DNS record"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-f105bedf448482578c6b",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/rules/transform/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin server"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-db58ee9adf66c7255c98",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/speed/optimization/content/troubleshooting/content-encoding-issues.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Certificates",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP/2",
+        "origin_server": "origin servers",
+        "origin_timeout": "Read Timeout",
+        "tcp": "TCP",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-2b649762c37ba6f3ca64",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/speed/origin-analytics.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "cache_miss": "cache miss",
+        "dns": "DNS",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "status_header": "originResponseStatus",
+        "tcp": "TCP",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/speed/troubleshooting/slow-website.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "cdn_caching",
+        "dns"
+      ],
+      "tags": {
+        "cache_control": "Cache-Control",
+        "certificate": "Certificate",
+        "curl": "curl -s -D- -o /dev/null https://www.example.com | grep -i cf-ray",
+        "dig": "dig +short www.example.com",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "edge_cache": "cache rules",
+        "har": "HAR",
+        "http": "HTTP/2",
+        "mtr": "mtr -rw www.example.com",
+        "origin_server": "origin server",
+        "proxy_status": "Proxy status",
+        "ray_id": "cf-ray",
+        "resolve-dnsname": "Resolve-DnsName -Name www.example.com | Select-Object -ExpandProperty IPAddress",
+        "ssl": "SSL",
+        "tcp": "TCP",
+        "tls": "TLS",
+        "tls_handshake": "TLS Handshake",
+        "ttl": "TTL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-2362717aa37adac4f6a7",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/always-use-https.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "dcv": "DCV",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content",
+        "origin_server": "origin web server",
+        "redirect_loop": "redirect loop",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-b309842f9d024aaeac0e",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "Certificates",
+        "hsts": "HSTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-3629f770154a2dd64a04",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cipher_suite": "cipher suites",
+        "tls": "TLS 1.2"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-a6f3ffb9546f44ff8db8",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "cipher_suite": "cipher suites",
+        "curl": "curl https://www.example.com -svo /dev/null --tls-max 1.1",
+        "https": "HTTPS",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-bbfb4e9386232f6ba403",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+      "requires_additional_evidence": false,
+      "review": "Explicit enable and disable procedures accompany the protected HSTS settings table.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "hsts": "HSTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-6d3f0567aeac53e6e031",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx",
+      "requires_additional_evidence": true,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Certificate",
+        "cipher_suite": "cipher suites",
+        "curl": "curl https://www.example.com -svo /dev/null --tls-max 1.1",
+        "https": "HTTPS",
+        "ssl": "SSL",
+        "tls": "TLS 1.0",
+        "tls_handshake": "TLS handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-1e464ddab00c292db7d2",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx",
+      "requires_additional_evidence": false,
+      "review": "The page configures TLS 1.3 and retains the cipher limitation.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Certificates",
+        "cipher_suite": "cipher suites",
+        "packet_capture": "Packet captures",
+        "tls": "TLS 1.3"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-0f735d2a170c224e7e60",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/caa-records.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "Certificate",
+        "cname": "CNAME",
+        "dig": "dig yourdomain.com CAA +short",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "origin_server": "origin server",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-d4912cdb7ba1ba08c209",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "dcv": "DCV",
+        "dig": "dig _acme-challenge.example.com CNAME +short",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "origin_server": "origin server",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-34ae112e257fc9d20846",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Certificate validation troubleshooting crosses into DNS records and CAA with platform-specific commands.",
+      "secondary_categories": [
+        "dns",
+        "http_origin"
+      ],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "Certificate",
+        "cname": "CNAME",
+        "dcv": "DCV",
+        "dig": "dig example.com CAA +short",
+        "dns": "DNS",
+        "dns_nameserver": "nameservers",
+        "dns_record": "DNS records",
+        "dnssec": "DNSSEC",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ipv6": "IPv6",
+        "ns_record": "NS record",
+        "nxdomain": "NXDOMAIN",
+        "pending_validation": "Pending Validation",
+        "rate_limit": "Rate limiting",
+        "resolve-dnsname": "Resolve-DnsName -Name example.com -Type CAA",
+        "servfail": "SERVFAIL",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-05c9af8c1d60fe10fb9b",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "dcv": "DCV",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-58b92dcf00540901d99e",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/custom-certificates/bundling-methodologies.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "certificate_untrusted": "self-signed certificate",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-10cacd8411e87dacaef5",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "har": "HAR",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "certificate": "Certificate",
+        "cipher_suite": "cipher suites",
+        "cname": "CNAME",
+        "dcv": "DCV",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "proxy_status": "Proxy status",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-c9d85a76e8ea04977864",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Issuance and renewal states concern certificates, not an origin handshake symptom.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dcv": "DCV",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "hsts": "HSTS",
+        "https": "HTTPS",
+        "origin_timeout": "timeout occurred",
+        "proxy_status": "Proxy status",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-8dc8c3f1d1c925bbe788",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-cf70eff9b6aa42d49b11",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "Origin CA certificate",
+        "certificate_untrusted": "untrusted certificate",
+        "dcv": "DCV",
+        "err_cert_authority": "NET::ERR_CERT_AUTHORITY_INVALID",
+        "origin_server": "origin server",
+        "proxy_status": "proxied records",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-8a4934c08eda47d11936",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "Origin CA trust and the exact browser certificate error are documented.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "certificate_untrusted": "certificate is not trusted",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "err_cert_authority": "NET::ERR_CERT_AUTHORITY_INVALID",
+        "origin_server": "origin server",
+        "proxy_status": "proxy status",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-0b8a973a8896f5b6e9b2",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "err_redirects": "ERR_TOO_MANY_REDIRECTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "Mixed Content",
+        "redirect_loop": "redirect loops",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-d6561859dc5e7ee017e8",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "https": "HTTPS",
+        "mixed_content": "Mixed Content",
+        "redirect_loop": "redirect loops",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-baa365064aa2f74bd56a",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "Mixed Content",
+        "redirect_loop": "redirect loops",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-a57d860f38efd64bfd67",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx",
+      "requires_additional_evidence": true,
+      "review": "Explains available modes and opt-out guidance. The API curl examples are configuration activity, with two complementary-evidence restrictions.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-ed7dbfb7f42c4ca5f0aa",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "https": "HTTPS",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-961061e95e7fd033059b",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "mixed_content": "Mixed Content",
+        "redirect_loop": "redirect loops",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-957e591060b425be9640",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/ssl/reference/certificate-statuses.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificates",
+        "dns": "DNS",
+        "https": "HTTPS",
+        "openssl_s_client": "openssl s_client -servername app.example.com -connect $CNAME_TARGET:443 </dev/null 2>/dev/null | openssl x509 -noout -text | grep app.example.com",
+        "pending_validation": "Pending Validation",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-b92498777130c7743b3f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named protocol error is the diagnosed symptom. The cipher mismatch code appears as the visible text of a related troubleshooting link.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cipher_suite": "Cipher suite",
+        "err_cipher": "ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+        "err_ssl_protocol_error": "ERR_SSL_PROTOCOL_ERROR",
+        "handshake_failure": "TLS handshake failed",
+        "http": "HTTP/3",
+        "https": "HTTPS",
+        "packet_capture": "packet captures",
+        "quic": "QUIC",
+        "ssl": "SSL",
+        "tls": "TLS 1.3",
+        "tls_handshake": "TLS handshake",
+        "udp": "UDP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-cb718ce515b53072912d",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "caa": "CAA",
+        "certificate": "Universal SSL",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "hsts": "HSTS",
+        "https": "HTTPS",
+        "ocsp": "OCSP",
+        "openssl_s_client": "openssl s_client -connect example.com:443 -servername example.com version",
+        "origin_server": "origin web server",
+        "sni": "SNI",
+        "ssl": "SSL",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-90181dfb47e24459252f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx",
+      "requires_additional_evidence": false,
+      "review": "Mixed content and browser console evidence anchor the page.",
+      "secondary_categories": [
+        "general_diagnostics"
+      ],
+      "tags": {
+        "certificate": "certificates",
+        "console_log": "Console logs",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-e5714b782d542ef55897",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx",
+      "requires_additional_evidence": false,
+      "review": "The exact browser error, redirect loops, and HSTS are explicitly discussed.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "err_redirects": "ERR_TOO_MANY_REDIRECTS",
+        "hsts": "HSTS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "mixed_content": "mixed content",
+        "origin_server": "origin web server",
+        "redirect_loop": "redirect loop",
+        "ssl": "SSL",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-f1171117c7c211d24cdd",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx",
+      "requires_additional_evidence": false,
+      "review": "Exact Chrome and Firefox errors, certificate checks and a DNS proxy-status procedure are explicit.",
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "certificate": "Certificate",
+        "cipher_suite": "cipher suite",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "err_cipher": "ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+        "proxy_status": "Proxied DNS records",
+        "ssl": "SSL",
+        "ssl_no_cipher": "SSL_ERROR_NO_CYPHER_OVERLAP",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "document_type": "diagnostic_guide",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+      "requires_additional_evidence": false,
+      "review": "HAR, packet captures, curl and network-path tests span several diagnostic domains.",
+      "secondary_categories": [
+        "http_origin",
+        "ssl_tls"
+      ],
+      "tags": {
+        "cache_control": "CF-Cache-Status",
+        "cache_miss": "Cache misses",
+        "certificate": "certificates",
+        "console_log": "Console Log",
+        "curl": "curl -svo /dev/null http://www.example.com/",
+        "dns": "DNS",
+        "edge_cache": "Cache misses",
+        "handshake_failure": "SSL handshake failures",
+        "har": "HAR",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "icmp": "ICMP",
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "mtr": "mtr -rw <dest_hostname> e.g.: mtr -rw one.one.one.one",
+        "origin_server": "origin server",
+        "packet_capture": "packet capture",
+        "quic": "QUIC",
+        "ray_id": "CF-RAY",
+        "ssl": "SSL",
+        "tcp": "TCP",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake",
+        "traceroute": "traceroute www.example.com",
+        "tracert": "tracert www.example.com",
+        "udp": "UDP"
+      },
+      "type_basis": "title"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-cd40aa185005f0618ac9",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "ipv4": "IPv4",
+        "ipv6": "IPv6",
+        "origin_server": "origin server",
+        "ray_id": "cf-ray"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-f28b8c76a41342b75c9f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "curl": "curl -svo /dev/null https://www.example.com/ --connect-to ::203.0.113.34",
+        "dig": "dig +short www.example.com",
+        "rate_limit": "rate limiting",
+        "ray_id": "cf-ray"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-0c1d61d8be70a258739a",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/service-disruption.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {},
+      "type_basis": "content_type"
+    },
+    {
+      "category": "general_diagnostics",
+      "deviations": [],
+      "document_id": "cf-f3b1bbda9028cc36a030",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/general-troubleshooting/third-party-load-balancers.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "tcp": "TCP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-62b3f5cd6d49038971aa",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-400.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "status_400": "400"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-e57f88ee03f533e0ab8d",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-401.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "origin_server": "origin server",
+        "status_401": "401"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-32c4de27c159c1f0a1a7",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx",
+      "requires_additional_evidence": false,
+      "review": "The primary status is explicit. Context distinguishes the branded response and origin permissions.",
+      "secondary_categories": [],
+      "tags": {
+        "origin_server": "origin web server",
+        "security_events": "Managed Rules",
+        "sni": "SNI",
+        "status_403": "403",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-80cc7989fc1b26c20533",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-408.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "origin_server": "origin server",
+        "status_408": "408"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-3918b05046be837e3690",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-413.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "http": "HTTP",
+        "proxy_status": "DNS-only",
+        "status_header": "Retry-After"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-652ab87de9c98c5914a2",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-421.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "certificate",
+        "http": "HTTP/2",
+        "sni": "SNI",
+        "status_421": "421",
+        "tls": "TLS",
+        "tls_handshake": "TLS handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-e2bb626af64d688ee1a9",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx",
+      "requires_additional_evidence": false,
+      "review": "The primary status and rate limiting diagnostics are explicit. Other numeric quotas are not error codes.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "rate_limit": "rate limits",
+        "status_429": "429",
+        "status_header": "Retry-After"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-e3cb5299e092134862ca",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_miss": "Cache miss",
+        "http": "HTTP",
+        "origin_server": "origin IP",
+        "origin_timeout": "read timeout",
+        "ray_id": "Ray IDs",
+        "tcp": "TCP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-1e6b85f69c8957393bba",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1000.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "proxy_status": "proxied record",
+        "sni": "SNI",
+        "status_1000": "1000"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-794c1d1822b2c0780946",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named Cloudflare error is documented as a separate troubleshooting case.",
+      "secondary_categories": [],
+      "tags": {
+        "security_events": "Security Events",
+        "status_1010": "1010"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-88a8594454e3d04075c1",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1014.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns"
+      ],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "status_1014": "1014"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-3a21419f1a8220ca2a89",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named Cloudflare error is documented as a separate troubleshooting case.",
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "rate limiting",
+        "status_1015": "1015"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-89c2904f3e22f01d9b74",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [
+        "dns",
+        "ssl_tls"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cname": "CNAME",
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "origin_server": "origin web server",
+        "proxy_status": "DNS-only",
+        "ssl": "SSL",
+        "status_1016": "1016"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-e5bc690b18317373298f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1020.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named Cloudflare error is documented as a separate troubleshooting case.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "ray_id": "Ray ID",
+        "security_events": "managed rules",
+        "status_1020": "1020",
+        "status_403": "403",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-743730ff73cf0866babd",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx",
+      "requires_additional_evidence": false,
+      "review": "HTTP 500 is the article subject. Provider and Workers references are diagnostic context.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "status_500": "500"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-c3ae40708e80221facc5",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+      "requires_additional_evidence": false,
+      "review": "Both statuses are documented, including the distinction between response sources.",
+      "secondary_categories": [],
+      "tags": {
+        "cache_miss": "cache MISS",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "origin_timeout": "gateway timeout",
+        "status_502": "502",
+        "status_504": "504"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-f69f905940c00328f089",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin web server",
+        "rate_limit": "rate limit",
+        "status_503": "503"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-9ac1d5563b6dddbd7c59",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx",
+      "requires_additional_evidence": false,
+      "review": "The status and OriginResponseStatus values are explicit. Zero is a field value.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS record",
+        "har": "HAR",
+        "http": "HTTP",
+        "origin_server": "origin connectivity",
+        "proxy_status": "DNS-only",
+        "ray_id": "cf-ray",
+        "status_520": "520",
+        "status_header": "OriginResponseStatus",
+        "tcp": "TCP"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-0a7327327f1fc5b5c6fb",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and refused origin connection are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "certificate": "Certificate",
+        "https": "HTTPS",
+        "origin_server": "origin web server",
+        "origin_unreachable": "web server is down",
+        "ssl": "SSL",
+        "status_521": "521",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-98759c1ca5c9b263d17c",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and timeout apply to origin connectivity.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "dns": "DNS",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "origin_timeout": "connection timed out",
+        "status_522": "522",
+        "tcp": "TCP",
+        "tls": "TLS",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-a3ff106c23f9d73c8571",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status, unreachable origin and DNS checks are distinct signals.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "origin_server": "origin web server",
+        "origin_unreachable": "origin is unreachable",
+        "status_523": "523"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-4a13e2af7d9af1ec2dfa",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+      "requires_additional_evidence": false,
+      "review": "The named status and later-stage origin timeout are explicit.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "origin_timeout": "timeout occurred",
+        "proxy_status": "DNS-only",
+        "status_524": "524"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-135b312243492a47e7a9",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+      "requires_additional_evidence": false,
+      "review": "An HTTP status article curated under SSL/TLS. The named status and TLS handshake failure are both meaningful.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "cipher_suite": "cipher suites",
+        "dns": "DNS",
+        "handshake_failure": "SSL handshake failed",
+        "http": "HTTP",
+        "origin_server": "Origin Analytics",
+        "sni": "SNI",
+        "ssl": "SSL",
+        "status_525": "525",
+        "status_header": "originResponseStatus",
+        "tls": "TLS",
+        "tls_handshake": "SSL handshake"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "ssl_tls",
+      "deviations": [],
+      "document_id": "cf-c032dd9a78cfa2910fff",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx",
+      "requires_additional_evidence": false,
+      "review": "An HTTP status article curated under SSL/TLS. Certificate trust and the named status remain distinct.",
+      "secondary_categories": [
+        "http_origin"
+      ],
+      "tags": {
+        "certificate": "certificate",
+        "certificate_untrusted": "invalid SSL certificate",
+        "cipher_suite": "cipher suites",
+        "http": "HTTP",
+        "https": "HTTPS",
+        "origin_server": "origin server",
+        "ssl": "SSL",
+        "status_526": "526",
+        "tls": "TLS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [],
+      "document_id": "cf-36430a8025b6076c502f",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-530.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "status_530": "530"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "http_origin",
+      "deviations": [
+        "http: expected tag missing"
+      ],
+      "document_id": "cf-ec9a03a2257650373034",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+      "requires_additional_evidence": false,
+      "review": "Documents HTTP response header semantics and cites an inline curl command. HTTP is implied by the response context. A status mentioned in an example does not change the reference type.",
+      "secondary_categories": [],
+      "tags": {
+        "cname": "CNAME",
+        "curl": "curl -v https://example.com",
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "har": "HAR",
+        "origin_server": "origin server",
+        "status_521": "521",
+        "status_header": "cf-error-type"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/waf/analytics/security-analytics.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "cache_miss": "cache miss",
+        "edge_cache": "Cache status",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "rate_limit": "rate limit",
+        "security_events": "Sampled logs",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-efae15bfbe581cf7733e",
+      "document_type": "concept",
+      "missing": [],
+      "path": "src/content/docs/waf/analytics/security-events.mdx",
+      "requires_additional_evidence": false,
+      "review": "Explains event filtering, displays and limits. Sampled logs are not an exhaustive request log.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "rate_limit": "Rate limiting",
+        "security_events": "Sampled logs",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-3283cfa27d9931d19a50",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/custom-rules/create-dashboard.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "security_events": "Security Events",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-270885d695cdc4adae38",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/waf/custom-rules/skip/options.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "rate limiting",
+        "security_events": "managed rules",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-1f9960304bb2356a683b",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/managed-rules/reference/owasp-core-ruleset/concepts.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-89a931a22493e5d41ed7",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/waf/managed-rules/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": "A literal rule ID appears next to managed-rules troubleshooting guidance.",
+      "secondary_categories": [],
+      "tags": {
+        "dns": "DNS",
+        "dns_record": "DNS records",
+        "har": "HAR",
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "security_events": "Security Events",
+        "waf": "WAF",
+        "waf_rule_id": "6179ae15870a4bb7b2d480d4843b323c"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-faa0fe2f22392d8a7611",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/managed-rules/waf-exceptions/define-dashboard.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "security_events": "Managed rules",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-15bdf91cdb5a341f2145",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/payload-logging/configure.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "security_events": "Managed rules"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-b10287d6782569231adc",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "Origin servers",
+        "rate_limit": "rate limiting",
+        "ssl": "SSL"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "document_type": "reference",
+      "missing": [],
+      "path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx",
+      "requires_additional_evidence": false,
+      "review": "Field types and parameter definitions are the main content.",
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "origin_server": "origin server",
+        "rate_limit": "rate limiting"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-d701c44db5e44b2e7b3d",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/waf/rate-limiting-rules/troubleshooting.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "Rate limiting"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-7d261a64da5c413db831",
+      "document_type": "configuration",
+      "missing": [],
+      "path": "src/content/docs/waf/tools/ip-access-rules/create.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "http": "HTTP",
+        "https": "HTTPS"
+      },
+      "type_basis": "content_type"
+    },
+    {
+      "category": "security_waf",
+      "deviations": [],
+      "document_id": "cf-47f635811ff75c24b635",
+      "document_type": "troubleshooting",
+      "missing": [],
+      "path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx",
+      "requires_additional_evidence": false,
+      "review": null,
+      "secondary_categories": [],
+      "tags": {
+        "rate_limit": "rate limiting",
+        "security_events": "Managed Rules",
+        "waf": "WAF"
+      },
+      "type_basis": "content_type"
+    }
+  ],
+  "articles_with_evidence_restrictions": 9,
+  "document_type_evaluation": {
+    "accuracy": 0.9565217391304348,
+    "correct": 44,
+    "reviewed": 46
+  },
+  "document_types": {
+    "concept": 22,
+    "configuration": 23,
+    "diagnostic_guide": 1,
+    "reference": 37,
+    "troubleshooting": 69
+  },
+  "documents": 152,
+  "missing_metadata": {
+    "description": 1
+  },
+  "schema_version": 1,
+  "tag_evaluation": {
+    "by_kind": {
+      "diagnostic_command": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 3,
+        "true_positive": 13
+      },
+      "entity": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 19,
+        "true_positive": 53
+      },
+      "error_code": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 20,
+        "true_positive": 26
+      },
+      "protocol": {
+        "false_negative": 1,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.9375,
+        "true_negative": 0,
+        "true_positive": 15
+      },
+      "symptom": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 2,
+        "true_positive": 13
+      }
+    },
+    "overall": {
+      "false_negative": 1,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 0.9917355371900827,
+      "true_negative": 44,
+      "true_positive": 120
+    },
+    "scope": "Only explicitly judged label/article pairs are scored."
+  },
+  "taxonomy_version": "cloudflare-expanded-v1"
+}

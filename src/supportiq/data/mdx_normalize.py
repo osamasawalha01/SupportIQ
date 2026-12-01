@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from supportiq.schemas.corpus import SourceFile, SourceSpan
 
 from .mdx_inventory import _expression_end, _tag_end
-from .source_parse import SourceLine
+from .source_parse import _MARKDOWN, SourceLine
 
 
 @dataclass(frozen=True)
@@ -70,6 +70,66 @@ _CLOSING_SCRIPT = re.compile(r"</script\s*>", re.IGNORECASE)
 _ACTIVE_HTML = re.compile(
     r"<\s*(?:script|iframe|embed|object)\b|\bon[a-z]+\s*=|javascript\s*:", re.IGNORECASE
 )
+_PARAM_KEY = re.compile(r"\s*([A-Za-z_$][\w$]*)\s*:\s*")
+_PROP = re.compile(r"props\.([A-Za-z_$][\w$]*)")
+_INLINE_END = {
+    "a": re.compile(r"</a\s*>"),
+    "code": re.compile(r"</code\s*>"),
+}
+
+
+def literal_render_parameters(value: str) -> dict[str, str]:
+    """Recognize a flat object of literal strings. No JavaScript runs."""
+    value = value.strip()
+    if not value.startswith("{") or not value.endswith("}"):
+        raise ValueError("Render params must be a literal object")
+    remaining = value[1:-1].strip()
+    result = {}
+    while remaining:
+        key = _PARAM_KEY.match(remaining)
+        literal = _QUOTED.match(remaining, key.end()) if key else None
+        if not literal or key[1] in result or "\\" in literal[0] or "\n" in literal[0]:
+            raise ValueError(
+                "Render params must contain unique, unescaped string literals"
+            )
+        result[key[1]] = literal[0][1:-1]
+        remaining = remaining[literal.end() :].lstrip()
+        if remaining:
+            if not remaining.startswith(","):
+                raise ValueError("Render params require a comma between entries")
+            remaining = remaining[1:].lstrip()
+    return result
+
+
+def _property_value(expression: str, parameters: dict[str, str]) -> str | None:
+    match = _PROP.fullmatch(expression.strip())
+    return parameters.get(match[1]) if match else None
+
+
+def _inline_code(text: str) -> str:
+    fence = "`" * (_longest_backticks(text) + 1)
+    return f"{fence} {text} {fence}" if "`" in text else f"{fence}{text}{fence}"
+
+
+def _inline_value(
+    name: str, attrs: str, body: str, parameters: dict[str, str]
+) -> str | None:
+    if name == "code" and not attrs.strip():
+        prop = re.fullmatch(r"\{([^{}]+)\}", body)
+        value = _property_value(prop[1], parameters) if prop else None
+        if value is not None:
+            return _inline_code(value)
+    if name == "a" and not _contains_markup(body):
+        try:
+            literals, expressions = _attributes(attrs)
+        except ValueError:
+            return None
+        if set(expressions) == {"href"} and not literals:
+            href = _property_value(expressions["href"], parameters)
+            url = _safe_url(href or "", "https://developers.cloudflare.com")
+            if url is not None and body.strip():
+                return f"[{body.replace(']', r'\]')}]({url})"
+    return None
 
 
 def _source_span(file: SourceFile, first: int, last: int) -> SourceSpan:
@@ -128,7 +188,7 @@ def _longest_backticks(value: str) -> int:
 
 
 def _api_request(
-    literals: dict[str, str], expressions: dict[str, str]
+    literals: dict[str, str], expressions: dict[str, str], *, extended: bool = False
 ) -> tuple[str, bool]:
     method, path = literals.get("method", ""), literals.get("path", "")
     if (
@@ -142,14 +202,21 @@ def _api_request(
     delimiter = "`" * (_longest_backticks(command) + 1)
     padding = " " if command.endswith("`") else ""
     result = f"**API request** {delimiter}{padding}{command}{padding}{delimiter}"
-    supported = set(literals) == {"method", "path"} and set(expressions) <= {
-        "json",
-        "parameters",
-    }
-    for key, heading in (
+    sections = (
         ("json", "Request body as written"),
         ("parameters", "Request parameters as written"),
-    ):
+    )
+    allowed = {key for key, _ in sections}
+    if extended:
+        sections += (("form", "Request form as written"),)
+        allowed.add("form")
+        if re.fullmatch(
+            r"\s*\{\s*mark\s*:\s*\[\s*\d+(?:\s*,\s*\d+)*\s*\]\s*,?\s*\}\s*",
+            expressions.get("code", ""),
+        ):
+            allowed.add("code")
+    supported = set(literals) == {"method", "path"} and set(expressions) <= allowed
+    for key, heading in sections:
         if key not in expressions:
             continue
         value = expressions[key].strip()
@@ -170,9 +237,11 @@ def _component(
     literals: dict[str, str],
     expressions: dict[str, str],
     span: SourceSpan,
+    *,
+    extended: bool = False,
 ) -> tuple[str, str, ContentIssue | None]:
     if name == "APIRequest":
-        value, complete = _api_request(literals, expressions)
+        value, complete = _api_request(literals, expressions, extended=extended)
         reason = (
             "Website-generated API samples excluded. Literal request inputs are retained."
             if complete
@@ -228,6 +297,9 @@ def _markup_edits(
     starts: tuple[int, ...],
     file: SourceFile,
     render_lines: frozenset[int],
+    extended: bool,
+    parameters: dict[str, str],
+    table_lines: frozenset[int],
 ) -> tuple[list[_Edit], list[ContentIssue]]:
     edits = []
     issues = []
@@ -235,7 +307,7 @@ def _markup_edits(
     while match := _MARKUP.search(text, position):
         first = _line_index(starts, match.start())
         next_line = starts[first + 1] if first + 1 < len(starts) else len(text)
-        if lines[first].kind == "code":
+        if lines[first].kind == "code" or first in table_lines:
             position = next_line
             continue
         position = match.end()
@@ -272,6 +344,21 @@ def _markup_edits(
             continue
         if match["expression"]:
             position = _expression_end(text, match.start()) or position
+            if extended:
+                value = _property_value(
+                    text[match.start() + 1 : position - 1], parameters
+                )
+                if value is not None:
+                    # Intraword underscores in technical identifiers are literal in CommonMark.
+                    replacement = (
+                        value
+                        if re.fullmatch(r"[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+", value)
+                        else _label(value)
+                    )
+                    edits.append(
+                        _Edit(match.start(), position, replacement, "render_parameter")
+                    )
+                    continue
             last = _line_index(starts, position - 1)
             span = _source_span(file, lines[first].number, lines[last].number)
             issues.append(
@@ -364,12 +451,81 @@ def _markup_edits(
             )
             edits.append(_Edit(match.start(), position, "", "omit_navigation"))
             continue
+        if extended and name in _INLINE_END and not match["closing"]:
+            closing = _INLINE_END[name].search(text, position, next_line)
+            if closing:
+                value = _inline_value(
+                    name, raw_attributes, text[position : closing.start()], parameters
+                )
+                if value is not None:
+                    position = closing.end()
+                    edits.append(
+                        _Edit(match.start(), position, value, "render_inline_parameter")
+                    )
+                    continue
         try:
             literals, expressions = _attributes(raw_attributes)
         except ValueError as error:
             issues.append(ContentIssue(span, name, str(error), "review_required"))
             edits.append(_Edit(match.start(), position, "", "omit_unresolved_markup"))
             continue
+
+        if extended and not match["closing"]:
+            if (
+                name == "Type"
+                and not expressions
+                and set(literals) == {"text"}
+                and literals["text"].strip()
+            ):
+                edits.append(
+                    _Edit(
+                        match.start(),
+                        position,
+                        _inline_code(literals["text"]),
+                        "preserve_type",
+                    )
+                )
+                continue
+            if (
+                name == "RuleID"
+                and not expressions
+                and set(literals) == {"id"}
+                and re.fullmatch(r"[0-9a-fA-F]{32}", literals["id"])
+            ):
+                edits.append(
+                    _Edit(
+                        match.start(),
+                        position,
+                        _inline_code(literals["id"]),
+                        "preserve_rule_id",
+                    )
+                )
+                continue
+            if (
+                name == "Badge"
+                and not expressions
+                and "text" in literals
+                and set(literals) <= {"text", "variant", "size"}
+            ):
+                # Preserve the heading's exact qualification and spelling as inert source text.
+                continue
+            if (
+                name == "a"
+                and not expressions
+                and set(literals) == {"id"}
+                and raw_attributes.rstrip().endswith("/")
+            ):
+                edits.append(
+                    _Edit(match.start(), position, "", "remove_fragment_anchor")
+                )
+                continue
+            if name == "Details" and expressions.get("open", "").strip() in {
+                "true",
+                "false",
+            }:
+                del expressions["open"]
+            if name == "TabItem" and "icon" in literals:
+                del literals["icon"]
 
         if (
             name == "GlossaryTooltip"
@@ -414,7 +570,9 @@ def _markup_edits(
                 )
             continue
 
-        value, rule, issue = _component(name, literals, expressions, span)
+        value, rule, issue = _component(
+            name, literals, expressions, span, extended=extended
+        )
         edits.append(_Edit(match.start(), position, value, rule))
         if issue is not None:
             issues.append(issue)
@@ -455,10 +613,52 @@ def normalize_lines(
     file: SourceFile,
     *,
     render_lines: frozenset[int] = frozenset(),
+    extended: bool = False,
+    parameters: dict[str, str] | None = None,
 ) -> tuple[tuple[MappedLine, ...], tuple[ContentIssue, ...]]:
     """Return source-mapped Markdown and issues for review."""
 
     text = "\n".join(line.text for line in lines)
     starts = tuple(accumulate((len(line.text) + 1 for line in lines), initial=0))[:-1]
-    edits, issues = _markup_edits(text, lines, starts, file, render_lines)
+    protected = set()
+    tables = []
+    if extended:
+        for token in _MARKDOWN.parse(text):
+            if token.type != "table_open":
+                continue
+            first, end = token.map
+            table = "\n".join(line.text for line in lines[first:end])
+            if re.search(r"<[A-Za-z]|\{", table):
+                protected.update(range(first, end))
+                markup = _MARKUP.sub(
+                    lambda match: (
+                        ""
+                        if match["inline_code"] or match["link_destination"]
+                        else match[0]
+                    ),
+                    table,
+                )
+                complex_markup = _ACTIVE_HTML.search(markup) or re.search(
+                    r"<(?!/?(?:br|p|b|strong|code)\b|/?[A-Z_]+>)[A-Za-z/]|(?<!\\)\{",
+                    markup,
+                )
+                tables.append(
+                    ContentIssue(
+                        _source_span(file, lines[first].number, lines[end - 1].number),
+                        "markdown_table",
+                        "Table cells retained verbatim to preserve rows and technical literals.",
+                        "review_required" if complex_markup else "retained",
+                    )
+                )
+    edits, issues = _markup_edits(
+        text,
+        lines,
+        starts,
+        file,
+        render_lines,
+        extended,
+        parameters or {},
+        frozenset(protected),
+    )
+    issues.extend(tables)
     return tuple(_apply_edits(lines, starts, edits, file)), tuple(issues)

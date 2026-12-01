@@ -1,0 +1,2506 @@
+{
+  "categories": {
+    "cdn_caching": {
+      "chunks": 185,
+      "documents": 20
+    },
+    "dns": {
+      "chunks": 252,
+      "documents": 35
+    },
+    "general_diagnostics": {
+      "chunks": 166,
+      "documents": 15
+    },
+    "http_origin": {
+      "chunks": 194,
+      "documents": 30
+    },
+    "security_waf": {
+      "chunks": 167,
+      "documents": 20
+    },
+    "ssl_tls": {
+      "chunks": 279,
+      "documents": 32
+    }
+  },
+  "chunks": 1243,
+  "coverage": {
+    "core_characters": 886554,
+    "prepared_characters": 886554
+  },
+  "documents": 152,
+  "duplicate_core_groups": [
+    [
+      "ck-db8becdc1c217ff0fd12fe7066c1054238eccb97dac3b95c5de72abda0d57359",
+      "ck-8a3b1a7d775d7b73623c1837d9b4e2cb5d6101d270e8d3c0ca8fed79864cfb3a",
+      "ck-25a66aeebf0d6e62f25113bb73cf4f7aedc085b74347ec15b9b42d43240e2168"
+    ],
+    [
+      "ck-d4c7aa0005b895ccb4d35fee636dd5068ac3af0d6dba4815337699ea35c433e1",
+      "ck-1f1219b841f96939c7382bbfd6a148fb3b1064e9b3aedf16feca81a35defd1db",
+      "ck-866cff4e6776cfee0a27c77d207accdc299669ae74fe8742a95beb434f4e8169",
+      "ck-bd29163689cef332cb5937a1a51906c97fc4cb9937ddc0494d3456d4ab4b630f"
+    ],
+    [
+      "ck-08274f73018ed5d36ef17d4b74b0e6ba18bc8c6b09347d8b7702083fbd28f592",
+      "ck-8e4a13bf962097ca13e4136bbb3c1885209b3e2334462bae1add4df7815f9076",
+      "ck-d5cd0bafb47351e6be0497c9151bc4f351b26d552c1af698b40ff61bd22e5a7f",
+      "ck-7273d0891b781376948ad28dc37c5fac2af2b6e3ad295622efad738854fd4fce",
+      "ck-bf628f015646dd4dc7d09ead287685bfc801103f0d679bfb2f07b02976676fad"
+    ],
+    [
+      "ck-28dbb50a2869ca6608d12987b83b155d5ef9705735da4d5e69dbb5ffa59388fa",
+      "ck-aee62eade4043ebfc65540278307b60e8a0ab5be8d196b4985b48994fe8e42f6"
+    ],
+    [
+      "ck-dcb1a66237d8d83e0c1ec4152499aadbe114e28280656807497ea5eea78180aa",
+      "ck-60a5968c1110a0b482d1d9430968a3931f17baaa2e6ed32e4e036227cb6b4e32"
+    ]
+  ],
+  "duplicate_full_chunk_groups": [
+    [
+      "ck-db8becdc1c217ff0fd12fe7066c1054238eccb97dac3b95c5de72abda0d57359",
+      "ck-8a3b1a7d775d7b73623c1837d9b4e2cb5d6101d270e8d3c0ca8fed79864cfb3a",
+      "ck-25a66aeebf0d6e62f25113bb73cf4f7aedc085b74347ec15b9b42d43240e2168"
+    ],
+    [
+      "ck-d4c7aa0005b895ccb4d35fee636dd5068ac3af0d6dba4815337699ea35c433e1",
+      "ck-1f1219b841f96939c7382bbfd6a148fb3b1064e9b3aedf16feca81a35defd1db",
+      "ck-866cff4e6776cfee0a27c77d207accdc299669ae74fe8742a95beb434f4e8169",
+      "ck-bd29163689cef332cb5937a1a51906c97fc4cb9937ddc0494d3456d4ab4b630f"
+    ],
+    [
+      "ck-08274f73018ed5d36ef17d4b74b0e6ba18bc8c6b09347d8b7702083fbd28f592",
+      "ck-8e4a13bf962097ca13e4136bbb3c1885209b3e2334462bae1add4df7815f9076",
+      "ck-d5cd0bafb47351e6be0497c9151bc4f351b26d552c1af698b40ff61bd22e5a7f",
+      "ck-7273d0891b781376948ad28dc37c5fac2af2b6e3ad295622efad738854fd4fce",
+      "ck-bf628f015646dd4dc7d09ead287685bfc801103f0d679bfb2f07b02976676fad"
+    ],
+    [
+      "ck-28dbb50a2869ca6608d12987b83b155d5ef9705735da4d5e69dbb5ffa59388fa",
+      "ck-aee62eade4043ebfc65540278307b60e8a0ab5be8d196b4985b48994fe8e42f6"
+    ],
+    [
+      "ck-dcb1a66237d8d83e0c1ec4152499aadbe114e28280656807497ea5eea78180aa",
+      "ck-60a5968c1110a0b482d1d9430968a3931f17baaa2e6ed32e4e036227cb6b4e32"
+    ]
+  ],
+  "overlap": {
+    "chunks": 3,
+    "maximum_estimated_tokens": 25,
+    "repeated_characters": 255
+  },
+  "oversized": [
+    {
+      "chunk_id": "ck-ad433ffb33e95c3fbe22ed91a58e7b95a23ad98d955c9869c32ad1bf6e757263",
+      "document_id": "cf-04cb657763f70e1e4dd3",
+      "estimated_tokens": 849,
+      "heading_path": [
+        "Specific processes",
+        "Your domain uses a different registrar"
+      ],
+      "reason": "list",
+      "source_path": "src/content/docs/dns/nameservers/update-nameservers.mdx"
+    },
+    {
+      "chunk_id": "ck-ae32bd5d068fb2031096052362ad14b6512a272588524284c783c7f31094f524",
+      "document_id": "cf-05c9af8c1d60fe10fb9b",
+      "estimated_tokens": 1678,
+      "heading_path": [
+        "Capped attempts reference table",
+        "Cloudflare for SaaS"
+      ],
+      "reason": "table",
+      "source_path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule.mdx"
+    },
+    {
+      "chunk_id": "ck-cab108cfb46757b000b7e1729140e0a018360d72822d1c0bd9b2f9702b89677d",
+      "document_id": "cf-33abdf7252aa66285b09",
+      "estimated_tokens": 1155,
+      "heading_path": [
+        "BYPASS — origin response is not cacheable"
+      ],
+      "reason": "list",
+      "source_path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-4bb864d04521110576d6b4e68451c77248d2e2f63b971603774a15076854fc37",
+      "document_id": "cf-3629f770154a2dd64a04",
+      "estimated_tokens": 1242,
+      "heading_path": [],
+      "reason": "table",
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx"
+    },
+    {
+      "chunk_id": "ck-dba208b20c22b8772e290f5355a466efa3fad97a42bf2e7c68fac2993c7f03a2",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 1913,
+      "heading_path": [
+        "Parameter reference",
+        "With the same characteristics"
+      ],
+      "reason": "table",
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-dcb1a66237d8d83e0c1ec4152499aadbe114e28280656807497ea5eea78180aa",
+      "document_id": "cf-be24efb04c88244b15d1",
+      "estimated_tokens": 871,
+      "heading_path": [
+        "Tunnel status"
+      ],
+      "reason": "table",
+      "source_path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-60a5968c1110a0b482d1d9430968a3931f17baaa2e6ed32e4e036227cb6b4e32",
+      "document_id": "cf-be24efb04c88244b15d1",
+      "estimated_tokens": 871,
+      "heading_path": [
+        "I see an error 1033 when attempting to run a tunnel."
+      ],
+      "reason": "table",
+      "source_path": "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx"
+    }
+  ],
+  "restricted_evidence": {
+    "chunks": 116,
+    "documents": [
+      "cf-05baee8ae113560617ae",
+      "cf-085decdaabfac6a5341d",
+      "cf-6d3f0567aeac53e6e031",
+      "cf-7905c935199e93b607c4",
+      "cf-a0469e09dde01b6cfeec",
+      "cf-a57d860f38efd64bfd67",
+      "cf-a8c5a4fbd37e0793c149",
+      "cf-c076750b32c841f6368e",
+      "cf-db1face655009bebb788"
+    ],
+    "source_restrictions": 23
+  },
+  "schema_version": 1,
+  "size_estimated_tokens": {
+    "max": 1913,
+    "mean": 178.72888173773129,
+    "median": 130,
+    "min": 3,
+    "p90": 362
+  },
+  "sizing": {
+    "chars_per_token": 4,
+    "overlap_tokens": 64,
+    "small_chunk_tokens": 64,
+    "soft_max_tokens": 768,
+    "target_tokens": 512
+  },
+  "snapshot_id": "cloudflare-expanded",
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+  "very_small": [
+    {
+      "chunk_id": "ck-0ffd4d12129657488d32d3d19f36cd1befaf4f55b84cd683243b2df5d510dad2",
+      "document_id": "cf-017a81ebd6a564afabab",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Basic operations"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-1164440fa146f317de03a1a88645418be24c831c3ad388d5d2a992f8ab28194f",
+      "document_id": "cf-017a81ebd6a564afabab",
+      "estimated_tokens": 4,
+      "heading_path": [
+        "Use cases"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-35ca71207a48ebbb4bf2943f1c129592ffb630d75ddb31ea5bf6ec49bc9bc020",
+      "document_id": "cf-017a81ebd6a564afabab",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Further guidance"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-889e6aa3be4c263b7040a1d288258799ae987a4883324519bfe63b59fbcd7d86",
+      "document_id": "cf-046e707f7046c28d8771",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Limitations and alternatives"
+      ],
+      "source_path": "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx"
+    },
+    {
+      "chunk_id": "ck-ebd2b31aa045e1ebaf89a598ef166e44803fbc7749fd8516e802cf0e13583308",
+      "document_id": "cf-046e707f7046c28d8771",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Resulting cache status"
+      ],
+      "source_path": "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx"
+    },
+    {
+      "chunk_id": "ck-b1439b8c63ea8f8ba28f0eb097994f584af8cd7d8924a07a39ea00a4b3d33fc7",
+      "document_id": "cf-05baee8ae113560617ae",
+      "estimated_tokens": 16,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/dnssec/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-ac7dc0b71af4181b063281079d4888593e57d54c63acd656860137840976cebe",
+      "document_id": "cf-085decdaabfac6a5341d",
+      "estimated_tokens": 40,
+      "heading_path": [
+        "Requirement"
+      ],
+      "source_path": "src/content/docs/dns/dnssec/dnssec-active-migration.mdx"
+    },
+    {
+      "chunk_id": "ck-3dbcbc1a0d2b175bc6a5a6b5e349324608561c762ad5c9ce395b21140385f438",
+      "document_id": "cf-0a7327327f1fc5b5c6fb",
+      "estimated_tokens": 36,
+      "heading_path": [
+        "Error 521: web server is down",
+        "Common causes"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx"
+    },
+    {
+      "chunk_id": "ck-472681efa4f65075c177d719f24656f46d806e63e06469c0bcea711dc3c027e5",
+      "document_id": "cf-0b8a973a8896f5b6e9b2",
+      "estimated_tokens": 33,
+      "heading_path": [
+        "Use when"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx"
+    },
+    {
+      "chunk_id": "ck-db8becdc1c217ff0fd12fe7066c1054238eccb97dac3b95c5de72abda0d57359",
+      "document_id": "cf-0b8a973a8896f5b6e9b2",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Required setup"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx"
+    },
+    {
+      "chunk_id": "ck-7483c501764c49c7069280f37d7f25dffbcc51c971aee208c32f32befa5e6155",
+      "document_id": "cf-0b8a973a8896f5b6e9b2",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Required setup",
+        "Prerequisites"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx"
+    },
+    {
+      "chunk_id": "ck-e9fd2f0f15a6500e1c820c31e61a2a002dc122ce0cb0401a973fc18a0cc06e36",
+      "document_id": "cf-0e89a18839ceecff85cb",
+      "estimated_tokens": 7,
+      "heading_path": [
+        "Recommended exclusions"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/cdn-cgi-endpoint.mdx"
+    },
+    {
+      "chunk_id": "ck-150a323d3ff22e8727941a18fb4f2aef4b4806912d4e02d4c085807dbae11c7e",
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "estimated_tokens": 32,
+      "heading_path": [
+        "Common causes and resolutions"
+      ],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-de21aa341d7e3745c5da1eb6e46cf092eb676d9c45d998b093b56f2a98ce90b3",
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "Common causes and resolutions",
+        "Mistyped domain or subdomain"
+      ],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-a6517fa7f52edacb8249522769bc1cbecc48bba3a7acd2892cc910e970cd85ea",
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Common causes and resolutions",
+        "DNSSEC was not disabled before the domain was added to Cloudflare"
+      ],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-1bfbbfd380a19f04934a7285698fbd573ead01bf4e184d8d725e5e6354155bdb",
+      "document_id": "cf-0f38cb2b90ac6dab0de8",
+      "estimated_tokens": 46,
+      "heading_path": [
+        "Common causes and resolutions",
+        "Account recovery"
+      ],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-2972867e95dc3ebb36f39335a57e315066975db3d9d2ceed2b0b72d4c327e36d",
+      "document_id": "cf-0f4c804e953b4d7f2ff6",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Ports and protocols"
+      ],
+      "source_path": "src/content/docs/dns/proxy-status/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-5ac8c562c8cbd823881dfe86544852af2c6b792a0ed37b48f1456b396f394a84",
+      "document_id": "cf-0f5173daa1cb7a2aef55",
+      "estimated_tokens": 8,
+      "heading_path": [],
+      "source_path": "src/content/docs/logs/faq/504-origin-status-0.mdx"
+    },
+    {
+      "chunk_id": "ck-b48f567d68da1e625e5ae936e2bdf675ea7b69452bdf3e87ae1b28065420e196",
+      "document_id": "cf-10cacd8411e87dacaef5",
+      "estimated_tokens": 8,
+      "heading_path": [
+        "Generic troubleshooting"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-efd156fd28fd1ae30eddc4f0e903b60b85ec520924dd91aba39d25089fa3ccd9",
+      "document_id": "cf-10cacd8411e87dacaef5",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Generic troubleshooting",
+        "Check the certificate details"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-5ea1233fc1ea846f5c0a734b4e0b70c9e85a5d418f5b1c07ba3466b095d6f1f8",
+      "document_id": "cf-10cacd8411e87dacaef5",
+      "estimated_tokens": 35,
+      "heading_path": [
+        "Generic troubleshooting",
+        "Private key format requirements"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-ba977e16ce7c0c68af5d175d2c1785f53dbd0d912bb88446e2c42b69e4d2a18e",
+      "document_id": "cf-10cacd8411e87dacaef5",
+      "estimated_tokens": 4,
+      "heading_path": [
+        "Error codes"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-b8bc86a97da845bb7c57f64b155caa9325a1e590560712c37acf698545190aed",
+      "document_id": "cf-135b312243492a47e7a9",
+      "estimated_tokens": 35,
+      "heading_path": [
+        "Error 525: SSL handshake failed"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx"
+    },
+    {
+      "chunk_id": "ck-84f632ac4d4f2a5c0841ede5aa4b799724332b9b998dce9f2bd121b685bb4a6a",
+      "document_id": "cf-1645251644b05ddebffd",
+      "estimated_tokens": 24,
+      "heading_path": [],
+      "source_path": "src/content/docs/rules/origin-rules/faq.mdx"
+    },
+    {
+      "chunk_id": "ck-5fb548265380ff58697771c668e4cc4ee7d9b3bf190ded9e3fddc5a188c3c210",
+      "document_id": "cf-1645251644b05ddebffd",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "Will Cloudflare automatically migrate my Page Rules with Host header and DNS record overrides to origin rules?"
+      ],
+      "source_path": "src/content/docs/rules/origin-rules/faq.mdx"
+    },
+    {
+      "chunk_id": "ck-558e7d46d488405960016ee9221098ecbbc258aefde02095d437b056d48c57f7",
+      "document_id": "cf-1a973439c1f69696da15",
+      "estimated_tokens": 22,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/troubleshooting/email-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-1c2b61da160e0a0d7b4d4aedf32ea87e27c9d6dc7556c5efff5e8ab1c7fb1cc4",
+      "document_id": "cf-1e464ddab00c292db7d2",
+      "estimated_tokens": 29,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx"
+    },
+    {
+      "chunk_id": "ck-08274f73018ed5d36ef17d4b74b0e6ba18bc8c6b09347d8b7702083fbd28f592",
+      "document_id": "cf-1e464ddab00c292db7d2",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx"
+    },
+    {
+      "chunk_id": "ck-68d274d847eefc979322a44ee988eda8a257db561ba9613947ca8066f4540c5f",
+      "document_id": "cf-1e6b85f69c8957393bba",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Error 1000: DNS points to prohibited IP"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1000.mdx"
+    },
+    {
+      "chunk_id": "ck-9de13341f67dd17b05201383d7ca534cf4f00fb696e85c797789a5c90cded7b7",
+      "document_id": "cf-1f9960304bb2356a683b",
+      "estimated_tokens": 52,
+      "heading_path": [
+        "Request threat score"
+      ],
+      "source_path": "src/content/docs/waf/managed-rules/reference/owasp-core-ruleset/concepts.mdx"
+    },
+    {
+      "chunk_id": "ck-e6427200cbf2050a17ba15be39f8f5468abd1b8ffdd17892bc28617372f136f7",
+      "document_id": "cf-2169821a1fbf4c2f89da",
+      "estimated_tokens": 14,
+      "heading_path": [
+        "HIT"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-c8c3671e61d4b3e04894aa1588fa76d2a1025648a0543143709d8c4503e0e806",
+      "document_id": "cf-2169821a1fbf4c2f89da",
+      "estimated_tokens": 61,
+      "heading_path": [
+        "MISS"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-aeabf46e36172343913e98e2500d3a24ccd32bc5dd24440a2d9b3ba20642c0de",
+      "document_id": "cf-2169821a1fbf4c2f89da",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "EXPIRED"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-3e328fe572747ac8d3b81bdd6b2e7b13981dcb51c1fb8e19e6a2d68738ac813e",
+      "document_id": "cf-2169821a1fbf4c2f89da",
+      "estimated_tokens": 40,
+      "heading_path": [
+        "STALE"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-8e4a13bf962097ca13e4136bbb3c1885209b3e2334462bae1add4df7815f9076",
+      "document_id": "cf-2362717aa37adac4f6a7",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/always-use-https.mdx"
+    },
+    {
+      "chunk_id": "ck-63e512f4190243d7160040bfcb26206f2d37ba55cfd334e9a0bcd9d720622f37",
+      "document_id": "cf-2426fb7dc20e9fce8406",
+      "estimated_tokens": 7,
+      "heading_path": [
+        "Create a Wildcard record",
+        "Aspects to consider"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-8c6d404ee3429d4acc87b5b2a4e7e201c79d0bc8a99910fb05663a9658133211",
+      "document_id": "cf-2426fb7dc20e9fce8406",
+      "estimated_tokens": 21,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-390f54b788923fd40cd9029338919f38766eb597b757a3164a756d22c2402b14",
+      "document_id": "cf-270885d695cdc4adae38",
+      "estimated_tokens": 19,
+      "heading_path": [],
+      "source_path": "src/content/docs/waf/custom-rules/skip/options.mdx"
+    },
+    {
+      "chunk_id": "ck-a2b5196a1f0a16175a75bff5129f8132fc2f4878b7c8b67aba913807b0e3cc99",
+      "document_id": "cf-270885d695cdc4adae38",
+      "estimated_tokens": 48,
+      "heading_path": [
+        "Skip the remaining custom rules (current ruleset)"
+      ],
+      "source_path": "src/content/docs/waf/custom-rules/skip/options.mdx"
+    },
+    {
+      "chunk_id": "ck-b16d62a8d36fb7c77aa33ff36049410a214cc601bd78d0fbf70878134aa7f4b1",
+      "document_id": "cf-270885d695cdc4adae38",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Other options"
+      ],
+      "source_path": "src/content/docs/waf/custom-rules/skip/options.mdx"
+    },
+    {
+      "chunk_id": "ck-fbc46d8034da042fd3fd9a70d4935c83f7f62599b732cc280edab6f2212b93c4",
+      "document_id": "cf-2b649762c37ba6f3ca64",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "View Origin Analytics"
+      ],
+      "source_path": "src/content/docs/speed/origin-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-976c960a51f7703a7defa720177de44b7f9b96b93e3884aa9742362e11f51856",
+      "document_id": "cf-2b649762c37ba6f3ca64",
+      "estimated_tokens": 24,
+      "heading_path": [
+        "Metrics"
+      ],
+      "source_path": "src/content/docs/speed/origin-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-6b832c9142d9f93244a285cfb6807d63f230b18f5fc37380d1615ee3d01d81e7",
+      "document_id": "cf-2b649762c37ba6f3ca64",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Metrics",
+        "Top endpoints"
+      ],
+      "source_path": "src/content/docs/speed/origin-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-e6fd0bfd2d5a562c29032822a5eacd1b8c08baa63a613d8f6e3e4e5d2997b6c4",
+      "document_id": "cf-2d5e2498f4c470c0716a",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Look up Ray IDs"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx"
+    },
+    {
+      "chunk_id": "ck-a31dadb762c420067bfde1e7e41e9770d7aed068d35a01062fa83aa5cf7b6237",
+      "document_id": "cf-2d5e2498f4c470c0716a",
+      "estimated_tokens": 25,
+      "heading_path": [
+        "Look up Ray IDs",
+        "Logs"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx"
+    },
+    {
+      "chunk_id": "ck-1f823dbc2830cc10e94e9f740b77c4d211ac5063dbd9910ecc073e0a5191944c",
+      "document_id": "cf-2d5e2498f4c470c0716a",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Look up Ray IDs",
+        "Server logs"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx"
+    },
+    {
+      "chunk_id": "ck-a7ee49a3fd49b66ae9c19f95f9937d8161743d0fd7e2cbeb0a117c66be5d775b",
+      "document_id": "cf-33abdf7252aa66285b09",
+      "estimated_tokens": 45,
+      "heading_path": [
+        "BYPASS — origin response is not cacheable"
+      ],
+      "source_path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-08ed4042e68d7f155c70dff7811553ae49015922fe475085f956f9e09c8a04e4",
+      "document_id": "cf-33abdf7252aa66285b09",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "Repeated MISS — cacheable but not in cache"
+      ],
+      "source_path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-499ef8d56801055c44602c5a214e82beee19aa668dfb446a2a00462a7134d643",
+      "document_id": "cf-33abdf7252aa66285b09",
+      "estimated_tokens": 43,
+      "heading_path": [
+        "Related resources"
+      ],
+      "source_path": "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx"
+    },
+    {
+      "chunk_id": "ck-5c0c8d0280df66d1b516130608a6744b994028fce317b05a5a4af989407b90fb",
+      "document_id": "cf-34ae112e257fc9d20846",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "Validation method changed to TXT"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-042df3a2aa3780bfddca37d85e84d86ef5561a07ddf56ca58983c410a1e96dae",
+      "document_id": "cf-3629f770154a2dd64a04",
+      "estimated_tokens": 60,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx"
+    },
+    {
+      "chunk_id": "ck-83f421c23918172e39ea008f330c4bb09a855fbd5d77ec04133edca3d737c5fa",
+      "document_id": "cf-36430a8025b6076c502f",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Error 530"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-530.mdx"
+    },
+    {
+      "chunk_id": "ck-9c98199c55e238827b43238e24f5386a531f2163e6ad2e4ecbcfda549596d15a",
+      "document_id": "cf-36430a8025b6076c502f",
+      "estimated_tokens": 38,
+      "heading_path": [
+        "Error 530",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-530.mdx"
+    },
+    {
+      "chunk_id": "ck-dbc433c66999c2218d73f53beb8f17463f1e269cb23ad6cff3123ecd53192141",
+      "document_id": "cf-3a21419f1a8220ca2a89",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Error 1015: You are being rate limited"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx"
+    },
+    {
+      "chunk_id": "ck-ff5c7d7b0d295e37acc2d3644333efc7197f45e8231c711fb7a91291e6fb6896",
+      "document_id": "cf-3a21419f1a8220ca2a89",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Error 1015: You are being rate limited",
+        "Common cause"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx"
+    },
+    {
+      "chunk_id": "ck-430898f17246c14b21f05b55d5237ace49707ba5d94a19e3a88406d7b608d264",
+      "document_id": "cf-3bb448ca779f126d90e3",
+      "estimated_tokens": 34,
+      "heading_path": [
+        "Cause"
+      ],
+      "source_path": "src/content/docs/dns/zone-setups/zone-transfers/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-fbd4b456720c97d32a89f13086f5c6aa2fa7f3e51a3362e099ececb2a9979422",
+      "document_id": "cf-3bb448ca779f126d90e3",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Solution"
+      ],
+      "source_path": "src/content/docs/dns/zone-setups/zone-transfers/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-918707b96db68341eece5085f23432214719c116e5d9c3ca135a2d77b25a9fcf",
+      "document_id": "cf-3d7529f3a9d819af7b1b",
+      "estimated_tokens": 61,
+      "heading_path": [],
+      "source_path": "src/content/docs/cloudflare-challenges/troubleshooting/challenge-solve-issues.mdx"
+    },
+    {
+      "chunk_id": "ck-d1ad96889b02972e0d775a13059f4c5d7741a0664619f8f5ae472cc102671eae",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Request headers",
+        "CF-EW-Via"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-bd987e2091b457cfcb72c9f8271ad8357def0b1476a897b41533b158560c9524",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "Request headers",
+        "CF-Pseudo-IPv4"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-fa8a2f203b3836450f665e03fcf40b397c512d5dcdbc7748afb6acd655126d5f",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 48,
+      "heading_path": [
+        "Request headers",
+        "CDN-Loop"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-6f740ce812204a5d08bc93428bdc7ea3dbef212d19476bae6ead354cbb692b79",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Response headers"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-a59c873d5dea045c99aa0e5c33cd2b53a4f816918d406e8e01fbb80e775f329c",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "Response headers",
+        "Added response headers"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-b512ad9fe866731597686220c54f2ab76906d9509d24c9317268fb4c568b4322",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 32,
+      "heading_path": [
+        "Response headers",
+        "Added response headers",
+        "Cf-Ray"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-f8203a4d1840e47b75858a4738317515b211f7f0796b1316b9046fc873a9d05c",
+      "document_id": "cf-4075b41be25a60b75ab8",
+      "estimated_tokens": 38,
+      "heading_path": [
+        "Response headers",
+        "Added response headers",
+        "Cf-Cache-Status"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/http-headers.mdx"
+    },
+    {
+      "chunk_id": "ck-5edc6bc2e3039141c29c886fb024eb847274afcce46dcb3fd85dd47b9374964c",
+      "document_id": "cf-40c36ab5d2445e97342a",
+      "estimated_tokens": 46,
+      "heading_path": [],
+      "source_path": "src/content/docs/cache/concepts/revalidation.mdx"
+    },
+    {
+      "chunk_id": "ck-c34d89639dec5d9a47db2ced5cf7598c004d2063de568902fd31a2bcc0985253",
+      "document_id": "cf-47f635811ff75c24b635",
+      "estimated_tokens": 57,
+      "heading_path": [],
+      "source_path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx"
+    },
+    {
+      "chunk_id": "ck-8497bac90a24af55147dc192d681e1abc226c85b812163d7c90ffd11543ae68b",
+      "document_id": "cf-47f635811ff75c24b635",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "IP Access rules can bypass custom rules",
+        "What this means"
+      ],
+      "source_path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx"
+    },
+    {
+      "chunk_id": "ck-590cac45ed6e74ad1a06da1f8cb8f1297d7a901229056201061ab602dc926083",
+      "document_id": "cf-47f635811ff75c24b635",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "IP Access rules can bypass custom rules",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx"
+    },
+    {
+      "chunk_id": "ck-493d6b7c0d0cc1f1910afc1303ab2bd9c53abeeb45b2ec1bd1d219716da3a883",
+      "document_id": "cf-47f635811ff75c24b635",
+      "estimated_tokens": 35,
+      "heading_path": [
+        "Page Rules do not use the same request view as modern rules",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx"
+    },
+    {
+      "chunk_id": "ck-26ea7d8e3b68615003147beb3c9b4b6026519dd4956c36c68581db30d048cb62",
+      "document_id": "cf-5172a268ed8edb335514",
+      "estimated_tokens": 48,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx"
+    },
+    {
+      "chunk_id": "ck-155b8cc70f517886453d731ccb4e9327eba4ba835a890cffb617c24aa869508a",
+      "document_id": "cf-5172a268ed8edb335514",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Find your connected data center"
+      ],
+      "source_path": "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx"
+    },
+    {
+      "chunk_id": "ck-97c4b72bcc540d3e4b9cd7d9fbbe55e991664593e6678d8817e4bfc66d0a020c",
+      "document_id": "cf-535a230c7d1a88cb6332",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "Alternatives to global pause"
+      ],
+      "source_path": "src/content/docs/fundamentals/manage-domains/pause-cloudflare.mdx"
+    },
+    {
+      "chunk_id": "ck-f176e7cfca6d96bfa8c05b810b7f9666b580b6b0fd2420d6fe23124d24ac7d6a",
+      "document_id": "cf-57bc7bdfa4d1082dec1c",
+      "estimated_tokens": 22,
+      "heading_path": [],
+      "source_path": "src/content/docs/network/websockets.mdx"
+    },
+    {
+      "chunk_id": "ck-8cff8dacb091ade768b7e75104dc83d0e855a0fb04818327dd25a5eceb632238",
+      "document_id": "cf-57bc7bdfa4d1082dec1c",
+      "estimated_tokens": 17,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/network/websockets.mdx"
+    },
+    {
+      "chunk_id": "ck-332be978aaaf12bce7988af663c018a519f3de9ebc95bd76b23c8f97496a846c",
+      "document_id": "cf-57bc7bdfa4d1082dec1c",
+      "estimated_tokens": 36,
+      "heading_path": [
+        "Technical note"
+      ],
+      "source_path": "src/content/docs/network/websockets.mdx"
+    },
+    {
+      "chunk_id": "ck-77ea3390e7857825b1281d2ef755f8b87c14c952ec9d267ae3074eb54e2f4df1",
+      "document_id": "cf-57bc7bdfa4d1082dec1c",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Connection limits"
+      ],
+      "source_path": "src/content/docs/network/websockets.mdx"
+    },
+    {
+      "chunk_id": "ck-49cd763d25dfa4e91a24fbc54ec11b3c12e98474177d09912f2aa90aa039ffd0",
+      "document_id": "cf-58b92dcf00540901d99e",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Methodologies"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/custom-certificates/bundling-methodologies.mdx"
+    },
+    {
+      "chunk_id": "ck-21d09990d62b2d3f5e9971300238c124252ee367154381549825eee883addab0",
+      "document_id": "cf-5c9324593af5b7c175bd",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Review your website metrics",
+        "HTTP Traffic"
+      ],
+      "source_path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-3a56319449a7304f9ae3e45f9d3b331e9b3084f4ecb1ff5b777b2c08b4c408ef",
+      "document_id": "cf-5c9324593af5b7c175bd",
+      "estimated_tokens": 47,
+      "heading_path": [
+        "Review your website metrics",
+        "Workers"
+      ],
+      "source_path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-d630db6ab73574d2087edc02ef562b1b9c7882487ba8de0cf1f9c65aa9e6a5ed",
+      "document_id": "cf-5c9324593af5b7c175bd",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "Review your website metrics",
+        "Logs"
+      ],
+      "source_path": "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-5583cd1a8b4b56768fe039f535038f78081c52cea3f1bdc8c6a2508df1d1a773",
+      "document_id": "cf-5cef73070c155346bc0c",
+      "estimated_tokens": 30,
+      "heading_path": [],
+      "source_path": "src/content/docs/fundamentals/reference/network-ports.mdx"
+    },
+    {
+      "chunk_id": "ck-67a5ec4b4ece8900578a197e8a5d572dc7a77ac3e19cf08326414f0f942f64e8",
+      "document_id": "cf-5cef73070c155346bc0c",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "Related resources"
+      ],
+      "source_path": "src/content/docs/fundamentals/reference/network-ports.mdx"
+    },
+    {
+      "chunk_id": "ck-2af6d927520c05789a27fb2065d1d3ea5d805d47328d04da1f59f051e11b38c5",
+      "document_id": "cf-5f86fd1f3350aac33e60",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "Related resources"
+      ],
+      "source_path": "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx"
+    },
+    {
+      "chunk_id": "ck-0e174b3e9561880cf93542f9aee432b522d1a33779b15516898551c8c35bec23",
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "estimated_tokens": 15,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-e8a8a723412549cb7bd533a200f708498321bc83195106be58cde28bec5271c0",
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Hostname coverage"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-4dc9336a184dc751a3db41f5002acd4f70cdbe5b7568667a257fa5865d60d98a",
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "estimated_tokens": 51,
+      "heading_path": [
+        "Validity period"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-0c42c73621e20e2bb1e7f0df1eb5514913f9890fdb5111a0debc24197d42953a",
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Load balancing"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-967896d81d86345ebcae71baefbac88ac8c0a5730882f3b4f8b764094b384098",
+      "document_id": "cf-6063bdd24f8bb975f67e",
+      "estimated_tokens": 30,
+      "heading_path": [
+        "Browser support"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx"
+    },
+    {
+      "chunk_id": "ck-8b0e5f5f80b99fcb8f70db804cb3197950fc244d232c072e4e0f317775c04f14",
+      "document_id": "cf-62b3f5cd6d49038971aa",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "400 Bad Request",
+        "Cloudflare-specific information"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-400.mdx"
+    },
+    {
+      "chunk_id": "ck-abb412280d3ce719ca641a1421bd382f51d632b41aed7d8f6fa1190be489d117",
+      "document_id": "cf-71028ee5f3749e64f480",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Do the nameservers at your registrar exactly match the values provided by Cloudflare?"
+      ],
+      "source_path": "src/content/docs/dns/zone-setups/full-setup/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-4c31db725d7fd8362fe5aa05e245171d2783cb6870fceaf3509ffd08bb60c773",
+      "document_id": "cf-71028ee5f3749e64f480",
+      "estimated_tokens": 44,
+      "heading_path": [
+        "Are additional nameservers listed at your registrar?"
+      ],
+      "source_path": "src/content/docs/dns/zone-setups/full-setup/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-b367b2acdf2f298114e052ae69efe7619b80481a53092f63df6968dc07257555",
+      "document_id": "cf-71028ee5f3749e64f480",
+      "estimated_tokens": 34,
+      "heading_path": [
+        "Have you waited longer than 24 hours?"
+      ],
+      "source_path": "src/content/docs/dns/zone-setups/full-setup/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-a2471cad274168d7555df6fc803bb10e1150ab3212405b6f5091ed5404dd3c92",
+      "document_id": "cf-731616bc0c4428332856",
+      "estimated_tokens": 20,
+      "heading_path": [
+        "Cache Key Settings"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-keys.mdx"
+    },
+    {
+      "chunk_id": "ck-f13984f3f7c76cfee1fee737ca2df8c5451af8352910834bc1967103be7133c1",
+      "document_id": "cf-731616bc0c4428332856",
+      "estimated_tokens": 47,
+      "heading_path": [
+        "Cache Key Settings",
+        "Query String",
+        "Example"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-keys.mdx"
+    },
+    {
+      "chunk_id": "ck-53dafd77ab8558bea770b103ceaa07cef8a9810a7dbf34a60212622e78984c4e",
+      "document_id": "cf-731616bc0c4428332856",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Cache Key Settings",
+        "Cookie"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-keys.mdx"
+    },
+    {
+      "chunk_id": "ck-155db8978d3960ef5e999e77328dac66d2ee481bdc3c2e3fb94e0ad87f25ff77",
+      "document_id": "cf-731616bc0c4428332856",
+      "estimated_tokens": 35,
+      "heading_path": [
+        "Cache Key Settings",
+        "Cookie",
+        "Usage notes"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-keys.mdx"
+    },
+    {
+      "chunk_id": "ck-8e6f4ee26b741fe9f6d8f72109b7067ca67a584a05280e63c37a05d7e470c7d8",
+      "document_id": "cf-743730ff73cf0866babd",
+      "estimated_tokens": 36,
+      "heading_path": [
+        "Error 500: internal server error"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx"
+    },
+    {
+      "chunk_id": "ck-1499e240f4a6c7e677b0219b6f0bc11e28225e840fc8469fe7f3d5a5db8ff24f",
+      "document_id": "cf-743730ff73cf0866babd",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Error 500: internal server error",
+        "Common causes"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx"
+    },
+    {
+      "chunk_id": "ck-0c776e8e96554c53dee82f92200544db772d329a4f22c42fccdd60709b68fef1",
+      "document_id": "cf-7905c935199e93b607c4",
+      "estimated_tokens": 21,
+      "heading_path": [
+        "Enable Tiered Cache"
+      ],
+      "source_path": "src/content/docs/cache/how-to/tiered-cache.mdx"
+    },
+    {
+      "chunk_id": "ck-1d3006dee649997e365428b9d04ed254d89c7ed6d9508e7db138125f9d7aa3ac",
+      "document_id": "cf-7905c935199e93b607c4",
+      "estimated_tokens": 54,
+      "heading_path": [
+        "Enable Tiered Cache",
+        "Set a cloud region hint",
+        "List supported cloud regions via API"
+      ],
+      "source_path": "src/content/docs/cache/how-to/tiered-cache.mdx"
+    },
+    {
+      "chunk_id": "ck-54621e6d9fe14f862a981862a503d65f54aca3c61f6a0ad18509cdb6eeefa198",
+      "document_id": "cf-794c1d1822b2c0780946",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Error 1010: The owner of this website has banned your access based on your browser's signature"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010.mdx"
+    },
+    {
+      "chunk_id": "ck-5dcf268eb2bf4e7cd26460cfd32e5ef8aa8f786a2ba633fea2a5ded01fb9281e",
+      "document_id": "cf-80cc7989fc1b26c20533",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "408 Request Timeout",
+        "Common use cases"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-408.mdx"
+    },
+    {
+      "chunk_id": "ck-54433b5ab1dad014ab94b8c98896ad842e8ecf1dbe3b02ed01523ebee63647b1",
+      "document_id": "cf-88a8594454e3d04075c1",
+      "estimated_tokens": 37,
+      "heading_path": [
+        "Error 1014: CNAME Cross-User Banned"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1014.mdx"
+    },
+    {
+      "chunk_id": "ck-2e2ac6403320abb85c8313108957ec9265526b5474c38e8ee76b6d9ee5d29b34",
+      "document_id": "cf-890d9f425bae8bbfc59d",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Cause"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx"
+    },
+    {
+      "chunk_id": "ck-758b9e35fd0c6ec44f01f4853806ae78d498745d204cea86e59309a9cefcc9d8",
+      "document_id": "cf-89c2904f3e22f01d9b74",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Error 1016: Origin DNS error"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016.mdx"
+    },
+    {
+      "chunk_id": "ck-e955c916b3bbc064ef5c8b9c1c67c78ef890e8466551e24fce0c1400efe6f121",
+      "document_id": "cf-89c2904f3e22f01d9b74",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Error 1016 in the context of SSL for SaaS"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016.mdx"
+    },
+    {
+      "chunk_id": "ck-28c2d01d8cba07eb114e0b73a0a79cc95e42e6df617aedf959783c31b5eeb541",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 35,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-65dba5a94d0ff52d8cd160f26d7c4736c8ac25ec8d345387314f9e5c0cd68cb0",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "NET::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-d8a2bde746ed37b779084b35fa5f7e316f9ea276e0625964f6c03782c10bf24d",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 14,
+      "heading_path": [
+        "The issuer of this certificate could not be found"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-ec460f9ead72d016d4550e93d4be144aebb53a16e610873d890fe8dab34876d0",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "The issuer of this certificate could not be found",
+        "Cause"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-1a859b8c523e3e63251cec5f9bf72e03b8401d208bfd2798b950bbff021fb2ed",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 14,
+      "heading_path": [
+        "The certificate is not trusted in all web browsers"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-932fde4eac162653d3885a8e858e49c6c0752dd90e3049cd56c368a728889a94",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "The certificate is not trusted in all web browsers",
+        "Cause"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-bfd7e8fe97bee673bc9b635f94d919b93e917f4af3e3688149d6d0e039db7815",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "The certificate is not trusted in all web browsers",
+        "Solution"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-517cbf7a8fc4caedd68efe89dc83a630fa162170a193c5412d0cfac7833ac5ce",
+      "document_id": "cf-8a4934c08eda47d11936",
+      "estimated_tokens": 59,
+      "heading_path": [
+        "This zone is either not part of your account, or you do not have access to it",
+        "Cause"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-27d76767dbbd838d78e9ed7d92d54acd91edd7969662ed3c22e02210ab4cc1cb",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 57,
+      "heading_path": [],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-ce0feefff5d92ba6c26b6e7c25da8694ed4db18d2458fbe49c564a9b870d430d",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Parameter reference"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-0d54b50884153e46173fc468769ebe15ed009d85a213062607e6aeafeb2cff55",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 45,
+      "heading_path": [
+        "Parameter reference",
+        "When incoming requests match"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-85b6038a404610265a8b2e0d99fa66f5876abe6aa3d042f2c350dc1ba81f368c",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 60,
+      "heading_path": [
+        "Parameter reference",
+        "With the same characteristics"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-1a2100b29cf129bb74c7fdb546e55ff949188a0e37b7c1822a2fc0cae6b36cbe",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Parameter reference",
+        "When rate exceeds > Requests"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-1778ebb8392c1ce83c9bcb932586ff399ffdc346b3b3b09b3d16ad8071d095cd",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 12,
+      "heading_path": [
+        "Notes about rate limiting characteristics"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-b61b56275d2087dd4311a949ae01a0ed69dcf2fa6c566af78ba454b1e75f06f9",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 36,
+      "heading_path": [
+        "Notes about rate limiting characteristics",
+        "Incompatible characteristics"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-0054655b01ae694a6abda214a8413beab20a0b9d28b54d365ce46ed30f2c8979",
+      "document_id": "cf-8f42d9aa28ef50a06d5c",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Notes about rate limiting characteristics",
+        "Requirements for using claims inside a JSON Web Token (JWT)"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-62463236bcd89f84c4ff935b8e620da6ef688b64224ee4bbfc92355461dbfc8b",
+      "document_id": "cf-90181dfb47e24459252f",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Symptoms of mixed content occurrence"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-851bf3412b3643a966bab6222de3b6e7c28df5015f28fefa9f4d1043704d0e55",
+      "document_id": "cf-90181dfb47e24459252f",
+      "estimated_tokens": 61,
+      "heading_path": [
+        "Symptoms of mixed content occurrence",
+        "Browser indications"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-3b3d2e7eb61ccebad43d1a3945cc982f1a067378801352afcc807e61122cc72a",
+      "document_id": "cf-90181dfb47e24459252f",
+      "estimated_tokens": 4,
+      "heading_path": [
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-85e7a93b7a0a8379a24d56da69670410d5b6d66d84f0cec85643600ebc617011",
+      "document_id": "cf-90181dfb47e24459252f",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Resolution",
+        "WordPress users"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-7a5cb4d5f21c83deed7b8f07bdd968ee4e2b5eac3c6a8bf0ebc332f889e6fd20",
+      "document_id": "cf-91dd4045dc6ce479f40e",
+      "estimated_tokens": 33,
+      "heading_path": [],
+      "source_path": "src/content/docs/analytics/graphql-api/sampling.mdx"
+    },
+    {
+      "chunk_id": "ck-13acc201c9ff1212a91ad1fb7e11a4817e6e5e352760b9ca07364aca248d42cf",
+      "document_id": "cf-91dd4045dc6ce479f40e",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Types of sampling"
+      ],
+      "source_path": "src/content/docs/analytics/graphql-api/sampling.mdx"
+    },
+    {
+      "chunk_id": "ck-7e9647602c53d2973c723b9e367e7ec342d041e894ecd3b6b2880ff6bec48766",
+      "document_id": "cf-934b46ce3ee517942768",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Subdomain redirects"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/create-subdomain.mdx"
+    },
+    {
+      "chunk_id": "ck-f8f9901688c527403235e6b1d4438e92d8380ab923456206ca4c09457d86669c",
+      "document_id": "cf-957e591060b425be9640",
+      "estimated_tokens": 23,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/reference/certificate-statuses.mdx"
+    },
+    {
+      "chunk_id": "ck-a773638972d8ba09b1f609fdf1cca3acfe7d6603b6911b76ab8349800d0c2038",
+      "document_id": "cf-957e591060b425be9640",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "Monitor certificate statuses"
+      ],
+      "source_path": "src/content/docs/ssl/reference/certificate-statuses.mdx"
+    },
+    {
+      "chunk_id": "ck-db4dcf586eb340475aae8fd6adbdf794b9be6eb8ab64f388105be0f49b262516",
+      "document_id": "cf-961061e95e7fd033059b",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Use when"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx"
+    },
+    {
+      "chunk_id": "ck-28dbb50a2869ca6608d12987b83b155d5ef9705735da4d5e69dbb5ffa59388fa",
+      "document_id": "cf-961061e95e7fd033059b",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Limitations"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx"
+    },
+    {
+      "chunk_id": "ck-03bd992013e32a11992a767da71a74c8bc11fe6509cd334475be4f421099fad2",
+      "document_id": "cf-98759c1ca5c9b263d17c",
+      "estimated_tokens": 30,
+      "heading_path": [
+        "Error 522: connection timed out"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx"
+    },
+    {
+      "chunk_id": "ck-2507ff126f48738fe4ac27a21204f2f0d72d56f2753686ed7ba73826303cf646",
+      "document_id": "cf-9ac1d5563b6dddbd7c59",
+      "estimated_tokens": 40,
+      "heading_path": [
+        "Error 520: web server returns an unknown error"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx"
+    },
+    {
+      "chunk_id": "ck-7b8497f0ca2822f238008b12b879e8bd732168cf5cae1a632be69dcf282c30e2",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 42,
+      "heading_path": [
+        "Browser-based troubleshooting"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-6a74286f0cbccfd7552d97ee1af0878eb5680487705418a5d93aed691516f8f1",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 48,
+      "heading_path": [
+        "Command-line troubleshooting"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-82cb141996845e0dbea176ae3ddbfc7410325ac201bf79f5f1eded1a6a6fc357",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 7,
+      "heading_path": [
+        "Command-line troubleshooting",
+        "Troubleshoot requests with curl",
+        "SSL/TLS certificates"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-bfdfe212c573d280adda2d2c9a6e1d625d5fb1ad8233d041f471cb5fce18cb15",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Network troubleshooting"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-d32d53014fe08d897cdfa52d095d50a689bee9fc6b722d901a78c546f7381b51",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Network troubleshooting",
+        "Add the CF-RAY header to your logs",
+        "For Apache web servers, add `%{CF-Ray}i` to LogFormat"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-bf1d2767b1189e1d56a5164caceb2c7509f1df0fd14a32f163642fe34756ced6",
+      "document_id": "cf-9c1d0c9175b57ca3f86c",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Network troubleshooting",
+        "Add the CF-RAY header to your logs",
+        "For Nginx web servers, add '$http_cf_ray' to log_format"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx"
+    },
+    {
+      "chunk_id": "ck-378259db012717b30ca3668decfa2da63ff6e3ef1d4197b270ea542baca554c1",
+      "document_id": "cf-a0469e09dde01b6cfeec",
+      "estimated_tokens": 52,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx"
+    },
+    {
+      "chunk_id": "ck-ad161696f244d2aec8aa8d7a8750b7825078c9f180daa23637a07b90492457ee",
+      "document_id": "cf-a0469e09dde01b6cfeec",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Import records"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx"
+    },
+    {
+      "chunk_id": "ck-c8784097fd51c6c1f5d7dbc4f6df79f49efceb4d6b3a9cef6575f395deda9e61",
+      "document_id": "cf-a0469e09dde01b6cfeec",
+      "estimated_tokens": 33,
+      "heading_path": [
+        "Import records",
+        "Limits"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx"
+    },
+    {
+      "chunk_id": "ck-97055330c256a96b60e988c2971bdeca9454f0b70879b217834828e6589a5340",
+      "document_id": "cf-a150ce24777ef16f6299",
+      "estimated_tokens": 43,
+      "heading_path": [],
+      "source_path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx"
+    },
+    {
+      "chunk_id": "ck-32c54f483cbd3c0feab2713c0d1ede62c16ac225a59f58ff8073a96c7d25c0ce",
+      "document_id": "cf-a3ff106c23f9d73c8571",
+      "estimated_tokens": 28,
+      "heading_path": [
+        "Error 523: origin is unreachable"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx"
+    },
+    {
+      "chunk_id": "ck-29add735aba68ceed4cfa88b73732a78ce8fd10dd2f60c32f4f241a98b8b0a74",
+      "document_id": "cf-a57d860f38efd64bfd67",
+      "estimated_tokens": 47,
+      "heading_path": [
+        "Available encryption modes",
+        "Custom SSL/TLS"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx"
+    },
+    {
+      "chunk_id": "ck-932533ff230b9c105e43fbba571398c07562d12857a361a42a71160fb8e99b7e",
+      "document_id": "cf-a6f3ffb9546f44ff8db8",
+      "estimated_tokens": 25,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-d36c14aabb449defbf706697d24b7541fa05921ad1b17917e63f290fd914938a",
+      "document_id": "cf-a6f3ffb9546f44ff8db8",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Compatibility with Cloudflare Pages"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-d5cd0bafb47351e6be0497c9151bc4f351b26d552c1af698b40ff61bd22e5a7f",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-6c6873d9f036f854477fdc9759412daf64ecc5322149540a92b338f0ba371614",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 3,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-c86743f02f05532eeb84bd19e6a62126018c8474ddaf25411d59abacb0a59a7d",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 46,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "Does Cloudflare use a fixed multiplexing ratio?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-780dba82d332a159aee681561a33249b5c878452b0ded749a15b97e267ec61bf",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 45,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "Can I gradually roll out higher concurrency?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-95b0ee59604d1fbbd3cd4df7c167d66eb036ee1180b0e631a435e50f42aecbe7",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 63,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "From where does Cloudflare connect to my origin?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-d574bbbcebdfd2feed27baf93be85a27f66c3a8e6e98d7bde9be768675df566c",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "Does Cloudflare prewarm connections to origins?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-7266adffd86b6681be07074ef97ffe3ae173fac4f042704c0ef381fcdca2f1ba",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 47,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "How are idle connections managed?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-7762797730f21e936e850521b358efc033cf2f81803dc73a60ba1900aedef23e",
+      "document_id": "cf-a8c5a4fbd37e0793c149",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Connection multiplexing",
+        "FAQ",
+        "Can Cloudflare close active TCP connections?"
+      ],
+      "source_path": "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx"
+    },
+    {
+      "chunk_id": "ck-cd308f532f5df8ac4d586e58c70cfec7d5c2659c81f0f6d0eb5349c31772d257",
+      "document_id": "cf-a98f45e24413fcfe6ecd",
+      "estimated_tokens": 54,
+      "heading_path": [
+        "Unproxied records"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx"
+    },
+    {
+      "chunk_id": "ck-df8da5fbfe6b1528d153c832e7b9b5be13d1a8a3b5489a946d3b34186df7f6ec",
+      "document_id": "cf-ac116434847b3522ff16",
+      "estimated_tokens": 56,
+      "heading_path": [
+        "Proxied records"
+      ],
+      "source_path": "src/content/docs/dns/proxy-status/index.mdx"
+    },
+    {
+      "chunk_id": "ck-8f400fb812f08525b89474cea86a6dac9818678f6e34c63acba7f7f5e59afbcb",
+      "document_id": "cf-b10287d6782569231adc",
+      "estimated_tokens": 10,
+      "heading_path": [
+        "Enforcing granular access control"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx"
+    },
+    {
+      "chunk_id": "ck-f8d17377c3ee75e00ef113234dbca4e5ab2b484251b404abe10cb3abf4d9ba75",
+      "document_id": "cf-b10287d6782569231adc",
+      "estimated_tokens": 19,
+      "heading_path": [
+        "Limiting the number of operations",
+        "Limit requests from bots"
+      ],
+      "source_path": "src/content/docs/waf/rate-limiting-rules/best-practices.mdx"
+    },
+    {
+      "chunk_id": "ck-4c1dd184944473d0a971935b7623cbf7388ba6260defe027ac5190b1304c9fce",
+      "document_id": "cf-b1d54469587c1815ce83",
+      "estimated_tokens": 12,
+      "heading_path": [
+        "Interaction with other Cloudflare features"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cdn-cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-30b6a6d6761b21c40e0ddca01dc798ba69a1879c5c626cd6dae2f992d5574237",
+      "document_id": "cf-b1d54469587c1815ce83",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "When to use CDN-Cache-Control"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cdn-cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-2c5536f8ca17729abe55668d504e04634e0d7469c62d736875cc970adf1ebdee",
+      "document_id": "cf-b24422d892707129fad0",
+      "estimated_tokens": 42,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/cname-flattening/set-up-cname-flattening.mdx"
+    },
+    {
+      "chunk_id": "ck-4cfc7539ec6bdc82e21e41be645b959465df1775d9c4a659ddfe7231a8fb38f9",
+      "document_id": "cf-b24422d892707129fad0",
+      "estimated_tokens": 47,
+      "heading_path": [
+        "For your zone apex"
+      ],
+      "source_path": "src/content/docs/dns/cname-flattening/set-up-cname-flattening.mdx"
+    },
+    {
+      "chunk_id": "ck-6736ca9050a873b1ab3a7e17190c45c5ea2364ead12c0e37ed8e91e5385dfa51",
+      "document_id": "cf-b309842f9d024aaeac0e",
+      "estimated_tokens": 49,
+      "heading_path": [],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx"
+    },
+    {
+      "chunk_id": "ck-7273d0891b781376948ad28dc37c5fac2af2b6e3ad295622efad738854fd4fce",
+      "document_id": "cf-b309842f9d024aaeac0e",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx"
+    },
+    {
+      "chunk_id": "ck-984c6e40c220eceafb57dd4bb00f63d93fcae1c928e741ad1318f96633964493",
+      "document_id": "cf-b92498777130c7743b3f",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Test HTTP/3 (QUIC) compatibility"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx"
+    },
+    {
+      "chunk_id": "ck-e9db3ce49b953b977676d4e83621035661005bdb772a8fb3b2b3b6c2d417dbc3",
+      "document_id": "cf-b92498777130c7743b3f",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Test TLS 1.3 compatibility"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx"
+    },
+    {
+      "chunk_id": "ck-8a3b1a7d775d7b73623c1837d9b4e2cb5d6101d270e8d3c0ca8fed79864cfb3a",
+      "document_id": "cf-baa365064aa2f74bd56a",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Required setup"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx"
+    },
+    {
+      "chunk_id": "ck-bf628f015646dd4dc7d09ead287685bfc801103f0d679bfb2f07b02976676fad",
+      "document_id": "cf-bbfb4e9386232f6ba403",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Availability"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx"
+    },
+    {
+      "chunk_id": "ck-50aeea8722b281ab279d4aa3c89b71202343976d5cb7e6714026c10a07a31205",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 45,
+      "heading_path": [],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-d1645dcf40cb22f63ebe99c8f7659e40331e4e4de1180f2e43d4e58588ff3b16",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Step 1: Use Observatory to analyze performance",
+        "Run a speed test"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-40b50c349541181c9e937cc2f224f8b230fa1de87d6e6902c9d33cbb7eeb5ebf",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Step 2: Identify slow resources"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-97170cc28c636821186f3533261e98c15d29fb4d62527464ded46bd9e5e81f91",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 43,
+      "heading_path": [
+        "Step 3: Analyze origin performance"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-a941311f1b8f4cd6c15e7786d9deed666d90f0815d58eede1a1eaeecf5974dba",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 38,
+      "heading_path": [
+        "Step 4: Measure performance from the command line"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-9255171e8a6beda91823e3ef9854ebbadcd62685d9d0344f3be2c79af8a647de",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 40,
+      "heading_path": [
+        "Step 6: Diagnose network issues"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-561268d2dafe7bd9609756b008f2cc04223f09f5b4e1e97e1ddca3ce69544451",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 59,
+      "heading_path": [
+        "Step 6: Diagnose network issues",
+        "Test your Internet connection"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-543405fc2e580cd5a0378592c38057434f6f061b989e6f3b9bd01cd45b846885",
+      "document_id": "cf-bd80b9cd107c914b7cbe",
+      "estimated_tokens": 33,
+      "heading_path": [
+        "Step 7: Understand network routing"
+      ],
+      "source_path": "src/content/docs/speed/troubleshooting/slow-website.mdx"
+    },
+    {
+      "chunk_id": "ck-7aba96fe7517ae140678569f51ee7fa8392dc307382761f9cc4aa3afbe6f59cf",
+      "document_id": "cf-bfc079518c771a0e59a1",
+      "estimated_tokens": 38,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/existing-ns-record.mdx"
+    },
+    {
+      "chunk_id": "ck-63f491fbbe54927e138e25c021caef718951388d1803964ac8bcdc4ff928cb03",
+      "document_id": "cf-c032dd9a78cfa2910fff",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Error 526: invalid SSL certificate"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx"
+    },
+    {
+      "chunk_id": "ck-badebaa8839e07e68e87463cac0b57ad585767ea7e5f5414972b7d8e5994900a",
+      "document_id": "cf-c076750b32c841f6368e",
+      "estimated_tokens": 51,
+      "heading_path": [
+        "IP address resolution"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx"
+    },
+    {
+      "chunk_id": "ck-763f128e3da1bb079f97bf627cd646ff3000043fbd26333c5ac3caf9841a178a",
+      "document_id": "cf-c076750b32c841f6368e",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Specialized records"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx"
+    },
+    {
+      "chunk_id": "ck-5cf88f9a64197f170d0e321a60fac2971db331d911bd0a2ae0389c4bc825b532",
+      "document_id": "cf-c076750b32c841f6368e",
+      "estimated_tokens": 52,
+      "heading_path": [
+        "Specialized records",
+        "SRV"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx"
+    },
+    {
+      "chunk_id": "ck-97a3faede1dd6a77139619c105cfed6e5c774c1ddae0470a552fc79bc17f1214",
+      "document_id": "cf-c3ae40708e80221facc5",
+      "estimated_tokens": 43,
+      "heading_path": [
+        "Error 502 bad gateway or error 504 gateway timeout"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx"
+    },
+    {
+      "chunk_id": "ck-b6347cf574c2d3a354ca6d0e50d1141e82c536f767b181c7407ffa14885d2c02",
+      "document_id": "cf-c3aee9c11450e9d65f02",
+      "estimated_tokens": 33,
+      "heading_path": [
+        "Origin Cache Control behavior",
+        "Directives"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-78c785589249bed125e6a33f767065f613d4b5488c7ffcf3fc95ef7f114eafb0",
+      "document_id": "cf-c3aee9c11450e9d65f02",
+      "estimated_tokens": 35,
+      "heading_path": [
+        "Interaction with other Cloudflare features"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-942f8f5a4610934908287a3e8675699199275d394290d4d88ff29eff94452fc2",
+      "document_id": "cf-c3aee9c11450e9d65f02",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "Interaction with other Cloudflare features",
+        "Browser Cache TTL"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-ee0353b90918c40c8a129bafc5e4874cec65d08f4bd41770ad7fca5d854524f7",
+      "document_id": "cf-c3aee9c11450e9d65f02",
+      "estimated_tokens": 25,
+      "heading_path": [
+        "Interaction with other Cloudflare features",
+        "Polish"
+      ],
+      "source_path": "src/content/docs/cache/concepts/cache-control.mdx"
+    },
+    {
+      "chunk_id": "ck-84511065f6a8d1a5c8d871de2e23efd5c1e4aeafdb8fab487f53dc1c444766a8",
+      "document_id": "cf-c4be405fead6c7ffa698",
+      "estimated_tokens": 34,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx"
+    },
+    {
+      "chunk_id": "ck-4d349a60eef96adf326838dd5db1bd09f0818a23ba4dc16160f56c9bc892fef7",
+      "document_id": "cf-c681ced0538c274d5d58",
+      "estimated_tokens": 44,
+      "heading_path": [
+        "Shadow metadata fields"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/reference/shadowed-records.mdx"
+    },
+    {
+      "chunk_id": "ck-9862449a417059ca98d4fd59c58f0f1c70d219aa41301bdab6d994aff8ed7f4d",
+      "document_id": "cf-c9d85a76e8ea04977864",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Delete certificates"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-3abbd7025a67f8a4e8d617d8adf6cadfc77bb2ef1b93c181a8234956d1fbed2a",
+      "document_id": "cf-c9d85a76e8ea04977864",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "Other issues"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-063b52e662a3746f4e2ce495975fb4a40142fc6da806dbdb3dcc1117b76c4f5f",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "Let's Encrypt chain update"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-6ff0c4d835db856d12217e69ff425c87dcc09b94b10a0984b21b958457c96a46",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Let's Encrypt chain update",
+        "Symptom"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-48f5106e8924c0057752893cfd823d31f49523d548ea194e64c5438a07bc8817",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "Let's Encrypt chain update",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-35c24cfcb5a6d8fcd9b6ab381bacf2187320741bf25a818edc61cd36e258ae5b",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Outdated browsers"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-12c1f54b68dc2e94a930b6689c040813e52739f29be2a3c2ea7817edffe32ebc",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 13,
+      "heading_path": [
+        "Only some of your subdomains return SSL errors"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-d9ff7b87f50a5408240db87603f465408a62d6f1e6b159ba2604deb60bd83a46",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 15,
+      "heading_path": [
+        "Your Cloudflare Universal SSL certificate is not active"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-aefdd78a9956d7cc306919c971f94c692ee258242122515f0e24210ddef5d4f2",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 4,
+      "heading_path": [
+        "Your Cloudflare Universal SSL certificate is not active",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-d0cd52c768743780290b63f51e1a241ecbf58e28e6cba8640d64c7648a13cd1b",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "OCSP response error"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-c3e3cca257d0b2709071e6cbe581ef31caf9f27c086c52e3a7e3e53cc26f9810",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 17,
+      "heading_path": [
+        "OCSP response error",
+        "Symptom"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-94127d9a9b7b49e98d8ca24502058789a74c6e732ea346756a8163c55ae8acad",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 7,
+      "heading_path": [
+        "Incorrect HSTS headers"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-6e011251f2eab966f550cb5de3a2a76644fe0163475380e22e6d8ce89ed4ff35",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Other errors"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-849cbcaf48a7b31b7db4927855451e6fb2a6fa9a64f3bf5db3fd9e57f003d32a",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 24,
+      "heading_path": [
+        "Other errors",
+        "Symptom"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-2093e7d95333bd542b51eed68f182bcedc335c7a6d0527bde86ea541dcc53ec2",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 39,
+      "heading_path": [
+        "Kaspersky Antivirus"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-a525c893a616c74cac4e4842dffc5ec53ced60547a91265b9c410bd8bfcce680",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 10,
+      "heading_path": [
+        "Certificate Approval renewal email"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-8c7d284b7a8d5803b32e97f733b724c7e642bc64c5c6ae0479bad263909ef1e7",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 63,
+      "heading_path": [
+        "Certificate Approval renewal email",
+        "Symptom"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-6c7b1f7ed8e0419474d27ec95bbf7b0bd9645a4fe8f3f10dff09246375b6dd26",
+      "document_id": "cf-cb718ce515b53072912d",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Certificate Approval renewal email",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx"
+    },
+    {
+      "chunk_id": "ck-7abfc5d745b09206186c043859b2754372f926a5fa49802c0bc5bf454f1ee1b7",
+      "document_id": "cf-cd40aa185005f0618ac9",
+      "estimated_tokens": 8,
+      "heading_path": [
+        "Frequently asked questions"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx"
+    },
+    {
+      "chunk_id": "ck-55476837225b72ec2f623807a7fd27ca07f5ed1f52626ff767f303c5d851008d",
+      "document_id": "cf-cf70eff9b6aa42d49b11",
+      "estimated_tokens": 9,
+      "heading_path": [
+        "Deploy an Origin CA certificate"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx"
+    },
+    {
+      "chunk_id": "ck-c0e2fdbb77eb99a22eabf2e30ddd809126fd1350e6b50a77819a787c8d122de3",
+      "document_id": "cf-cf70eff9b6aa42d49b11",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Additional details"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx"
+    },
+    {
+      "chunk_id": "ck-89e6e517b3e212b091beade3b84833ea232c1b948a72a509ad3d66ec63e244f4",
+      "document_id": "cf-cf70eff9b6aa42d49b11",
+      "estimated_tokens": 51,
+      "heading_path": [
+        "Troubleshooting"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx"
+    },
+    {
+      "chunk_id": "ck-4ba0d54f30bb31384516f535fce9e405bb7516d4ee0f3b35f61288ed618fdb8a",
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "estimated_tokens": 8,
+      "heading_path": [
+        "Adjusting displayed data"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-b530026646a6ffb95e3db2d6e32b9665857e2b8fcbedd986c583464b10c679f4",
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "estimated_tokens": 28,
+      "heading_path": [
+        "Adjusting displayed data",
+        "Select time frame"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-df85ca1f5e9638cd6df610a407c6d823ee4d308359ca4db707ad53840ad9b073",
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "estimated_tokens": 58,
+      "heading_path": [
+        "Create custom rule from current filters"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-1954db0572cd8132cfe1a0ab180881f92295af68c368af9e0ab6f70a9e61b92c",
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "estimated_tokens": 48,
+      "heading_path": [
+        "Main dashboard areas"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-d2fefabb90751be23d65e49f5baab3703b8825244f8a86a1cc3c25310bf82f71",
+      "document_id": "cf-d44d770973c1c7d07e54",
+      "estimated_tokens": 33,
+      "heading_path": [
+        "Sampling"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-analytics.mdx"
+    },
+    {
+      "chunk_id": "ck-06a673bf6c6e3824899db60afb75aa2dcb813bb1a29df435ab7647f6589bff9e",
+      "document_id": "cf-d4912cdb7ba1ba08c209",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Further details"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv.mdx"
+    },
+    {
+      "chunk_id": "ck-2143532431988e37e90cc122c3e52b30e977093122a08553a13155d010b4abd4",
+      "document_id": "cf-d4912cdb7ba1ba08c209",
+      "estimated_tokens": 53,
+      "heading_path": [
+        "Further details",
+        "Moved domains"
+      ],
+      "source_path": "src/content/docs/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv.mdx"
+    },
+    {
+      "chunk_id": "ck-25a66aeebf0d6e62f25113bb73cf4f7aedc085b74347ec15b9b42d43240e2168",
+      "document_id": "cf-d6561859dc5e7ee017e8",
+      "estimated_tokens": 5,
+      "heading_path": [
+        "Required setup"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx"
+    },
+    {
+      "chunk_id": "ck-aee62eade4043ebfc65540278307b60e8a0ab5be8d196b4985b48994fe8e42f6",
+      "document_id": "cf-d6561859dc5e7ee017e8",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "Limitations"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx"
+    },
+    {
+      "chunk_id": "ck-533c3cb5ef97911b52ea0963320217739eafddb5e3143653facaeef2d52d5af8",
+      "document_id": "cf-d69aa94f66102d39ae6e",
+      "estimated_tokens": 30,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria.mdx"
+    },
+    {
+      "chunk_id": "ck-dc2f2b62159a33682871ff4a12e5b3dae34695227dc9e06c1122cfc05828d48e",
+      "document_id": "cf-d923fefac977514f425e",
+      "estimated_tokens": 30,
+      "heading_path": [
+        "Additional records after import"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-8f0248cd63374f6022bbddac98b3032c91e9330aa19c1b27fe4fb7b7a06adc46",
+      "document_id": "cf-d923fefac977514f425e",
+      "estimated_tokens": 41,
+      "heading_path": [
+        "Additional records after import",
+        "Cause"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-4e651545c910dad4665a04ba08690cea99c06edbf745c393a729055a258ec528",
+      "document_id": "cf-d923fefac977514f425e",
+      "estimated_tokens": 43,
+      "heading_path": [
+        "acme_challenge TXT records"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-f7631b2de9c502da3c6d5d7933c909710413d3e850c68db17a7418db8a2bfd04",
+      "document_id": "cf-d923fefac977514f425e",
+      "estimated_tokens": 45,
+      "heading_path": [
+        "Incorrect results for DNS queries"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-4bd4b5c3d82c584657f2c4ded94b4f3d0ceca2bd59ae1b1e459f696b3029b85b",
+      "document_id": "cf-d923fefac977514f425e",
+      "estimated_tokens": 31,
+      "heading_path": [
+        "Incorrect results for DNS queries",
+        "Cause"
+      ],
+      "source_path": "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx"
+    },
+    {
+      "chunk_id": "ck-44ed2c3644b8c31eb7d7a6016b164c3a9d23a0a656988e73b660001f6229f4c1",
+      "document_id": "cf-e2a224825d5a9abe80b6",
+      "estimated_tokens": 58,
+      "heading_path": [],
+      "source_path": "src/content/docs/dns/dnssec/validation-and-key-management.mdx"
+    },
+    {
+      "chunk_id": "ck-7c97e1c1d5fa00700962bdacb98dd06aa721e0a9ea5c0c141c8b6b778acb1e2e",
+      "document_id": "cf-e2a224825d5a9abe80b6",
+      "estimated_tokens": 26,
+      "heading_path": [
+        "DNSKEY flags"
+      ],
+      "source_path": "src/content/docs/dns/dnssec/validation-and-key-management.mdx"
+    },
+    {
+      "chunk_id": "ck-2e6767ea1831ce811107d8868026c7224ac96181def52ce84543efc6e4c6b7ff",
+      "document_id": "cf-e2bb626af64d688ee1a9",
+      "estimated_tokens": 10,
+      "heading_path": [
+        "429 Too Many Requests",
+        "Cloudflare-specific information"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx"
+    },
+    {
+      "chunk_id": "ck-19eb535526b2a575ec6443ce7da1e70717057a3eead06a147c34fbabb46995bf",
+      "document_id": "cf-e5714b782d542ef55897",
+      "estimated_tokens": 8,
+      "heading_path": [
+        "Edge certificate settings"
+      ],
+      "source_path": "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx"
+    },
+    {
+      "chunk_id": "ck-f32a35d3209a99cb6b4371d38d3a08cb3c15114f0b4fcfb6f000955e855dd56f",
+      "document_id": "cf-e5bc690b18317373298f",
+      "estimated_tokens": 50,
+      "heading_path": [
+        "Error 1020: Access denied"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1020.mdx"
+    },
+    {
+      "chunk_id": "ck-ac24f04f157d2b4e04a56805c862507f0cec59540a4822bd2c86b12fc523b288",
+      "document_id": "cf-e87263bd55a41f483306",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Host header override parameters"
+      ],
+      "source_path": "src/content/docs/rules/origin-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-55c7a4b79ecb2104be3ffbae716a8029ae88edff2f53c48d67490d338a714ee8",
+      "document_id": "cf-e87263bd55a41f483306",
+      "estimated_tokens": 57,
+      "heading_path": [
+        "SNI override parameters"
+      ],
+      "source_path": "src/content/docs/rules/origin-rules/parameters.mdx"
+    },
+    {
+      "chunk_id": "ck-8c1ff209efb62d2306614091b1b4b3018250efa785bba70f39bab9cb991daba0",
+      "document_id": "cf-ed6f8c56b24ca2eea7f1",
+      "estimated_tokens": 6,
+      "heading_path": [
+        "Expression fields"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-2db4896b8013efee02e955b5e6d8ed41ec5d3267347b2e68949269c6abdf1b65",
+      "document_id": "cf-ed6f8c56b24ca2eea7f1",
+      "estimated_tokens": 28,
+      "heading_path": [
+        "Operators"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-ec7bceedec00ad3973e441cb6a8eb7012bb456f97ccccecda9b945d4bb91f955",
+      "document_id": "cf-ed6f8c56b24ca2eea7f1",
+      "estimated_tokens": 25,
+      "heading_path": [
+        "Available actions",
+        "Action: set_cache_control"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-0333a2259e28533a81e2ec816d3d69dd64a89b0e7b6a8901cda5f572056e0d55",
+      "document_id": "cf-ed6f8c56b24ca2eea7f1",
+      "estimated_tokens": 22,
+      "heading_path": [
+        "Available actions",
+        "Action: set_cache_control",
+        "Directive configuration"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-response-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-0f6296f1e98945664a7c6b94081910c5a96fdc3c06da5d4b7ddfa213abc78c7a",
+      "document_id": "cf-ed7dbfb7f42c4ca5f0aa",
+      "estimated_tokens": 22,
+      "heading_path": [
+        "Use when"
+      ],
+      "source_path": "src/content/docs/ssl/origin-configuration/ssl-modes/off.mdx"
+    },
+    {
+      "chunk_id": "ck-ebe15f7c5bd233d0e94517746783a003d69d9f003f96a8726e39c9810d932920",
+      "document_id": "cf-ee39b6ba41a7c974ec3a",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "The incorrect syntax is used"
+      ],
+      "source_path": "src/content/docs/fundamentals/api/troubleshooting.mdx"
+    },
+    {
+      "chunk_id": "ck-967b6f09425188fb8155f71669524ac34d814979706fb431c40d277152999080",
+      "document_id": "cf-efae15bfbe581cf7733e",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Create security rule from current filters"
+      ],
+      "source_path": "src/content/docs/waf/analytics/security-events.mdx"
+    },
+    {
+      "chunk_id": "ck-2ae50a1f2c01cc6b06b3d8cde56746d1b38f7b00130fddb916707623bdf53238",
+      "document_id": "cf-f3b1bbda9028cc36a030",
+      "estimated_tokens": 31,
+      "heading_path": [],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/third-party-load-balancers.mdx"
+    },
+    {
+      "chunk_id": "ck-4cf7cb0d8d1fbdb5c95ac8ce8100705618e3acb2a38e82b8b7d135603bcdc9c0",
+      "document_id": "cf-f3b1bbda9028cc36a030",
+      "estimated_tokens": 45,
+      "heading_path": [
+        "F5 BIG-IP cookie persistence",
+        "Solution: configure F5 OneConnect profile"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/general-troubleshooting/third-party-load-balancers.mdx"
+    },
+    {
+      "chunk_id": "ck-9bedc15f1661fea288fb4adee62b0a23835979b9c32851b4c53a4b2aaca27506",
+      "document_id": "cf-f69f905940c00328f089",
+      "estimated_tokens": 29,
+      "heading_path": [
+        "Error 503: service temporarily unavailable"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx"
+    },
+    {
+      "chunk_id": "ck-ebc0c3f8049a5f6a4947bf7ff5c1191d3034b418a07e00d3eb0a69fe764c782d",
+      "document_id": "cf-f69f905940c00328f089",
+      "estimated_tokens": 52,
+      "heading_path": [
+        "Error 503: service temporarily unavailable",
+        "Resolution"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx"
+    },
+    {
+      "chunk_id": "ck-8cbbecbe706dedc175f5634220dc8cd8b7b6a092812d352a3090fa1e8dd3d2dc",
+      "document_id": "cf-f69f905940c00328f089",
+      "estimated_tokens": 62,
+      "heading_path": [
+        "Error 503: service temporarily unavailable",
+        "Resolution",
+        "503 Error without `cloudflare` or `cloudflare-nginx`"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx"
+    },
+    {
+      "chunk_id": "ck-369fc87dd515bd1e15e24763cbf1af925e8a2952e6e8bf434c64fd717527621e",
+      "document_id": "cf-f69f905940c00328f089",
+      "estimated_tokens": 49,
+      "heading_path": [
+        "Identifying the source of a 503 error",
+        "Origin-generated 503"
+      ],
+      "source_path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx"
+    },
+    {
+      "chunk_id": "ck-e1d435d2f1f39e554f7678bda2cfb87aae61396ada37f80660d6b39b39491ee2",
+      "document_id": "cf-fb55d4b83a6c12997640",
+      "estimated_tokens": 20,
+      "heading_path": [],
+      "source_path": "src/content/docs/cache/how-to/cache-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-c032c71d865f77ab6de9ddf7d466d241da06b357ea48fbf702d774cb05be5359",
+      "document_id": "cf-fb55d4b83a6c12997640",
+      "estimated_tokens": 55,
+      "heading_path": [
+        "Cache eligibility"
+      ],
+      "source_path": "src/content/docs/cache/how-to/cache-rules/settings.mdx"
+    },
+    {
+      "chunk_id": "ck-e8683dabdbfbd22dc58a4900983ae8456926d03fb48ae5dda78f2a83216290cd",
+      "document_id": "cf-fcf2da7b9607f8c6cd44",
+      "estimated_tokens": 20,
+      "heading_path": [
+        "Limitations"
+      ],
+      "source_path": "src/content/docs/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage.mdx"
+    }
+  ]
+}

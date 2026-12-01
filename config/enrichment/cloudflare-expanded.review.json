@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "cloudflare-expanded",
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+  "articles": {
+    "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "edge_cache": true,
+        "cache_control": true,
+        "cache_miss": true,
+        "dnskey": false
+      },
+      "note": "Cache eligibility, response headers, and repeat misses define the troubleshooting scope."
+    },
+    "src/content/docs/dns/dnssec/troubleshooting.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dnssec": true,
+        "dnskey": true,
+        "rrsig": true,
+        "dig": true,
+        "tls_handshake": false
+      },
+      "note": "Signing chain and delegation checks are supported by commands. The excluded DNSViz image and generated client example remain restricted."
+    },
+    "src/content/docs/dns/manage-dns-records/reference/ttl.mdx": {
+      "document_type": "reference",
+      "labels": {
+        "ttl": true,
+        "proxy_status": true,
+        "dns_nameserver": true,
+        "edge_cache": false
+      },
+      "note": "TTL and proxy settings describe resolver behavior. This is distinct from HTTP cache expiry."
+    },
+    "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "cname": true,
+        "cname_flattening": true,
+        "har": false
+      },
+      "note": "The verification issue concerns CNAME flattening and proxying."
+    },
+    "src/content/docs/dns/manage-dns-records/troubleshooting/records-with-same-name.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "cname": true,
+        "dns_record": true,
+        "rrsig": false
+      },
+      "note": "A/AAAA and CNAME conflicts remain distinct from DNSSEC validation."
+    },
+    "src/content/docs/dns/manage-dns-records/troubleshooting/stale-response.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "stale_dns": true,
+        "servfail": true,
+        "cname": true,
+        "cache_miss": false
+      },
+      "note": "Served stale DNS answers and resolver failures are the focus."
+    },
+    "src/content/docs/dns/proxy-status/index.mdx": {
+      "document_type": "concept",
+      "labels": {
+        "proxy_status": true,
+        "dns_record": true,
+        "http": true,
+        "dnskey": false
+      },
+      "note": "Compares proxied and DNS-only behavior. HTTP caching references are supporting context."
+    },
+    "src/content/docs/dns/troubleshooting/dns-issues.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dns_record": true,
+        "dnssec": true,
+        "dig": true,
+        "packet_capture": false
+      },
+      "note": "Names and record presence, authoritative checks, and DNSSEC failures support general DNS triage."
+    },
+    "src/content/docs/dns/troubleshooting/email-issues.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "mx": true,
+        "spf": true,
+        "dkim": true,
+        "dmarc": true,
+        "dig": true,
+        "hsts": false
+      },
+      "note": "MX and mail authentication records anchor the article; DNS proxying is a contributing factor."
+    },
+    "src/content/docs/dns/zone-setups/troubleshooting/cannot-add-domain.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dnssec": true,
+        "soa": true,
+        "dig": true,
+        "curl": false
+      },
+      "note": "Checks for registration, apex DNS, and DNSSEC are explicit."
+    },
+    "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "pending_nameservers": true,
+        "dns_nameserver": true,
+        "dig": true,
+        "nslookup": true,
+        "tls_handshake": false
+      },
+      "note": "Distinguishes delegation states and includes both dig and nslookup."
+    },
+    "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx": {
+      "document_type": "configuration",
+      "labels": {
+        "hsts": true,
+        "https": true,
+        "dnskey": false
+      },
+      "note": "Explicit enable and disable procedures accompany the protected HSTS settings table."
+    },
+    "src/content/docs/ssl/edge-certificates/changing-dcv-method/troubleshooting.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dcv": true,
+        "caa": true,
+        "dns": true,
+        "dig": true,
+        "resolve-dnsname": true,
+        "pending_validation": true,
+        "status_429": false
+      },
+      "note": "Certificate validation troubleshooting crosses into DNS records and CAA with platform-specific commands."
+    },
+    "src/content/docs/ssl/edge-certificates/universal-ssl/troubleshooting.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "certificate": true,
+        "ssl": true,
+        "tls_handshake": false
+      },
+      "note": "Issuance and renewal states concern certificates, not an origin handshake symptom."
+    },
+    "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "certificate": true,
+        "err_cert_authority": true,
+        "har": false
+      },
+      "note": "Origin CA trust and the exact browser certificate error are documented."
+    },
+    "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx": {
+      "document_type": "reference",
+      "labels": {
+        "ssl": true,
+        "tls": true,
+        "origin_server": true,
+        "curl": false
+      },
+      "note": "Explains available modes and opt-out guidance. The API curl examples are configuration activity, with two complementary-evidence restrictions."
+    },
+    "src/content/docs/ssl/troubleshooting/mixed-content-errors.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "mixed_content": true,
+        "http": true,
+        "https": true,
+        "console_log": true,
+        "ssl_no_cipher": false
+      },
+      "note": "Mixed content and browser console evidence anchor the page."
+    },
+    "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "err_redirects": true,
+        "redirect_loop": true,
+        "hsts": true,
+        "https": true,
+        "origin_timeout": false
+      },
+      "note": "The exact browser error, redirect loops, and HSTS are explicitly discussed."
+    },
+    "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "err_cipher": true,
+        "ssl_no_cipher": true,
+        "certificate": true,
+        "proxy_status": true,
+        "status_521": false
+      },
+      "note": "Exact Chrome and Firefox errors, certificate checks and a DNS proxy-status procedure are explicit."
+    },
+    "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx": {
+      "document_type": "diagnostic_guide",
+      "labels": {
+        "har": true,
+        "ray_id": true,
+        "packet_capture": true,
+        "curl": true,
+        "traceroute": true,
+        "mtr": true,
+        "tracert": true,
+        "nslookup": false
+      },
+      "note": "HAR, packet captures, curl and network-path tests span several diagnostic domains."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-403.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_403": true,
+        "status_429": false
+      },
+      "note": "The primary status is explicit. Context distinguishes the branded response and origin permissions."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_429": true,
+        "rate_limit": true,
+        "status_header": true,
+        "status_520": false
+      },
+      "note": "The primary status and rate limiting diagnostics are explicit. Other numeric quotas are not error codes."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-500.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_500": true,
+        "err_cipher": false
+      },
+      "note": "HTTP 500 is the article subject. Provider and Workers references are diagnostic context."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_502": true,
+        "status_504": true,
+        "origin_server": true,
+        "origin_timeout": true,
+        "dnskey": false
+      },
+      "note": "Both statuses are documented, including the distinction between response sources."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_520": true,
+        "status_header": true,
+        "origin_server": true,
+        "status_429": false
+      },
+      "note": "The status and OriginResponseStatus values are explicit. Zero is a field value."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_521": true,
+        "origin_unreachable": true,
+        "origin_server": true,
+        "status_429": false
+      },
+      "note": "The named status and refused origin connection are explicit."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_522": true,
+        "origin_timeout": true,
+        "origin_server": true,
+        "status_403": false
+      },
+      "note": "The named status and timeout apply to origin connectivity."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_523": true,
+        "origin_unreachable": true,
+        "dns": true,
+        "status_403": false
+      },
+      "note": "The named status, unreachable origin and DNS checks are distinct signals."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_524": true,
+        "origin_timeout": true,
+        "origin_server": true,
+        "err_redirects": false
+      },
+      "note": "The named status and later-stage origin timeout are explicit."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_525": true,
+        "tls_handshake": true,
+        "handshake_failure": true,
+        "sni": true,
+        "status_429": false
+      },
+      "note": "An HTTP status article curated under SSL/TLS. The named status and TLS handshake failure are both meaningful."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_526": true,
+        "certificate": true,
+        "certificate_untrusted": true,
+        "status_429": false
+      },
+      "note": "An HTTP status article curated under SSL/TLS. Certificate trust and the named status remain distinct."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx": {
+      "document_type": "reference",
+      "labels": {
+        "status_header": true,
+        "http": true,
+        "curl": true,
+        "dnskey": false
+      },
+      "note": "Documents HTTP response header semantics and cites an inline curl command. HTTP is implied by the response context. A status mentioned in an example does not change the reference type."
+    },
+    "src/content/docs/waf/analytics/security-events.mdx": {
+      "document_type": "concept",
+      "labels": {
+        "security_events": true,
+        "rate_limit": true,
+        "dnskey": false
+      },
+      "note": "Explains event filtering, displays and limits. Sampled logs are not an exhaustive request log."
+    },
+    "src/content/docs/dns/troubleshooting/dns-probe-finished-nxdomain.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dns_probe_finished_nxdomain": true,
+        "dns_probe_possible": false,
+        "nxdomain": true
+      },
+      "note": "The resolver returned a negative result for the domain and the full browser error is visible."
+    },
+    "src/content/docs/dns/troubleshooting/dns-probe-possible.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "dns_probe_possible": true,
+        "dns_probe_finished_nxdomain": false
+      },
+      "note": "Resolver failure is described using the separate browser error string."
+    },
+    "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "err_ssl_protocol_error": true,
+        "err_cipher": true
+      },
+      "note": "The named protocol error is the diagnosed symptom. The cipher mismatch code appears as the visible text of a related troubleshooting link."
+    },
+    "src/content/docs/dns/manage-dns-records/how-to/create-zone-apex.mdx": {
+      "document_type": "configuration",
+      "labels": {
+        "cname": true,
+        "dnskey": false
+      },
+      "note": "The title and step sequence describe a configuration task even though upstream front matter says reference."
+    },
+    "src/content/docs/dns/manage-dns-records/how-to/import-and-export.mdx": {
+      "document_type": "configuration",
+      "labels": {
+        "dns_record": true,
+        "waf_rule_id": false
+      },
+      "note": "The article gives record import and export procedures."
+    },
+    "src/content/docs/waf/managed-rules/troubleshooting.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "waf_rule_id": true,
+        "waf": true
+      },
+      "note": "A literal rule ID appears next to managed-rules troubleshooting guidance."
+    },
+    "src/content/docs/waf/rate-limiting-rules/parameters.mdx": {
+      "document_type": "reference",
+      "labels": {
+        "rate_limit": true,
+        "dns_probe_possible": false
+      },
+      "note": "Field types and parameter definitions are the main content."
+    },
+    "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_1033": true,
+        "quic": true
+      },
+      "note": "The structure organizes troubleshooting by symptoms even though upstream front matter says reference."
+    },
+    "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "cache_control": false,
+        "waf_rule_id": false
+      },
+      "note": "The text resolves a response byte metric discrepancy. Upstream description is absent."
+    },
+    "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx": {
+      "document_type": "configuration",
+      "labels": {
+        "tls": true,
+        "err_ssl_protocol_error": false
+      },
+      "note": "The page configures TLS 1.3 and retains the cipher limitation."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_1010": true,
+        "status_1033": false
+      },
+      "note": "The named Cloudflare error is documented as a separate troubleshooting case."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_1015": true,
+        "status_1033": false
+      },
+      "note": "The named Cloudflare error is documented as a separate troubleshooting case."
+    },
+    "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1020.mdx": {
+      "document_type": "troubleshooting",
+      "labels": {
+        "status_1020": true,
+        "status_1033": false
+      },
+      "note": "The named Cloudflare error is documented as a separate troubleshooting case."
+    }
+  },
+  "scope": "sample"
+}

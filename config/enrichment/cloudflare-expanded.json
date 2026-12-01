@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "input_directory": "data/processed/cloudflare-expanded",
+  "output_directory": "data/processed/enrichment/cloudflare-expanded",
+  "report_directory": "reports/enrichment/cloudflare-expanded",
+  "taxonomy": "config/enrichment/cloudflare-expanded.taxonomy.json",
+  "reference_review": "config/enrichment/cloudflare-expanded.review.json"
+}
