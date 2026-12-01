@@ -33,6 +33,7 @@ Cloudflare generally publishes its documentation under CC BY 4.0 and repository 
 - Write a separate whole-article prepared contract using the six existing acquisition categories and one-based output-to-source line mappings. Keep the existing v1 corpus and benchmark contracts compatible.
 - Verify the pinned source snapshot before and after processing. Bind preprocessing to the acquisition manifest, keep duplicates and outliers for review, and separate working exports from future release promotion. [Stage 1.4 notes](STAGE_1_4_PREPROCESSING.md)
 - Preserve source-level evidence restrictions in prepared records. Verify the completed artifact set against its manifest. Require atomic promotion and a tested rollback before publishing the expanded retrieval-ready corpus. [Semantic review](STAGE_1_4_CONTENT_REVIEW.md)
+- Build immutable local candidates and derive the release ID from the canonical manifest. Reuse a document only after verifying its baseline and matching the pinned source, recursive dependency, evidence-review, and transform fingerprints. Activation and rollback share an exclusive writer lock and require the expected current release ID. [Release design and operation](STAGE_1_7_4_RELEASES.md)
 
 ## Open decisions
 

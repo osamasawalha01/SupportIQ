@@ -140,6 +140,14 @@ uv run --locked --offline python -m supportiq.data.chunking --config config/chun
 
 The build validates the enriched articles and writes exact, source-mapped excerpts into a separate JSONL dataset. [Chunking design and reproducibility](docs/STAGE_1_6_CHUNKING.md) · [Pilot quality report](reports/chunking/cloudflare-pilot/report.md)
 
+## Build and verify a corpus release candidate
+
+```powershell
+uv run --locked --offline python -m supportiq.data.release --config config/release/cloudflare-expanded.json build
+```
+
+Run from the repository root with an account that can read the verified raw snapshot. The command stages a content-addressed candidate in the ignored release registry and prints the article change report as JSON. The candidate stays inactive until an explicit, reviewed activation. [Release design, verification, and rollback guide](docs/STAGE_1_7_4_RELEASES.md)
+
 ## Planned stack
 
 | Area | Technologies |

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "registry": "data/processed/releases/cloudflare",
+  "preprocessing": "config/preprocess/cloudflare-expanded.json",
+  "enrichment": "config/enrichment/cloudflare-expanded.json",
+  "chunking": "config/chunking/cloudflare-expanded.json"
+}
