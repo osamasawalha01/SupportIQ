@@ -1,0 +1,513 @@
+{
+  "benchmark_version": "cloudflare-v2.0.0",
+  "canonical_partition_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "chunk_bundle_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "corpus_release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "passages": {
+    "cache-bypass-rule-order": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-d8da27beb578fbfd84313ba9ecb69579ff1f4c6f1a804042dfe97d6f2ebce156"
+        ],
+        "prepared_end": 996,
+        "prepared_start": 637
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-495b1d2d88dd04729e568b2ca682532af3ab4e0225c486b82c40d554cb230f05"
+        ],
+        "prepared_end": 3676,
+        "prepared_start": 3326
+      }
+    },
+    "cache-client-stale-after-purge": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-cf646635a20de1645ba6785c9ccca240dd7dff305bb8891425f76274042c7947"
+        ],
+        "prepared_end": 1469,
+        "prepared_start": 1241
+      }
+    },
+    "cache-key-tag-purge": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-162488caea750c0893bd4571183c78a94f4eb43752aa4f53a8259182c095b0c4"
+        ],
+        "prepared_end": 153,
+        "prepared_start": 3
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-162488caea750c0893bd4571183c78a94f4eb43752aa4f53a8259182c095b0c4"
+        ],
+        "prepared_end": 358,
+        "prepared_start": 283
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-df58b4cadad8f9c099a0818915f0ee53b428bb200fa649b0823179fc05dd1903"
+        ],
+        "prepared_end": 707,
+        "prepared_start": 205
+      }
+    },
+    "cache-unchanged-etag": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-8d0bf30ae79135ecfe9fe1d975e5e7e57483448a760c3097617d8e2827444d05"
+        ],
+        "prepared_end": 2554,
+        "prepared_start": 2061
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-00ef7e68c6c1fa5db3ee2da3a277d40c13715b44f9b0dd2d4a4c3121ce3f2a0a"
+        ],
+        "prepared_end": 1782,
+        "prepared_start": 1385
+      }
+    },
+    "diag-api-token-permissions": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-996c781c1c8f528fbe6fd588a3939cf8d1fa2f56b60ad8e51ee1392301fa347e"
+        ],
+        "prepared_end": 168,
+        "prepared_start": 31
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-a824d4ea98ac63f213d2c7dbca337189c2f588a407bff0f51e6934ff82385f05"
+        ],
+        "prepared_end": 794,
+        "prepared_start": 574
+      }
+    },
+    "diag-entry-vs-processing-hop": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-a94fdf71ec3140858c823815a8ceef469050ffe44ec49d25ae8f3516c3c56c5f"
+        ],
+        "prepared_end": 6234,
+        "prepared_start": 5756
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-96a45f85e7933404cc16ca60503847ad4a3a52c5acfb0d350300b3b836c03aa9"
+        ],
+        "prepared_end": 21141,
+        "prepared_start": 20910
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-96a45f85e7933404cc16ca60503847ad4a3a52c5acfb0d350300b3b836c03aa9"
+        ],
+        "prepared_end": 21661,
+        "prepared_start": 21147
+      }
+    },
+    "diag-ray-id-deduplication": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-10f373ca4119e0a948789876ba346dd99e4cf6a3afe5a6dc8c7b407191b898cf"
+        ],
+        "prepared_end": 673,
+        "prepared_start": 550
+      }
+    },
+    "dns-delegated-record": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-3f7a64543aff87c32bd80cc329b78490f1defa0697bbab65fd9a1d018509308c"
+        ],
+        "prepared_end": 444,
+        "prepared_start": 1
+      }
+    },
+    "dns-disable-signing": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-4e8e887310ca7bb47ed994df752baee7a4811362e1400f5456e092e73e4aa86e"
+        ],
+        "prepared_end": 1523,
+        "prepared_start": 1256
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-260888f0a3c5658f4da2fddaad59f3cbbce919bcdf41d991e778235736d1f04f"
+        ],
+        "prepared_end": 2935,
+        "prepared_start": 2634
+      }
+    },
+    "dns-proxied-ttl": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-c94812fd7ededc4a3b99c15c08bbbfb742110cd74f4460a00ae82a1a01e65e57"
+        ],
+        "prepared_end": 644,
+        "prepared_start": 476
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-c94812fd7ededc4a3b99c15c08bbbfb742110cd74f4460a00ae82a1a01e65e57"
+        ],
+        "prepared_end": 1172,
+        "prepared_start": 1041
+      }
+    },
+    "dns-signed-delegation-move": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-c74d216f3e180bd0f9f46313554d3e75359c5f2acef3b8c69e1e65b04b4f00aa"
+        ],
+        "prepared_end": 4545,
+        "prepared_start": 4240
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-35953aed34760b4fe6a40cfa22611a61819f2094ad7b8f76a9ae099e2c8c60d2"
+        ],
+        "prepared_end": 4912,
+        "prepared_start": 4645
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-791c35e33784a85909bed522608f0bcbc2c0a12c04ea161174ff5ac90b5df948"
+        ],
+        "prepared_end": 8985,
+        "prepared_start": 8321
+      },
+      "p4": {
+        "core_chunk_ids": [
+          "ck-dce6ade61deb4b499c11e397d1e123424425dbb38336bfd0316aa44c55817500"
+        ],
+        "prepared_end": 6733,
+        "prepared_start": 6452
+      },
+      "p5": {
+        "core_chunk_ids": [
+          "ck-01018529feeae594a8281a2d33331bf8fb73ed2dd3470fce274378492525b0d1"
+        ],
+        "prepared_end": 810,
+        "prepared_start": 334
+      }
+    },
+    "dns-verification-flatten": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-18ce3edad7892b30454b294d4981f0977b2abf7acf7653e4bb3632d2da85c984"
+        ],
+        "prepared_end": 1455,
+        "prepared_start": 1193
+      }
+    },
+    "dns-web-mail-cutover": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-fe6d77f59d2b208568236115733c897e476733d73621853ea914e0ca2d1e6b5d"
+        ],
+        "prepared_end": 530,
+        "prepared_start": 239
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-8de3dced9858e2c9449909be09a629db18f0f868515d71a9fc0882330e785698"
+        ],
+        "prepared_end": 5329,
+        "prepared_start": 4905
+      }
+    },
+    "dns-wildcard-tls-depth": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-ca227048fd60c834ef1c4be7d19b70bf03fc614def4cf05e7767658d25d67b25"
+        ],
+        "prepared_end": 2134,
+        "prepared_start": 1696
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-d3782f5424f9bdb7cfb03f9581a4615709476319bc0ccffe7e2b0a2f2825d562"
+        ],
+        "prepared_end": 725,
+        "prepared_start": 375
+      }
+    },
+    "http-branded-gateway-response": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-a3cc5ce9318dfe6369af49e506b3aa9f17c06ef6fe902871d0cd47a3e095b110"
+        ],
+        "prepared_end": 1191,
+        "prepared_start": 1018
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-a57851e426cc5b7396438d9ed310af7d032d8b7767f20758e169ea23d1e5c99a"
+        ],
+        "prepared_end": 612,
+        "prepared_start": 532
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-a57851e426cc5b7396438d9ed310af7d032d8b7767f20758e169ea23d1e5c99a"
+        ],
+        "prepared_end": 734,
+        "prepared_start": 614
+      }
+    },
+    "http-cancelled-client": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-e1f1eb65f1ff25aacbd63f94b42f78d330b6d4581956276c8500d759b2e28f5d"
+        ],
+        "prepared_end": 234,
+        "prepared_start": 32
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-58f009787fdbe3e6242fa838f5963921486f2865015a5b07e8b475e5123e0b19"
+        ],
+        "prepared_end": 1012,
+        "prepared_start": 614
+      }
+    },
+    "http-client-port-vs-origin-port": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-1de1b7eb60c61afbe96aaa4474dea7129cf74f00f1126e34b01efa05444690f2"
+        ],
+        "prepared_end": 435,
+        "prepared_start": 353
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-ed99a1e64846c0602b53317edf2c7b70162750081ab10078cd3367ca067e4232"
+        ],
+        "prepared_end": 1731,
+        "prepared_start": 1483
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-ed99a1e64846c0602b53317edf2c7b70162750081ab10078cd3367ca067e4232"
+        ],
+        "prepared_end": 1918,
+        "prepared_start": 1878
+      }
+    },
+    "http-idle-websocket": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-3201767d1023ca29836a8ac89d764dece1ba0a6f291f9752d1f04ec272b1c498"
+        ],
+        "prepared_end": 5692,
+        "prepared_start": 5366
+      }
+    },
+    "http-origin-refused": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-f49619c15a557ecf0a2cf4ac03227e816c9400708f6f8ce76a8107a594293fc3"
+        ],
+        "prepared_end": 256,
+        "prepared_start": 35
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-c3e7d9e20f8368485b03a57986e72140e062c837f1c936545f3ce1234b96a5f1"
+        ],
+        "prepared_end": 910,
+        "prepared_start": 670
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-c3e7d9e20f8368485b03a57986e72140e062c837f1c936545f3ce1234b96a5f1"
+        ],
+        "prepared_end": 1568,
+        "prepared_start": 1371
+      }
+    },
+    "http-read-timeout-measurement": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-dbfb65be4985aa17aee7bdb4b856023f61dc96f4051317ab21fa60919b470ead"
+        ],
+        "prepared_end": 266,
+        "prepared_start": 35
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-1da1150cb8ef5af8f90913a4c9da3ad971382e6ff6485102976d5b67359d5af1"
+        ],
+        "prepared_end": 1688,
+        "prepared_start": 1214
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-1da1150cb8ef5af8f90913a4c9da3ad971382e6ff6485102976d5b67359d5af1"
+        ],
+        "prepared_end": 1909,
+        "prepared_start": 1690
+      }
+    },
+    "http-upload-request-size": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-28a44ac8ed5c444f929bda9a7d60066e89791d415d25d3df33346be2fe09e96c"
+        ],
+        "prepared_end": 1816,
+        "prepared_start": 1589
+      }
+    },
+    "tls-caa-cname-target": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-42744983e4f0ee918bd6597ee424663db7131fa2ae2c33166f71f2de7c3f3ac5"
+        ],
+        "prepared_end": 4473,
+        "prepared_start": 4280
+      }
+    },
+    "tls-cipher-allowlist": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-6ba09d68861c93327da7990a15487fcdf1ab231c182b23242a76646f9fd472d9"
+        ],
+        "prepared_end": 2419,
+        "prepared_start": 1945
+      }
+    },
+    "tls-direct-origin-ca": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-445026cfa43aeec8f990fb8f774e4c78dcc82705a1e10c5ace51296fe5691a8f"
+        ],
+        "prepared_end": 524,
+        "prepared_start": 190
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-9e89dbcbfe0914202d55329824f0d2c81f2534a3cf3b27e6a8072900f0d264fd"
+        ],
+        "prepared_end": 5540,
+        "prepared_start": 5206
+      }
+    },
+    "tls-hsts-retirement": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-d73d58e2abd349b1831ce06d398f1850bd0a6ea8a456de5796c37bc95cf21a7f"
+        ],
+        "prepared_end": 1695,
+        "prepared_start": 1423
+      }
+    },
+    "tls-origin-client-auth": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-b8bc86a97da845bb7c57f64b155caa9325a1e590560712c37acf698545190aed"
+        ],
+        "prepared_end": 135,
+        "prepared_start": 39
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-13d72ec2a0987ba62891775d836a13e5a45e3d30428ab1d75231bf9e2a155337"
+        ],
+        "prepared_end": 1422,
+        "prepared_start": 1233
+      }
+    },
+    "tls-redirect-versus-rewrite": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-724fc660eb3704de342ff5068a60737a0052735ca73730c44094b799861aeb8c"
+        ],
+        "prepared_end": 129,
+        "prepared_start": 3
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-ec1ddb56af80ba88b387d4f732089f976c26efc1379abeba548e3a8d40220cfc"
+        ],
+        "prepared_end": 2273,
+        "prepared_start": 2094
+      }
+    },
+    "waf-rewritten-path-current-skip": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-5959f0bad6078576968c3a60df6b159ddba29f3980d9cf7e1e03ccc077fb27db"
+        ],
+        "prepared_end": 397,
+        "prepared_start": 285
+      },
+      "p2": {
+        "core_chunk_ids": [
+          "ck-5959f0bad6078576968c3a60df6b159ddba29f3980d9cf7e1e03ccc077fb27db"
+        ],
+        "prepared_end": 516,
+        "prepared_start": 399
+      },
+      "p3": {
+        "core_chunk_ids": [
+          "ck-5959f0bad6078576968c3a60df6b159ddba29f3980d9cf7e1e03ccc077fb27db"
+        ],
+        "prepared_end": 711,
+        "prepared_start": 536
+      },
+      "p4": {
+        "core_chunk_ids": [
+          "ck-a2b5196a1f0a16175a75bff5129f8132fc2f4878b7c8b67aba913807b0e3cc99"
+        ],
+        "prepared_end": 264,
+        "prepared_start": 215
+      },
+      "p5": {
+        "core_chunk_ids": [
+          "ck-acbe3354aa61cdea6e76a25b69cfd2aa3a59196f5278cc3f5420e8018f3f89fe"
+        ],
+        "prepared_end": 893,
+        "prepared_start": 458
+      }
+    },
+    "waf-sampled-event-absence": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-67515b8bc4e6ab435a0c2e8cabb0515b2f0ce5543c42c6cef9d5d8323dd4cb74"
+        ],
+        "prepared_end": 5972,
+        "prepared_start": 5626
+      }
+    },
+    "waf-visitor-rate-limit": {
+      "p1": {
+        "core_chunk_ids": [
+          "ck-4f5bf4e520709cd18f1967b3f36cdbf29ec1c6e5fb3a2463ad5228cce1d2200a"
+        ],
+        "prepared_end": 825,
+        "prepared_start": 435
+      }
+    }
+  },
+  "review_status": {
+    "cross_split_leakage_verification": "pending_stage_1_8_3",
+    "independent_human_validation": "pending",
+    "project_owner_acceptance": {
+      "accepted_on": "2026-12-01",
+      "accepted_scenario_count": 60,
+      "basis": [
+        "ai_assisted_technical_review",
+        "ai_assisted_multilingual_review",
+        "ai_assisted_development_family_review"
+      ],
+      "decision": "accepted",
+      "excluded_scenarios": [],
+      "owner_performed_independent_manual_review": false,
+      "rejected_scenarios": []
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,1290 @@
+{
+  "benchmark_version": "cloudflare-v2.0.0",
+  "canonical_partition_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "checks": {
+    "cache-inflight-tag-purge": {
+      "articles_checked": 152,
+      "author_assessment": "The purge guide covers tag association and invalidation, and revalidation describes normal fetches. Neither specifies the concurrency guarantee in this case.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/",
+          "document_id": "cf-a150ce24777ef16f6299",
+          "excerpt": "4. Use specific cache-tags to instantly purge your Cloudflare CDN cache of all content containing that cache-tag from your dashboard or [using our API](/api/resources/cache/methods/purge/).\n5. Cloudflare forces a [cache MISS](/cache/concepts/cache-responses/#miss) on content with the purged cache-tag.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 22,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx",
+              "sha256": "4fbe9674cc0102e5e85dcd43929fba1830f3da2bd7ef2ef95ef7ee7d05cc9fbb"
+            },
+            "start_line": 21
+          },
+          "what_passage_establishes": "Tag purge clears content already associated with the tag and forces a cache miss.",
+          "why_insufficient": "Instant invalidation tells us what happens to cached tagged objects and says nothing about the commit of a fill started before purge."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/cache/concepts/revalidation/",
+          "document_id": "cf-40c36ab5d2445e97342a",
+          "excerpt": "If the stale content is still valid, your origin answers `304 Not Modified` and Cloudflare sets a new TTL. If the content has changed, your origin sends the new content with a new `ETag`, or a later `Last-Modified` if it sends no `ETag`, and it replaces the old content. For the rules your origin must follow, refer to [Origin requirements for revalidation](#origin-requirements-for-revalidation).",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 20,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/cache/concepts/revalidation.mdx",
+              "sha256": "6a24b4eae411f6d032d78813d6e4e9f17e78c4fbd19e446e18e83891d49a329c"
+            },
+            "start_line": 20
+          },
+          "what_passage_establishes": "A changed origin response can replace stale content during ordinary revalidation.",
+          "why_insufficient": "Ordinary replacement rules do not establish ordering or atomicity when a purge races an in-flight origin response."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Cache-Tag": 2,
+        "cache fill": 2,
+        "in flight": 0,
+        "in-flight": 0,
+        "purge": 15,
+        "race condition": 0
+      },
+      "matching_articles": {
+        "src/content/docs/cache/concepts/cache-responses.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/cache-response-rules/settings.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/cache-rules/settings.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx": [
+          "Cache-Tag",
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "cache fill"
+        ],
+        "src/content/docs/cache/reference/development-mode.mdx": [
+          "purge"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx": [
+          "purge"
+        ],
+        "src/content/docs/dns/manage-dns-records/troubleshooting/unexpected-dns-records.mdx": [
+          "purge"
+        ],
+        "src/content/docs/dns/troubleshooting/dns-issues.mdx": [
+          "purge"
+        ],
+        "src/content/docs/dns/zone-setups/reference/domain-status.mdx": [
+          "purge"
+        ],
+        "src/content/docs/fundamentals/reference/http-headers.mdx": [
+          "Cache-Tag",
+          "purge"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-429.mdx": [
+          "purge"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "cache fill"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx": [
+          "purge"
+        ]
+      },
+      "terms": [
+        "Cache-Tag",
+        "cache fill",
+        "in-flight",
+        "in flight",
+        "race condition",
+        "purge"
+      ],
+      "unique_articles_with_matches": 17
+    },
+    "cache-purge-receipt-propagation": {
+      "articles_checked": 152,
+      "author_assessment": "The tag purge guide describes invalidation by tag; the single-file purge guide describes request parameters. Neither documents a response-ID lookup or per-location completion timestamps.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/",
+          "document_id": "cf-a150ce24777ef16f6299",
+          "excerpt": "4. Use specific cache-tags to instantly purge your Cloudflare CDN cache of all content containing that cache-tag from your dashboard or [using our API](/api/resources/cache/methods/purge/).\n5. Cloudflare forces a [cache MISS](/cache/concepts/cache-responses/#miss) on content with the purged cache-tag.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 22,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx",
+              "sha256": "4fbe9674cc0102e5e85dcd43929fba1830f3da2bd7ef2ef95ef7ee7d05cc9fbb"
+            },
+            "start_line": 21
+          },
+          "what_passage_establishes": "A tag can be purged through the dashboard or API and matching content misses after invalidation.",
+          "why_insufficient": "This does not describe a response-ID lookup, status endpoint, or data-center completion timestamps."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/",
+          "document_id": "cf-046e707f7046c28d8771",
+          "excerpt": "- **Use the API** to [purge files by URL](/api/resources/cache/methods/purge/#purge-cached-content-by-url), including all headers and cookies that are part of your custom cache key. If any header or cookie is missing from the purge request, Cloudflare treats it as an empty value in the cache key.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 40,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx",
+              "sha256": "c458f39d4202a110d664e7748b2317accd040c04a83a1ac1549c81c74f8323c6"
+            },
+            "start_line": 40
+          },
+          "what_passage_establishes": "The API workflow documents what custom key inputs go in a URL purge request.",
+          "why_insufficient": "Request parameters are not a response or post-purge status schema for tag invalidation."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "completion time": 0,
+        "data center": 25,
+        "propagation": 4,
+        "purge receipt": 0,
+        "purge request": 3,
+        "purge status": 0
+      },
+      "matching_articles": {
+        "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/cdn-cache-control.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/default-cache-behavior.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/revalidation.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/how-to/cache-rules/settings.mdx": [
+          "purge request"
+        ],
+        "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx": [
+          "data center",
+          "purge request"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-cache-key.mdx": [
+          "purge request"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx": [
+          "data center"
+        ],
+        "src/content/docs/dns/dnssec/troubleshooting.mdx": [
+          "propagation"
+        ],
+        "src/content/docs/dns/proxy-status/index.mdx": [
+          "data center"
+        ],
+        "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx": [
+          "data center"
+        ],
+        "src/content/docs/dns/troubleshooting/dns-issues.mdx": [
+          "propagation"
+        ],
+        "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx": [
+          "propagation"
+        ],
+        "src/content/docs/fundamentals/manage-domains/pause-cloudflare.mdx": [
+          "propagation"
+        ],
+        "src/content/docs/fundamentals/reference/cdn-cgi-endpoint.mdx": [
+          "data center"
+        ],
+        "src/content/docs/fundamentals/reference/http-headers.mdx": [
+          "data center"
+        ],
+        "src/content/docs/fundamentals/reference/network-ports.mdx": [
+          "data center"
+        ],
+        "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx": [
+          "data center"
+        ],
+        "src/content/docs/speed/troubleshooting/slow-website.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx": [
+          "data center"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/parameters.mdx": [
+          "data center"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/troubleshooting.mdx": [
+          "data center"
+        ]
+      },
+      "terms": [
+        "purge receipt",
+        "completion time",
+        "propagation",
+        "data center",
+        "purge status",
+        "purge request"
+      ],
+      "unique_articles_with_matches": 31
+    },
+    "diag-status-webhook-pop": {
+      "articles_checked": 152,
+      "author_assessment": "The geographic routing and diagnostic references can identify a data center but do not define an incident notification schema or per-data-center subscription.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/geographic-traffic-routing/",
+          "document_id": "cf-cd40aa185005f0618ac9",
+          "excerpt": "To check whether a specific data center is affected by maintenance or a service disruption, refer to the [Cloudflare status page](https://www.cloudflarestatus.com). For more information on maintenance that may affect customers, refer to [Disruptive maintenance](/support/disruptive-maintenance/).",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 41,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx",
+              "sha256": "00d56d01e6dbbea61082613faea80e1a16999d158e229f06647b3b0fa2753cfe"
+            },
+            "start_line": 41
+          },
+          "what_passage_establishes": "The Cloudflare status page can be consulted for maintenance affecting a specific data center.",
+          "why_insufficient": "A manual status lookup does not establish a webhook payload field or notification filter."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+          "document_id": "cf-9c1d0c9175b57ca3f86c",
+          "excerpt": "[A map of our data centers](https://www.cloudflare.com/network-map) is listed on the [status page locations view](https://www.cloudflarestatus.com/locations), sorted by continent.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 233,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+              "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+            },
+            "start_line": 233
+          },
+          "what_passage_establishes": "The status locations view lists data centers by continent.",
+          "why_insufficient": "A location directory is not a subscription API and gives no filtering or delivery contract."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Cloudflare Status": 3,
+        "cloudflarestatus": 4,
+        "data center": 25,
+        "subscribe": 2,
+        "subscription filter": 0,
+        "webhook": 0
+      },
+      "matching_articles": {
+        "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/cdn-cache-control.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/default-cache-behavior.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/concepts/revalidation.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/how-to/purge-cache/purge-by-single-file.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-uncached-responses.mdx": [
+          "data center"
+        ],
+        "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx": [
+          "data center"
+        ],
+        "src/content/docs/dns/proxy-status/index.mdx": [
+          "data center"
+        ],
+        "src/content/docs/dns/troubleshooting/dns-debug-endpoints.mdx": [
+          "data center"
+        ],
+        "src/content/docs/fundamentals/reference/cdn-cgi-endpoint.mdx": [
+          "data center"
+        ],
+        "src/content/docs/fundamentals/reference/http-headers.mdx": [
+          "data center"
+        ],
+        "src/content/docs/fundamentals/reference/network-ports.mdx": [
+          "data center"
+        ],
+        "src/content/docs/speed/optimization/protocol/http2-to-origin.mdx": [
+          "data center"
+        ],
+        "src/content/docs/speed/troubleshooting/slow-website.mdx": [
+          "Cloudflare Status",
+          "cloudflarestatus",
+          "data center"
+        ],
+        "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx": [
+          "Cloudflare Status",
+          "cloudflarestatus"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx": [
+          "cloudflarestatus",
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx": [
+          "Cloudflare Status",
+          "cloudflarestatus",
+          "subscribe",
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx": [
+          "data center"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-503.mdx": [
+          "data center"
+        ],
+        "src/content/docs/waf/analytics/security-analytics.mdx": [
+          "subscribe"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/parameters.mdx": [
+          "data center"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/troubleshooting.mdx": [
+          "data center"
+        ]
+      },
+      "terms": [
+        "Cloudflare Status",
+        "cloudflarestatus",
+        "webhook",
+        "subscribe",
+        "subscription filter",
+        "data center"
+      ],
+      "unique_articles_with_matches": 27
+    },
+    "dns-audit-before-value": {
+      "articles_checked": 152,
+      "author_assessment": "DNS record-management references discuss configuration; API troubleshooting discusses authorization. Neither establishes the requested audit event or field semantics.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-events/",
+          "document_id": "cf-efae15bfbe581cf7733e",
+          "excerpt": "A deleted custom rule or rate limiting rule will show as `Rule unavailable` under **Custom rules** or **Rate limiting rules**. To check the changes made within your Cloudflare account, review your [Audit logs](/fundamentals/account/account-security/review-audit-logs/).",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 119,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/waf/analytics/security-events.mdx",
+              "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+            },
+            "start_line": 119
+          },
+          "what_passage_establishes": "For account changes the WAF guide directs readers to Audit Logs.",
+          "why_insufficient": "It identifies a product to consult, without a DNS change event schema, actor field, or previous value field."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+          "document_id": "cf-017a81ebd6a564afabab",
+          "excerpt": "To update part of a record with the API, use a [PATCH request](/api/resources/dns/subresources/records/methods/edit/). If you want to overwrite the entire existing record, use a [PUT request](/api/resources/dns/subresources/records/methods/update/).",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 80,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/dns/manage-dns-records/how-to/create-dns-records.mdx",
+              "sha256": "69d1d4bb802a172c5d9a32167d79e809fb834bda51c4a38cc6ff59f3e7d81fdc"
+            },
+            "start_line": 80
+          },
+          "what_passage_establishes": "The DNS guide shows how PATCH and PUT update current records.",
+          "why_insufficient": "An update method describes the mutation and does not establish whether the audit event stores actor and old TXT value."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Audit Logs": 1,
+        "actor": 7,
+        "audit log": 1,
+        "change history": 0,
+        "old value": 0,
+        "previous TXT": 0,
+        "previous value": 0
+      },
+      "matching_articles": {
+        "src/content/docs/dns/proxy-status/index.mdx": [
+          "actor"
+        ],
+        "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx": [
+          "actor"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx": [
+          "actor"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx": [
+          "actor"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx": [
+          "actor"
+        ],
+        "src/content/docs/waf/analytics/security-events.mdx": [
+          "Audit Logs",
+          "audit log"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/best-practices.mdx": [
+          "actor"
+        ],
+        "src/content/docs/waf/rate-limiting-rules/troubleshooting.mdx": [
+          "actor"
+        ]
+      },
+      "terms": [
+        "Audit Logs",
+        "audit log",
+        "actor",
+        "old value",
+        "previous value",
+        "change history",
+        "previous TXT"
+      ],
+      "unique_articles_with_matches": 8
+    },
+    "dns-ixfr-journal-window": {
+      "articles_checked": 152,
+      "author_assessment": "The closest secondary setup guide mentions AXFR and IXFR when Cloudflare requests transfers. Primary transfer criteria describe record handling without establishing the requested outgoing journal window.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup/",
+          "document_id": "cf-f9dc7a0ceec8ca7e5e2d",
+          "excerpt": "- **Primary IP address**: The IP address that Cloudflare sends zone transfer requests to (via AXFR or IXFR).\n- **Zone transfer type**: Will zone transfers be full (AXFR) or incremental (IXFR)?",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 45,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx",
+              "sha256": "852a28ecf6a9726eb52d3e817bc28492f54423fb5924635dd31df0f548e65446"
+            },
+            "start_line": 44
+          },
+          "what_passage_establishes": "The IXFR and AXFR choices are for Cloudflare requesting a transfer from the customer's primary.",
+          "why_insufficient": "That is the reverse of the scenario and cannot establish an outgoing Cloudflare-primary journal."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria/",
+          "document_id": "cf-d69aa94f66102d39ae6e",
+          "excerpt": "For each [proxied DNS record](/dns/proxy-status/) in your zone, Cloudflare will transfer out two `A` and two `AAAA` records.\n\nThese records correspond to the [Cloudflare IP addresses](https://www.cloudflare.com/ips) used for proxying traffic.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 18,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-primary/transfer-criteria.mdx",
+              "sha256": "d45b2f73060773f84e75e6e653dd6a8c5a0e3078de85ed30aa3634c30e3c0ae6"
+            },
+            "start_line": 16
+          },
+          "what_passage_establishes": "The outgoing transfer criteria say which records and addresses Cloudflare emits for a proxied record.",
+          "why_insufficient": "The criteria give no incremental journal history, serial cutoff, or fallback boundary after an interruption."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "AXFR": 1,
+        "IXFR": 1,
+        "incremental transfer": 0,
+        "journal": 0,
+        "serial": 2,
+        "transfer history": 0
+      },
+      "matching_articles": {
+        "src/content/docs/dns/manage-dns-records/reference/dns-record-types.mdx": [
+          "serial"
+        ],
+        "src/content/docs/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup.mdx": [
+          "IXFR",
+          "AXFR",
+          "serial"
+        ]
+      },
+      "terms": [
+        "IXFR",
+        "AXFR",
+        "journal",
+        "incremental transfer",
+        "transfer history",
+        "serial"
+      ],
+      "unique_articles_with_matches": 2
+    },
+    "http-early-hints-rewrite": {
+      "articles_checked": 152,
+      "author_assessment": "Transform troubleshooting and HTTP headers discuss general processing; the pinned corpus contains no 103-versus-final transform rule that answers this question.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/logs/faq/504-origin-status-0/",
+          "document_id": "cf-0f5173daa1cb7a2aef55",
+          "excerpt": "> You may see an influx of `504` responses with the `RequestSource` of `earlyHintsCache` in Cloudflare Logs when Early Hints is enabled, which is expected and benign. Requests from `earlyHintsCache` are internal subrequests for cached Early Hints, and they are neither end user requests, nor do they go to your origin.\n\nTheir response status only indicates whether there are cached Early Hints for the request URI: `200` on cache HIT, `504` on cache MISS.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 56,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/logs/faq/504-origin-status-0.mdx",
+              "sha256": "6228ca6b7885802895b095304a949b8f60db92a97ad3a0eff81b217a5e88fbc6"
+            },
+            "start_line": 54
+          },
+          "what_passage_establishes": "The FAQ explains internal Early Hints cache lookups and their 200 or 504 status.",
+          "why_insufficient": "Those are internal subrequests and do not show whether response-header rules act on an origin's 103 Link header, a final response, or both."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/rules/transform/troubleshooting/",
+          "document_id": "cf-f105bedf448482578c6b",
+          "excerpt": "To add HTTP headers that website visitors will receive in their browsers, you must [modify the response headers](/rules/transform/response-header-modification/) instead.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 22,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/rules/transform/troubleshooting.mdx",
+              "sha256": "ada2ccf41ae8bf944f856cb64aaaf3d6e78f3843c51baa47310d504fd2f5c649"
+            },
+            "start_line": 22
+          },
+          "what_passage_establishes": "The rules guide directs users to response-header modifications for browser-visible headers.",
+          "why_insufficient": "It does not distinguish informational and final responses or define which Link headers get modified."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "103 Early Hints": 0,
+        "Early Hints": 3,
+        "Link header": 0,
+        "informational response": 0,
+        "interim response": 0,
+        "response header transform": 2
+      },
+      "matching_articles": {
+        "src/content/docs/logs/faq/504-origin-status-0.mdx": [
+          "Early Hints"
+        ],
+        "src/content/docs/speed/troubleshooting/slow-website.mdx": [
+          "Early Hints"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx": [
+          "response header transform"
+        ],
+        "src/content/docs/ssl/troubleshooting/general-ssl-errors.mdx": [
+          "response header transform"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx": [
+          "Early Hints"
+        ]
+      },
+      "terms": [
+        "103 Early Hints",
+        "Early Hints",
+        "interim response",
+        "informational response",
+        "response header transform",
+        "Link header"
+      ],
+      "unique_articles_with_matches": 5
+    },
+    "http-edge-queue-log-field": {
+      "articles_checked": 152,
+      "author_assessment": "The pinned timing and error guides describe various downstream and upstream timings but no exposed log field with the requested queue semantics.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/cache/troubleshooting/investigating-tiered-cache-latency/",
+          "document_id": "cf-5f86fd1f3350aac33e60",
+          "excerpt": "- **`OriginResponseDurationMs`**: the total time from when the lower-tier sent a request upstream until it received the full response. When `CacheTieredFill` is `true`, this duration includes the upper-tier lookup, any transit to your origin (also includes Argo Smart Routing transit time, if enabled), origin processing, and the response back. It is a measure of correlation, not isolation of a specific network hop.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 23,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx",
+              "sha256": "0266506e3aa95f75397d1d0bc4324e7f3fb2892bca2895eeff906dcc750c81a9"
+            },
+            "start_line": 23
+          },
+          "what_passage_establishes": "OriginResponseDurationMs includes upstream lookup, travel, processing, and receipt of the response in the described example.",
+          "why_insufficient": "It is a composite upstream timer and cannot isolate waiting inside Pingora before opening an origin connection."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/",
+          "document_id": "cf-4a13e2af7d9af1ec2dfa",
+          "excerpt": "Note that you may observe a 1 second difference between the timeout you have set and the actual time at which the Error `524` is returned. This is expected, it is due to the current work on implementing our proxy - [Pingora](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/).",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 49,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+              "sha256": "259435edd1341b72c593b2a6e6973ee754463572888f8464308726cd310a32c0"
+            },
+            "start_line": 49
+          },
+          "what_passage_establishes": "The guide mentions Pingora in relation to a possible one-second timeout discrepancy.",
+          "why_insufficient": "It names the proxy implementation without defining a queue metric or Logpush field."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/speed/origin-analytics/",
+          "document_id": "cf-2b649762c37ba6f3ca64",
+          "excerpt": "The clock starts when Cloudflare decides the request must go to origin (a cache miss) and stops when Cloudflare receives the response headers — not the full body — back from your origin. It includes DNS resolution, TCP and TLS handshakes, request transmission, origin processing, and response receipt. If [Argo Smart Routing](/argo-smart-routing/) or [Tiered Cache](/cache/how-to/tiered-cache/) is enabled, the metric also includes time spent routing through those services.",
+          "passage_id": "near-3",
+          "source_span": {
+            "end_line": 32,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/speed/origin-analytics.mdx",
+              "sha256": "387ca8fcfa6187b43bf37455413733a5afdf50a8f4bcc5d0209d0d80d03d7b56"
+            },
+            "start_line": 32
+          },
+          "what_passage_establishes": "Origin Analytics covers the full upstream path through receipt of response headers.",
+          "why_insufficient": "Aggregate upstream phases do not establish a per-request queue field with the requested boundary."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Logpush": 11,
+        "OriginResponseDurationMs": 2,
+        "Pingora": 1,
+        "queue duration": 0,
+        "queue time": 0,
+        "queued": 0,
+        "queueing": 0
+      },
+      "matching_articles": {
+        "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx": [
+          "Logpush",
+          "OriginResponseDurationMs"
+        ],
+        "src/content/docs/dns/zone-setups/reference/domain-status.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/logs/faq/504-origin-status-0.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/network/websockets.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/rules/transform/troubleshooting.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/speed/origin-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "Logpush",
+          "OriginResponseDurationMs"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx": [
+          "Pingora"
+        ]
+      },
+      "terms": [
+        "Logpush",
+        "Pingora",
+        "queue time",
+        "queue duration",
+        "queueing",
+        "queued",
+        "OriginResponseDurationMs"
+      ],
+      "unique_articles_with_matches": 12
+    },
+    "http-expect-continue-proxy": {
+      "articles_checked": 152,
+      "author_assessment": "The HTTP header reference describes general request-header forwarding. The upload guide describes body size limits. Neither states who sends the interim response or when it is sent.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/http-headers/",
+          "document_id": "cf-4075b41be25a60b75ab8",
+          "excerpt": "Cloudflare passes all HTTP request headers to your origin web server and adds additional headers as specified below.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 13,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/fundamentals/reference/http-headers.mdx",
+              "sha256": "0889516059ceda6758316266b4447b98365bd571c205649bd5c04b91f2cf361f"
+            },
+            "start_line": 13
+          },
+          "what_passage_establishes": "The header reference describes ordinary forwarding of request headers to the origin.",
+          "why_insufficient": "General request-header forwarding does not identify who generates a 100 Continue response or how the body wait is handled."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/",
+          "document_id": "cf-3918b05046be837e3690",
+          "excerpt": "For incoming requests to a domain proxied through Cloudflare, the upload limit depends on the domain's plan. Requests exceeding this limit receive a `413 Request Entity Too Large` error.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 24,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-413.mdx",
+              "sha256": "38b6a6ce4a2748e1b124f9dab8af250d32aaa709772152e770dcd88e2317a7e2"
+            },
+            "start_line": 24
+          },
+          "what_passage_establishes": "Upload guidance establishes limits for proxied bodies and the corresponding 413 condition.",
+          "why_insufficient": "Body-size enforcement does not describe the interim-response handshake or its timing."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "100 Continue": 0,
+        "100-continue": 0,
+        "Expect: 100-continue": 0,
+        "informational response": 0,
+        "request body buffering": 0
+      },
+      "matching_articles": {},
+      "terms": [
+        "Expect: 100-continue",
+        "100-continue",
+        "100 Continue",
+        "informational response",
+        "request body buffering"
+      ],
+      "unique_articles_with_matches": 0
+    },
+    "tls-edge-cipher-export": {
+      "articles_checked": 152,
+      "author_assessment": "Cipher references describe available suites, and the error guide discusses exporting request records. Neither identifies the requested negotiated-cipher field in a Logpush dataset.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites/",
+          "document_id": "cf-3629f770154a2dd64a04",
+          "excerpt": "Ciphers `AEAD-AES128-GCM-SHA256`, `AEAD-AES256-GCM-SHA384`, and `AEAD-CHACHA20-POLY1305-SHA256` are automatically supported by your zone if you [enable TLS 1.3](/ssl/edge-certificates/additional-options/tls-13/#enable-tls-13).",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 47,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx",
+              "sha256": "b6760e23f7add8ddd0d94cc97136c24b82ddce3b5ff6dc3465b626509aec9a4d"
+            },
+            "start_line": 47
+          },
+          "what_passage_establishes": "Enables certain TLS 1.3 ciphers automatically when the protocol is enabled.",
+          "why_insufficient": "Which suites can be offered does not identify the suite negotiated for an individual logged request or the export field."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-499/",
+          "document_id": "cf-e3cb5299e092134862ca",
+          "excerpt": "Use [Instant Logs](/logs/instant-logs/) or a [Logpush](/logs/logpush/) export to collect requests for the affected endpoint, client population, protocol, and time window. Keep both the `499` log entries and the other eligible requests. An export filtered only to `EdgeResponseStatus = 499` cannot provide comparison requests or the denominator needed to calculate a `499` rate.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 32,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx",
+              "sha256": "371b6c338bd09a66c110fc62e2e06d8bc378c29082f2693aa8c14396866151e4"
+            },
+            "start_line": 32
+          },
+          "what_passage_establishes": "Logpush export can collect HTTP request records for an affected endpoint and time window.",
+          "why_insufficient": "This workflow gives no cipher schema or field definition."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "ClientSSLCipher": 0,
+        "Logpush": 11,
+        "TLS 1.3": 5,
+        "cipher suite": 9,
+        "negotiated cipher": 0,
+        "ssl_cipher": 0
+      },
+      "matching_articles": {
+        "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/dns/zone-setups/reference/domain-status.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/logs/faq/504-origin-status-0.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/network/websockets.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/rules/transform/troubleshooting.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/speed/origin-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites.mdx": [
+          "cipher suite",
+          "TLS 1.3"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/cipher-suites/troubleshooting.mdx": [
+          "cipher suite",
+          "TLS 1.3"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/minimum-tls.mdx": [
+          "cipher suite"
+        ],
+        "src/content/docs/ssl/edge-certificates/additional-options/tls-13.mdx": [
+          "cipher suite",
+          "TLS 1.3"
+        ],
+        "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx": [
+          "cipher suite"
+        ],
+        "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx": [
+          "cipher suite",
+          "TLS 1.3"
+        ],
+        "src/content/docs/ssl/troubleshooting/version-cipher-mismatch.mdx": [
+          "cipher suite"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx": [
+          "cipher suite",
+          "TLS 1.3"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx": [
+          "cipher suite"
+        ]
+      },
+      "terms": [
+        "Logpush",
+        "ClientSSLCipher",
+        "ssl_cipher",
+        "negotiated cipher",
+        "cipher suite",
+        "TLS 1.3"
+      ],
+      "unique_articles_with_matches": 20
+    },
+    "tls-trust-store-rollover": {
+      "articles_checked": 152,
+      "author_assessment": "Mode and Origin CA docs identify trust requirements and may link to a trust-store list. They do not specify the requested notification mechanism or schedule.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/",
+          "document_id": "cf-d6561859dc5e7ee017e8",
+          "excerpt": "- Unexpired, meaning the certificate presents `notBeforeDate < now() < notAfterDate`.\n- Issued by a [publicly trusted certificate authority](https://github.com/cloudflare/cfssl_trust) or [Cloudflare’s Origin CA](/ssl/origin-configuration/origin-ca/).\n- Contains a Common Name (CN) or Subject Alternative Name (SAN) that matches the requested or target hostname.",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 33,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx",
+              "sha256": "fe422e7c165eaab1e3da312b89999e5037c7b92021d048e76d768e623de01377"
+            },
+            "start_line": 31
+          },
+          "what_passage_establishes": "Full (strict) requires a valid currently trusted certificate with an appropriate name and links the public root trust list.",
+          "why_insufficient": "Present trust criteria cannot establish a notice period or feed for future root removal."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/troubleshooting/",
+          "document_id": "cf-8a4934c08eda47d11936",
+          "excerpt": "- If you must have direct connections between clients and your origin server, consider installing a publicly trusted certificate at your origin instead. This process is done outside of Cloudflare, where you should issue the certificate directly from a certificate authority (CA) of your choice. You can still use Full (strict) [encryption mode](/ssl/origin-configuration/ssl-modes/), as long as the CA is listed on the [Cloudflare trust store](https://github.com/cloudflare/cfssl_trust).",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 27,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx",
+              "sha256": "d4db3bf0215a6d4b6806822031e48133457cc21f546e3c2c57aee2ce25ac1711"
+            },
+            "start_line": 27
+          },
+          "what_passage_establishes": "The troubleshooting text explains when a publicly trusted origin certificate can be used with Full (strict).",
+          "why_insufficient": "The trust-store link is a lead outside the pinned corpus and the prepared text gives no removal notification protocol."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Full (strict)": 14,
+        "deprecation": 0,
+        "notice period": 0,
+        "removed from trust": 0,
+        "root certificate": 3,
+        "root removal": 0,
+        "trust store": 4
+      },
+      "matching_articles": {
+        "src/content/docs/cache/how-to/cache-keys.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/common-errors.mdx": [
+          "trust store",
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/edge-certificates/custom-certificates/bundling-methodologies.mdx": [
+          "root certificate"
+        ],
+        "src/content/docs/ssl/edge-certificates/custom-certificates/troubleshooting.mdx": [
+          "trust store"
+        ],
+        "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/origin-ca/index.mdx": [
+          "root certificate",
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/origin-ca/troubleshooting.mdx": [
+          "trust store",
+          "root certificate",
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/ssl-modes/flexible.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/ssl-modes/full-strict.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/ssl-modes/full.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/ssl-modes/index.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/ssl/troubleshooting/too-many-redirects.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx": [
+          "Full (strict)"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526.mdx": [
+          "trust store",
+          "Full (strict)"
+        ]
+      },
+      "terms": [
+        "trust store",
+        "root removal",
+        "root certificate",
+        "notice period",
+        "deprecation",
+        "removed from trust",
+        "Full (strict)"
+      ],
+      "unique_articles_with_matches": 16
+    },
+    "waf-firewall-logpush-field": {
+      "articles_checked": 152,
+      "author_assessment": "WAF articles discuss displayed and referenced rule IDs, but they do not define the requested dataset field distinction and version guarantee.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-events/",
+          "document_id": "cf-efae15bfbe581cf7733e",
+          "excerpt": "If you query Security Events data through the [GraphQL Analytics API](/analytics/graphql-api/), the underlying dataset is `firewallEventsAdaptive`. For more information, refer to [Datasets (tables)](/analytics/graphql-api/features/data-sets/).",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 189,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/waf/analytics/security-events.mdx",
+              "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+            },
+            "start_line": 189
+          },
+          "what_passage_establishes": "The named firewallEventsAdaptive dataset is for GraphQL Analytics.",
+          "why_insufficient": "A GraphQL dataset name cannot establish the Firewall Events Logpush field or a cross-revision stability guarantee."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/analytics/graphql-api/sampling/",
+          "document_id": "cf-91dd4045dc6ce479f40e",
+          "excerpt": "Cloudflare almost always uses **adaptive sampling**, which means the sample rate fluctuates depending on the volume of data ingested or queried. If the number of records is relatively small, sampling is not used. However, as the volume of records grows larger, progressively lower sample rates are applied. Security Events (also known as Firewall Events) and the Security Event Log follow this model. Data nodes that use adaptive sampling are easy to identify by the `Adaptive` suffix in the node name, as in `firewallEventsAdaptive`.",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 35,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/analytics/graphql-api/sampling.mdx",
+              "sha256": "b00ac18086c410e63973a2cc005c07d22e4791bffabb56ca36f2d92f89bbd84e"
+            },
+            "start_line": 35
+          },
+          "what_passage_establishes": "Firewall Events is also a name for sampled Security Events data.",
+          "why_insufficient": "Sampling and naming explain coverage of the analytics view, not identity or version semantics in log exports."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "Firewall Events": 2,
+        "Logpush": 11,
+        "RuleID": 0,
+        "rule revision": 0,
+        "rule version": 0,
+        "ruleset version": 0,
+        "stable identifier": 1
+      },
+      "matching_articles": {
+        "src/content/docs/analytics/account-and-zone-analytics/zone-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/analytics/graphql-api/sampling.mdx": [
+          "Firewall Events"
+        ],
+        "src/content/docs/cache/how-to/tiered-cache.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/edge-vs-cache-response-bytes.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cache/troubleshooting/investigating-tiered-cache-latency.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/cloudflare-challenges/concepts/clearance.mdx": [
+          "stable identifier"
+        ],
+        "src/content/docs/dns/zone-setups/reference/domain-status.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/logs/faq/504-origin-status-0.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/network/websockets.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/rules/transform/troubleshooting.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/speed/origin-analytics.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520.mdx": [
+          "Logpush"
+        ],
+        "src/content/docs/waf/analytics/security-events.mdx": [
+          "Firewall Events"
+        ]
+      },
+      "terms": [
+        "Firewall Events",
+        "Logpush",
+        "RuleID",
+        "rule version",
+        "rule revision",
+        "stable identifier",
+        "ruleset version"
+      ],
+      "unique_articles_with_matches": 14
+    },
+    "waf-payload-rekey-history": {
+      "articles_checked": 152,
+      "author_assessment": "The logging guide documents public-key configuration and saving the private key to decrypt matching payloads. It does not establish historical in-place re-encryption.",
+      "closest_prepared_passages": [
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/waf/payload-logging/configure/",
+          "document_id": "cf-15bdf91cdb5a341f2145",
+          "excerpt": "   - **Use my own public key**: Enter a public key [generated by the `matched-data-cli` command-line tool](/waf/payload-logging/command-line/generate-key-pair/).",
+          "passage_id": "near-1",
+          "source_span": {
+            "end_line": 36,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/waf/payload-logging/configure.mdx",
+              "sha256": "6740c57df6c03956d84c61b7fdf5f40d07b6654358099b20ed97eb292cbcd6ec"
+            },
+            "start_line": 36
+          },
+          "what_passage_establishes": "A customer can supply a public key to configure payload logging.",
+          "why_insufficient": "Key configuration does not state that already recorded ciphertext is modified."
+        },
+        {
+          "article_requires_additional_evidence": false,
+          "canonical_url": "https://developers.cloudflare.com/waf/payload-logging/configure/",
+          "document_id": "cf-15bdf91cdb5a341f2145",
+          "excerpt": "8. If you generated a key pair in the browser, copy the displayed private key and **store it safely**. You will use this private key later to [view the decrypted payload content](/waf/payload-logging/view/).",
+          "passage_id": "near-2",
+          "source_span": {
+            "end_line": 40,
+            "source": {
+              "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+              "path": "src/content/docs/waf/payload-logging/configure.mdx",
+              "sha256": "6740c57df6c03956d84c61b7fdf5f40d07b6654358099b20ed97eb292cbcd6ec"
+            },
+            "start_line": 40
+          },
+          "what_passage_establishes": "The private key is saved to decrypt payload content later.",
+          "why_insufficient": "Later decryption with the recorded key is not a Cloudflare workflow for re-encrypting historical records in place."
+        }
+      ],
+      "human_review": "pending",
+      "matching_article_count_by_term": {
+        "historical records": 0,
+        "matched-data-cli": 1,
+        "old key": 0,
+        "payload logging": 2,
+        "re-encrypt": 1,
+        "reencrypt": 0,
+        "rotate": 1
+      },
+      "matching_articles": {
+        "src/content/docs/ssl/troubleshooting/err-ssl-protocol-error.mdx": [
+          "re-encrypt"
+        ],
+        "src/content/docs/support/troubleshooting/general-troubleshooting/potential-isp-blocking.mdx": [
+          "rotate"
+        ],
+        "src/content/docs/waf/managed-rules/troubleshooting.mdx": [
+          "payload logging"
+        ],
+        "src/content/docs/waf/payload-logging/configure.mdx": [
+          "payload logging",
+          "matched-data-cli"
+        ]
+      },
+      "terms": [
+        "payload logging",
+        "re-encrypt",
+        "reencrypt",
+        "rotate",
+        "old key",
+        "historical records",
+        "matched-data-cli"
+      ],
+      "unique_articles_with_matches": 4
+    }
+  },
+  "corpus_release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "method": "Full prepared-text literal screening followed by AI-assisted semantic inspection of the closest pinned passages, including adjacent topical references.",
+  "review_status": {
+    "cross_split_leakage_verification": "pending_stage_1_8_3",
+    "independent_human_validation": "pending",
+    "project_owner_acceptance": {
+      "accepted_on": "2026-12-01",
+      "accepted_scenario_count": 60,
+      "basis": [
+        "ai_assisted_technical_review",
+        "ai_assisted_multilingual_review",
+        "ai_assisted_development_family_review"
+      ],
+      "decision": "accepted",
+      "excluded_scenarios": [],
+      "owner_performed_independent_manual_review": false,
+      "rejected_scenarios": []
+    }
+  },
+  "schema_version": 1,
+  "scope": "all prepared primary articles and inlined partials"
+}

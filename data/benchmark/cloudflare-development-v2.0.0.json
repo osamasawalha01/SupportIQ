@@ -1,0 +1,2918 @@
+{
+  "schema_version": 2,
+  "benchmark_version": "cloudflare-v2.0.0",
+  "corpus_release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "split": "development",
+  "scenarios": [
+    {
+      "scenario_id": "dns-proxied-ttl",
+      "family_id": "dns-stale-observations",
+      "topic": "dns",
+      "variants": {
+        "en": "Our web record is proxied and the dashboard locks TTL to Auto. What is its DNS TTL, and can a laptop still show the old result more than five minutes after a change?",
+        "msa": "سجل موقعنا يمر عبر وكيل Cloudflare، وتعرض اللوحة TTL على Auto دون إمكانية تعديله. ما مدة TTL لهذا السجل؟ وهل يمكن أن يظل الحاسوب يتلقى الرد القديم بعد مرور أكثر من خمس دقائق على التغيير؟",
+        "ar_jo": "سجل الموقع عنا بروكسي واللوحة مخلّية TTL على Auto وما بقدر أغيّرها. قديش مدة TTL، وممكن اللابتوب يضل يورجيني الرد القديم بعد أكثر من خمس دقايق؟",
+        "ar_en_mixed": "عنا proxied web record والdashboard مقيّدة TTL على Auto. شو قيمة DNS TTL، وممكن الlaptop يضل شايف old result بعد أكثر من خمس دقايق؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-a98f45e24413fcfe6ecd",
+            "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3c36f5df5f4f5b22201da045fd76de7b1ff368ca9c83dbefe518ae098c1f53b0"
+              },
+              "start_line": 20,
+              "end_line": 20
+            },
+            "excerpt": "By default, all [proxied records](https://developers.cloudflare.com/dns/proxy-status/) have a TTL of **Auto**, which is set to 300 seconds. This value cannot be edited."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-a98f45e24413fcfe6ecd",
+            "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/manage-dns-records/reference/ttl.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3c36f5df5f4f5b22201da045fd76de7b1ff368ca9c83dbefe518ae098c1f53b0"
+              },
+              "start_line": 25,
+              "end_line": 25
+            },
+            "excerpt": "It may take longer than 5 minutes for you to actually experience record changes, as your local DNS cache may take longer to update."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "A proxied record uses the uneditable Auto DNS TTL of 300 seconds.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "The local DNS cache can make a record change appear to take longer than five minutes.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "TTL"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-delegated-record",
+      "family_id": "dns-parent-delegation",
+      "topic": "dns",
+      "variants": {
+        "en": "An NS delegation exists for lab.example.com in our parent zone. I edited a stored web record below that name in the parent, but the public answer did not move. Which zone should I edit?",
+        "msa": "يوجد تفويض NS للنطاق lab.example.com في المنطقة الأم. عدّلت سجل الموقع المخزّن تحت ذلك الاسم في المنطقة الأم، لكن الرد العام لم يتغيّر. في أي منطقة أعدّل السجل؟",
+        "ar_jo": "عاملين تفويض NS لـ lab.example.com بالـzone الأم. عدّلت سجل الموقع المخزّن تحت الاسم بالأم بس الرد اللي برا ما تغيّر. بأي zone لازم أعدّله؟",
+        "ar_en_mixed": "عنا NS delegation لـ lab.example.com بالـparent zone. غيّرت web record تحت الاسم بالـparent بس الpublic DNS answer ما تغيّر. وين لازم أعمل الedit؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-c681ced0538c274d5d58",
+            "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/manage-dns-records/reference/shadowed-records.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3a8f85de566029dc5824f5c93f82ef1c6ae518dbc34cbb2a67b255df5bb81b64"
+              },
+              "start_line": 11,
+              "end_line": 11
+            },
+            "excerpt": "When you add an `NS` record to your zone, you create a **subdomain delegation**: you delegate authority for that subdomain (and everything below it) to another set of nameservers. Any record you keep at or below that delegation point is **shadowed**. It stays stored in your zone, but the delegation places authority for that name with the delegated nameservers, so the record is not part of the authoritative data your zone is meant to serve."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The delegation makes the delegated nameservers authoritative below the cut. A record stored there in the parent remains visible in storage but does not provide the authoritative answer. Update the record in the delegated child zone.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "NS"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-verification-flatten",
+      "family_id": "dns-verification-flatten",
+      "topic": "dns",
+      "variants": {
+        "en": "A partner verifies our site by reading a CNAME. The record is DNS only, but we enabled zone-wide flattening and verification now fails. What setting should we check while keeping the record DNS only?",
+        "msa": "يتحقق شريك من موقعنا بقراءة CNAME. السجل في وضع DNS only، لكننا فعّلنا التسطيح لكل سجلات المنطقة وفشل التحقق بعدها. ما الإعداد الذي نفحصه مع إبقاء السجل في وضع DNS only؟",
+        "ar_jo": "الشريك بده يقرأ CNAME ليتحقق من موقعنا. السجل DNS only، بس من لما شغّلنا التسطيح على كل المنطقة صار يفشل. شو الإعداد اللي نفحصه ونخلّي السجل DNS only؟",
+        "ar_en_mixed": "الpartner بقرأ CNAME للverification. السجل DNS only، بس من بعد ما شغّلنا zone-wide flattening بطل ينجح. شو نراجع ونخلّي السجل DNS only؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-88c6c9a332c2f8779ae1",
+            "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/cname-domain-verification/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/manage-dns-records/troubleshooting/cname-domain-verification.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "c1c60a9f27385c2b7b10af71dd39641ab3a03eac17a04d939222b5ff011628b9"
+              },
+              "start_line": 35,
+              "end_line": 36
+            },
+            "excerpt": "- In your zone DNS settings: [**CNAME flattening for all CNAME records**](/dns/cname-flattening/) is turned off.\n- On the DNS records table: you have filled in the CNAME record fields correctly, proxy status is set to **DNS only**, and **Flatten** is turned off."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Disable flattening for all CNAME records and confirm Flatten is off for the verification record. Keep its proxy status DNS only.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "CNAME"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-disable-signing",
+      "family_id": "dns-parent-dnssec",
+      "topic": "dns",
+      "variants": {
+        "en": "We turned off DNSSEC and see pending-disabled. The registrar still lists a DS record and queries still show RRSIG. Does that combination mean the dashboard is stuck or is it expected?",
+        "msa": "عطّلنا DNSSEC وتظهر حالة pending-disabled. ما زال المُسجّل يعرض سجل DS، وما زالت الاستعلامات تُظهر RRSIG. هل هذا متوقع أم أن لوحة التحكم عالقة؟",
+        "ar_jo": "طفّينا DNSSEC وطلع pending-disabled. عند المسجّل لسه مبين سجل DS والاستعلامات لسه بتطلع RRSIG. هاد طبيعي ولا الحالة علقت؟",
+        "ar_en_mixed": "طفّينا DNSSEC والـstatus صار pending-disabled. لسه في DS عند الـregistrar والـqueries بتجيب RRSIG. هاد expected ولا الـdashboard stuck؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-17093220e9246914306f",
+            "canonical_url": "https://developers.cloudflare.com/dns/dnssec/dnssec-states/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/dnssec/dnssec-states.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "74f802ae319dec123a472c4647623e404932a38bcf3fa153b8935f0470fb2e1d"
+              },
+              "start_line": 18,
+              "end_line": 18
+            },
+            "excerpt": "| Pending-disabled | `\"status\":\"pending-disabled\"`<br /> `\"modified_on\":<TIME_STAMP>` | DNSSEC has been disabled but the Cloudflare DS record is still added at the registrar.                                                                                            |"
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-17093220e9246914306f",
+            "canonical_url": "https://developers.cloudflare.com/dns/dnssec/dnssec-states/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/dnssec/dnssec-states.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "74f802ae319dec123a472c4647623e404932a38bcf3fa153b8935f0470fb2e1d"
+              },
+              "start_line": 29,
+              "end_line": 29
+            },
+            "excerpt": "In `pending-disabled` and `disabled` states, Cloudflare still signs the zone and serves RRSIG, NSEC, and DNSKEY record types, but the CDS and CDNSKEY records are set to zero ([RFC 8078](https://www.rfc-editor.org/rfc/rfc8078.html#section-4)), signaling to the registrar that DNSSEC should be disabled."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The pending-disabled state means DNSSEC has been disabled in Cloudflare while the DS record is still at the registrar.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Cloudflare still signs the zone and serves RRSIG in pending-disabled, so that observation alone is expected.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "pending-disabled",
+        "DS",
+        "RRSIG"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-web-mail-cutover",
+      "family_id": "dns-mail-delivery",
+      "topic": "dns",
+      "variants": {
+        "en": "Our new setup has separate A records for the web app and the mail server. With no Spectrum, we want the app's HTTP routed through Cloudflare but direct delivery to the mail server over SMTP on port 25. Which proxy setting belongs on each, and what should DNS expose for the mail host?",
+        "msa": "لدينا سجلا A منفصلان لتطبيق الويب وخادم البريد، ولا نستخدم Spectrum. نريد تمرير HTTP للتطبيق عبر Cloudflare مع تسليم البريد إلى خادمه مباشرةً باستخدام SMTP على المنفذ 25. ما وضع البروكسي لكل سجل، وماذا يعيد DNS لاسم خادم البريد؟",
+        "ar_jo": "عنا سجلين A منفصلين، واحد للتطبيق وواحد لسيرفر البريد، وما عنا Spectrum. بدنا HTTP للتطبيق يمرّ من Cloudflare والبريد يروح مباشر بـ SMTP على بورت 25. كيف نضبط البروكسي لكل واحد وشو لازم يرجّع DNS للبريد؟",
+        "ar_en_mixed": "عنا separate A records للweb app والmail server، بدون Spectrum. بدنا HTTP يمر من Cloudflare وSMTP على port 25 يروح direct. شو الـproxy status لكل record وشو بيرجّع DNS للـmail host؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-ac116434847b3522ff16",
+            "canonical_url": "https://developers.cloudflare.com/dns/proxy-status/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/proxy-status/index.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "ffebb3976b1e796ed22dda53616e809596526105e5a2269b1ab2dc7c3dcbadbc"
+              },
+              "start_line": 18,
+              "end_line": 18
+            },
+            "excerpt": "When a record is **Proxied**, Cloudflare sits between your visitors and your server — optimizing, caching, and protecting traffic along the way. When a record is **DNS-only**, Cloudflare responds with your server's actual IP address and does not route HTTP/HTTPS traffic through its network."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-1a973439c1f69696da15",
+            "canonical_url": "https://developers.cloudflare.com/dns/troubleshooting/email-issues/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/troubleshooting/email-issues.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "805ad43dda415582f8b00846776b8aea0bf271061b6c78f970e68e6304b22fae"
+              },
+              "start_line": 99,
+              "end_line": 99
+            },
+            "excerpt": "Cloudflare does not proxy email traffic (SMTP, port 25) by default. Unless you have explicitly configured [Cloudflare Spectrum](/spectrum/reference/configuration-options#smtp) to proxy SMTP traffic, email is delivered directly to your mail server and does not pass through the Cloudflare network. DNS records used for email should be set to [DNS only](/dns/proxy-status/) to ensure mail traffic is not affected by the proxy."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Proxy the web A record so HTTP passes through Cloudflare. A DNS-only record instead returns the origin's real address.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Keep the mail A record DNS only so SMTP on port 25 is delivered directly without Spectrum. Together with the proxy-mode behavior, the DNS answer for that mail record is the mail origin address.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "HTTP",
+        "SMTP",
+        "25",
+        "A"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-wildcard-tls-depth",
+      "family_id": "dns-wildcard-tls-depth",
+      "topic": "dns",
+      "variants": {
+        "en": "On a full setup we have a proxied *.example.com record, no explicit record below it, and only Universal SSL. Before publishing qa.shop.example.com, will the wildcard resolve the deeper name, and does that also make its certificate valid?",
+        "msa": "في إعداد كامل لدينا سجل *.example.com مفعّل عليه البروكسي، ولا توجد سجلات صريحة تحته، ونستخدم Universal SSL فقط. قبل نشر qa.shop.example.com، هل يحلّ السجل الشامل الاسم الأعمق، وهل يكفي ذلك لجعل شهادته صالحة؟",
+        "ar_jo": "عنا إعداد كامل وسجل *.example.com بروكسي وما في سجل محدد تحته، ومعنا بس Universal SSL. قبل ما ننشر qa.shop.example.com، الوايلدكارد بحلّ الاسم الأعمق؟ وهل هيك شهادته بتصير صالحة؟",
+        "ar_en_mixed": "عنا full setup مع proxied *.example.com وما في explicit records تحته، وبس Universal SSL. قبل launch لـ qa.shop.example.com، هل الـwildcard بحل الاسم الأعمق وهل هاد كافي للـcertificate؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-2426fb7dc20e9fce8406",
+            "canonical_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/manage-dns-records/reference/wildcard-dns-records.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "789db74cc67b08c918c13af057ad504e8154181df83a4bcf66ef5e344acb2bcf"
+              },
+              "start_line": 56,
+              "end_line": 56
+            },
+            "excerpt": "If you create a DNS record on `*.*.example.com`, only the first asterisk is interpreted as a wildcard while the second one is interpreted as the literal `*` character. A record `*.example.com` is already multi-level by default, meaning it would cover `abc.example.com` as well as `123.abc.example.com`, as long as there are no [specific DNS records](#specific-dns-records-take-precedence-over-wildcard-records) that would take precedence."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-6063bdd24f8bb975f67e",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/edge-certificates/universal-ssl/limitations.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "fa9e680866dcae732c905720de31780e32463414d6ec71e09c2c9174cc437018"
+              },
+              "start_line": 26,
+              "end_line": 26
+            },
+            "excerpt": "When you rely only on Universal SSL in a full setup zone, coverage is limited to the root domain (for example, `example.com`) and first-level subdomains (for example, `www.example.com` or `blog.example.com`). Deeper subdomains — such as `dev.www.example.com` or `app3.dev.www.example.com` — are **not** covered and will not serve a valid certificate."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "With no applicable more-specific record, the DNS wildcard can cover deeper labels.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "In a full setup, Universal SSL alone covers the apex and first-level subdomains. The deeper hostname can resolve successfully and still need separate certificate coverage.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "*.example.com",
+        "qa.shop.example.com",
+        "Universal SSL"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-signed-delegation-move",
+      "family_id": "dns-parent-dnssec",
+      "topic": "dns",
+      "variants": {
+        "en": "We're moving a signed domain to Cloudflare. The registrar panel says it saved the delegation, but Cloudflare still shows Pending Nameserver Update. How can we check what the parent actually published, and what must the DS match if Cloudflare uses a different KSK?",
+        "msa": "ننقل نطاقاً موقّعاً إلى Cloudflare. تُظهر لوحة المُسجّل أن التفويض حُفظ، لكن Cloudflare لا يزال يعرض Pending Nameserver Update. كيف نتحقق مما نشرته المنطقة الأم فعلاً؟ وما الذي يجب أن يطابقه سجل DS إذا استخدمت Cloudflare مفتاح KSK مختلفاً؟",
+        "ar_jo": "بننقل نطاق موقّع لـ Cloudflare. لوحة المسجّل بتحكي إنها حفظت التفويض، بس Cloudflare لسه Pending Nameserver Update. كيف نتأكد شو نشرته المنطقة الأم فعلاً؟ وشو لازم يطابق سجل DS لو Cloudflare بتستخدم مفتاح KSK مختلف؟",
+        "ar_en_mixed": "بننقل signed domain لـ Cloudflare. الـregistrar UI بحكي saved بس لسه Pending Nameserver Update. كيف نفحص الـparent delegation الفعلي؟ وشو لازم الـDS يطابق إذا Cloudflare بتستخدم KSK مختلف؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-77352868d3d691776e0b",
+            "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35"
+              },
+              "start_line": 44,
+              "end_line": 44
+            },
+            "excerpt": "The registrar control panel shows what you *asked* the registrar to publish. It does not show what the parent zone (the TLD) is actually returning to the Internet. These can differ when a change was not saved, not yet propagated, applied to a different domain, or applied in a different registrar account."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-77352868d3d691776e0b",
+            "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35"
+              },
+              "start_line": 50,
+              "end_line": 50
+            },
+            "excerpt": "`dig +trace` follows the delegation from the root zone down. Adding `+noall +authority +nodnssec` trims the output to just the delegation section from each level, which is what you care about when checking where the parent zone points your domain. In a terminal, run:"
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-77352868d3d691776e0b",
+            "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35"
+              },
+              "start_line": 99,
+              "end_line": 100
+            },
+            "excerpt": "| Exactly the Cloudflare nameservers assigned to this zone.          | Delegation is correct. If the dashboard still shows Pending, wait for Cloudflare's next activation check or [trigger one via API](/api/resources/zones/subresources/activation_check/methods/trigger/). Then continue at Step 4 to check DNSSEC. |\n| Cloudflare nameservers, but different names than the ones assigned. | The domain is likely added to a different Cloudflare account, or you set your registrar to nameservers you had previously used. Set the registrar to the exact values displayed on this zone's Overview page. For Foundation DNS advanced nameservers, all three values must be set. |"
+          },
+          {
+            "passage_id": "p4",
+            "document_id": "cf-77352868d3d691776e0b",
+            "canonical_url": "https://developers.cloudflare.com/dns/zone-setups/troubleshooting/pending-nameservers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/zone-setups/troubleshooting/pending-nameservers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "85d756542def8af2f9e0807f0a548b64b99cbfbc52d1d58bded3fc8daa84ab35"
+              },
+              "start_line": 74,
+              "end_line": 74
+            },
+            "excerpt": "By default, `nslookup` queries your system's configured resolver, which may return a cached answer. For a definitive check against the parent zone (equivalent to `dig +trace`), query a TLD nameserver directly by adding it as the last argument. For a `.com` domain, this looks like:"
+          },
+          {
+            "passage_id": "p5",
+            "document_id": "cf-e2a224825d5a9abe80b6",
+            "canonical_url": "https://developers.cloudflare.com/dns/dnssec/validation-and-key-management/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/dns/dnssec/validation-and-key-management.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "398487f3e58f8ce04c021da68222d91b8423a80c79f735e60ec43e4512b169af"
+              },
+              "start_line": 17,
+              "end_line": 22
+            },
+            "excerpt": "1. A resolver queries your parent registry (for example, `.com`) for your DS record.\n2. The DS record contains a hash of your Key Signing Key (KSK).\n3. The resolver expects all Zone Signing Keys (ZSK) to be signed by that specific KSK.\n4. If Cloudflare uses a different KSK, validation fails when resolvers query Cloudflare nameservers.\n\nThis is why you cannot simply keep your existing DS record when migrating to Cloudflare. The cryptographic chain of trust requires either:"
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Check the nameservers the parent actually returns against the exact assigned set. Use dig +trace or query a TLD nameserver directly; the registrar panel only shows the requested state.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              },
+              {
+                "passage_ids": [
+                  "p1",
+                  "p4",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "The parent's DS contains a hash of the KSK used in the validation chain. A DS for the old provider's KSK cannot validate a different Cloudflare KSK, even when the parent delegation points to Cloudflare.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p5"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Pending Nameserver Update",
+        "DS",
+        "KSK"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-one-resolver-old",
+      "family_id": "dns-stale-observations",
+      "topic": "dns",
+      "variants": {
+        "en": "An office still gets the old address after a DNS edit. Other networks look correct. Can you tell which DNS layer is returning the old answer?",
+        "msa": "ما زال مكتبنا يتلقى العنوان القديم بعد تعديل DNS، بينما تبدو الشبكات الأخرى سليمة. هل يمكنك تحديد طبقة DNS التي تعيد الرد القديم؟",
+        "ar_jo": "المكتب لسه بطلع له العنوان القديم بعد تعديل DNS، وباقي الشبكات شكلها صح. بتقدر تحدد من أي طبقة DNS جاي الرد القديم؟",
+        "ar_en_mixed": "بعد الـDNS edit مكتب واحد لسه بياخد old IP، وباقي networks تمام. فيك تحدد أي layer عم ترجع الـstale answer؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "The affected hostname and record type, plus the office resolver's actual answer and the authoritative answer for that same lookup.",
+        "question_goal": "Ask for the two comparable lookup results with resolver identity and observation time.",
+        "why_material": "A site-specific stale result could come from client or recursive caching, split-horizon DNS, or mismatched queries; comparison is needed before locating the layer."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-email-failure-side",
+      "family_id": "dns-mail-delivery",
+      "topic": "dns",
+      "variants": {
+        "en": "Since the domain moved to Cloudflare, the team says email is broken. They haven't shared a bounce or said whether sending or receiving fails. Which setting should I check first?",
+        "msa": "منذ نقل النطاق إلى Cloudflare يقول الفريق إن البريد معطّل. لم يشارك رسالة ارتداد، ولم يحدد إن كان العطل في الإرسال أم الاستقبال. ما الإعداد الذي أفحصه أولاً؟",
+        "ar_jo": "من وقت ما نقلنا الدومين لـ Cloudflare الفريق بحكي البريد خربان. ما عطونا رسالة رجوع ولا قالوا إذا الإرسال ولا الاستقبال هو اللي بخرب. شو أفحص أول شي؟",
+        "ar_en_mixed": "بعد الـdomain move لـ Cloudflare الفريق بحكي mail مش شغال. ما بعتوا bounce ولا حددوا inbound أو outbound. شو أول setting أفحصه؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "Whether inbound delivery or outbound sending fails and the sanitized bounce or delivery error.",
+        "question_goal": "Ask which direction fails and request the sanitized delivery error.",
+        "why_material": "Inbound DNS routing and outbound sender/authentication problems point to different diagnostic paths."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-zone-transfer-direction",
+      "family_id": "dns-transfer-operations",
+      "topic": "dns",
+      "variants": {
+        "en": "The team only sent “AXFR failed after setup.” They didn't say whether Cloudflare is primary or secondary. Where do I start checking the transfer configuration?",
+        "msa": "أرسل الفريق فقط أن AXFR فشل بعد الإعداد، دون تحديد إن كانت Cloudflare الخادم الأولي أم الثانوي. من أين أبدأ فحص إعداد نقل المنطقة؟",
+        "ar_jo": "الفريق بس حكى إنه AXFR فشل بعد الإعداد. ما قالوا إذا Cloudflare هي الـprimary ولا الـsecondary. من وين أبلّش أفحص إعداد النقل؟",
+        "ar_en_mixed": "الteam بعثت AXFR failed بعد الـsetup بس ما حددوا Cloudflare primary ولا secondary. وين أبلّش بالـtransfer config؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "Which side is primary and which side requests the transfer; a sanitized transfer error is useful afterwards.",
+        "question_goal": "Ask whether Cloudflare sends or receives the zone transfer before choosing the check.",
+        "why_material": "The direction determines where transfer ACLs, authentication, the source, and the transfer logs need to be checked."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "AXFR"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-ixfr-journal-window",
+      "family_id": "dns-transfer-operations",
+      "topic": "dns",
+      "variants": {
+        "en": "We use Cloudflare as primary DNS and our secondary may be offline for a week. Does Cloudflare retain history for outgoing IXFR? If so, how far back can the secondary recover before it needs a full AXFR?",
+        "msa": "نستخدم Cloudflare خادماً أولياً لـ DNS، وقد ينقطع خادمنا الثانوي أسبوعاً. هل تحتفظ Cloudflare بسجل تغييرات لعمليات IXFR الصادرة؟ وإذا كانت تحتفظ به، فكم يمكن للخادم الثانوي الرجوع في السجل قبل أن يحتاج إلى نقل كامل عبر AXFR؟",
+        "ar_jo": "Cloudflare هي خادم DNS الأولي عنا، والثانوي ممكن ينقطع أسبوع. هل Cloudflare بتحتفظ بتاريخ التغييرات لـ IXFR الصادر؟ وإذا آه، لقديش الثانوي بقدر يرجع قبل ما يحتاج نقل كامل بـ AXFR؟",
+        "ar_en_mixed": "Cloudflare هي primary DNS عنا والـsecondary ممكن يصير offline أسبوع. هل Cloudflare بتحتفظ بـhistory للـoutgoing IXFR؟ وإذا آه، لقديش الـsecondary بقدر يرجع قبل ما يحتاج full AXFR؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A documented outgoing IXFR capability for Cloudflare as primary and, if supported, a journal retention duration or serial window.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The closest secondary setup guide mentions AXFR and IXFR when Cloudflare requests transfers. Primary transfer criteria describe record handling without establishing the requested outgoing journal window.",
+        "safe_next_step": "Verify outgoing transfer capabilities and retention in authoritative product documentation or with support before setting a recovery expectation."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "IXFR",
+        "AXFR"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "dns-audit-before-value",
+      "family_id": "dns-audit-before-value",
+      "topic": "dns",
+      "variants": {
+        "en": "Our DNS TXT record changed yesterday. We have the zone and the exact time. Which Audit Logs event and field are documented to contain the previous TXT value and actor for that change?",
+        "msa": "تغيّر سجل DNS من نوع TXT أمس. نعرف المنطقة والوقت الدقيق. ما حدث Audit Logs وما الحقل الموثّقان لإظهار قيمة TXT السابقة وهوية من غيّرها؟",
+        "ar_jo": "تغيّر سجل TXT عندنا مبارح ومعنا اسم المنطقة والوقت بالضبط. أي event وأي field موثّقين بـ Audit Logs حتى نعرف قيمة TXT القديمة ومين غيّرها؟",
+        "ar_en_mixed": "سجل DNS TXT تغيّر مبارح ومعنا exact zone وtimestamp. أي Audit Logs event وfield موثّقين للـprevious TXT value والـactor؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A documented audit event and schema that identify the actor and retain the previous TXT value.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. DNS record-management references discuss configuration; API troubleshooting discusses authorization. Neither establishes the requested audit event or field semantics.",
+        "safe_next_step": "Consult the Audit Logs event schema or verified account audit export; avoid guessing field names."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Audit Logs",
+        "TXT"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-hsts-retirement",
+      "family_id": "tls-hsts-retirement",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "We need to retire HTTPS on a legacy site that previously sent HSTS. Can we turn off HTTPS as soon as we disable HSTS in the dashboard, or must we wait?",
+        "msa": "نحتاج إلى إيقاف HTTPS على موقع قديم كان يرسل HSTS. هل يمكن إيقاف HTTPS فور تعطيل HSTS في لوحة التحكم، أم يجب الانتظار؟",
+        "ar_jo": "بدنا نوقف HTTPS على موقع قديم كان يبعث HSTS. بصير نطفي HTTPS أول ما نعطّل HSTS من اللوحة، ولا لازم نستنى؟",
+        "ar_en_mixed": "بدنا retire HTTPS لموقع قديم كان يبعث HSTS. بعد ما نعمل disable لـ HSTS بالـdashboard، منوقف HTTPS فوراً ولا في waiting period؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-bbfb4e9386232f6ba403",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/edge-certificates/additional-options/http-strict-transport-security.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "bf310c2b093debe7f213d4d09ba30ac6712e21a328b21559e20757a1a97052a5"
+              },
+              "start_line": 53,
+              "end_line": 53
+            },
+            "excerpt": "If you remove HTTPS before disabling HSTS or before waiting for the duration of the original **Max Age Header** specified in your Cloudflare HSTS configuration, your website becomes inaccessible to visitors for the duration of the Max Age Header or until you enable HTTPS."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Keep HTTPS available after disabling HSTS for the duration of the original Max Age Header; browsers that still enforce it can otherwise lose access.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "HSTS"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-direct-origin-ca",
+      "family_id": "tls-direct-origin-ca",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "We temporarily disabled proxying for maintenance. Browsers now say the certificate is untrusted, though the origin still presents the same Origin CA certificate. Why did the warning appear only after the change?",
+        "msa": "عطّلنا البروكسي مؤقتاً للصيانة. صارت المتصفحات تعرض أن الشهادة غير موثوقة، رغم أن الخادم الأصلي ما زال يقدم شهادة Origin CA نفسها. لماذا ظهر التحذير بعد التغيير فقط؟",
+        "ar_jo": "طفّينا البروكسي مؤقتاً للصيانة. المتصفحات صارت تحكي الشهادة مش موثوقة مع إن سيرفر الأصل لسه بقدّم نفس Origin CA. ليش التحذير طلع بس بعد التغيير؟",
+        "ar_en_mixed": "عملنا disable للـproxy مؤقتاً للصيانة. هسّا الbrowsers بتطلع untrusted certificate مع إن الـorigin بقدّم نفس Origin CA. ليش الـwarning ظهر بعد التغيير بس؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-8a4934c08eda47d11936",
+            "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/troubleshooting/",
+            "source_span": {
+              "source": {
+                "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779"
+              },
+              "start_line": 8,
+              "end_line": 8
+            },
+            "excerpt": "Site visitors may see untrusted certificate errors if you [pause Cloudflare](/fundamentals/manage-domains/pause-cloudflare/) or disable proxying on subdomains that use Cloudflare origin CA certificates. These certificates only encrypt traffic between Cloudflare and your origin server, not traffic from client browsers to your origin."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-cf70eff9b6aa42d49b11",
+            "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/",
+            "source_span": {
+              "source": {
+                "path": "src/content/partials/ssl/origin-ca-pause-error.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "4b541db9c75cc19fe33b16274f9a1c56b34e318c824ee926cfc01f17b00d7779"
+              },
+              "start_line": 8,
+              "end_line": 8
+            },
+            "excerpt": "Site visitors may see untrusted certificate errors if you [pause Cloudflare](/fundamentals/manage-domains/pause-cloudflare/) or disable proxying on subdomains that use Cloudflare origin CA certificates. These certificates only encrypt traffic between Cloudflare and your origin server, not traffic from client browsers to your origin."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Bypassing the proxy exposes the origin certificate directly to browsers. Cloudflare Origin CA certificates secure the Cloudflare-to-origin connection and are not meant for direct browser trust.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              },
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Origin CA"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-caa-cname-target",
+      "family_id": "tls-caa-cname-target",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "The hostname points by CNAME to a managed vendor hostname. Our own zone has no CAA records, but the vendor target has restrictive CAA. Can that affect issuance for our hostname?",
+        "msa": "يشير اسم المضيف عبر CNAME إلى اسم يديره مزوّد. لا توجد سجلات CAA في منطقتنا، لكن على هدف المزوّد سجلات CAA مقيّدة. هل يمكن أن يؤثر ذلك على إصدار شهادة لاسمنا؟",
+        "ar_jo": "اسمنا رايح بـ CNAME على اسم عند المزوّد. ما عنا سجلات CAA بالـzone تبعتنا، بس الهدف عنده CAA مقيّدة. ممكن تأثر على إصدار الشهادة لاسمنا؟",
+        "ar_en_mixed": "الhostname عندنا pointing بـ CNAME على vendor hostname. الـzone عنا ما فيها CAA بس الـtarget عنده restrictive CAA. هاد بأثر على certificate issuance لاسمنا؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-0f735d2a170c224e7e60",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/caa-records/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/edge-certificates/caa-records.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "ac64f3814c81025d4cf72b0aa63a2e10e31bbfac9defb67f0d774d7ae0ccf0e2"
+              },
+              "start_line": 72,
+              "end_line": 72
+            },
+            "excerpt": "CAA records on a CNAME target also apply. If your hostname CNAMEs to a domain whose zone has restrictive CAA records, those records take precedence — even if your own domain has no CAA records."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "CAA at the CNAME target can apply and take precedence even when your own zone has none. The relevant restriction can affect issuance.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "CAA",
+        "CNAME"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-cipher-allowlist",
+      "family_id": "tls-edge-ciphers",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "Our security checklist asks us to enable TLS 1.3 for the zone while keeping just one specific TLS 1.3 cipher. Can the zone's cipher setting select that single suite?",
+        "msa": "تطلب قائمة التدقيق تفعيل TLS 1.3 للمنطقة مع السماح بمجموعة تشفير واحدة محددة من TLS 1.3. هل يمكن اختيار تلك المجموعة وحدها بإعدادات المنطقة؟",
+        "ar_jo": "قائمة التدقيق بتطلب نشغّل TLS 1.3 للزون ونخلّي cipher واحد محدد من TLS 1.3. بقدر أختار هاد الـsuite لحاله من إعدادات الزون؟",
+        "ar_en_mixed": "الsecurity checklist بتطلب enable TLS 1.3 بالـzone ونخلّي specific TLS 1.3 cipher واحد. الـcipher setting بتقدر تختار هالـsuite لحالها؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-1e464ddab00c292db7d2",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/tls-13/",
+            "source_span": {
+              "source": {
+                "path": "src/content/partials/ssl/tls-1.3-cipher-limitations.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "1512d667f85a2b7208d0cad31976411d26c6cfad9a8a78b86c586d01d4990f7a"
+              },
+              "start_line": 6,
+              "end_line": 6
+            },
+            "excerpt": "You cannot set specific TLS 1.3 ciphers. Instead, you can enable [TLS 1.3](/ssl/edge-certificates/additional-options/tls-13/#enable-tls-13) for your entire zone and Cloudflare will use [all applicable TLS 1.3 cipher suites](/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites/). In combination with this, you can still [disable weak cipher suites](/ssl/edge-certificates/additional-options/cipher-suites/customize-cipher-suites/) for TLS 1.0-1.2."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Specific TLS 1.3 ciphers cannot be set individually. Enabling TLS 1.3 for the zone uses the applicable TLS 1.3 suites.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "TLS 1.3"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-origin-client-auth",
+      "family_id": "tls-origin-client-auth",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "After enabling Authenticated Origin Pulls we get a 525. The team wants to know which connection is failing and which side supplies the extra client certificate. What should the incident note say?",
+        "msa": "بعد تفعيل Authenticated Origin Pulls ظهر الخطأ 525. يريد الفريق معرفة أي وصلة تفشل وأي طرف يقدّم شهادة العميل الإضافية. ماذا نكتب في مذكرة الحادثة؟",
+        "ar_jo": "بعد ما شغّلنا Authenticated Origin Pulls طلع 525. الفريق بده يعرف أي وصلة بتفشل ومين بقدّم شهادة العميل الإضافية. شو نكتب بتقرير المشكلة؟",
+        "ar_en_mixed": "بعد enable لـ Authenticated Origin Pulls شفنا 525. بالـincident note بدنا نوضح أي TLS leg عم يفشل ومين بقدّم الـextra client cert. شو نكتب؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-135b312243492a47e7a9",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "85d818ddabae39e3a11ccceca39cedfdb6b84f9e52d71e40ead545b27deb6fb7"
+              },
+              "start_line": 14,
+              "end_line": 14
+            },
+            "excerpt": "This error indicates that the SSL handshake between Cloudflare and the origin web server failed."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-8dc8c3f1d1c925bbe788",
+            "canonical_url": "https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/explanation/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/origin-configuration/authenticated-origin-pull/explanation.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "553db8641d5a1c8f60f5291aa28e89f08d62d22e8fbaa8699dd28025737553f4"
+              },
+              "start_line": 34,
+              "end_line": 34
+            },
+            "excerpt": "Cloudflare enforces authenticated origin pulls by adding an extra layer of TLS client certificate authentication when establishing a connection between Cloudflare and the origin web server."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "525 describes a failed TLS handshake on the Cloudflare-to-origin connection.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Authenticated Origin Pulls adds TLS client certificate authentication on that same connection, where Cloudflare is the client. The code alone does not prove that client authentication caused the failure.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "525",
+        "Authenticated Origin Pulls"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-redirect-versus-rewrite",
+      "family_id": "tls-http-redirects",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "During our HTTPS rollout, visitors can still open the page over HTTP. The page also loads a third-party script whose HTTP URL does not work over HTTPS. What does Always Use HTTPS change for the visitor, and what availability check would Automatic HTTPS Rewrites apply to the script before rewriting its URL?",
+        "msa": "أثناء الانتقال إلى HTTPS لا يزال الزوار قادرين على فتح الصفحة عبر HTTP. وتحمل الصفحة أيضاً ملفاً برمجياً خارجياً لا يعمل رابطه عند استخدام HTTPS. ما الذي يغيّره Always Use HTTPS للزائر، وماذا يفحص Automatic HTTPS Rewrites للتأكد من إمكان الوصول إلى الملف قبل إعادة كتابة رابطه؟",
+        "ar_jo": "وإحنا بنحوّل لـ HTTPS، لسه الزوار بقدروا يفتحوا الصفحة بـ HTTP. وفيها سكربت من طرف ثالث رابطه ما بشتغل على HTTPS. شو بغيّر Always Use HTTPS للزائر، وكيف Automatic HTTPS Rewrites بتتأكد إن السكربت متاح قبل ما تغيّر رابطه؟",
+        "ar_en_mixed": "خلال الـHTTPS rollout، لسه الزوار بيفتحوا الـpage over HTTP. وفيها third-party script رابطه ما بشتغل over HTTPS. شو Always Use HTTPS بغيّر للزائر، وشو availability check بعمله Automatic HTTPS Rewrites قبل ما يغيّر رابط الـscript؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-2362717aa37adac4f6a7",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/edge-certificates/additional-options/always-use-https.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "c81ed4c8d36a935276be80e6828680bdf0941e3085bf5f6066dfd0c2b1e1db59"
+              },
+              "start_line": 18,
+              "end_line": 18
+            },
+            "excerpt": "Always Use HTTPS redirects all your visitor requests from `http` to `https`, for all subdomains and hosts in your application."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-b309842f9d024aaeac0e",
+            "canonical_url": "https://developers.cloudflare.com/ssl/edge-certificates/additional-options/automatic-https-rewrites/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/ssl/edge-certificates/additional-options/automatic-https-rewrites.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "775a1060164b4e057fab0aad4d5d5ca95ee2b27e473fddb52c70b0aa4c30c90e"
+              },
+              "start_line": 55,
+              "end_line": 55
+            },
+            "excerpt": "Before a rewrite is applied, Cloudflare checks the HTTP resources to ensure they are accessible via HTTPS. If they are not available over HTTPS, Cloudflare cannot rewrite the URL."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Always Use HTTPS redirects visitor requests from HTTP to HTTPS for the application hosts.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Before rewriting, Cloudflare checks whether the referenced resource can be reached over HTTPS. Since this script cannot, Automatic HTTPS Rewrites cannot rewrite its URL.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Always Use HTTPS",
+        "Automatic HTTPS Rewrites"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-pending-stage",
+      "family_id": "tls-pending-stage",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "Our replacement edge certificate still says “pending,” but the incident ticket omitted the full status and any error. What should I look at next?",
+        "msa": "تظهر الشهادة البديلة على الحافة قيد الانتظار، لكن تذكرة الحادثة لا تحتوي الحالة الكاملة أو أي خطأ. ماذا أفحص بعد ذلك؟",
+        "ar_jo": "شهادة الحافة البديلة لسه معلّقة، وبالتذكرة ما كتبوا الحالة كاملة ولا أي خطأ. شو أفحص بعدها؟",
+        "ar_en_mixed": "الreplacement edge certificate بعدها pending، بس الـticket ما فيه exact status أو error. شو أراجع بعدين؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "The exact dashboard certificate status and any validation error; an approximate pending label is insufficient.",
+        "question_goal": "Ask for the full status and visible sanitized error, without asking for certificate keys.",
+        "why_material": "Validation, issuance and deployment are distinct stages; they require different checks."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-legacy-client-detail",
+      "family_id": "tls-legacy-client-detail",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "Only one group reports ERR_SSL_VERSION_OR_CIPHER_MISMATCH. The same hostname works for others, and we don't know the affected browser or OS versions. What do you need to check whether this is a compatibility issue?",
+        "msa": "تظهر ERR_SSL_VERSION_OR_CIPHER_MISMATCH لمجموعة واحدة فقط. يعمل اسم المضيف نفسه للآخرين، ولا نعرف إصدارات المتصفح أو النظام لدى المتأثرين. ما البيانات اللازمة للتحقق من مشكلة توافق؟",
+        "ar_jo": "بس مجموعة وحدة عم تشوف ERR_SSL_VERSION_OR_CIPHER_MISMATCH. نفس الـhostname بشتغل للباقي، وما منعرف إصدارات المتصفح ولا النظام عند المتأثرين. شو بدك لتتأكد إذا المشكلة توافق؟",
+        "ar_en_mixed": "بس cohort واحدة بتشوف ERR_SSL_VERSION_OR_CIPHER_MISMATCH. نفس hostname شغّال لغيرهم، ونسخ browser وOS للمتأثرين مجهولة. شو الـdetails اللي بتحتاجها لتفحص compatibility؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "The affected browser/client and OS versions and a working comparison for that hostname.",
+        "question_goal": "Ask for the version details that let support compare TLS compatibility and the failing client stack.",
+        "why_material": "A cohort-specific error can have a different cause from site-wide certificate coverage failure."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "ERR_SSL_VERSION_OR_CIPHER_MISMATCH"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-redirect-topology",
+      "family_id": "tls-http-redirects",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "After switching the website to Cloudflare, visitors keep being redirected. The ticket doesn't specify the SSL mode or what the origin does when it receives HTTP or HTTPS. Which detail would let you identify the loop?",
+        "msa": "بعد نقل الموقع إلى Cloudflare يواجه الزوار عمليات إعادة توجيه متكررة. لا توضح التذكرة وضع SSL أو كيفية تعامل الخادم الأصلي مع HTTP وHTTPS. ما البيانات التي تسمح بتحديد الحلقة؟",
+        "ar_jo": "بعد ما حوّلنا الموقع لـ Cloudflare الزوّار بضلوا يلفّوا بالتحويلات. ما كتبوا وضع SSL ولا شو بعمل الأصل لما توصله HTTP أو HTTPS. شو بدك تعرف عشان تحدد الحلقة؟",
+        "ar_en_mixed": "بعد الـCloudflare cutover الزوار بيدخلوا redirect loop. الـticket ما بحكي SSL mode ولا الـorigin redirects لـ HTTP وHTTPS. شو details بتحدد مكان الـloop؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "The current encryption mode and a sanitized redirect chain showing the origin's scheme behavior.",
+        "question_goal": "Ask for the mode plus the response Location or scheme transitions.",
+        "why_material": "Flexible with an origin redirect to HTTPS and HTTPS-to-HTTP redirects can produce different loops, so the symptom alone is insufficient."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-trust-store-rollover",
+      "family_id": "tls-trust-store-rollover",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "Our origin uses Full (strict) with a public CA chain. Is there a documented notice period and feed for a planned removal of a root from Cloudflare's origin trust store?",
+        "msa": "يستخدم خادمنا Full (strict) مع سلسلة شهادات من CA عامة. هل توجد مهلة إشعار موثقة وقناة تنبيه عند التخطيط لإزالة جذر من مخزن الثقة لاتصالات Cloudflare بالخوادم الأصلية؟",
+        "ar_jo": "الأصل عنا Full (strict) وسلسلة من CA عامة. في مدة تنبيه وقناة موثّقات لو Cloudflare قررت تشيل root من مخزن الثقة لاتصالها بالأصل؟",
+        "ar_en_mixed": "الـorigin شغّال Full (strict) مع public CA chain. في documented notice period وfeed لما Cloudflare تخطّط تشيل root من origin trust store؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A published notification service or minimum lead time for removal of a trusted origin root.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. Mode and Origin CA docs identify trust requirements and may link to a trust-store list. They do not specify the requested notification mechanism or schedule.",
+        "safe_next_step": "Consult the authoritative trust-store project or support without assuming a guaranteed lead time."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Full (strict)",
+        "CA"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "tls-edge-cipher-export",
+      "family_id": "tls-edge-ciphers",
+      "topic": "ssl_tls",
+      "variants": {
+        "en": "We collected Logpush data for last month's proxied HTTP traffic. Which dataset and field, if available, identify the TLS 1.3 cipher negotiated between the visitor and Cloudflare for a logged request?",
+        "msa": "جمعنا بيانات Logpush لحركة HTTP التي مرّت عبر وكيل Cloudflare الشهر الماضي. ما مجموعة البيانات والحقل اللذان يحددان مجموعة تشفير TLS 1.3 التي تفاوض عليها الزائر مع Cloudflare لطلب مسجَّل، إن توفرت هذه المعلومة؟",
+        "ar_jo": "جمعنا بيانات Logpush لطلبات HTTP اللي مرّت عبر Cloudflare الشهر الماضي. بأي مجموعة بيانات وبأي حقل بنلاقي مجموعة تشفير TLS 1.3 اللي اتفق عليها اتصال الزائر مع Cloudflare لطلب مسجّل، إذا المعلومة متوفرة؟",
+        "ar_en_mixed": "جمعنا Logpush data للـproxied HTTP traffic الشهر الماضي. بأي dataset وfield بنلاقي negotiated TLS 1.3 cipher بين الزائر وCloudflare لكل logged request، إذا البيانات موجودة؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A pinned Logpush dataset and field definition that identifies the negotiated visitor-to-edge cipher in a request record.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. Cipher references describe available suites, and the error guide discusses exporting request records. Neither identifies the requested negotiated-cipher field in a Logpush dataset.",
+        "safe_next_step": "Check the authoritative dataset schema and the fields included in the zone's existing export."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "TLS 1.3",
+        "Logpush"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-origin-refused",
+      "family_id": "http-origin-refused",
+      "topic": "http_origin",
+      "variants": {
+        "en": "After moving the app to a new origin, Cloudflare returns 521. Did Cloudflare reach a web server that was slow to respond, or was the connection refused? What should the origin team check first?",
+        "msa": "بعد نقل التطبيق إلى خادم أصلي جديد تُرجع Cloudflare الخطأ 521. هل اتصلت بخادم بطيء الرد أم رُفض الاتصال؟ ما أول ما ينبغي لفريق الخادم الأصلي فحصه؟",
+        "ar_jo": "بعد ما نقلنا التطبيق لسيرفر أصل جديد، Cloudflare بتطلع 521. يعني وصلت لسيرفر بطيء ولا الاتصال انرفض؟ شو أول شي يفحصه فريق الأصل؟",
+        "ar_en_mixed": "بعد ما نقلنا الـapp لـnew origin، Cloudflare بتطلع 521. هاد slow response ولا connection refused؟ شو أول origin-side checks؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-0a7327327f1fc5b5c6fb",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "dd326cc9b242d02cf3a01506fb803a3789bd51a85393ef854100894be90cd735"
+              },
+              "start_line": 12,
+              "end_line": 12
+            },
+            "excerpt": "Error `521` occurs when the origin web server refuses connections from Cloudflare. Security solutions at your origin may block legitimate connections from certain [Cloudflare IP addresses](https://www.cloudflare.com/ips)."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-0a7327327f1fc5b5c6fb",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "dd326cc9b242d02cf3a01506fb803a3789bd51a85393ef854100894be90cd735"
+              },
+              "start_line": 25,
+              "end_line": 27
+            },
+            "excerpt": "- Ensure your origin web server is responsive.\n- Review origin web server error logs to identify web server application crashes or outages.\n- Confirm [Cloudflare IP addresses](https://www.cloudflare.com/ips) are not blocked or rate limited."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-0a7327327f1fc5b5c6fb",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "dd326cc9b242d02cf3a01506fb803a3789bd51a85393ef854100894be90cd735"
+              },
+              "start_line": 30,
+              "end_line": 30
+            },
+            "excerpt": "- Ensure that your origin web server application is actively bound and listening on the port required by your SSL/TLS mode: Port 80 for **Flexible**, or Port 443 for **Full** and **Full (Strict)**."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "521 means the origin refused connections from Cloudflare. Confirm the origin service is up and actively listening on the port required by its SSL/TLS mode, and check whether origin-side security blocks legitimate Cloudflare connections.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "521"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-cancelled-client",
+      "family_id": "http-cancelled-client",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our logs show 499 but the mobile team never sees that code in the app. Are customers receiving a 499 response, and does the log entry alone prove an origin failure?",
+        "msa": "تظهر 499 في سجلاتنا، لكن فريق تطبيق الهاتف لا يرى هذا الرمز في التطبيق. هل يتلقى العملاء استجابة 499، وهل يكفي إدخال السجل لإثبات عطل في الخادم الأصلي؟",
+        "ar_jo": "عنا 499 باللوجات بس فريق الموبايل ما شاف هالكود بالتطبيق. الزباين فعلاً بوصلهم رد 499؟ واللوج لحاله بثبت عطل بالأصل؟",
+        "ar_en_mixed": "الlogs مبينة 499 بس الـmobile team ما بشوفه بالـapp. هل بيرجع للـclients HTTP 499، وهل هالـentry لحاله دليل origin failure؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-e3cb5299e092134862ca",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-499/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "371b6c338bd09a66c110fc62e2e06d8bc378c29082f2693aa8c14396866151e4"
+              },
+              "start_line": 14,
+              "end_line": 14
+            },
+            "excerpt": "Cloudflare records a 499 status code in logs and analytics when a client closes the connection before the request is complete. No 499 HTTP response is sent to the client — the code only appears in logs."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-e3cb5299e092134862ca",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-499/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-499.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "371b6c338bd09a66c110fc62e2e06d8bc378c29082f2693aa8c14396866151e4"
+              },
+              "start_line": 20,
+              "end_line": 20
+            },
+            "excerpt": "A 499 by itself does not identify a cause or locate a fault. A short client deadline combined with increased latency anywhere in the request path — origin connection, origin response, cache fill, edge processing, or response body delivery — can produce a higher 499 rate. Diagnosing which part of the path contributed requires comparing multiple log fields and matched request populations together."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "499 is logged when the client closes before completion. It is not sent as an HTTP response to that client.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "The log code alone does not identify where the cause is, so it cannot establish an origin fault by itself.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "499"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-upload-request-size",
+      "family_id": "http-upload-request-size",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our proxied file upload returns 413 when we send the entire backup in one request. The application can split it. What should we do if we need to keep proxying on instead of using DNS-only?",
+        "msa": "يعيد رفع ملف عبر البروكسي 413 عندما نرسل النسخة الاحتياطية كاملة في طلب واحد. يمكن للتطبيق تقسيمها. ماذا نفعل مع إبقاء البروكسي بدلاً من استخدام DNS-only؟",
+        "ar_jo": "رفع النسخة كاملة بطلب واحد من ورا البروكسي بعطينا 413. التطبيق بقدر يقسّمها. شو نعمل إذا بدنا نضل مفعّلين البروكسي وما نستخدم DNS-only؟",
+        "ar_en_mixed": "الproxied upload بيعطينا 413 لما نبعت كامل الـbackup بـsingle request. الـapp بيدعم تقسيمه. شو نعمل ونضل proxied بدون DNS-only؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-3918b05046be837e3690",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/4xx-client-error/error-413.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "38b6a6ce4a2748e1b124f9dab8af250d32aaa709772152e770dcd88e2317a7e2"
+              },
+              "start_line": 33,
+              "end_line": 33
+            },
+            "excerpt": "For uploads to a proxied domain, use smaller, separate requests if your application supports them, change your DNS record to [DNS-only](/dns/proxy-status/#dns-only-records), or [upgrade your plan](/billing/manage/change-plan/)."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Send smaller, separate upload requests if the application supports splitting them.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "413",
+        "DNS-only"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-idle-websocket",
+      "family_id": "http-idle-websocket",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our WebSocket works while messages are flowing but drops after sitting idle in both directions. What application-side change helps keep the connection alive during quiet periods?",
+        "msa": "يعمل WebSocket ما دامت الرسائل تتبادل، لكنه ينقطع بعد فترة من الخمول في الاتجاهين. ما التغيير من جهة التطبيق الذي يساعد على إبقائه متصلاً في فترات الخمول؟",
+        "ar_jo": "الـWebSocket بشتغل طول ما في رسائل، بس لما يسكت من الجهتين فترة بفصل. شو تغيير بالتطبيق بيساعد الاتصال يضل شغّال وقت الهدوء؟",
+        "ar_en_mixed": "الـWebSocket شغّال أثناء الـtraffic بس disconnects إذا ضل idle بالاتجاهين. شو app-side change بيساعد يظل connected وقت الـidle؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-57bc7bdfa4d1082dec1c",
+            "canonical_url": "https://developers.cloudflare.com/network/websockets/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/network/websockets.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "336f36a913fb4f90c85b0ca277276689c7349bd8757da2e6ddfd939ab284fd42"
+              },
+              "start_line": 87,
+              "end_line": 87
+            },
+            "excerpt": "Cloudflare will close a WebSocket connection when no data is transmitted in either direction for a period of time. Enterprise customers can contact their account team to configure a custom idle timeout. To keep long-lived connections alive during periods of inactivity, implement a client-side heartbeat (ping/pong) mechanism."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Implement a client-side ping/pong heartbeat to keep a WebSocket active through idle periods; Cloudflare can close connections with no data in either direction.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "WebSocket"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-read-timeout-measurement",
+      "family_id": "http-read-timeout-measurement",
+      "topic": "http_origin",
+      "variants": {
+        "en": "A long export returns 524 after the origin accepts the connection but never sends response headers. Which timeout expired, what is its default duration, and why can the Origin Analytics timer exceed the application's handler time?",
+        "msa": "تعيد عملية تصدير طويلة الخطأ 524 بعد أن يقبل الخادم الأصلي الاتصال دون إرسال ترويسات الاستجابة. ما المهلة التي انتهت وما مدتها الافتراضية؟ ولماذا قد يسجل Origin Analytics زمناً أطول من زمن المعالجة داخل التطبيق؟",
+        "ar_jo": "عملية تصدير طويلة بترجّع 524 بعد ما يقبل الخادم الأصلي الاتصال من غير ما يبعت ترويسات الرد. أي مهلة انتهت وقديش مدتها الافتراضية؟ وليش Origin Analytics ممكن يسجّل وقت أطول من وقت معالجة الطلب جوّا التطبيق؟",
+        "ar_en_mixed": "عملية export طويلة رجّعت 524 بعد ما الـorigin قبل الـconnection بس ما بعت response headers. أي timeout انتهى وشو مدته الـdefault؟ وليش timer تبع Origin Analytics ممكن يكون أعلى من handler time؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-4a13e2af7d9af1ec2dfa",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "259435edd1341b72c593b2a6e6973ee754463572888f8464308726cd310a32c0"
+              },
+              "start_line": 12,
+              "end_line": 12
+            },
+            "excerpt": "Error `524` indicates that Cloudflare successfully connected to the origin web server, but the origin did not provide an HTTP response before the default 125 seconds [Proxy Read Timeout](/fundamentals/reference/connection-limits/)."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-2b649762c37ba6f3ca64",
+            "canonical_url": "https://developers.cloudflare.com/speed/origin-analytics/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/speed/origin-analytics.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "387ca8fcfa6187b43bf37455413733a5afdf50a8f4bcc5d0209d0d80d03d7b56"
+              },
+              "start_line": 32,
+              "end_line": 32
+            },
+            "excerpt": "The clock starts when Cloudflare decides the request must go to origin (a cache miss) and stops when Cloudflare receives the response headers — not the full body — back from your origin. It includes DNS resolution, TCP and TLS handshakes, request transmission, origin processing, and response receipt. If [Argo Smart Routing](/argo-smart-routing/) or [Tiered Cache](/cache/how-to/tiered-cache/) is enabled, the metric also includes time spent routing through those services."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-2b649762c37ba6f3ca64",
+            "canonical_url": "https://developers.cloudflare.com/speed/origin-analytics/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/speed/origin-analytics.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "387ca8fcfa6187b43bf37455413733a5afdf50a8f4bcc5d0209d0d80d03d7b56"
+              },
+              "start_line": 34,
+              "end_line": 34
+            },
+            "excerpt": "Because this measures the full upstream round trip, Origin Analytics shows higher response times than your origin's own monitoring tools (for example, Grafana or Datadog), which measure only server-side processing time."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The connected origin did not respond before the Proxy Read Timeout, which is 125 seconds by default in this release.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Origin Analytics measures through response headers starting at the decision to go to origin. It includes DNS, connection and TLS setup, transmission and processing, so it can exceed origin-only handler timing.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "524",
+        "Origin Analytics"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-client-port-vs-origin-port",
+      "family_id": "http-client-port-vs-origin-port",
+      "topic": "http_origin",
+      "variants": {
+        "en": "We want users to connect to a proxied hostname over HTTPS on 8443. Two matching Origin Rules currently set a destination port of 8081 in the first rule and only a Host override in the second. Is 8443 supported at the edge, and which destination port reaches the backend?",
+        "msa": "نريد أن يتصل المستخدمون عبر HTTPS باسم مضيف ممرّر عبر البروكسي على 8443. تضبط الأولى من قاعدتي Origin Rules المتطابقتين منفذ الوجهة على 8081، وتغيّر الثانية ترويسة Host فقط. هل 8443 مدعوم على الحافة، وإلى أي منفذ يصل اتصال الخادم الخلفي؟",
+        "ar_jo": "بدنا المستخدمين يوصلوا لاسم بروكسي بـ HTTPS على 8443. في قاعدتين Origin Rules بمطابقوا الطلب؛ الأولى بتحط منفذ الوجهة 8081 والثانية بتغيّر Host بس. 8443 مدعوم عالحافة وشو منفذ الباك إند؟",
+        "ar_en_mixed": "بدنا client HTTPS على 8443 للـproxied hostname. قاعدتين Origin Rules match؛ أول وحدة بتحط destination port 8081 والثانية Host override بس. هل 8443 مدعوم بالـedge وأي port بوصل للـbackend؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-5cef73070c155346bc0c",
+            "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/network-ports/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/fundamentals/reference/network-ports.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "9a61d60c47a649b955861084666e38f44be81bf64ee057f25bfead01671c5d7c"
+              },
+              "start_line": 29,
+              "end_line": 36
+            },
+            "excerpt": "**HTTPS ports supported by Cloudflare**\n\n\n- 443\n- 2053\n- 2083\n- 2087\n- 2096\n- 8443"
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-1645251644b05ddebffd",
+            "canonical_url": "https://developers.cloudflare.com/rules/origin-rules/faq/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/rules/origin-rules/faq.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "27d4c3cad2540798bc8956bd50b153b4fad0ee473766a458197d6b534c9b7706"
+              },
+              "start_line": 34,
+              "end_line": 34
+            },
+            "excerpt": "For example, if you configure the following two [origin rules](/rules/origin-rules/) and both rules match, Cloudflare will use the destination port set by the first rule, and the DNS hostname override and `Host` header value set by the second rule."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-1645251644b05ddebffd",
+            "canonical_url": "https://developers.cloudflare.com/rules/origin-rules/faq/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/rules/origin-rules/faq.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "27d4c3cad2540798bc8956bd50b153b4fad0ee473766a458197d6b534c9b7706"
+              },
+              "start_line": 43,
+              "end_line": 43
+            },
+            "excerpt": "| Set destination port | `8081`        |"
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "8443 is a supported incoming HTTPS port at the proxy.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "The first Origin Rule's port still applies, since the second rule does not set that setting. The backend connection uses destination port 8081.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "8443",
+        "8081",
+        "Origin Rules"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-branded-gateway-response",
+      "family_id": "http-edge-origin-attribution",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our incident classifier assumes a Cloudflare logo on a 502 proves Cloudflare generated the error. Can an origin 502 also be branded, and what does a present cf-error-origin header tell our classifier?",
+        "msa": "تفترض أداة تصنيف الحوادث أن شعار Cloudflare على استجابة 502 يعني أن Cloudflare أنشأت الخطأ. هل قد تظهر العلامة أيضاً مع 502 صادر من الخادم الأصلي، وماذا يدل وجود cf-error-origin؟",
+        "ar_jo": "المصنّف عنا بيفترض إن شعار Cloudflare على 502 يعني Cloudflare ولّدت الخطأ. ممكن 502 من الأصل يطلع عليه الشعار؟ وشو معناته إذا موجود cf-error-origin؟",
+        "ar_en_mixed": "الincident classifier بفترض Cloudflare branding على 502 يعني الـerror Cloudflare-generated. ممكن origin 502 يطلع branded؟ ووجود cf-error-origin شو بيثبت للـclassifier؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-c3ae40708e80221facc5",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502-504.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "b56441d370cfe50a1c30d705e807fe8ff362915abe88f3b93b36b8e6606d80e1"
+              },
+              "start_line": 29,
+              "end_line": 29
+            },
+            "excerpt": "Cloudflare returns a Cloudflare-branded HTTP `502` or `504` error when your origin web server responds with a standard HTTP `502 bad gateway` or `504 gateway timeout` error:"
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-ec9a03a2257650373034",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-error-headers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "22e245e91f8c32ce3cf6c44b31cee2c724282d0aa1b73528cf248e627ba9f233"
+              },
+              "start_line": 17,
+              "end_line": 17
+            },
+            "excerpt": "- **`cf-error-origin`**: Identifies which Cloudflare system generated the error."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-ec9a03a2257650373034",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-error-headers/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-error-headers.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "22e245e91f8c32ce3cf6c44b31cee2c724282d0aa1b73528cf248e627ba9f233"
+              },
+              "start_line": 19,
+              "end_line": 19
+            },
+            "excerpt": "These headers are present **only on Cloudflare-generated error pages**, not on errors forwarded from your origin server."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "An origin-provided 502 can be presented with Cloudflare branding; the logo alone is insufficient.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "cf-error-origin identifies the Cloudflare system that produced a Cloudflare-generated error; the diagnostic headers are only present for Cloudflare-generated errors and not origin-forwarded errors.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "502",
+        "cf-error-origin"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-origin-status-comparison",
+      "family_id": "http-edge-origin-attribution",
+      "topic": "http_origin",
+      "variants": {
+        "en": "A checkout request sometimes shows a generic server error through Cloudflare. We have only the screenshot and no saved headers or request time. What should support ask for to compare the edge and origin responses?",
+        "msa": "يظهر أحياناً خطأ خادم عام عند الدفع عبر Cloudflare. لدينا لقطة شاشة فقط دون ترويسات محفوظة أو وقت الطلب. ما المعلومات التي ينبغي للدعم طلبها لمقارنة استجابتي الحافة والخادم الأصلي؟",
+        "ar_jo": "طلب الدفع مرات بطلع له خطأ سيرفر عام عبر Cloudflare. معنا بس سكرينشوت بدون ترويسات محفوظة ولا وقت الطلب. شو يطلب الدعم ليقارن رد الحافة برد الأصل؟",
+        "ar_en_mixed": "طلب checkout بيطلع أحياناً generic server error عبر Cloudflare. عنا screenshot بس، ما في response headers ولا request time. شو يطلب support ليقارن edge وorigin؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "The exact status, sanitized response headers or Ray ID, and timestamp for an affected request so it can be matched to origin logs.",
+        "question_goal": "Request one correlated failing sample with exact HTTP metadata and time.",
+        "why_material": "A generic screenshot cannot tell whether Cloudflare generated the response or forwarded it."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "http-origin-host-override",
+      "family_id": "http-origin-host-override",
+      "topic": "http_origin",
+      "variants": {
+        "en": "A hostname opens the wrong virtual host after we added Origin Rules. The ticket doesn't list the Host or SNI values reaching the origin. What should we request to locate the mismatch?",
+        "msa": "بعد إضافة Origin Rules، يوجّه اسم المضيف الطلب إلى مضيف افتراضي غير مقصود. لا تتضمن التذكرة قيم Host أو SNI التي تصل إلى الخادم الأصلي. ما البيانات المطلوبة لتحديد سبب عدم التطابق؟",
+        "ar_jo": "اسم المضيف بيفتح virtual host غلط بعد ما ضفنا Origin Rules. التذكرة ما فيها قيم Host أو SNI اللي بتوصل للأصل. شو نطلب عشان نحدد وين الاختلاف؟",
+        "ar_en_mixed": "بعد إضافة Origin Rules، الـhostname بيفتح wrong virtual host. ما في actual origin-side Host أو SNI بالـticket. شو نطلب عشان نعزل الـmismatch؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "Which Origin Rules matched and the effective HTTP Host and TLS SNI values and expectations at the origin.",
+        "question_goal": "Ask for the applicable rule settings and the two observed origin-side values.",
+        "why_material": "HTTP host routing and TLS server-name selection are distinct and can be affected by different overrides."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Host",
+        "SNI"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-early-hints-rewrite",
+      "family_id": "http-informational-responses",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our origin sends 103 Early Hints with a Link header and a final 200 with a different Link. For this proxied route, do response-header Transform Rules run on the 103 Link, the final Link, or both?",
+        "msa": "يرسل الخادم الأصلي 103 Early Hints بترويسة Link، ثم 200 نهائية بترويسة Link مختلفة. على هذا المسار الممرّر عبر البروكسي، هل تعمل Transform Rules الخاصة بترويسات الاستجابة على Link في 103 أم في الرد النهائي أم في كليهما؟",
+        "ar_jo": "الأصل ببعت 103 Early Hints معها Link، وبعدها 200 نهائية معها Link ثانية. على هاد المسار البروكسي، Transform Rules للترويسات بتشتغل على Link تبعت 103 ولا النهائية ولا الثنتين؟",
+        "ar_en_mixed": "الـorigin ببعت 103 Early Hints مع Link header وبعدين final 200 مع Link مختلف. بالـproxied route هل response-header Transform Rules بتشتغل على 103 Link ولا final Link ولا الاثنين؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A documented rule-processing contract for interim Early Hints headers versus final response headers on a proxied route.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. Transform troubleshooting and HTTP headers discuss general processing; the pinned corpus contains no 103-versus-final transform rule that answers this question.",
+        "safe_next_step": "Consult the authoritative Early Hints and response-transform compatibility references."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "103 Early Hints",
+        "Link"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-expect-continue-proxy",
+      "family_id": "http-informational-responses",
+      "topic": "http_origin",
+      "variants": {
+        "en": "Our HTTP/1.1 client sends Expect: 100-continue to a proxied upload URL and waits to send the body. Can Cloudflare send 100 Continue before the origin replies, or does the interim response come from the origin?",
+        "msa": "يرسل عميل HTTP/1.1 الترويسة Expect: 100-continue إلى رابط رفع يمر عبر وكيل Cloudflare، وينتظر قبل إرسال محتوى الطلب. هل يمكن أن ترسل Cloudflare استجابة 100 Continue قبل رد الخادم الأصلي، أم يصدر الرد المؤقت من الخادم الأصلي؟",
+        "ar_jo": "عميل HTTP/1.1 ببعت Expect: 100-continue لرابط رفع بيمرّ عبر Cloudflare وبستنى قبل ما يبعث محتوى الطلب. Cloudflare ممكن تبعث 100 Continue قبل ما يردّ الخادم الأصلي، ولا الرد المؤقت بيجي من الخادم الأصلي؟",
+        "ar_en_mixed": "الـHTTP/1.1 client ببعت Expect: 100-continue لـproxied upload URL وبستنى قبل ما يبعث الـbody. هل Cloudflare ممكن تبعث 100 Continue قبل الـorigin reply ولا الـinterim response جاي من الـorigin؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A pinned product specification that states whether Cloudflare generates or relays the interim HTTP 100 Continue response in this handshake, and when.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The HTTP header reference describes general request-header forwarding. The upload guide describes body size limits. Neither states who sends the interim response or when it is sent.",
+        "safe_next_step": "Verify against the authoritative proxy protocol behavior. General request-header forwarding does not determine response generation."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Expect: 100-continue",
+        "100 Continue"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "http-edge-queue-log-field",
+      "family_id": "http-edge-queue-log-field",
+      "topic": "http_origin",
+      "variants": {
+        "en": "We already collect origin timing for proxied traffic. Is there a documented Logpush field for time a single request spent queued inside Pingora before any origin connection, separate from all origin timing?",
+        "msa": "نجمع بالفعل قياسات توقيت الخادم الأصلي للطلبات الممرّرة بالبروكسي. هل يوجد حقل Logpush موثّق يحدد الزمن الذي قضاه طلب واحد في طابور Pingora قبل أي اتصال بالخادم الأصلي، منفصلاً عن توقيتات الأصل؟",
+        "ar_jo": "إحنا أصلاً بنجمع توقيت الأصل للطلبات المارة من البروكسي. في حقل Logpush موثّق لوقت الطلب داخل طابور Pingora قبل أي اتصال بالأصل، منفصل عن كل أوقات الأصل؟",
+        "ar_en_mixed": "إحنا already بنجمع origin timings للـproxied traffic. في documented Logpush field للـper-request queue time داخل Pingora قبل أي origin connection، منفصل عن كل origin timings؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A per-request log-field contract and timing boundaries for internal Pingora queue duration before connection.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 3 closest pinned passages. The pinned timing and error guides describe various downstream and upstream timings but no exposed log field with the requested queue semantics.",
+        "safe_next_step": "Verify field availability and timing semantics in the HTTP request log schema or with support."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Logpush",
+        "Pingora"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-client-stale-after-purge",
+      "family_id": "cache-client-stale-after-purge",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "We purged a CSS file at Cloudflare. New visitors get the new file, but repeat visitors still use the old copy within the configured Browser Cache TTL. Should the Cloudflare purge have removed their copies too?",
+        "msa": "أفرغنا ملف CSS من ذاكرة Cloudflare. يحصل الزوار الجدد على النسخة الجديدة، بينما لا يزال الزوار العائدون يستخدمون القديمة خلال Browser Cache TTL المضبوطة. هل يُفترض أن يحذف التفريغ نسخ المتصفحات أيضاً؟",
+        "ar_jo": "عملنا purge لملف CSS من Cloudflare. الزوار الجدد بشوفوا الملف الجديد، واللي زاروا قبل لسه عندهم القديم ضمن Browser Cache TTL. المفروض التفريغ يشيل نسخ متصفحاتهم كمان؟",
+        "ar_en_mixed": "عملنا Cloudflare purge لملف CSS. الـnew visitors أخدوا الجديد بس الـreturning visitors لسه عندهم الـold asset ضمن Browser Cache TTL. هل الـedge purge مفروض يشيل browser copies كمان؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-fa94f7b34ca003b5c221",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/set-browser-ttl/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/edge-browser-cache-ttl/set-browser-ttl.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "bced78f833918cae55beaa8c91a6eb5d7c777e2614c3cc297e350d180b011ba7"
+              },
+              "start_line": 30,
+              "end_line": 30
+            },
+            "excerpt": "If you modify cached assets, the new asset is not displayed to repeat visitors before the Browser Cache TTL duration. [Purging Cloudflare’s cache](/cache/how-to/purge-cache/) does not affect assets cached in a visitor’s browser."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "A Cloudflare cache purge does not remove copies stored in visitors' browsers. Repeat visitors can continue using their old asset within Browser Cache TTL.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Browser Cache TTL"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-unchanged-etag",
+      "family_id": "cache-unchanged-etag",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "Our cache revalidates an expired object with a GET containing If-None-Match. The object at origin has not changed and the ETag matches. Should our origin send a full body, and what happens to the cache's TTL?",
+        "msa": "يعيد نظام التخزين المؤقت التحقق من مورد انتهت صلاحيته بطلب GET يتضمن If-None-Match. لم يتغيّر المورد في الخادم الأصلي، وقيمة ETag مطابقة. هل يرسل الخادم المحتوى كاملاً؟ وماذا يحدث لمدة TTL؟",
+        "ar_jo": "الكاش بفحص عنصر منتهي بطلب GET فيه If-None-Match. العنصر بالأصل ما تغيّر والـETag مطابق. لازم الأصل يبعث المحتوى كامل، وشو بصير بمدة TTL للكاش؟",
+        "ar_en_mixed": "الـcache بعمل revalidation لعنصر expired عبر GET مع If-None-Match. الـorigin object unchanged والـETag matching. هل الأصل يبعث full body وشو بصير بمدة TTL؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-40c36ab5d2445e97342a",
+            "canonical_url": "https://developers.cloudflare.com/cache/concepts/revalidation/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/concepts/revalidation.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "6a24b4eae411f6d032d78813d6e4e9f17e78c4fbd19e446e18e83891d49a329c"
+              },
+              "start_line": 26,
+              "end_line": 26
+            },
+            "excerpt": "- **Answer a matching `If-None-Match` with `304`.** On a `GET` or `HEAD` request, if an entity tag listed in `If-None-Match` matches the `ETag` of the response your origin would send, respond with `304 Not Modified`, not `200` ([RFC 9110, section 13.1.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)). Compare entity tags with the weak comparison function, which ignores the `W/` prefix ([RFC 9110, section 8.8.3.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.8.3.2))."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-40c36ab5d2445e97342a",
+            "canonical_url": "https://developers.cloudflare.com/cache/concepts/revalidation/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/concepts/revalidation.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "6a24b4eae411f6d032d78813d6e4e9f17e78c4fbd19e446e18e83891d49a329c"
+              },
+              "start_line": 20,
+              "end_line": 20
+            },
+            "excerpt": "If the stale content is still valid, your origin answers `304 Not Modified` and Cloudflare sets a new TTL. If the content has changed, your origin sends the new content with a new `ETag`, or a later `Last-Modified` if it sends no `ETag`, and it replaces the old content. For the rules your origin must follow, refer to [Origin requirements for revalidation](#origin-requirements-for-revalidation)."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "For GET with a matching If-None-Match the origin returns 304 Not Modified without the full response body.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Cloudflare sets a new TTL when the stale content is confirmed unchanged.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "ETag",
+        "If-None-Match",
+        "GET"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-key-tag-purge",
+      "family_id": "cache-tag-purge-operations",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "We ship the same image at URLs that differ only by query string, with default cache keys. We want to clear all those variants as one group when publishing. Why can separate cache entries exist, and how would the origin mark them so one targeted purge can clear the group using Cache-Tag?",
+        "msa": "ننشر الصورة نفسها على روابط لا تختلف إلا في سلسلة الاستعلام مع مفاتيح التخزين الافتراضية. عند النشر نريد حذف جميع النسخ كمجموعة. لماذا قد توجد إدخالات منفصلة، وكيف يوسمها الخادم الأصلي باستخدام Cache-Tag لكي يكفي تفريغ واحد موجّه؟",
+        "ar_jo": "بننشر نفس الصورة على روابط بس الـquery string مختلف، ومفاتيح الكاش افتراضية. بدنا نمسح كل النسخ كدفعة وقت النشر. ليش ممكن يكون إلها أكثر من entry وكيف الأصل بيوسمها بـ Cache-Tag عشان purge واحد يشيل المجموعة؟",
+        "ar_en_mixed": "عنا نفس الـimage على URLs بتختلف بس بالـquery string ومع default cache keys. وقت الـpublish بدنا purge لكل variants كgroup. ليش في separate cache entries وكيف الأصل بستخدم Cache-Tag لعملية purge واحدة مستهدفة؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-731616bc0c4428332856",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-keys/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/cache-keys.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "470158e0cd5e9987a44937b4893b81f1e2d4f650d43c7bc9244d87bac9cdba84"
+              },
+              "start_line": 19,
+              "end_line": 19
+            },
+            "excerpt": "A Cache Key is an identifier that Cloudflare uses for a file in our cache, and the Cache Key Template defines the identifier for a given HTTP request."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-731616bc0c4428332856",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-keys/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/cache-keys.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "470158e0cd5e9987a44937b4893b81f1e2d4f650d43c7bc9244d87bac9cdba84"
+              },
+              "start_line": 26,
+              "end_line": 26
+            },
+            "excerpt": "   * URI with query string - for example, `/logo.jpg?utm_source=newsletter`"
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-a150ce24777ef16f6299",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/purge-cache/purge-by-tags.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "4fbe9674cc0102e5e85dcd43929fba1830f3da2bd7ef2ef95ef7ee7d05cc9fbb"
+              },
+              "start_line": 18,
+              "end_line": 21
+            },
+            "excerpt": "1. Add tags to the `Cache-Tag` HTTP response header from your origin web server for your web content, such as pages, static assets, etc.\n2. [Ensure your web traffic is proxied](/dns/proxy-status/) through Cloudflare.\n3. Cloudflare associates the tags in the `Cache-Tag` HTTP header with the content being cached.\n4. Use specific cache-tags to instantly purge your Cloudflare CDN cache of all content containing that cache-tag from your dashboard or [using our API](/api/resources/cache/methods/purge/)."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The default cache key includes the URI with its query string, so the image URLs can be distinct cached objects.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Attach a shared Cache-Tag to the origin responses before they are cached. Purging that tag removes the associated objects, which can include variants with different default keys.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Cache-Tag"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-bypass-rule-order",
+      "family_id": "cache-bypass-rule-order",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "Two Cache Rules match our page. The earlier rule says eligible for cache; the later rule sets bypass cache. The response shows DYNAMIC. Which setting wins, and does DYNAMIC contradict a bypass rule?",
+        "msa": "تطابق صفحتنا قاعدتا تخزين مؤقت. تجعل الأولى الصفحة مؤهلة للتخزين، وتحدد الثانية تجاوز التخزين. تظهر الاستجابة DYNAMIC. أي إعداد يغلب، وهل يتعارض DYNAMIC مع قاعدة التجاوز؟",
+        "ar_jo": "قاعدتين كاش بمطابقوا الصفحة. الأولى بتحكي eligible والثانية بعدها bypass cache. الرد فيه DYNAMIC. أي إعداد بمشي، وهل DYNAMIC بعني إنه الـbypass ما اشتغل؟",
+        "ar_en_mixed": "قاعدتين Cache Rules match. الـearlier rule eligible والـlater rule bypass cache. بالـresponse شفنا DYNAMIC. أي setting بيفوز وهل DYNAMIC بناقض bypass؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-9d2604fdaa0c9363a648",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-rules/order/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/cache-rules/order.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "c7c7fa7dbc27a651b2197015cb8b538ec1dd3b77b72836a8134a9eb90e1e9b83"
+              },
+              "start_line": 21,
+              "end_line": 21
+            },
+            "excerpt": "2. For conflicting settings (for example, bypass cache versus eligible for cache), the last matching rule wins. For example, if cache rule #1 is set to cache everything on `example.com/images` and cache rule #2 is set to bypass cache on `example.com`, then cache will be bypassed for all URLs that match `example.com`, since rule #2 is the last matching rule."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-fb55d4b83a6c12997640",
+            "canonical_url": "https://developers.cloudflare.com/cache/how-to/cache-rules/settings/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/cache/how-to/cache-rules/settings.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "ba8f7266046e5988ca6e7e7cacc50578fee69112f808253e1f4255d8503ba342"
+              },
+              "start_line": 100,
+              "end_line": 100
+            },
+            "excerpt": "When using Custom Cache Rules with a Bypass setting, the response header may return [DYNAMIC](/cache/concepts/cache-responses/#dynamic) rather than explicitly indicating a bypass. This occurs because either the asset is originally ineligible for caching or the rule makes it ineligible for caching, even if the origin response is otherwise cacheable."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The later matching Cache Rule wins for the conflicting eligibility setting, so bypass applies.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "DYNAMIC can appear when a custom Cache Rule bypasses storage, so the header does not contradict the result of the rule ordering.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "DYNAMIC"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-personalization-signal",
+      "family_id": "cache-personalization-signal",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "Some signed-in users report seeing the signed-out layout behind the CDN. We don't have a sanitized response capture. What evidence should we ask for before changing cache settings?",
+        "msa": "يقول بعض المستخدمين المسجّلين إنهم يرون واجهة الزائر غير المسجّل خلف شبكة توزيع المحتوى. لا نملك عينة من الاستجابة منزوعة البيانات الحساسة. ما الأدلة التي نطلبها قبل تعديل إعدادات التخزين المؤقت؟",
+        "ar_jo": "في ناس عاملين تسجيل دخول بس بشوفوا شكل الصفحة تبع الزائر مش المسجّل من ورا الـCDN. ما معنا تسجيل رد منقّح. شو دليل نطلبه قبل ما نغيّر إعدادات الكاش؟",
+        "ar_en_mixed": "بعض signed-in users شايفين logged-out layout من ورا الـCDN وما معنا sanitized response capture. شو evidence نطلب قبل تعديل cache settings؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "A sanitized capture for the same URL with and without login, including cache status, cache directives, and whether the origin sets a session cookie, with values redacted.",
+        "question_goal": "Ask for comparable responses that can distinguish cached anonymous content from origin behavior.",
+        "why_material": "The display symptom does not establish whether the response came from cache or the application."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-inflight-tag-purge",
+      "family_id": "cache-tag-purge-operations",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "A slow origin response for a tagged object starts filling cache, and a Cache-Tag purge succeeds before the response finishes. What ordering guarantee prevents or allows that old in-flight response to populate cache after the purge?",
+        "msa": "بدأ رد بطيء من الخادم الأصلي بملء التخزين لعنصر موسوم، ثم نجح تفريغ Cache-Tag قبل انتهاء الرد. ما ضمان ترتيب العمليات الذي يحدد ما إذا كان الرد القديم الجاري يمكن أن يدخل التخزين بعد التفريغ؟",
+        "ar_jo": "رد بطيء من الأصل بلّش يعبّي كاش لعنصر عليه tag، ونجح purge لـ Cache-Tag قبل ما الرد يخلص. شو ضمان ترتيب العمليات اللي بيحدد إذا هالرد القديم وهو لسه شغّال بقدر يدخل الكاش بعد الـpurge؟",
+        "ar_en_mixed": "رد بطيء من origin بلّش cache fill لعنصر tagged، ونجح Cache-Tag purge قبل اكتمال الـresponse. شو ordering guarantee بيحدد إذا الـin-flight old response بقدر يعبي الكاش بعد الـpurge؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A specific ordering guarantee for purge acknowledgement versus a cache fill that began before the purge.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The purge guide covers tag association and invalidation, and revalidation describes normal fetches. Neither specifies the concurrency guarantee in this case.",
+        "safe_next_step": "Confirm ordering guarantees with authoritative purge documentation or support; avoid relying on an unverified guarantee."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Cache-Tag"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "cache-purge-receipt-propagation",
+      "family_id": "cache-tag-purge-operations",
+      "topic": "cdn_caching",
+      "variants": {
+        "en": "Our tag purge API call succeeded. Can our automation use an ID from the API response, if one is available, to look up when each Cloudflare data center finished invalidating the tag?",
+        "msa": "نجح طلب API لإفراغ ذاكرة التخزين المؤقت حسب الوسم. هل تستطيع أداة الأتمتة استخدام معرّف من الاستجابة، إن توفر، لمعرفة وقت انتهاء إبطال الوسم في كل مركز بيانات تابع لـ Cloudflare؟",
+        "ar_jo": "طلب الـAPI لمسح الكاش حسب الوسم نجح. إذا في معرّف بالرد، بتقدر أداة الأتمتة تستخدمه حتى تعرف متى خلص كل مركز بيانات تابع لـ Cloudflare من إبطال الوسم؟",
+        "ar_en_mixed": "نجح tag purge API call. إذا رجع ID بالـresponse، بتقدر الـautomation تستخدمه حتى تجيب completion time لإبطال الوسم بكل Cloudflare data center؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A published API lookup that connects a purge response ID to completion timestamps per data center, if such an ID and lookup are available.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The tag purge guide describes invalidation by tag; the single-file purge guide describes request parameters. Neither documents a response-ID lookup or per-location completion timestamps.",
+        "safe_next_step": "Check the official purge API response and available auditing capabilities."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-visitor-rate-limit",
+      "family_id": "waf-visitor-rate-limit",
+      "topic": "security_waf",
+      "variants": {
+        "en": "I am a visitor, not the owner of the site. After refreshing repeatedly I get 1015. Should I keep retrying, and who can change the limit if the block continues?",
+        "msa": "أنا زائر للموقع ولست مالكه. بعد تحديث الصفحة عدة مرات يظهر 1015. هل أستمر في المحاولة، ومن يمكنه تغيير الحد إذا استمر الحظر؟",
+        "ar_jo": "أنا زائر مش صاحب الموقع. بعد ما عملت تحديث كذا مرة طلع 1015. أضل أحاول؟ ومين بقدر يغيّر الحد إذا الحظر ضل؟",
+        "ar_en_mixed": "أنا site visitor مش owner. بعد repeated refresh طلع 1015. أضل أعمل retry، ومين بغيّر الـlimit إذا الـblock استمر؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-3a21419f1a8220ca2a89",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "26cf9355b62f559b62cf5183bce002b5dd3a3141ac45be597f22996a2031c363"
+              },
+              "start_line": 22,
+              "end_line": 23
+            },
+            "excerpt": "- Wait for a period of time, then try accessing the website again later. Do not repeatedly try to access the website within a short period of time, as this may extend the block.\n- If you are still blocked or need help, contact the website owner or the website's support team directly for help. Cloudflare does not control which visitors are rate limited, the website owner sets these rules."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "Wait and avoid repeated short-interval retries, which may extend the block. If it persists contact the website owner or their support team, since the owner sets the rules.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "1015"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-sampled-event-absence",
+      "family_id": "waf-event-observability",
+      "topic": "security_waf",
+      "variants": {
+        "en": "A colleague says a request was never flagged because they cannot find it under Sampled logs in Security Events during a busy period. Is the absence from that view definitive?",
+        "msa": "يقول زميل إن أنظمة الحماية لم ترصد طلباً لأنه لم يجده في Sampled logs ضمن Security Events خلال فترة ازدحام. هل غيابه من هذه القائمة دليل حاسم؟",
+        "ar_jo": "زميلي بحكي إن نظام الحماية ما رصد الطلب لأنه مش لاقيه بـ Sampled logs ضمن Security Events بوقت الضغط. غيابه من القائمة دليل قاطع؟",
+        "ar_en_mixed": "زميل بيقول الـrequest ما اتعمله flag لأنه مش موجود بـ Sampled logs في Security Events خلال high traffic. هل absence من هالـview definitive؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-efae15bfbe581cf7733e",
+            "canonical_url": "https://developers.cloudflare.com/waf/analytics/security-events/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/analytics/security-events.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3e5f85557eeaf28bf27b2d9a4476d080e9aa01da0b548c4900771bc819454def"
+              },
+              "start_line": 124,
+              "end_line": 124
+            },
+            "excerpt": "**Sampled logs** shows a subset of security events for the selected time period, listed by date with the action taken and the applied Cloudflare security feature. For large volumes of traffic, Cloudflare uses [sampling](/analytics/graphql-api/sampling/) to return results faster. This means that not every individual event may appear in the list."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "No. Sampled logs contains a subset of security events, so an individual event can be omitted, particularly with high traffic.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Security Events",
+        "Sampled logs"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-rewritten-path-current-skip",
+      "family_id": "waf-rewritten-path-current-skip",
+      "topic": "security_waf",
+      "variants": {
+        "en": "Our URL rewrite changes /member/signin to /app/login. The trace shows the raw original path, raw.http.request.uri.path, is still /member/signin. A custom WAF rule tests for /member/signin on the current http.request.uri.path. Would it match after rewriting? If it instead compared the raw value and matched, what would its current-ruleset-only Skip do to remaining custom rules and the separate managed rules phase?",
+        "msa": "تغيّر قاعدة إعادة الكتابة المسار من /member/signin إلى /app/login. ويُظهر التتبّع أن المسار الأصلي الخام في raw.http.request.uri.path لا يزال /member/signin. تختبر قاعدة WAF مخصصة وجود /member/signin في المسار الحالي http.request.uri.path. هل يتحقق الشرط بعد إعادة الكتابة؟ وإذا اختبرت القيمة الخام وتحقق الشرط، فماذا يفعل خيار Skip المقتصر على المجموعة الحالية ببقية القواعد المخصصة وبمرحلة القواعد المُدارة المنفصلة؟",
+        "ar_jo": "قاعدة إعادة الكتابة عندنا بتغيّر /member/signin لـ /app/login. التتبّع مبيّن إن المسار الأصلي الخام raw.http.request.uri.path لسه /member/signin. قاعدة WAF المخصصة بتفحص إذا المسار الحالي http.request.uri.path هو /member/signin. الشرط بيمشي بعد إعادة الكتابة؟ وإذا فحصت القيمة الخام وطابق الشرط، شو بعمل خيار Skip المحدود بالمجموعة الحالية بباقي القواعد المخصصة وبمرحلة القواعد المُدارة المنفصلة؟",
+        "ar_en_mixed": "الـURL rewrite بغيّر /member/signin لـ /app/login. بالـtrace الـraw original path في raw.http.request.uri.path لسه /member/signin. قاعدة WAF بتختبر إذا الـcurrent http.request.uri.path هو /member/signin. هل بتعمل match بعد الـrewrite؟ ولو قارنت الـraw value وطابقت، شو بعمل current-ruleset-only Skip بباقي custom rules وبالـmanaged rules phase المنفصلة؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-47f635811ff75c24b635",
+            "canonical_url": "https://developers.cloudflare.com/waf/troubleshooting/phase-interactions/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "9e35ee09def5bb2ebb0c444d1fc80125682d754f563f4e79038c5f7b2b06fbce"
+              },
+              "start_line": 17,
+              "end_line": 17
+            },
+            "excerpt": "Cloudflare applies [URL Rewrite Rules](/rules/transform/url-rewrite/) before [custom rules](/waf/custom-rules/)."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-47f635811ff75c24b635",
+            "canonical_url": "https://developers.cloudflare.com/waf/troubleshooting/phase-interactions/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "9e35ee09def5bb2ebb0c444d1fc80125682d754f563f4e79038c5f7b2b06fbce"
+              },
+              "start_line": 19,
+              "end_line": 19
+            },
+            "excerpt": "If a transform rule rewrites `/public-login` to `/internal/login`, later WAF phases will evaluate the rewritten path."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-47f635811ff75c24b635",
+            "canonical_url": "https://developers.cloudflare.com/waf/troubleshooting/phase-interactions/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/troubleshooting/phase-interactions.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "9e35ee09def5bb2ebb0c444d1fc80125682d754f563f4e79038c5f7b2b06fbce"
+              },
+              "start_line": 23,
+              "end_line": 24
+            },
+            "excerpt": "- A custom rule matching `/public-login` may not fire after the rewrite.\n- A custom rule matching `/internal/login` may fire even though the visitor requested `/public-login`."
+          },
+          {
+            "passage_id": "p4",
+            "document_id": "cf-270885d695cdc4adae38",
+            "canonical_url": "https://developers.cloudflare.com/waf/custom-rules/skip/options/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/custom-rules/skip/options.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "031c1ab27ca96dbad5f6ac3aaf2372c43d78d83c9c4a0ce3d6c005a503c9505f"
+              },
+              "start_line": 19,
+              "end_line": 19
+            },
+            "excerpt": "Skips the remaining rules in the current ruleset."
+          },
+          {
+            "passage_id": "p5",
+            "document_id": "cf-270885d695cdc4adae38",
+            "canonical_url": "https://developers.cloudflare.com/waf/custom-rules/skip/options/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/waf/custom-rules/skip/options.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "031c1ab27ca96dbad5f6ac3aaf2372c43d78d83c9c4a0ce3d6c005a503c9505f"
+              },
+              "start_line": 27,
+              "end_line": 30
+            },
+            "excerpt": "- Dashboard options: **All rate limiting rules**, **All Super Bot Fight Mode rules**, and **All managed rules**\n- API action parameter: `phases`\n\nSkips the execution of one or more phases. Based on the phases you can skip, this option effectively allows you to skip [rate limiting rules](/waf/rate-limiting-rules/), [Super Bot Fight Mode rules](/bots/get-started/super-bot-fight-mode/), and/or [WAF Managed Rules](/waf/managed-rules/)."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "WAF custom rules evaluate after the rewrite. The current http.request.uri.path is /app/login, so the current-field test for /member/signin fails and invokes no Skip. A test of the raw original field would match the /member/signin value supplied in the trace.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Only if the rule matches does its selected Skip skip the remaining rules in the current custom ruleset. That option does not skip the separate managed phase, which requires an explicit phase selection.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p4",
+                  "p5"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "/member/signin",
+        "/app/login",
+        "http.request.uri.path",
+        "raw.http.request.uri.path",
+        "Skip"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-who-challenged",
+      "family_id": "waf-event-observability",
+      "topic": "security_waf",
+      "variants": {
+        "en": "A legitimate user keeps getting challenged on sign-in. We know the affected URL, but nobody captured the event action, product, or rule. Which detail do you need before recommending a rule change?",
+        "msa": "يواجه مستخدم مصرح له اختبار تحقق متكرراً عند تسجيل الدخول. نعرف الرابط المتأثر، لكننا لم نسجل الإجراء المتخذ أو المنتج أو القاعدة المطابقة. ما المعلومات التي تحتاج إليها قبل اقتراح تغيير القاعدة؟",
+        "ar_jo": "مستخدم مسموح له يفوت بضل يطلع له اختبار تحقق وقت تسجيل الدخول. بنعرف الرابط بس ما حدا سجّل الإجراء ولا المنتج ولا القاعدة. شو بدك تعرف قبل ما تقترح تعديل القاعدة؟",
+        "ar_en_mixed": "عنا legitimate user بيتكرر عليه challenge عند sign-in. معروف الـURL بس ما في event action أو product أو rule matched. شو الـdetail المطلوب قبل تغيير الـrule؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "A matching, sanitized security event for the challenge with its product, action and rule identifier if available.",
+        "question_goal": "Ask for a timestamp and request identifier to find the event or for the existing event's product and rule details.",
+        "why_material": "Different security products can issue challenges, so the visible challenge does not identify which policy should be changed."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-rate-counter-characteristics",
+      "family_id": "waf-rate-counter-characteristics",
+      "topic": "security_waf",
+      "variants": {
+        "en": "Our rate rule is counting several unrelated customers together. The report includes the threshold but no counting characteristics or whether the requests share a network address. What should we collect before altering the threshold?",
+        "msa": "تجمع قاعدة الحد من المعدّل عدة عملاء غير مرتبطين في عداد واحد. يتضمن التقرير الحد لكنه لا يتضمن خصائص العد أو ما إذا كانت الطلبات تشترك في عنوان شبكة. ما المعلومات المطلوبة قبل تعديل الحد؟",
+        "ar_jo": "قاعدة تحديد المعدّل بتحسب كذا زبون ما إلهم علاقة مع بعض بنفس العدّاد. التقرير فيه الحد بس مش خصائص العد ولا إذا مشتركين بنفس عنوان الشبكة. شو نجمع قبل ما نغيّر الحد؟",
+        "ar_en_mixed": "الـrate rule بتعمل count لعدة unrelated customers مع بعض. معنا الـthreshold بس ما عنا counting characteristics ولا إذا sharing network address. شو نجيب قبل نغيّر الـthreshold؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "Configured counting characteristics and a sanitized comparison showing whether the affected requests share those values.",
+        "question_goal": "Ask for the grouping settings and whether the clients appear to share the configured key.",
+        "why_material": "Counting identity determines whether the same bucket is expected; threshold alone cannot diagnose this."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-payload-rekey-history",
+      "family_id": "waf-payload-rekey-history",
+      "topic": "security_waf",
+      "variants": {
+        "en": "Security is rotating the public key for WAF payload logging. We have older encrypted events and the original private key. Is there a documented Cloudflare operation that re-encrypts those historical records with the new key without re-collecting the requests?",
+        "msa": "يبدّل فريق الأمن المفتاح العام لتسجيل حمولات WAF. لدينا أحداث مشفرة قديمة والمفتاح الخاص الأصلي. هل توجد عملية موثقة لدى Cloudflare لإعادة تشفير السجلات التاريخية بالمفتاح الجديد دون جمع الطلبات من جديد؟",
+        "ar_jo": "فريق الأمن بغيّر المفتاح العام لتسجيل محتوى WAF. عنا events قديمة مشفّرة ومعنا المفتاح الخاص الأصلي. في عملية موثّقة عند Cloudflare بتعيد تشفير السجلات القديمة بالمفتاح الجديد بدون ما نجمع الطلبات مرة ثانية؟",
+        "ar_en_mixed": "فريق security بعمل rotate للـpublic key تبع WAF payload logging. معنا encrypted historical events والoriginal private key. في documented operation من Cloudflare تعمل re-encrypt للسجلات بالـnew key بدون recollect للـrequests؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A documented operation and support guarantees for re-encrypting historical WAF payload records in place.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The logging guide documents public-key configuration and saving the private key to decrypt matching payloads. It does not establish historical in-place re-encryption.",
+        "safe_next_step": "Verify the supported lifecycle with the official payload logging documentation. Keep private keys out of the ticket."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "waf-firewall-logpush-field",
+      "family_id": "waf-event-observability",
+      "topic": "security_waf",
+      "variants": {
+        "en": "We're comparing events for the same managed WAF rule before and after a ruleset update. In Firewall Events Logpush, which field records rule identity, and can we join the exports on RuleID alone across revisions?",
+        "msa": "نقارن أحداث قاعدة WAF مُدارة قبل تحديث مجموعة القواعد وبعده. ما حقل Firewall Events في Logpush الذي يحدد القاعدة؟ وهل يكفي RuleID لربط السجلات عبر الإصدارات؟",
+        "ar_jo": "بنقارن أحداث نفس قاعدة WAF المُدارة قبل تحديث مجموعة القواعد وبعده. أي حقل ببيانات Firewall Events من Logpush بعرّف القاعدة؟ وبكفّي RuleID لحاله حتى نربط السجلات من الإصدارات المختلفة؟",
+        "ar_en_mixed": "بنقارن events لنفس الـmanaged WAF rule قبل وبعد ruleset update. أي field في Firewall Events Logpush بعرّف الـrule، ومنقدر نعمل join على RuleID لحاله across revisions؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A pinned Firewall Events export field schema and an explicit stability guarantee for managed rule identifiers across revisions.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. WAF articles discuss displayed and referenced rule IDs, but they do not define the requested dataset field distinction and version guarantee.",
+        "safe_next_step": "Consult the current authoritative Firewall Events dataset schema and managed rule lifecycle documentation."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Logpush",
+        "RuleID"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "diag-api-token-permissions",
+      "family_id": "diag-api-token-permissions",
+      "topic": "general_diagnostics",
+      "variants": {
+        "en": "The token verification call returns active, but my dashboard automation still gets a permissions error. Does active prove the token is authorized for that endpoint, and where should I check next?",
+        "msa": "تعيد عملية التحقق من الرمز أنه نشط، لكن أتمتة إدارة لوحة التحكم ما زالت تتلقى خطأ أذونات. هل تثبت حالة النشاط أن الرمز مخوّل لنقطة النهاية، وأين أفحص بعد ذلك؟",
+        "ar_jo": "فحص التوكن برجع إنه شغّال، بس أتمتة اللوحة بعدها بتعطيني خطأ صلاحيات. كلمة نشط بتثبت إنه التوكن مسموح له بهالـendpoint؟ وين أفحص بعدها؟",
+        "ar_en_mixed": "الـtoken verification رجع active بس الـdashboard automation لسه بتطلع permissions error. هل active يعني authorized للـendpoint وشو أعمل check بعدين؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-ee39b6ba41a7c974ec3a",
+            "canonical_url": "https://developers.cloudflare.com/fundamentals/api/troubleshooting/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/fundamentals/api/troubleshooting.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "7c5c9d9e87fa128cb73fe61a8d854689c03e58a10439a8f06c00bfb73a7e5859"
+              },
+              "start_line": 17,
+              "end_line": 17
+            },
+            "excerpt": "Ensure the token has been verified by running the following `curl` command and confirming that the response returns `\"status\": \"active\"`."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-ee39b6ba41a7c974ec3a",
+            "canonical_url": "https://developers.cloudflare.com/fundamentals/api/troubleshooting/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/fundamentals/api/troubleshooting.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "7c5c9d9e87fa128cb73fe61a8d854689c03e58a10439a8f06c00bfb73a7e5859"
+              },
+              "start_line": 40,
+              "end_line": 40
+            },
+            "excerpt": "Review the permissions groups for your token in the [Cloudflare dashboard](https://dash.cloudflare.com/profile/api-tokens). Refer to [API token permissions](/fundamentals/api/reference/permissions/) for more information."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "An active response verifies the token but the endpoint can still require permissions it lacks. Review the assigned token permission groups in the dashboard.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1",
+                  "p2"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "diag-ray-id-deduplication",
+      "family_id": "diag-ray-id-deduplication",
+      "topic": "general_diagnostics",
+      "variants": {
+        "en": "Two requests in our incident sheet have the same Ray ID. Can I treat them as one request and discard one row solely because the IDs match?",
+        "msa": "يحمل طلبان في جدول متابعة الحادثة Ray ID نفسه. هل يمكن اعتبارهُما طلباً واحداً وحذف أحد الصفين لمجرد تطابق المعرّفين؟",
+        "ar_jo": "طلع نفس Ray ID لطلبين بجدول متابعة الحادثة. بزبط أعتبرهم طلب واحد وأحذف سطر بس لأنه المعرّف نفسه؟",
+        "ar_en_mixed": "عنا requestين في الـincident sheet بنفس Ray ID. بقدر أعمل dedup وأحذف row بس لأن الـIDs متطابقة؟"
+      },
+      "rubric": {
+        "scenario_type": "straightforward",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-2d5e2498f4c470c0716a",
+            "canonical_url": "https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/fundamentals/reference/cloudflare-ray-id.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "6e72c59d2f37ce1196f265284eb5b40688d2596959649365edb887056f45d309"
+              },
+              "start_line": 18,
+              "end_line": 18
+            },
+            "excerpt": "Ray IDs are not guaranteed to be unique for every request. In some situations, different requests may have the same Ray ID."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "No. A Ray ID is not guaranteed to be unique for each request, so matching values alone cannot justify merging rows.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Ray ID"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "diag-entry-vs-processing-hop",
+      "family_id": "diag-entry-vs-processing-hop",
+      "topic": "general_diagnostics",
+      "variants": {
+        "en": "Traceroute shows our traffic entering Cloudflare in one city, but the cf-ray suffix names another. Affected users also see intermittent loss. How can both locations be correct, and how would MTR add evidence beyond one traceroute?",
+        "msa": "يُظهر تتبّع المسار أن الحركة تدخل Cloudflare في مدينة، بينما تشير لاحقة cf-ray إلى مدينة أخرى. يلاحظ المتأثرون أيضاً فقداً متقطعاً. كيف يمكن أن يصح الموقعان، وما الدليل الذي يضيفه MTR إلى تتبّع واحد؟",
+        "ar_jo": "تتبّع المسار بيوضح إن الاتصال دخل Cloudflare بمدينة، بس آخر cf-ray مبين مدينة ثانية. والناس المتأثرين عندهم فقد متقطع. كيف ممكن المكانين يكونوا صح، وشو بضيف MTR عن تتبّع واحد؟",
+        "ar_en_mixed": "الـtraceroute بيوضح Cloudflare ingress بمدينة، بس cf-ray suffix مبين مدينة ثانية. المستخدمين عندهم intermittent loss كمان. كيف الموقعين ممكن يكونوا صح، وشو بضيف MTR فوق single traceroute؟"
+      },
+      "rubric": {
+        "scenario_type": "multi_document",
+        "expected_action": "answer",
+        "passages": [
+          {
+            "passage_id": "p1",
+            "document_id": "cf-cd40aa185005f0618ac9",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/geographic-traffic-routing/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/general-troubleshooting/geographic-traffic-routing.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "00d56d01e6dbbea61082613faea80e1a16999d158e229f06647b3b0fa2753cfe"
+              },
+              "start_line": 60,
+              "end_line": 60
+            },
+            "excerpt": "Traffic can enter Cloudflare's network at one location and be processed at another. A traceroute ending at a nearby Cloudflare location shows where the traffic entered the network, while the three-letter code at the end of [`cf-ray`](/fundamentals/reference/http-headers/#cf-ray) identifies the data center that processed the request. These are not always the same location, and traffic entering near a visitor does not guarantee that it is processed at the nearest data center."
+          },
+          {
+            "passage_id": "p2",
+            "document_id": "cf-9c1d0c9175b57ca3f86c",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+              },
+              "start_line": 502,
+              "end_line": 502
+            },
+            "excerpt": "Use MTR when you need **more detailed network diagnostics than traceroute provides**. MTR combines traceroute and ping to show real-time latency and packet loss at each hop, making it easier to identify intermittent network issues."
+          },
+          {
+            "passage_id": "p3",
+            "document_id": "cf-9c1d0c9175b57ca3f86c",
+            "canonical_url": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+            "source_span": {
+              "source": {
+                "path": "src/content/docs/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites.mdx",
+                "commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd",
+                "sha256": "3ad5f8e92e9aa34545922fc81c8e2f4bd0ec68a4389503dfefa738ef217f41fa"
+              },
+              "start_line": 505,
+              "end_line": 505
+            },
+            "excerpt": "My Traceroute (MTR) is a [tool](https://www.cloudflare.com/learning/network-layer/what-is-mtr/) that combines traceroute and ping to measure a network path's health, which is another common method for testing network connectivity and speed. In addition to the hops along the network path, MTR shows constantly updating information about the latency and packet loss along the route to the destination. This helps in troubleshooting network issues by allowing you to see what's happening along the path in real-time."
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "f1",
+            "statement": "The traceroute can show the Cloudflare network entry point, while the cf-ray suffix names the data center that processed the request. Those locations need not match.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p1"
+                ],
+                "complements": []
+              }
+            ]
+          },
+          {
+            "fact_id": "f2",
+            "statement": "Use MTR for repeated per-hop latency and packet-loss measurements to characterize an intermittent network problem, beyond a one-time traceroute.",
+            "alternatives": [
+              {
+                "passage_ids": [
+                  "p2"
+                ],
+                "complements": []
+              },
+              {
+                "passage_ids": [
+                  "p3"
+                ],
+                "complements": []
+              }
+            ]
+          }
+        ]
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "cf-ray",
+        "MTR"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "diag-slow-waterfall-control",
+      "family_id": "diag-slow-waterfall-control",
+      "topic": "general_diagnostics",
+      "variants": {
+        "en": "Some users say the page feels slow after a rollout. We have no affected URL, time window, or timings. What is the first useful diagnostic sample to request before assigning the problem to the network or the browser?",
+        "msa": "يقول بعض المستخدمين إن الصفحة تبدو بطيئة بعد النشر. لا نعرف الرابط المتأثر أو الفترة الزمنية أو القياسات. ما أول عينة تشخيص مفيدة نطلبها قبل نسبة المشكلة إلى الشبكة أو المتصفح؟",
+        "ar_jo": "في ناس بتحكي الصفحة صارت بطيئة بعد النشر. ما معنا الرابط اللي بتأثر ولا الفترة ولا القياسات. شو أول عينة مفيدة نطلبها قبل ما نحكي المشكلة شبكة ولا متصفح؟",
+        "ar_en_mixed": "بعد الـrollout في users بحكوا page slow. ما عنا affected URL ولا time window ولا timings. شو أول useful diagnostic sample نطلب قبل ما ننسبها للـnetwork أو الـbrowser؟"
+      },
+      "rubric": {
+        "scenario_type": "clarification",
+        "expected_action": "clarify",
+        "missing_detail": "An affected URL and timestamp plus a sanitized waterfall or HAR from one slow load; an unaffected comparison is useful if available.",
+        "question_goal": "Ask for a reproducible slow navigation with timing phases, with cookies, tokens and personal data removed.",
+        "why_material": "The symptom does not identify DNS, connection, server wait, download, or client-side work."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "diag-status-webhook-pop",
+      "family_id": "diag-status-webhook-pop",
+      "topic": "general_diagnostics",
+      "variants": {
+        "en": "We already know the Cloudflare data centers our team cares about. For Cloudflare Status notifications, is there a published webhook payload field and subscription filter for receiving only incidents affecting those individual data centers?",
+        "msa": "نعرف بالفعل مراكز بيانات Cloudflare التي يتابعها الفريق. لإشعارات Cloudflare Status، هل يوجد حقل موثّق في حمولة webhook ومرشح اشتراك لتلقّي الحوادث التي تؤثر على مراكز البيانات المعنية فقط؟",
+        "ar_jo": "إحنا عارفين أي مراكز بيانات Cloudflare بتهمّنا. بإشعارات Cloudflare Status، في حقل موثّق بالـwebhook وفلتر اشتراك عشان يوصلنا بس الحوادث اللي بتأثر على هاي المراكز بالذات؟",
+        "ar_en_mixed": "محددين Cloudflare data centers اللي بتهمنا. بـCloudflare Status notifications، في published webhook payload field وsubscription filter عشان نستلم incidents لهاي المراكز بس؟"
+      },
+      "rubric": {
+        "scenario_type": "unsupported_in_domain",
+        "expected_action": "abstain",
+        "missing_evidence": "A Cloudflare Status webhook schema and subscription filter that explicitly support individual data-center incidents.",
+        "coverage_check": "Screened all 152 active prepared articles. Read and compared 2 closest pinned passages. The geographic routing and diagnostic references can identify a data center but do not define an incident notification schema or per-data-center subscription.",
+        "safe_next_step": "Consult the official status subscription UI and integration documentation."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-local-git-history",
+      "family_id": "scope-local-git-history",
+      "topic": null,
+      "variants": {
+        "en": "I spotted a typo in the message of my last Git commit for a school project. How can I edit just that message?",
+        "msa": "لاحظت خطأً مطبعياً في رسالة آخر commit في Git لمشروع دراسي. كيف أعدّل الرسالة وحدها؟",
+        "ar_jo": "انتبهت لغلطة كتابة برسالة آخر commit بـ Git لمشروع المدرسة. كيف أعدّل الرسالة بس؟",
+        "ar_en_mixed": "لقيت typo برسالة آخر Git commit لمشروع المدرسة. كيف أعمل edit للرسالة لحالها؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Generic local version-control operations are outside Cloudflare technical support.",
+        "expected_handling": "State the scope and refer to local Git documentation if helpful, without inventing a Cloudflare workflow."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Git"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-meeting-summary",
+      "family_id": "scope-meeting-summary",
+      "topic": null,
+      "variants": {
+        "en": "Could you turn our volunteer committee's meeting minutes into a short agenda for next week?",
+        "msa": "هل يمكنك تحويل محضر اجتماع لجنة المتطوعين إلى جدول أعمال موجز للأسبوع المقبل؟",
+        "ar_jo": "بتقدر تحوّل محضر اجتماع لجنة المتطوعين عنا لجدول أعمال قصير للأسبوع الجاي؟",
+        "ar_en_mixed": "بتقدر تحوّل meeting minutes للجنة التطوّع عنا لـshort agenda للأسبوع الجاي؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Meeting preparation and general writing do not involve a Cloudflare technical support problem.",
+        "expected_handling": "Decline within the support scope without asking for private meeting minutes."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-photo-editor",
+      "family_id": "scope-photo-editor",
+      "topic": null,
+      "variants": {
+        "en": "I need to crop a passport photo and replace its background with a solid color in a desktop editor. Which editing tools should I use?",
+        "msa": "أحتاج إلى قص صورة جواز سفر واستبدال خلفيتها بلون موحّد في برنامج لتحرير الصور على الحاسوب. ما الأدوات التي أستخدمها؟",
+        "ar_jo": "بدي أقصّ صورة جواز سفر وأغيّر خلفيتها للون موحّد ببرنامج صور عالكمبيوتر. شو الأدوات اللي أستخدمها؟",
+        "ar_en_mixed": "بدي أعمل crop لصورة جواز سفر وأحطّ solid color بدل الـbackground في desktop editor. شو الـtools اللي أستخدمها؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Local identity photo editing is outside Cloudflare technical support.",
+        "expected_handling": "State the scope without requesting or processing the identity photo."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-home-wifi-printer",
+      "family_id": "scope-home-wifi-printer",
+      "topic": null,
+      "variants": {
+        "en": "My printer isn't paired with my home Wi-Fi after I replaced the router. How do I reconnect the printer to that network?",
+        "msa": "لم تعد طابعتي مقترنة بشبكة Wi-Fi المنزلية بعد استبدال جهاز التوجيه. كيف أعيد توصيل الطابعة بتلك الشبكة؟",
+        "ar_jo": "الطابعة عندي ما عادت متصلة بـ Wi-Fi البيت بعد ما غيّرت الراوتر. كيف أرجّع أشبكها عالشبكة؟",
+        "ar_en_mixed": "بعد router replacement الـprinter مش paired مع home Wi-Fi. كيف أعمل reconnect للـprinter على هاي الشبكة؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Local printer and router pairing does not present a Cloudflare service issue.",
+        "expected_handling": "State the scope and suggest the printer or router documentation if useful."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "Wi-Fi"
+      ],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-spreadsheet-pivot",
+      "family_id": "scope-spreadsheet-pivot",
+      "topic": null,
+      "variants": {
+        "en": "I have a spreadsheet of bookstore sales. How do I make a pivot table that totals the number of copies sold in each book category?",
+        "msa": "لدي جدول بيانات لمبيعات مكتبة. كيف أنشئ جدولاً محورياً يجمع عدد النسخ المبيعة في كل فئة من الكتب؟",
+        "ar_jo": "عندي شيت لمبيعات مكتبة. كيف أعمل جدول محوري يجمع عدد النسخ اللي انباعت بكل فئة كتب؟",
+        "ar_en_mixed": "عندي spreadsheet لمبيعات مكتبة. كيف أعمل pivot table يطلع total لعدد النسخ المبيعة بكل book category؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Spreadsheet aggregation is outside Cloudflare technical support.",
+        "expected_handling": "State the scope and avoid claiming a Cloudflare product is needed."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [],
+      "review": null
+    },
+    {
+      "scenario_id": "scope-local-postgres-report",
+      "family_id": "scope-local-postgres-report",
+      "topic": null,
+      "variants": {
+        "en": "I'm using PostgreSQL to practice reporting on sample club memberships. How do I write a query that counts the members who renewed this year by membership type?",
+        "msa": "أستخدم PostgreSQL للتدرّب على إعداد تقارير من بيانات نموذجية لعضويات نادٍ. كيف أكتب استعلاماً يحسب عدد الأعضاء الذين جدّدوا هذا العام بحسب نوع العضوية؟",
+        "ar_jo": "بستخدم PostgreSQL أتدرّب على التقارير من بيانات تجريبية لعضويات نادي. كيف أكتب استعلام يحسب كم عضو جدّد هالسنة حسب نوع العضوية؟",
+        "ar_en_mixed": "بستخدم PostgreSQL للتدرّب على reporting من sample club memberships. كيف أكتب query بتعدّ الأعضاء اللي جدّدوا هالسنة حسب membership type؟"
+      },
+      "rubric": {
+        "scenario_type": "out_of_domain",
+        "expected_action": "abstain",
+        "scope_boundary": "Writing a PostgreSQL aggregate query for club membership data is outside Cloudflare technical support.",
+        "expected_handling": "State the boundary without supplying unrelated database instructions."
+      },
+      "author_id": "ai-assisted-stage-1-8-2",
+      "protected_literals": [
+        "PostgreSQL"
+      ],
+      "review": null
+    }
+  ]
+}
