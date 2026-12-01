@@ -66,16 +66,15 @@ from hashlib import sha256
 from pathlib import Path
 
 from supportiq.data.benchmark_validation import (
-    _map_passage, map_partition_evidence, validate_split_isolation,
+    _map_passage, load_development_partition, map_partition_evidence,
 )
 from supportiq.data.release_models import record_bytes
 from supportiq.data.release_store import read_active, read_release
-from supportiq.schemas.benchmark_v2 import BenchmarkPartition, BenchmarkTopic, GoldPassage
+from supportiq.schemas.benchmark_v2 import BenchmarkTopic, GoldPassage
 
 dataset = Path("data/benchmark/cloudflare-development-v2.0.0.json")
 reports = Path("reports/benchmark/development-v2")
-partition = BenchmarkPartition.model_validate_json(dataset.read_bytes())
-validate_split_isolation(partition)
+partition = load_development_partition(dataset)
 assert partition.benchmark_version == "cloudflare-v2.0.0"
 assert len(partition.scenarios) == 60
 assert len({case.family_id for case in partition.scenarios}) == 48

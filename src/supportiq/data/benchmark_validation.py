@@ -1,11 +1,13 @@
 """Deterministic split, custody, and source-evidence checks for benchmark v2."""
 
+import json
 import re
 from bisect import bisect_right
 from collections.abc import Iterable
 from dataclasses import dataclass
 from hmac import compare_digest, digest
 from itertools import combinations
+from pathlib import Path
 from unicodedata import normalize
 
 from supportiq.schemas.benchmark import BenchmarkSplit
@@ -75,6 +77,26 @@ def validate_split_isolation(
             )
         partitions.append(held_out)
     _validate_groups(partitions)
+
+
+def load_development_partition(path: Path) -> BenchmarkPartition:
+    """Load one explicitly selected development file with safe diagnostics."""
+    try:
+        payload = json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        raise ValueError("cannot read development benchmark") from None
+    if (
+        not isinstance(payload, dict)
+        or payload.get("split") != BenchmarkSplit.DEVELOPMENT
+    ):
+        raise ValueError("development input must be a development partition")
+    try:
+        partition = BenchmarkPartition.model_validate(payload)
+        partition.validate_structure()
+        validate_split_isolation(partition)
+    except ValueError:
+        raise ValueError("development benchmark failed validation") from None
+    return partition
 
 
 @dataclass(frozen=True)

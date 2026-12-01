@@ -45,6 +45,8 @@ The mapper checks provenance and coverage. Reviewers decide whether the named pa
 
 ## Held-out custody and publication gate
 
+The original independent-custody and strict-sealing path remains supported. The owner-approved Stage 1.8.3 amendment defines a distinct portfolio path with single-owner custody, private AI-assisted validation, and pending independent human review. The encrypted workspace, split checks, and before-tuning sealing gate apply to both paths. [Portfolio implementation and preflight](STAGE_1_8_3_HOLDOUT_READINESS.md)
+
 The local audit found the v1 schema, quota policy and synthetic test fixtures. It found no authored pilot holdout in the checkout or reachable Git history. The public-safe synthetic cases are ineligible for evaluation. The audit cannot establish what occurred in private chats, untracked external files or repositories outside this checkout. Without a verifiable chain of custody for an earlier pilot, author **40 fresh** expanded held-out groups and retain any separate v1 pilot artifacts under their original version.
 
 1. Assign an independent custodian who can see both partitions for leakage review and does not tune the system. Author and review held-out prompts, rubrics, evidence mappings, and adjudications in a restricted, encrypted workspace outside the development checkout. Keep the access log and encryption or signing keys in custody. Keep the development payload in a different location with development-only access controls. The ignored `data/benchmark/private/` prefix is a fallback safeguard for a local private copy; ordinary development commands and CI receive only the development file.

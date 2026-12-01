@@ -1,11 +1,19 @@
+import json
+from collections import Counter, defaultdict
+from dataclasses import replace
 from datetime import date
 from hashlib import sha256
+from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from pydantic import ValidationError
 
+from supportiq.data import holdout_authoring as authoring
+from supportiq.data import holdout_custody as custody
 from supportiq.data.benchmark_validation import (
     lexical_candidates,
+    load_development_partition,
     map_partition_evidence,
     seal_holdout,
     validate_split_isolation,
@@ -14,12 +22,19 @@ from supportiq.data.benchmark_validation import (
 from supportiq.data.chunk_structure import ChunkSizing
 from supportiq.data.chunking import ArticleChunker
 from supportiq.data.enrichment_models import EnrichedDocument, TypeDecision
+from supportiq.data.portfolio_holdout import (
+    PortfolioAcceptance,
+    PortfolioCandidateDecision,
+    PortfolioHoldoutSeal,
+    seal_portfolio_holdout,
+    verify_portfolio_holdout_seal,
+)
 from supportiq.data.preprocess_models import (
     EvidenceRestriction,
     OutputSpan,
     PreparedDocument,
 )
-from supportiq.data.release_models import Bundle, ReleaseManifest
+from supportiq.data.release_models import Bundle, ReleaseManifest, record_bytes
 from supportiq.schemas.benchmark import BenchmarkSplit, PromptVariants
 from supportiq.schemas.benchmark_v2 import (
     AnswerRubric,
@@ -29,6 +44,7 @@ from supportiq.schemas.benchmark_v2 import (
     Complement,
     EvidenceOption,
     GoldPassage,
+    HoldoutSeal,
     RequiredFact,
     ReviewerSignoff,
     ScenarioReview,
@@ -674,3 +690,691 @@ def test_custody_seal_binds_private_data_without_exposing_scenarios() -> None:
         seal_holdout(held_out, b"short")
     with pytest.raises(ValueError, match="requires a held-out"):
         seal_holdout(_draft(), key)
+
+
+def _pending(split: BenchmarkSplit) -> BenchmarkPartition:
+    counts = (
+        (18, 12, 12, 12, 6) if split == BenchmarkSplit.DEVELOPMENT else (12, 8, 8, 8, 4)
+    )
+    fixture = _quota_fixture(split, counts)
+    topics = [case.topic for case in fixture.scenarios]
+    if split == BenchmarkSplit.HELD_OUT:
+        topics = [
+            topic
+            for row in (
+                (3, 3, 2, 1, 2, 1),
+                (2, 1, 2, 1, 1, 1),
+                (2, 2, 1, 1, 1, 1),
+                (1, 2, 2, 1, 1, 1),
+            )
+            for topic, count in zip(BenchmarkTopic, row, strict=True)
+            for _ in range(count)
+        ] + [None] * 4
+    return fixture.model_copy(
+        update={
+            "scenarios": tuple(
+                case.model_copy(update={"review": None, "topic": topic})
+                for case, topic in zip(fixture.scenarios, topics, strict=True)
+            ),
+        }
+    )
+
+
+def _acceptance(
+    development: BenchmarkPartition, held_out: BenchmarkPartition, **updates: object
+) -> PortfolioAcceptance:
+    return PortfolioAcceptance.model_validate(
+        {
+            "schema_version": 1,
+            "accepted_on": date(2026, 1, 1),
+            "development_sha256": sha256(record_bytes(development)).hexdigest(),
+            "held_out_sha256": sha256(record_bytes(held_out)).hexdigest(),
+            "review_method": "ai_assisted_owner_acceptance",
+            "independent_human_validation": "pending",
+            "technical_evidence_checked": True,
+            "multilingual_equivalence_checked": True,
+            "unsupported_labels_checked": True,
+            "cross_split_semantic_screen_complete": True,
+            "unresolved_cross_split_conflicts": 0,
+            **updates,
+        }
+    )
+
+
+@pytest.fixture
+def portfolio_inputs() -> tuple[BenchmarkPartition, BenchmarkPartition, Bundle]:
+    return (
+        _pending(BenchmarkSplit.DEVELOPMENT),
+        _pending(BenchmarkSplit.HELD_OUT),
+        _bundle(_article("one"), _article("two")),
+    )
+
+
+def test_development_entry_accepts_owner_data_and_rejects_held_out_before_row_validation(
+    tmp_path: Path,
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, held, _ = portfolio_inputs
+    path = tmp_path / "benchmark.json"
+    path.write_bytes(record_bytes(dev))
+    assert load_development_partition(path) == dev
+    path.write_bytes(record_bytes(held))
+    with pytest.raises(ValueError, match="must be a development partition"):
+        load_development_partition(path)
+    path.write_text(
+        '{"split":"held_out","scenarios":"synthetic private row"}', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="must be a development partition") as error:
+        load_development_partition(path)
+    assert "synthetic private row" not in str(error.value)
+    path.write_text(
+        '{"split":"development","scenarios":"synthetic private row"}', encoding="utf-8"
+    )
+    with pytest.raises(
+        ValueError, match="development benchmark failed validation"
+    ) as error:
+        load_development_partition(path)
+    assert "synthetic private row" not in str(error.value)
+    path.write_text("not JSON", encoding="utf-8")
+    with pytest.raises(ValueError, match="cannot read development benchmark"):
+        load_development_partition(path)
+
+
+def test_portfolio_seal_is_deterministic_and_separate_from_strict_seal(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, held, corpus = portfolio_inputs
+    key = b"\x01" * 32
+    approval = _acceptance(dev, held)
+    private_report = b"Synthetic private validation record."
+    package = seal_portfolio_holdout(dev, held, corpus, approval, private_report, key)
+    verify_portfolio_holdout_seal(
+        dev, held, corpus, approval, private_report, key, package
+    )
+    assert package == seal_portfolio_holdout(
+        dev, held, corpus, approval, private_report, key
+    )
+    assert package.seal.policy == "portfolio_single_owner"
+    assert package.seal.independent_human_validation == "pending"
+    assert len(json.loads(package.evidence_mapping)["passages"]) == 20
+    assert (
+        package.checksums.evidence_mapping
+        == sha256(package.evidence_mapping).hexdigest()
+    )
+    assert "checksums" not in repr(package) and "evidence_mapping" not in repr(package)
+    assert all(case.review is None for case in held.scenarios)
+    with pytest.raises(ValueError, match="mandatory independent human review"):
+        seal_holdout(held, key)
+    with pytest.raises(ValidationError):
+        HoldoutSeal.model_validate(package.seal.model_dump())
+    strict_seal = seal_holdout(
+        _quota_fixture(BenchmarkSplit.HELD_OUT, (12, 8, 8, 8, 4)), key
+    )
+    with pytest.raises(ValidationError):
+        PortfolioHoldoutSeal.model_validate(strict_seal.model_dump())
+
+
+@pytest.mark.parametrize(
+    "tampered", ["key", "notes", "mapping", "checksum", "header", "commitment"]
+)
+def test_portfolio_verification_rejects_changes_to_bound_artifacts(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+    tampered: str,
+) -> None:
+    dev, held, corpus = portfolio_inputs
+    key = b"\x01" * 32
+    notes = b"Synthetic private validation record."
+    approval = _acceptance(dev, held)
+    package = seal_portfolio_holdout(dev, held, corpus, approval, notes, key)
+    match tampered:
+        case "key":
+            key = b"\x02" * 32
+        case "notes":
+            notes += b" Unexpected revision."
+        case "mapping":
+            package = replace(package, evidence_mapping=b"{}\n")
+        case "checksum":
+            package = replace(
+                package,
+                checksums=package.checksums.model_copy(update={"held_out": "f" * 64}),
+            )
+        case "header":
+            package = replace(
+                package,
+                seal=package.seal.model_copy(
+                    update={"benchmark_version": "other-version"}
+                ),
+            )
+        case "commitment":
+            package = replace(
+                package, seal=package.seal.model_copy(update={"commitment": "0" * 64})
+            )
+    with pytest.raises(ValueError, match="does not match its private archive and seal"):
+        verify_portfolio_holdout_seal(dev, held, corpus, approval, notes, key, package)
+
+
+@pytest.mark.parametrize(
+    ("fault", "message"),
+    [
+        ("key", "private 32-byte key"),
+        ("wrong_split", "requires a held-out partition"),
+        ("missing_notes", "requires a private validation record"),
+        ("human_review", "review to remain pending"),
+        ("quotas", "approved scenario quotas"),
+        ("topic_allocation", "approved topic allocation"),
+        ("family", "family crosses partitions"),
+        ("stale_acceptance", "acceptance names different partitions"),
+        ("unmapped", "gold passage names an absent article"),
+    ],
+)
+def test_portfolio_seal_fails_closed(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+    fault: str,
+    message: str,
+) -> None:
+    dev, held, corpus = portfolio_inputs
+    key = b"\x01" * 32
+    notes = b"Synthetic private validation record."
+    approval = _acceptance(dev, held)
+    match fault:
+        case "key":
+            key = b"short"
+        case "wrong_split":
+            held = dev
+        case "missing_notes":
+            notes = b" \n"
+        case "human_review":
+            held = _quota_fixture(BenchmarkSplit.HELD_OUT, (12, 8, 8, 8, 4))
+        case "quotas":
+            held = held.model_copy(update={"scenarios": held.scenarios[:-1]})
+        case "topic_allocation":
+            first = held.scenarios[0].model_copy(
+                update={"topic": BenchmarkTopic.SSL_TLS}
+            )
+            held = held.model_copy(update={"scenarios": (first, *held.scenarios[1:])})
+        case "family":
+            first = held.scenarios[0].model_copy(
+                update={"family_id": dev.scenarios[0].family_id}
+            )
+            held = held.model_copy(update={"scenarios": (first, *held.scenarios[1:])})
+        case "stale_acceptance":
+            held = held.model_copy(
+                update={"scenarios": tuple(reversed(held.scenarios))}
+            )
+        case "unmapped":
+            corpus = _bundle(_article("one"))
+    with pytest.raises(ValueError, match=message):
+        seal_portfolio_holdout(dev, held, corpus, approval, notes, key)
+
+
+def test_portfolio_seal_requires_private_lexical_adjudication(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, held, corpus = portfolio_inputs
+    dev_case = dev.scenarios[0]
+    held_case = held.scenarios[0]
+    # Synthetic near-copy deliberately differs only in the final word.
+    prefix = "temporary benchmark fixture contains deliberately similar tokens"
+    dev = dev.model_copy(
+        update={
+            "scenarios": (
+                dev_case.model_copy(
+                    update={
+                        "variants": dev_case.variants.model_copy(
+                            update={"en": f"{prefix} first"}
+                        )
+                    }
+                ),
+                *dev.scenarios[1:],
+            ),
+        }
+    )
+    held = held.model_copy(
+        update={
+            "scenarios": (
+                held_case.model_copy(
+                    update={
+                        "variants": held_case.variants.model_copy(
+                            update={"en": f"{prefix} second"}
+                        )
+                    }
+                ),
+                *held.scenarios[1:],
+            ),
+        }
+    )
+    key = b"\x01" * 32
+    notes = b"Synthetic adjudication record."
+    with pytest.raises(ValueError, match="resolve every cross-split lexical candidate"):
+        seal_portfolio_holdout(dev, held, corpus, _acceptance(dev, held), notes, key)
+    first, second = sorted((dev_case.scenario_id, held_case.scenario_id))
+    decision = PortfolioCandidateDecision(
+        first=first, second=second, language="en", rationale="Synthetic adjudication."
+    )
+    approval = _acceptance(dev, held, lexical_decisions=(decision,))
+    seal_portfolio_holdout(dev, held, corpus, approval, notes, key)
+    with pytest.raises(ValueError, match="resolve every cross-split lexical candidate"):
+        seal_portfolio_holdout(
+            dev,
+            held,
+            corpus,
+            _acceptance(dev, held, lexical_decisions=(decision, decision)),
+            notes,
+            key,
+        )
+
+
+def test_portfolio_attestation_rejects_claimed_independent_review_or_open_conflicts(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, held, _ = portfolio_inputs
+    with pytest.raises(ValidationError, match="independent_human_validation"):
+        _acceptance(dev, held, independent_human_validation="complete")
+    with pytest.raises(ValidationError, match="unresolved_cross_split_conflicts"):
+        _acceptance(dev, held, unresolved_cross_split_conflicts=1)
+
+
+def _ordered_holdout(held: BenchmarkPartition) -> BenchmarkPartition:
+    queues = defaultdict(list)
+    for case in held.scenarios:
+        queues[case.topic, case.rubric.scenario_type].append(case)
+    return held.model_copy(
+        update={
+            "scenarios": tuple(
+                queues[slot]
+                .pop(0)
+                .model_copy(
+                    update={
+                        "scenario_id": authoring._case_id(index),
+                    }
+                )
+                for index, slot in enumerate(authoring._SLOTS)
+            )
+        }
+    )
+
+
+def test_custody_generation_compiles_pins_and_resumes_after_rejection(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    dev, _, corpus = portfolio_inputs
+    monkeypatch.setattr(
+        authoring, "_SLOTS", ((BenchmarkTopic.DNS, ScenarioType.STRAIGHTFORWARD),)
+    )
+    document = corpus.prepared["fixture-one"]
+    excerpt = document.text.split("\n")[0]
+    monkeypatch.setattr(
+        authoring, "_source_pool", lambda *args: {"p1": (document, 1, excerpt)}
+    )
+    bad = authoring.Draft(
+        variants=_scenario("fake-proposal").variants,
+        protected_literals=(),
+        rubric={"facts": [_fact("f1", ("unknown",)).model_dump(mode="json")]},
+    )
+    good = bad.model_copy(
+        update={
+            "rubric": {"facts": [_fact("f1", ("p1",)).model_dump(mode="json")]},
+        }
+    )
+    model = Mock()
+    model.ask.side_effect = [bad, good]
+    results = []
+    finished = authoring.generate_holdout(dev, corpus, model, None, results.append)
+    assert finished.scenarios[0].rubric.passages[0].excerpt == excerpt
+    assert finished.scenarios[0].review is None
+    assert model.ask.call_count == 2 and results == [finished]
+    assert (
+        authoring.generate_holdout(dev, corpus, model, finished, results.append)
+        == finished
+    )
+    assert model.ask.call_count == 2
+    with pytest.raises(ValueError, match="slot could not be filled"):
+        model.ask.side_effect = None
+        model.ask.return_value = bad
+        authoring.generate_holdout(dev, corpus, model, None, results.append)
+    assert results == [finished]
+
+
+@pytest.mark.parametrize("fault", ["account", "offline", "drive", "device", "valid"])
+def test_custody_checks_run_before_writing(
+    fault: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if custody.os.name != "nt":
+        pytest.skip("the Microsoft DOS device guard is Windows-specific")
+    monkeypatch.setattr(
+        custody,
+        "_identity",
+        lambda: "ordinary-dev" if fault == "account" else "supportiqcustody",
+    )
+    monkeypatch.setenv("OLLAMA_NO_CLOUD", "1")
+    monkeypatch.setattr(
+        custody,
+        "_device",
+        lambda drive: (
+            r"\Device\Fake"
+            if fault == "device"
+            else r"\Device\VeraCryptVolumeX".casefold()
+        ),
+    )
+    safe = Mock(return_value=Path("X:/SupportIQHoldout"))
+    monkeypatch.setattr(custody, "safe_path", safe)
+    drive = Path("C:/") if fault == "drive" else Path("X:/")
+    if fault == "valid":
+        assert custody.require_custody(
+            drive, Path("C:/"), offline_confirmed=True
+        ) == Path("X:/SupportIQHoldout")
+        safe.assert_called_once()
+    else:
+        with pytest.raises(custody.CustodyError):
+            custody.require_custody(
+                drive, Path("C:/"), offline_confirmed=fault != "offline"
+            )
+        safe.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "error"),
+    [
+        (200, b'{"ok":true}', None),
+        (302, b"{}", "non-success"),
+        (200, b"x" * 262145, "safety bound"),
+        (200, b"[]", "invalid response"),
+        (200, b"{", "cannot read"),
+    ],
+)
+def test_ollama_transport_is_fixed_to_loopback(
+    status: int,
+    body: bytes,
+    error: str | None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    connection = Mock()
+    connection.getresponse.return_value.status = status
+    connection.getresponse.return_value.read.return_value = body
+    constructor = Mock(return_value=connection)
+    monkeypatch.setattr(authoring, "HTTPConnection", constructor)
+    monkeypatch.setenv("OLLAMA_HOST", "https://unused.example")
+    model = authoring.LocalOllama()
+    if error:
+        with pytest.raises(authoring.LocalInferenceError, match=error):
+            model._request("/api/tags")
+    else:
+        assert model._request("/api/tags") == {"ok": True}
+    constructor.assert_called_once_with("127.0.0.1", 11434, timeout=240)
+    connection.close.assert_called_once()
+
+
+def test_ollama_checks_local_model_and_rejects_invalid_or_truncated_output(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model = authoring.LocalOllama()
+    tag = {"name": "qwen3.5:4b", "size": 42, "digest": "e" * 64}
+    transport = Mock(
+        side_effect=[
+            {"models": [{**tag, "remote_host": "unused.example"}]},
+            {"models": [tag]},
+            {"done": True, "done_reason": "length"},
+            {"done": True, "message": {"content": "{}"}},
+            {
+                "done": True,
+                "message": {"content": '{"passed":true,"reason":"synthetic"}'},
+            },
+        ]
+    )
+    monkeypatch.setattr(model, "_request", transport)
+    with pytest.raises(authoring.LocalInferenceError, match="cached locally"):
+        model.model_digest()
+    assert model.model_digest() == "e" * 64
+    for _ in range(2):
+        with pytest.raises(
+            authoring.LocalInferenceError, match="incomplete or invalid"
+        ):
+            model.ask("Synthetic", {}, authoring.Verdict)
+    assert model.ask("Synthetic", {}, authoring.Verdict).passed
+    path, body = transport.call_args.args
+    assert path == "/api/chat" and json.loads(body)["model"] == "qwen3.5:4b"
+    assert json.loads(body)["think"] is False and "tools" not in json.loads(body)
+
+
+def test_private_workflow_checks_all_groups_then_binds_review_to_saved_seal(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, original, corpus = portfolio_inputs
+    held = _ordered_holdout(original)
+    assert len(held.scenarios) == 40
+    assert Counter(case.rubric.scenario_type for case in held.scenarios) == {
+        "straightforward": 12,
+        "multi_document": 8,
+        "clarification": 8,
+        "unsupported_in_domain": 8,
+        "out_of_domain": 4,
+    }
+    inputs = custody.Inputs(dev, tmp_path)
+    monkeypatch.setattr(custody.Inputs, "corpus", lambda self: corpus)
+    monkeypatch.setattr(custody, "token_bytes", lambda length: b"\x01" * length)
+    model = Mock()
+    model.model_digest.return_value = "e" * 64
+    accepted = authoring.Verdict(passed=True, reason="Synthetic pass.")
+    rejected = authoring.Verdict(passed=False, reason="Synthetic review flag.")
+
+    def verdict(instruction, data, contract):
+        if contract is authoring.CaseReview:
+            return authoring.CaseReview(
+                evidence_and_action=accepted,
+                multilingual_equivalence=rejected
+                if data["candidate"]["scenario_id"] == authoring._case_id(0)
+                else accepted,
+            )
+        return accepted
+
+    model.ask.side_effect = verdict
+    with pytest.raises(FileNotFoundError):
+        custody._save_validation(tmp_path, inputs, held, model)
+    custody._save(tmp_path, custody._GENERATION, b"{}")
+    with pytest.raises(ValueError, match="generation inputs changed"):
+        custody._save_validation(tmp_path, inputs, held, model)
+    custody._save(
+        tmp_path, custody._GENERATION, custody._generation_record(inputs, "e" * 64)
+    )
+    assert custody._save_validation(tmp_path, inputs, held, model) == 1
+    requests = model.ask.call_count
+    assert custody._save_validation(tmp_path, inputs, held, model) == 1
+    assert model.ask.call_count == requests
+    report_bytes = custody._read(tmp_path, custody._CHECKS)
+    validation_sha256 = sha256(report_bytes).hexdigest()
+    report = json.loads(report_bytes)
+    assert (
+        len(report["cases"]) == 40
+        and report["independent_human_validation"] == "pending"
+    )
+    assert (
+        sum(
+            len(batch["compared_ids"])
+            for row in report["cases"].values()
+            for batch in row["semantic_batches"]
+        )
+        == 40 * 60 + 40 * 39 // 2
+    )
+    assert all(
+        row["diagnostic_context"]["articles_screened"] == 2
+        for row in report["cases"].values()
+        if row["diagnostic_context"]
+    )
+    flags = custody._open_findings(dev, held, report)
+    edited = held.model_copy(update={"scenarios": tuple(reversed(held.scenarios))})
+    with pytest.raises(ValueError, match="changed; validate again"):
+        custody._open_findings(dev, edited, report)
+    first = report["cases"][authoring._case_id(0)]
+    first["semantic_batches"][0]["compared_ids"].pop()
+    with pytest.raises(ValueError, match="cross-split review is incomplete"):
+        custody._open_findings(dev, held, report)
+    custody._save(
+        tmp_path, "owner-acceptance.json", record_bytes(_acceptance(dev, held))
+    )
+    custody._save(
+        tmp_path,
+        "owner-review.json",
+        json.dumps(
+            {"validation_sha256": "e" * 64, "notes": "fixture", "flag_resolutions": {}}
+        ).encode(),
+    )
+    with pytest.raises(ValueError, match="different validation record"):
+        custody._seal(tmp_path, inputs, held)
+    custody._save(
+        tmp_path,
+        "owner-review.json",
+        json.dumps(
+            {
+                "validation_sha256": validation_sha256,
+                "notes": "fixture",
+                "flag_resolutions": {},
+            }
+        ).encode(),
+    )
+    with pytest.raises(ValueError, match="resolve each flagged finding"):
+        custody._seal(tmp_path, inputs, held)
+    custody._save(
+        tmp_path,
+        "owner-review.json",
+        json.dumps(
+            {
+                "validation_sha256": validation_sha256,
+                "notes": "Synthetic owner notes.",
+                "flag_resolutions": {
+                    flag: "Documented synthetic disposition." for flag in flags
+                },
+            }
+        ).encode(),
+    )
+    seal = custody._seal(tmp_path, inputs, held)
+    assert seal.independent_human_validation == "pending"
+    assert custody._verify(tmp_path, inputs) == seal
+    assert (tmp_path / custody._KEY).is_file()
+    assert not (tmp_path / custody._ARCHIVE / custody._KEY).exists()
+    assert len(custody._private_key(tmp_path)) == 32
+    (tmp_path / custody._ARCHIVE / "gold-mapping.json").write_bytes(b"{}")
+    with pytest.raises(ValueError, match="private archive and seal"):
+        custody._verify(tmp_path, inputs)
+
+
+def test_custody_entry_point_resumes_and_rejects_changed_generation_inputs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture,
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, held, corpus = portfolio_inputs
+    held = _ordered_holdout(held)
+    root = tmp_path / "private"
+    inputs = custody.Inputs(dev, tmp_path)
+    model = Mock()
+    model.model_digest.return_value = "e" * 64
+    model.ask.return_value = authoring.Verdict(passed=True, reason="Synthetic pass.")
+    monkeypatch.setattr(custody, "require_custody", lambda *args, **kwargs: root)
+    monkeypatch.setattr(custody, "_inputs", lambda checkout: inputs)
+    monkeypatch.setattr(custody, "LocalOllama", lambda: model)
+    monkeypatch.setattr(custody.Inputs, "corpus", lambda self: corpus)
+
+    def generate(development, bundle, local_model, existing, checkpoint):
+        assert existing is None or existing == held
+        checkpoint(held)
+        return held
+
+    monkeypatch.setattr(custody, "generate_holdout", generate)
+    args = ["--vault", str(tmp_path), "--offline-confirmed"]
+    assert custody.main(["preflight", *args]) == 0 and not root.exists()
+    assert custody.main(["validate", *args]) == 1
+    assert "generate the private draft first" in capsys.readouterr().out
+    assert custody.main(["generate", *args]) == 0
+    assert "40 groups and 160 formulations" in capsys.readouterr().out
+    assert custody.main(["generate", *args]) == 0
+    model.model_digest.return_value = "f" * 64
+    assert custody.main(["generate", *args]) == 1
+    assert "generation inputs changed" in capsys.readouterr().out
+    (root / custody._GENERATION).unlink()
+    assert custody.main(["generate", *args]) == 1
+    assert "no generation record" in capsys.readouterr().out
+    monkeypatch.setattr(custody, "_save_validation", lambda *args: 1)
+    assert custody.main(["validate", *args]) == 1
+    assert "Flagged findings: 1" in capsys.readouterr().out
+    seal = Mock(commitment="f" * 64)
+    monkeypatch.setattr(custody, "_seal", lambda *args: seal)
+    assert custody.main(["seal", *args]) == 0
+    assert capsys.readouterr().out == f"Sealed portfolio commitment {seal.commitment}\n"
+    (root / custody._ARCHIVE).mkdir()
+    assert custody.main(["generate", *args]) == 1
+    assert "sealed portfolio already exists" in capsys.readouterr().out
+    monkeypatch.setattr(custody, "_verify", lambda *args: seal)
+    assert custody.main(["verify", *args]) == 0
+    assert (
+        capsys.readouterr().out == f"Verified portfolio commitment {seal.commitment}\n"
+    )
+
+
+def test_custody_blocks_invalid_preflight_and_sanitizes_private_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture,
+) -> None:
+    model = Mock()
+    model.ask.return_value = authoring.Verdict(
+        passed=False, reason="synthetic private row"
+    )
+    with pytest.raises(custody.CustodyError, match="smoke test failed"):
+        custody._preflight(model)
+
+    def invalid_input(checkout):
+        raise ValueError("synthetic private row")
+
+    monkeypatch.setattr(custody, "require_custody", lambda *args, **kwargs: tmp_path)
+    monkeypatch.setattr(custody, "_inputs", invalid_input)
+    assert custody.main(["preflight", "--vault", str(tmp_path)]) == 1
+    assert "synthetic private row" not in capsys.readouterr().out
+
+
+def test_authoring_uses_unrestricted_source_lines_and_allows_scope_cases(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    _, _, corpus = portfolio_inputs
+    line = "Synthetic local evidence long enough for the configured source pool."
+    articles = {
+        ident: doc.model_copy(update={"text": line + "\n"})
+        for ident, doc in corpus.prepared.items()
+    }
+    altered = replace(corpus, prepared=articles)
+    pool = authoring._source_pool(
+        altered, BenchmarkTopic.DNS, ScenarioType.MULTI_DOCUMENT, 0
+    )
+    assert {item[0].document_id for item in pool.values()} == articles.keys()
+    assert authoring._source_pool(altered, None, ScenarioType.OUT_OF_DOMAIN, 0) == {}
+    scope = authoring.Draft(
+        variants=_scenario("synthetic-scope").variants,
+        protected_literals=(),
+        rubric=_SCOPE.model_dump(mode="json"),
+    )
+    assert (
+        authoring.compile_candidate(39, scope, {}).rubric.expected_action
+        == WorkflowAction.ABSTAIN
+    )
+
+
+def test_custody_checks_the_public_development_pin_before_loading_release(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+) -> None:
+    dev, _, _ = portfolio_inputs
+    dataset = tmp_path / custody._DEVELOPMENT
+    dataset.parent.mkdir(parents=True)
+    dataset.write_bytes(record_bytes(dev))
+    registry = tmp_path / custody._REGISTRY
+    registry.mkdir(parents=True)
+    with pytest.raises(custody.CustodyError, match="active corpus differ"):
+        custody._inputs(tmp_path)
+    active = Mock(active=dev.corpus_release_id)
+    monkeypatch.setattr(custody, "read_active", lambda directory: active)
+    assert custody._inputs(tmp_path).development == dev

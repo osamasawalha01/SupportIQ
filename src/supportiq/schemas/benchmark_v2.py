@@ -237,7 +237,7 @@ class BenchmarkPartition(Contract):
     split: BenchmarkSplit
     scenarios: tuple[ScenarioV2, ...] = Field(min_length=1)
 
-    def validate_final(self) -> None:
+    def _validate_quotas(self) -> None:
         if (
             Counter(scenario.rubric.scenario_type for scenario in self.scenarios)
             != _COUNTS[self.split]
@@ -245,11 +245,22 @@ class BenchmarkPartition(Contract):
             raise ValueError(
                 f"{self.split} exceeds or falls short of the approved scenario quotas"
             )
-        if any(scenario.review is None for scenario in self.scenarios):
-            raise ValueError(f"{self.split} lacks mandatory independent human review")
+
+    def _validate_topics(self) -> None:
         topics = {scenario.topic for scenario in self.scenarios} - {None}
         if topics != set(BenchmarkTopic):
             raise ValueError(f"{self.split} must cover all six technical topics")
+
+    def validate_structure(self) -> None:
+        """Require full split quotas and topic coverage without certifying review."""
+        self._validate_quotas()
+        self._validate_topics()
+
+    def validate_final(self) -> None:
+        self._validate_quotas()
+        if any(scenario.review is None for scenario in self.scenarios):
+            raise ValueError(f"{self.split} lacks mandatory independent human review")
+        self._validate_topics()
 
 
 class HoldoutSeal(Contract):
