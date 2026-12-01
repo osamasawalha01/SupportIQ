@@ -36,6 +36,7 @@ htmlcov/
 # Generated data
 data/raw/
 data/processed/
+/data/benchmark/private/
 
 # AI model weights
 models/

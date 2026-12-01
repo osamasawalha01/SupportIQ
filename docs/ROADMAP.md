@@ -76,6 +76,7 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 
 - Screen exact duplicates and have reviewers adjudicate semantically similar scenarios before freezing the split. Assign each scenario family and all four variants to one partition. Reuse the original ten held-out groups only if they stayed out of tuning and pass review against the expanded corpus. Otherwise curate 40 fresh held-out groups. Keep the final holdout out of normal experiments until configuration and thresholds are frozen.
 - Bind verified gold evidence to pinned source-level locations and required facts. Record joint and alternative evidence for multi-document cases, map locations to each build's chunks, and recheck unsupported cases after corpus expansion. Require human review of evidence, expected behavior, and all four prompt variants. Report by scenario and language before making production-quality claims.
+- Use the Stage 1.8.1 topic allocation, v2 partition contract, evidence validation and custody protocol before authoring either expanded split. [Benchmark design and evaluation protocol](STAGE_1_8_1_BENCHMARK_PROTOCOL.md)
 
 #### 5. Verify and hand off
 
