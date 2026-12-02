@@ -1,13 +1,13 @@
 # SupportIQ roadmap
 
-Stages 1.2 through 1.5 are committed for the pinned 33-article pilot. The project owner authorized Stage 1.6 chunking, validation, and JSONL export. Its commit, later stages, and architecture changes require project-owner approval. [Stage 1.6 scope and review](STAGE_1_6_CHUNKING.md)
+Stage 1 is complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. Stage 1.8.2 provides 60 owner-accepted development scenario groups, 48 scenario families, and 240 multilingual formulations. On December 2, 2026, the project owner deferred Stage 1.8.3. Stage 2 implementation requires separate owner approval. [Decision D014](DECISIONS.md#stage-18-closeout) · [Stage 2 proposal](STAGE_2_RETRIEVAL_PLAN.md)
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |
-| 1. Data engineering and benchmark | Prove the pipeline on 33 primary articles and expand to about 150. Preserve the 30-scenario pilot and freeze the expanded 100-scenario benchmark. | Unit and component checks, complete provenance, offline rebuild parity, rollback evidence, and human-reviewed rubrics. |
+| 1. Data engineering and benchmark | Complete for development. The 33-article pilot and 152-article release support the versioned development benchmark. The 40-group holdout is deferred. | Verified release, provenance, offline rebuild parity and rollback evidence, and owner acceptance of the AI-assisted development benchmark. Independent human validation remains pending. |
 | 2. Retrieval engineering | Compare BM25, BGE-M3, Qwen3-Embedding-0.6B, Qdrant hybrid retrieval, and optional BGE reranking on the expanded corpus. | Reproducible MLflow runs with Recall@k, rank quality, all-required evidence at the context budget, language slices, latency, and memory. Use development results for tuning. |
 | 3. Local answer workflow | Connect Ollama and Qwen3.5-4B to LangGraph answer, clarify, or abstain paths, with structured API responses and citation validation. | Adapter contract tests and a real local integration check. Exercise missing evidence, malformed responses, timeouts, and invalid citations. Require zero delivered unknown or out-of-scope citations in the test suite. |
-| 4. Evaluation and feedback | Measure end-to-end behavior on the sealed holdout after configuration and thresholds are frozen. Store structured feedback and unanswered cases in PostgreSQL. Cluster gaps for human review and build the initial Streamlit dashboard. | Report correctness, faithfulness, citation correctness and completeness, multilingual consistency, abstention, and clarification with counts. Check feedback redaction and traceability and reconcile dashboard metrics with source records. |
+| 4. Evaluation and feedback | Measure end-to-end behavior on development. A final held-out evaluation depends on separately approved holdout construction, sealing, and a frozen evaluation configuration. Store structured feedback and unanswered cases in PostgreSQL, cluster gaps for review, and build the initial Streamlit dashboard. | Report correctness, faithfulness, citation correctness and completeness, multilingual consistency, abstention, and clarification with counts and the evaluation split. Check feedback redaction and traceability and reconcile dashboard metrics with source records. |
 | 5. UI, security, and delivery | Improve the support and review UI, with React and TypeScript as the later UI stack. Harden FastAPI and automate checks and deployment using GitHub Actions and Docker Compose. | End-to-end checks for startup, restart, backup, restore, rollback, and Arabic and mixed-direction UI. Require zero scope or secret leaks in security fixtures. Run fast offline CI checks and opt in to service and model jobs. |
 | 6. Controlled diagnostics | Add authorized, read-only DNS and SSL/TLS diagnostics through MCP. | Integration checks for authorization, timeouts, cancellation, and audit records. Deny every disallowed target and operation in the gate suite. |
 
@@ -21,7 +21,7 @@ Create the Python package and test directories. Select and justify the minimum d
 
 The approved hardening pass covers portable Windows source paths, UTF-8 text, citation anchors, and the original benchmark topic quotas. Measure statements and branches before and after with pytest-cov. Require at least 85% branch coverage across deterministic schemas and explicit regression tests for critical behavior.
 
-### Remaining Stage 1 work
+### Stage 1 work packages
 
 #### 1. Curate and acquire the source snapshot
 
@@ -63,7 +63,7 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 - Validate benchmark schema, counts, language completeness, IDs, class-specific rubrics, evidence references, and split integrity. Have a human verify all 30 scenarios and 120 prompts, including technical grounding and natural Jordanian Arabic and code-switching. Record review status, role, and date against the frozen benchmark and corpus versions. Mark the benchmark manually verified only after sign-off.
 - Version the original scenario inputs and split assignments under `data/benchmark/`. Keep prompts and rubrics out of corpus ingestion. Report the initial benchmark as a pilot with its sample counts and coverage limits.
 
-- Expand to 100 independent scenarios and 400 prompts on the expanded corpus. Keep the four workflow outcomes and distinguish straightforward and multi-document answerable cases. Use the approved distribution below.
+- The expanded design allocates 100 scenario groups and 400 prompts, with related scenarios grouped into families. Development is complete for iteration. The held-out allocation below remains a future requirement. Keep the four workflow outcomes and distinguish straightforward and multi-document answerable cases.
 
   | Scenario class | Development | Untouched held-out |
   | --- | ---: | ---: |
@@ -82,7 +82,7 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 
 - Provide Windows PowerShell instructions for acquiring a pinned snapshot, building or validating it offline, rebuilding from scratch, and checking the benchmark. Explain which inputs each command consumes and where its outputs go. Keep the Stage 1 tooling small and use pytest for pipeline invariants and Ruff for code checks.
 - Run targeted fixtures for frontmatter, nested headings, callouts, lists, tables, code blocks, approved partials, unmapped components, duplicate routes and content, malformed records, and non-ASCII text. Exercise unchanged, changed, added, retired, and failed inputs. Include shared-partial and pipeline-setting changes in the incremental tests.
-- Present the versioned inputs, data quality report, validation and rebuild results, benchmark sign-off, and any known coverage gaps. Review Stage 1 acceptance with the project owner before requesting approval for Stage 2. Embedding downloads, vector indexing, LLM orchestration, databases, dashboards, and deployment belong to their later stages.
+- Use the versioned corpus, data quality and rebuild results, and development benchmark acceptance record for the development handoff. Held-out construction, cross-split leakage verification, sealing, and independent human validation remain incomplete. Embedding downloads, vector indexing, LLM orchestration, databases, dashboards, and deployment belong to their later stages.
 
 ### Stage 1 acceptance criteria
 
@@ -93,7 +93,7 @@ The approved hardening pass covers portable Windows source paths, UTF-8 text, ci
 | JSONL validity and provenance | Every exported record passes validation. Document and chunk IDs are unique within their record types. Every chunk is nonempty and resolves to its document and a pinned source location. Every emitted published fragment is verified or falls back to its verified page URL. |
 | Reproducibility | Two clean offline builds from identical pinned inputs and settings produce byte-identical JSONL and matching release checksums. Release metadata identifies the data, schemas, and pipeline settings used. |
 | Incremental processing | An unchanged run performs zero per-document transforms. Tests demonstrate correct updates for modified and added pages, shared partials, metadata or pipeline settings, and removals. The incremental output matches a clean rebuild byte for byte for the same inputs. Invalid input or acquisition failure leaves the previous valid release available, and a rollback drill restores it. |
-| Benchmark integrity and review | Preserve the reviewed 30-scenario, 20/10 pilot with its three-topic quotas. The expanded release contains 100 reviewed groups and 400 reviewed prompts with a 60/40 grouped split. Exact matching and human semantic review find zero unresolved cross-partition duplicates. Every answerable rubric resolves to frozen source evidence, with a verified chunk mapping, and every other rubric specifies the reason for its expected action. |
+| Benchmark integrity and review | Preserve the original 30-scenario, 20/10 pilot policy and three-topic quotas. Use the 60 owner-accepted development groups and 240 formulations for development. Retain the 60/40 allocation, verified evidence mapping, applicable reviewer sign-offs, and zero unresolved exact or semantic leakage as gates for a future held-out evaluation. |
 | Handoff | The documented commands work on Windows. The agreed pytest and Ruff checks pass. The project owner receives the corpus manifest, EDA report, benchmark review record, and verification results. Stage 2 remains behind its approval gate. |
 
 Before publishing the expanded retrieval-ready corpus, validate and promote all release artifacts as one bundle. Verify that an interrupted promotion leaves the previous release usable, then demonstrate rollback to that verified release. Preserve and enforce evidence restrictions in downstream artifacts and sufficiency checks. [Stage 1.4 evidence review](STAGE_1_4_CONTENT_REVIEW.md)

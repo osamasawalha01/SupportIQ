@@ -1,6 +1,6 @@
 # Stage 1.8.1 benchmark contracts and evaluation protocol
 
-The expanded benchmark will contain 100 independent scenario groups and 400 formulations against the verified expanded corpus. Every group keeps its English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English prompts together. Development has 60 groups and held-out evaluation has 40. The separate v1 pilot keeps its original 20/10 split, three topics, and outcome quotas. [v1 benchmark contract](../src/supportiq/schemas/benchmark.py) · [Expanded corpus manifest](../data/manifests/cloudflare-expanded.release.json)
+The expanded design allocates 100 scenario groups and 400 formulations against the verified expanded corpus. Every group keeps its English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English prompts together. The 60 owner-accepted development groups span 48 scenario families and provide 240 formulations. Construction and sealing of the 40-group held-out partition are deferred under D014. The separate v1 pilot keeps its original 20/10 split, three topics, and outcome quotas. [Development benchmark](../reports/benchmark/development-v2/quality.md) · [Decision D014](DECISIONS.md#stage-18-closeout) · [v1 benchmark contract](../src/supportiq/schemas/benchmark.py)
 
 ## Scenario allocation and workflow
 
@@ -46,6 +46,8 @@ The mapper checks provenance and coverage. Reviewers decide whether the named pa
 ## Held-out custody and publication gate
 
 The original independent-custody and strict-sealing path remains supported. The owner-approved Stage 1.8.3 amendment defines a distinct portfolio path with single-owner custody, private AI-assisted validation, and pending independent human review. The encrypted workspace, split checks, and before-tuning sealing gate apply to both paths. [Portfolio implementation and preflight](STAGE_1_8_3_HOLDOUT_READINESS.md)
+
+The deferral permits development-only iteration after separate approval of the relevant implementation stage. Cross-split leakage verification, sealing, and independent human validation are pending. A future held-out cycle needs separate owner approval, fresh cases where required for isolation, and the before-tuning seal and configuration freeze required by this protocol. Record the earlier development tuning and keep those results labeled as development evidence. [Decision D014](DECISIONS.md#stage-18-closeout)
 
 The local audit found the v1 schema, quota policy and synthetic test fixtures. It found no authored pilot holdout in the checkout or reachable Git history. The public-safe synthetic cases are ineligible for evaluation. The audit cannot establish what occurred in private chats, untracked external files or repositories outside this checkout. Without a verifiable chain of custody for an earlier pilot, author **40 fresh** expanded held-out groups and retain any separate v1 pilot artifacts under their original version.
 

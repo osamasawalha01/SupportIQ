@@ -1,5 +1,11 @@
 # Stage 1.8.3 portfolio holdout
 
+**Status · Deferred by the project owner on December 2, 2026.** The owner reported this latest generation blocker.
+
+> Slot could not be filled after four attempts; saved checkpoint remains usable (split_validation=4).
+
+Held-out construction, cross-split leakage verification, sealing, and independent human validation remain incomplete. The private checkpoint remains in custody. The committed infrastructure and the runbook below are retained for a future owner-approved resumption. Stage 1 is complete for development purposes using the approved development partition. [Decision D014](DECISIONS.md#stage-18-closeout)
+
 The approved single-owner amendment allows a sealed portfolio holdout based on private AI-assisted validation and owner acceptance. Independent human validation remains pending. The strict path still requires independent human sign-offs and retains its original seal contract. Both paths use the same benchmark schemas, technical quotas, corpus evidence restrictions, and split isolation checks. [Original benchmark protocol](STAGE_1_8_1_BENCHMARK_PROTOCOL.md)
 
 ## Custody readiness
@@ -11,7 +17,7 @@ The approved single-owner amendment allows a sealed portfolio holdout based on p
 | Account isolation | The dedicated account exists and is enabled. The owner reports that access-isolation tests passed. The workflow checks the process account before opening a private file. |
 | Offline AI | The owner reports successful offline inference with Qwen3.5-4B. The custody preflight verifies a local cached model and a synthetic structured response. |
 | Development input gate | Verified with synthetic fixtures. The loader accepts development records and rejects a held-out declaration before validating any scenario fields. The normal development command supplies one explicit development file. |
-| Private construction and sealing | Ready for the owner's custody run. Zero of 40 groups were authored in this session. Cross-split results and the opaque commitment are pending. |
+| Private construction and sealing | Deferred after the owner-reported generation blocker. The checkpoint contents and progress were not inspected. Cross-split results and a seal commitment remain outstanding. |
 
 ## Preflight before authoring
 
@@ -120,7 +126,7 @@ The Python client uses a fixed loopback address, rejects redirects, and accepts 
 
 The generator fills 40 slots with four formulations each. It follows the approved topic allocation and the outcome counts of 12 straightforward, 8 multi-document, 8 clarification, 8 unsupported in-domain, and 4 out-of-domain. The validator checks exact duplicates, technical literals and scenario families across partitions, then checks pinned evidence mappings and shared-source restrictions. Local model judgments about evidence sufficiency, dialect, and intent overlap guide the owner's review.
 
-The separate version 1 portfolio seal binds the SHA-256 hashes of both canonical partitions, the evidence mapping, the owner acceptance and the exact validation record with a portfolio-specific HMAC domain. Freeze the verified commitment before retrieval optimization. Use development data for tuning and freeze the retrieval configuration, scorer and thresholds before opening the holdout for final evaluation.
+The separate version 1 portfolio seal binds the SHA-256 hashes of both canonical partitions, the evidence mapping, the owner acceptance and the exact validation record with a portfolio-specific HMAC domain. For a future held-out cycle, follow the protocol's before-tuning seal requirement. Freeze the retrieval configuration, scorer and thresholds before opening the holdout for final evaluation. Development-only iterations under D014 remain development evidence. [Evaluation protocol](STAGE_1_8_1_BENCHMARK_PROTOCOL.md)
 
 Encryption and account permissions reduce accidental exposure. They cannot stop the owner or a privileged process from reading data while the volume is unlocked. The HMAC detects changes relative to the recorded commitment. It cannot prove when the commitment was made or that the owner avoided inspecting or remembering cases. AI-assisted review can miss factual gaps, dialect problems, and cross-language duplicates. If exposure influences tuning, treat that run as development evidence and replace and reseal the affected families before reporting held-out performance.
 

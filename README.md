@@ -2,11 +2,11 @@
 
 SupportIQ is a portfolio project for an Arabic–English technical support copilot. Its first scope is Cloudflare DNS, SSL/TLS, and HTTP troubleshooting. The planned copilot will cite official documentation, ask a focused question when details are missing, and explain when the available evidence cannot support an answer.
 
-The project will validate the data pipeline on 33 primary Cloudflare MDX articles across six categories, then curate approximately 150 articles for retrieval experiments. The original benchmark pilot has 30 scenarios with a 20/10 development and held-out split. The expanded benchmark will have 100 scenarios with a 60/40 split. Keep each scenario's English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English prompts together, and require human review before making benchmark claims. [Cloudflare Developer Documentation source](https://github.com/cloudflare/cloudflare-docs)
+The data pipeline was validated on a 33-article pilot and expanded to 152 primary Cloudflare articles across six categories. The original benchmark design keeps its 30-scenario 20/10 split. The expanded development benchmark has 60 owner-accepted, AI-assisted scenarios with English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English formulations. [Cloudflare documentation source](https://github.com/cloudflare/cloudflare-docs) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
 ## Project status
 
-The project owner verified Python 3.12.12 and the local virtual environment in PowerShell. Acquisition and EDA are committed for the verified 33-article pilot. Stage 1.4 prepares reviewable documents from that same snapshot. [Stage 1 plan](docs/ROADMAP.md#stage-1-implementation-plan)
+Stage 1 is complete for development purposes. Stage 1.8.3 held-out construction and sealing are deferred, and independent human validation is pending. Stage 2 is proposed for owner review. [Roadmap](docs/ROADMAP.md) · [Stage 2 proposal](docs/STAGE_2_RETRIEVAL_PLAN.md)
 
 From PowerShell at the repository root, these read-only commands check the scaffold and local tools.
 

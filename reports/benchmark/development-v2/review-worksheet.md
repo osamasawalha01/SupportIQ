@@ -3,7 +3,7 @@
 Version `cloudflare-v2.0.0` on corpus `cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249`.
 
 All scenarios are synthetic and AI-assisted. On December 1, 2026, the project owner accepted all 60 cases based on the AI-assisted technical, multilingual, and scenario-family review. No cases were excluded or rejected. The owner did not conduct an independent manual review.
-The checkboxes below are for independent human validation. Check the response action, all four prompts, required facts and evidence options. Cross-split leakage verification is pending Stage 1.8.3.
+The checkboxes below are for independent human validation, which remains pending. Check the response action, all four prompts, required facts and evidence options. Cross-split leakage verification is deferred with Stage 1.8.3. [Decision D014](../../../docs/DECISIONS.md#stage-18-closeout)
 
 Exact prepared excerpts and checksums are in the [versioned dataset](../../../data/benchmark/cloudflare-development-v2.0.0.json). The [unsupported coverage ledger](unsupported-coverage.json) lists the search terms, closest prepared excerpts, and the specific reasons they fall short.
 Cloudflare documentation excerpts are attributed to Cloudflare and contributors under CC BY 4.0. The release preserves the upstream notices.

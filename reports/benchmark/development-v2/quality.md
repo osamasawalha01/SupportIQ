@@ -6,7 +6,7 @@ The development version is pinned to active release `cf-1c3060114ded4dc19eb6b224
 
 ## Owner acceptance and outstanding validation
 
-On December 1, 2026, the project owner accepted all 60 development scenarios based on the completed AI-assisted technical, multilingual, and scenario-family review. No scenarios were excluded or rejected. The owner reported that time constraints prevented an independent manual review. The acceptance is recorded as benchmark metadata. Individual v2 review fields remain null and `validate_final()` continues to enforce the independent human review gate. Cross-split leakage verification is pending Stage 1.8.3. [Structured review status](gold-mapping.json)
+On December 1, 2026, the project owner accepted all 60 development scenarios based on the completed AI-assisted technical, multilingual, and scenario-family review. No scenarios were excluded or rejected. The owner reported that time constraints prevented an independent manual review. The acceptance is recorded as benchmark metadata. Individual v2 review fields remain null and `validate_final()` continues to enforce the independent human review gate. The owner deferred Stage 1.8.3 on December 2, 2026. Held-out construction, cross-split leakage verification, sealing, and independent human validation remain incomplete. Use the 60 groups and their 240 formulations for development experiments and label the results accordingly. [Structured review status](gold-mapping.json) · [Decision D014](../../../docs/DECISIONS.md#stage-18-closeout)
 
 ## Allocation
 
@@ -51,7 +51,7 @@ The correction pass compared the proposed evidence with neighboring sections to 
 
 The four formulations of a case are paired observations. Ten scenario families contain multiple groups. The 240 formulations and 60 groups therefore cannot be treated as statistically independent samples. Report per-language results on the same groups and account for the 48 families when estimating uncertainty.
 
-The correction pass removed scope giveaways such as “has no hosting or networking” and “has no Cloudflare services.” It also revised Arabic wording where terms or sentence patterns sounded unnatural. The word-bigram screen returned zero candidate pairs at the protocol's 0.70 threshold. Independent reviewers still need to judge intent overlap, dialect and code-switching naturalness, factual sufficiency of all answerable rubrics, and the 12 proposed unsupported labels. Cross-split review belongs to the independent custodian. [Review worksheet](review-worksheet.md)
+The correction pass removed scope giveaways such as “has no hosting or networking” and “has no Cloudflare services.” It also revised Arabic wording where terms or sentence patterns sounded unnatural. The word-bigram screen returned zero candidate pairs at the protocol's 0.70 threshold. Independent reviewers still need to judge intent overlap, dialect and code-switching naturalness, factual sufficiency of all answerable rubrics, and the 12 proposed unsupported labels. Cross-split review belongs to the custody workflow if Stage 1.8.3 resumes. [Review worksheet](review-worksheet.md)
 
 ## Reproduce the validation
 
