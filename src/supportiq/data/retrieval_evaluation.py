@@ -148,6 +148,10 @@ class RetrievalObservation:
     status: str
 
 
+class RetrievalExecutionError(RuntimeError):
+    """An operational retrieval failure, distinct from invalid evidence."""
+
+
 def observe(
     retriever: Retriever, query: str, *, limit: int, scope: Mapping[str, ChunkRecord]
 ) -> RetrievalObservation:
@@ -156,6 +160,8 @@ def observe(
         hits = retriever.search(query, limit=limit)
     except TimeoutError:
         return RetrievalObservation((), (perf_counter_ns() - started) / 1e6, "timeout")
+    except RetrievalExecutionError:
+        return RetrievalObservation((), (perf_counter_ns() - started) / 1e6, "error")
     elapsed = (perf_counter_ns() - started) / 1e6
     seen = set()
     if len(hits) > limit:

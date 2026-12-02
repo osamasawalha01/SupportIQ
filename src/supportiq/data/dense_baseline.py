@@ -24,9 +24,15 @@ from supportiq.schemas.benchmark_v2 import BenchmarkPartition
 
 from .acquisition_io import AcquisitionError, safe_path
 from .chunk_models import ChunkRecord
-from .dense_assets import EncoderName, model_directory, read_spec, verify_artifacts
+from .dense_assets import (
+    EncoderName,
+    ModelSpec,
+    model_directory,
+    read_spec,
+    verify_artifacts,
+)
 from .dense_index import DenseRetriever, IndexIdentity, build_index, verify_index
-from .release_models import record_bytes, regular_file
+from .release_models import Bundle, record_bytes, regular_file
 from .retrieval_baseline import (
     BaselineConfig,
     _peak_process_ram_bytes,
@@ -98,6 +104,27 @@ def _runtime(encoder: TorchEncoder) -> dict:
     return runtime
 
 
+def index_identity(
+    bundle: Bundle, model: EncoderName, spec: ModelSpec, encoder: TorchEncoder
+) -> IndexIdentity:
+    return IndexIdentity(
+        schema_version=1,
+        release_id=bundle.manifest.release_id,
+        release_manifest_sha256=sha256(record_bytes(bundle.manifest)).hexdigest(),
+        model=model,
+        model_pin_sha256=sha256(record_bytes(spec)).hexdigest(),
+        encoder_sha256=sha256(Path(dense_encoder.__file__).read_bytes()).hexdigest(),
+        device=encoder.device,
+        cuda_build=encoder.torch.version.cuda if encoder.device == "cuda" else None,
+        context_tokens=encoder.context_tokens,
+        query_instruction=QWEN_INSTRUCTION if model == "qwen3-0.6b" else None,
+        backends={
+            package: version(package)
+            for package in ("torch", "transformers", "flagembedding", "qdrant-client")
+        },
+    )
+
+
 def execute(root: Path, model: EncoderName, *, device: Device, action: str) -> dict:
     from qdrant_client import QdrantClient
 
@@ -119,22 +146,7 @@ def execute(root: Path, model: EncoderName, *, device: Device, action: str) -> d
     verified = perf_counter_ns()
     encoder = TorchEncoder(model, directory, spec, device=device)
     tokenizer_ready = perf_counter_ns()
-    identity = IndexIdentity(
-        schema_version=1,
-        release_id=config.release_id,
-        release_manifest_sha256=sha256(record_bytes(bundle.manifest)).hexdigest(),
-        model=model,
-        model_pin_sha256=sha256(record_bytes(spec)).hexdigest(),
-        encoder_sha256=sha256(Path(dense_encoder.__file__).read_bytes()).hexdigest(),
-        device=device,
-        cuda_build=encoder.torch.version.cuda if device == "cuda" else None,
-        context_tokens=encoder.context_tokens,
-        query_instruction=QWEN_INSTRUCTION if model == "qwen3-0.6b" else None,
-        backends={
-            package: version(package)
-            for package in ("torch", "transformers", "flagembedding", "qdrant-client")
-        },
-    )
+    identity = index_identity(bundle, model, spec, encoder)
     index_path = safe_path(
         root, f"data/processed/retrieval/dense-indexes/{identity.fingerprint}"
     )
