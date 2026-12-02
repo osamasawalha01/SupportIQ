@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "models": {
+    "bge-m3": {
+      "repository": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "context_tokens": 8192,
+      "files": {
+        "config.json": {
+          "size": 687,
+          "git_blob": "e6eda1c72da8f9dc30fdd9b69c73d35af3b7a7ad"
+        },
+        "pytorch_model.bin": {
+          "size": 2271145830,
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+        },
+        "special_tokens_map.json": {
+          "size": 964,
+          "git_blob": "b1879d702821e753ffe4245048eee415d54a9385"
+        },
+        "tokenizer.json": {
+          "size": 17098108,
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+        },
+        "tokenizer_config.json": {
+          "size": 444,
+          "git_blob": "dc69ac559dcba2694012009aaa108c614541789a"
+        }
+      }
+    },
+    "qwen3-0.6b": {
+      "repository": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "context_tokens": 32768,
+      "files": {
+        "config.json": {
+          "size": 727,
+          "git_blob": "cef2749ee93607b8f9a58ec72f4f6bfaf874e71d"
+        },
+        "model.safetensors": {
+          "size": 1191586416,
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        "tokenizer.json": {
+          "size": 11423705,
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+        },
+        "tokenizer_config.json": {
+          "size": 9706,
+          "git_blob": "7345216a0785dc7086e8c245b2a9d3896ce2b756"
+        }
+      }
+    }
+  }
+}
