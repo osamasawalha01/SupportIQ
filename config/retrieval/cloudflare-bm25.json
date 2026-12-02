@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "documents": 152,
+  "chunks": 1243,
+  "gold_passages": 61,
+  "k1": 1.2,
+  "b": 0.75,
+  "candidate_limit": 20,
+  "depths": [5, 10],
+  "context_budget": 2000
+}
