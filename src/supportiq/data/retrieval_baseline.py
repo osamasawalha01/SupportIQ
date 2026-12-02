@@ -103,6 +103,8 @@ def run_queries(
     evidence: dict[str, EvidencePlan],
     scope: dict[str, ChunkRecord],
     config: BaselineConfig,
+    *,
+    pack=pack_context,
 ) -> tuple[list[QueryResult], list[float]]:
     if partition.split != BenchmarkSplit.DEVELOPMENT:
         raise ValueError("retrieval experiments require the development partition")
@@ -114,9 +116,7 @@ def run_queries(
             )
             times.append(result.latency_ms)
             ranked = tuple(hit.chunk.chunk_id for hit in result.hits)
-            packed, used, skipped = pack_context(
-                result.hits, budget=config.context_budget
-            )
+            packed, used, skipped = pack(result.hits, budget=config.context_budget)
             scores = {}
             if case.scenario_id in evidence:
                 plan = evidence[case.scenario_id]

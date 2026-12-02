@@ -1,0 +1,14 @@
+{
+  "branch_limit": 20,
+  "candidate_limit": 20,
+  "estimated_token_budget": 2000,
+  "fusion_k": 60,
+  "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+  "index_vectors_sha256": "86ef2bad939648374cc4f88d9386bcc954d5a1b21d83badcd5d2f893e52e8886",
+  "lexical_config_sha256": "3b0ee336d4b291f3087444c2dd69fa58f85ac5bad46c5fb410d5451146ad7812",
+  "method": "bm25+qwen3-0.6b",
+  "packing": "rank",
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+  "schema_version": 1
+}

@@ -8,7 +8,7 @@ from time import perf_counter_ns
 from supportiq.retrieval import Retriever, SearchHit
 
 from .chunk_models import ChunkRecord
-from .retrieval_evaluation import (
+from .retrieval_context import (
     RetrievalExecutionError,
     RetrievalObservation,
     observe,

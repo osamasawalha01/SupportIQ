@@ -11,6 +11,11 @@ dense = [
     "torch==2.10.0",
     "transformers==4.57.6",
 ]
+tracking = [
+    "alembic==1.17.2",
+    "mlflow-skinny==3.18.0",
+    "sqlalchemy==2.0.44",
+]
 
 [tool.uv.sources]
 torch = [

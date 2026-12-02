@@ -3,16 +3,25 @@
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from math import isfinite, log2
-from time import perf_counter_ns
+from math import log2
 
-from supportiq.retrieval import Retriever, SearchHit
 from supportiq.schemas.benchmark import BenchmarkSplit
 from supportiq.schemas.benchmark_v2 import AnswerRubric, BenchmarkPartition
 
 from .benchmark_validation import PassageMapping, map_partition_evidence
-from .chunk_models import ChunkRecord
 from .release_models import Bundle
+from .retrieval_context import (
+    RetrievalExecutionError as RetrievalExecutionError,
+)
+from .retrieval_context import (
+    RetrievalObservation as RetrievalObservation,
+)
+from .retrieval_context import (
+    observe as observe,
+)
+from .retrieval_context import (
+    pack_context as pack_context,
+)
 
 
 @dataclass(frozen=True)
@@ -123,54 +132,3 @@ def development_evidence(
         for case in partition.scenarios
         if isinstance(case.rubric, AnswerRubric)
     }
-
-
-def pack_context(
-    hits: Sequence[SearchHit], *, budget: int
-) -> tuple[tuple[str, ...], int, int]:
-    """Pack whole chunks in rank order, returning IDs, tokens used and skips."""
-    selected = []
-    used = skipped = 0
-    for hit in hits:
-        tokens = hit.chunk.estimated_tokens
-        if used + tokens > budget:
-            skipped += 1
-            continue
-        selected.append(hit.chunk.chunk_id)
-        used += tokens
-    return tuple(selected), used, skipped
-
-
-@dataclass(frozen=True)
-class RetrievalObservation:
-    hits: tuple[SearchHit, ...]
-    latency_ms: float
-    status: str
-
-
-class RetrievalExecutionError(RuntimeError):
-    """An operational retrieval failure, distinct from invalid evidence."""
-
-
-def observe(
-    retriever: Retriever, query: str, *, limit: int, scope: Mapping[str, ChunkRecord]
-) -> RetrievalObservation:
-    started = perf_counter_ns()
-    try:
-        hits = retriever.search(query, limit=limit)
-    except TimeoutError:
-        return RetrievalObservation((), (perf_counter_ns() - started) / 1e6, "timeout")
-    except RetrievalExecutionError:
-        return RetrievalObservation((), (perf_counter_ns() - started) / 1e6, "error")
-    elapsed = (perf_counter_ns() - started) / 1e6
-    seen = set()
-    if len(hits) > limit:
-        raise ValueError("retriever returned more than the candidate limit")
-    for hit in hits:
-        ident = hit.chunk.chunk_id
-        if ident in seen or scope.get(ident) != hit.chunk or not isfinite(hit.score):
-            raise ValueError(
-                "retriever returned duplicate, unverified or invalid evidence"
-            )
-        seen.add(ident)
-    return RetrievalObservation(hits, elapsed, "ok" if hits else "empty")

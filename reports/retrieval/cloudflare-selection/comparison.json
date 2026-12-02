@@ -1,0 +1,1257 @@
+{
+  "baselines": {
+    "bge-m3": {
+      "archive_sha256": "db8aa746d38df9cd372e9ab9b009701d49f6253696688aaa3b1b0a185428a6ab",
+      "committed": {
+        "at_cutoffs": {
+          "binary_gold_ndcg": [
+            0.6257621313259611,
+            0.6635247017944672
+          ],
+          "joint_successes": [
+            71,
+            85
+          ],
+          "mrr": [
+            0.6968055555555555,
+            0.7041865079365078
+          ],
+          "passage_recall": [
+            0.7233333333333333,
+            0.8227777777777778
+          ],
+          "required_fact_recall": [
+            0.6708333333333333,
+            0.7625
+          ]
+        },
+        "latency_ms_range": {
+          "cold_retrieval": [
+            608.1338,
+            657.1034
+          ],
+          "warm_query_encode_p50": [
+            17.0646,
+            17.809
+          ],
+          "warm_query_encode_p95": [
+            23.2016,
+            26.8005
+          ],
+          "warm_retrieval_p50": [
+            35.5372,
+            38.6309
+          ],
+          "warm_retrieval_p95": [
+            44.0945,
+            51.5325
+          ],
+          "warm_vector_search_p50": [
+            17.5911,
+            19.3984
+          ],
+          "warm_vector_search_p95": [
+            22.4979,
+            25.6942
+          ]
+        },
+        "packed": {
+          "joint_successes": 81,
+          "passage_recall": 0.8030555555555555,
+          "required_fact_recall": 0.7416666666666667
+        },
+        "packed_joint_all_four_languages": 15,
+        "packed_joint_by_language": {
+          "ar_en_mixed": 21,
+          "ar_jo": 17,
+          "en": 24,
+          "msa": 19
+        },
+        "packed_joint_multi_document": 23,
+        "query_status_counts": {
+          "ok": 240
+        }
+      },
+      "encoder_implementation": {
+        "backends": {
+          "flagembedding": "1.3.5",
+          "qdrant-client": "1.16.2",
+          "torch": "2.10.0+cu128",
+          "transformers": "4.57.6"
+        },
+        "context_tokens": 8192,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "encoder_sha256": "6dcef6785a97bf4200a71315ac8e15b67ba26e1c70b49fd5aaae4ff22bca4e76",
+        "model": "bge-m3",
+        "model_pin_sha256": "a0a52b7fa4cd31ef30964d051f60bd220368d6e09fc9737c4d32748f402cd892",
+        "query_instruction": null,
+        "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+        "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+        "schema_version": 1
+      },
+      "model_and_index": {
+        "index_id": "28bb26cf270454a016422225c4533f2691badf5350381184e5e08132db4dd337",
+        "index_vectors_sha256": "ab029511a688de79d255a6ee79212750273b29e84a8752a7bbd16b57b87b68ac",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer": {
+          "effective_context_tokens": 8192,
+          "max_chunk_tokens": 2141,
+          "max_query_tokens": 141
+        }
+      },
+      "origin_git": "60de14f",
+      "rank_receipt": {
+        "canonical_query_results_sha256": "b3e748efe21add9f14fd3a6452d599ceaf86714dd71821f04392c78fe756afb8",
+        "cosine_score_absolute_tolerance": 1e-06,
+        "max_cosine_score_delta": 0.0,
+        "rankings_and_evidence_match": true,
+        "runs": 2
+      },
+      "runtime_one_saved_run": {
+        "asset_verify_ms": 2316.0187,
+        "batch_size": 1,
+        "cold_query_encode_ms": 634.569,
+        "cold_retrieval_ms": 657.1034,
+        "cold_vector_search_ms": 22.2627,
+        "concurrency": 1,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "gpu_peak_allocated_bytes": 1149970432,
+        "gpu_peak_reserved_bytes": 1168113664,
+        "index_open_verify_ms": 727.6543,
+        "model_load_ms": 5017.3557,
+        "peak_process_ram_bytes": 4512186368,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float16",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "tokenizer_init_ms": 21995.3855,
+        "warm_query_encode_ms": {
+          "count": 240,
+          "max": 64.4519,
+          "p50": 17.809,
+          "p95": 26.8005
+        },
+        "warm_retrieval_ms": {
+          "count": 240,
+          "max": 83.5419,
+          "p50": 38.6309,
+          "p95": 51.5325
+        },
+        "warm_vector_search_ms": {
+          "count": 240,
+          "max": 46.0062,
+          "p50": 19.3984,
+          "p95": 25.6942
+        },
+        "warmup_queries": 4
+      },
+      "settings": {
+        "candidate_limit": 20,
+        "context_budget_estimated_tokens": 2000
+      }
+    },
+    "bm25": {
+      "archive_sha256": "929e95ba1a1638279d85ecdf7174454700559e129738471e1e4a20cce95f6acb",
+      "committed": {
+        "at_cutoffs": {
+          "binary_gold_ndcg": [
+            0.5690832971266183,
+            0.619529077597852
+          ],
+          "joint_successes": [
+            63,
+            86
+          ],
+          "mrr": [
+            0.6298611111111111,
+            0.6385714285714286
+          ],
+          "passage_recall": [
+            0.6811111111111111,
+            0.8113888888888888
+          ],
+          "required_fact_recall": [
+            0.6125,
+            0.7583333333333333
+          ]
+        },
+        "latency_ms_range": {
+          "cold_retrieval": [
+            2.898,
+            2.9259
+          ],
+          "warm_retrieval_p50": [
+            0.4718,
+            0.5733
+          ],
+          "warm_retrieval_p95": [
+            2.5689,
+            2.9117
+          ]
+        },
+        "packed": {
+          "joint_successes": 84,
+          "passage_recall": 0.8063888888888889,
+          "required_fact_recall": 0.7458333333333333
+        },
+        "packed_joint_all_four_languages": 18,
+        "packed_joint_by_language": {
+          "ar_en_mixed": 22,
+          "ar_jo": 19,
+          "en": 24,
+          "msa": 19
+        },
+        "packed_joint_multi_document": 25,
+        "query_status_counts": {
+          "empty": 20,
+          "ok": 220
+        }
+      },
+      "origin_git": "46bbbda",
+      "rank_receipt": {
+        "canonical_query_results_sha256": "c951543a200f685670c09d5ad674816a5b97a4402e3ca654cf2821978d8fc9d5",
+        "matched_excluding_runtime": true,
+        "runs": 2
+      },
+      "runtime_one_saved_run": {
+        "cold_search_ms": 2.9259,
+        "concurrency": 1,
+        "device": "cpu",
+        "index_build_ms": 200.4408,
+        "peak_process_ram_bytes": 102969344,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "query_phase_ms": 226.7586,
+        "verified_inputs_ms": 513.0089,
+        "warm_search_p50_ms": 0.4718,
+        "warm_search_p95_ms": 2.5689,
+        "warmup_queries": 4
+      },
+      "settings": {
+        "analyzer": "english-arabic-technical-v1",
+        "candidate_limit": 20,
+        "context_budget_estimated_tokens": 2000,
+        "lexical": {
+          "b": 0.75,
+          "k1": 1.2
+        }
+      }
+    },
+    "bm25+bge-m3": {
+      "archive_sha256": "70875c87d9b658a51eadd1da25b05358660ea216f8ea1b762198031a743604fd",
+      "committed": {
+        "at_cutoffs": {
+          "binary_gold_ndcg": [
+            0.6662361513215066,
+            0.6848882915635897
+          ],
+          "joint_successes": [
+            79,
+            88
+          ],
+          "mrr": [
+            0.7191666666666666,
+            0.7205555555555556
+          ],
+          "passage_recall": [
+            0.7936111111111112,
+            0.84
+          ],
+          "required_fact_recall": [
+            0.725,
+            0.7833333333333333
+          ]
+        },
+        "branch_status_counts": {
+          "dense": {
+            "ok": 240
+          },
+          "lexical": {
+            "empty": 20,
+            "ok": 220
+          }
+        },
+        "duplicate_and_complement_diagnostics": {
+          "duplicate_packed_texts": 10,
+          "missing_restriction_complements": 0,
+          "overlapping_packed_pairs": 1,
+          "packing_losses_with_packed_duplicates_or_overlap": 0,
+          "partial_joint_options": 24,
+          "partially_covered_multi_document": 11,
+          "shared_branch_candidates": 1540
+        },
+        "failure_attribution": {
+          "candidate_retrieval": 12,
+          "context_packing": 11,
+          "covered": 88,
+          "fusion_cutoff": 9
+        },
+        "packed": {
+          "joint_successes": 88,
+          "passage_recall": 0.84,
+          "required_fact_recall": 0.7875
+        },
+        "packed_joint_all_four_languages": 17,
+        "packed_joint_by_language": {
+          "ar_en_mixed": 24,
+          "ar_jo": 21,
+          "en": 23,
+          "msa": 20
+        },
+        "packed_joint_multi_document": 26,
+        "paired_vs_baselines": {
+          "bge-m3": {
+            "all": {
+              "gained": 11,
+              "lost": 4,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 3,
+              "lost": 0,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 5,
+              "lost": 1,
+              "paired": 30
+            },
+            "en": {
+              "gained": 0,
+              "lost": 1,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 3,
+              "lost": 2,
+              "paired": 30
+            }
+          },
+          "bm25": {
+            "all": {
+              "gained": 9,
+              "lost": 5,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 3,
+              "lost": 1,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 3,
+              "lost": 1,
+              "paired": 30
+            },
+            "en": {
+              "gained": 1,
+              "lost": 2,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 2,
+              "lost": 1,
+              "paired": 30
+            }
+          },
+          "qwen3-0.6b": {
+            "all": {
+              "gained": 16,
+              "lost": 6,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 4,
+              "lost": 0,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 7,
+              "lost": 2,
+              "paired": 30
+            },
+            "en": {
+              "gained": 2,
+              "lost": 1,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 3,
+              "lost": 3,
+              "paired": 30
+            }
+          }
+        },
+        "query_status_counts": {
+          "ok": 240
+        },
+        "repeatability": {
+          "live_runs": 1,
+          "matched_branch_rankings_statuses": 240,
+          "replay_equals_live_rankings_scores_and_diagnostics": true
+        },
+        "runtime": {
+          "cold_retrieval_ms": 803.5932,
+          "cuda_build": "12.8",
+          "device": "cuda",
+          "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "gpu_peak_allocated_bytes": 1149970432,
+          "gpu_peak_reserved_bytes": 1168113664,
+          "peak_process_ram_bytes": 4473393152,
+          "precision": "float16",
+          "setup_ms": 91988.7581,
+          "warm_dense_encoding_ms": {
+            "p50": 18.3471,
+            "p95": 25.8892
+          },
+          "warm_dense_ms": {
+            "p50": 37.5481,
+            "p95": 47.7703
+          },
+          "warm_dense_vector_search_ms": {
+            "p50": 18.0939,
+            "p95": 26.1134
+          },
+          "warm_fusion_ms": {
+            "p50": 0.0459,
+            "p95": 0.0687
+          },
+          "warm_lexical_ms": {
+            "p50": 0.7722,
+            "p95": 3.2859
+          },
+          "warm_retrieval_ms": {
+            "p50": 38.5884,
+            "p95": 50.6586
+          },
+          "warmup_status_counts": {
+            "ok": 4
+          }
+        }
+      },
+      "encoder_implementation": {
+        "backends": {
+          "flagembedding": "1.3.5",
+          "qdrant-client": "1.16.2",
+          "torch": "2.10.0+cu128",
+          "transformers": "4.57.6"
+        },
+        "context_tokens": 8192,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "encoder_sha256": "6dcef6785a97bf4200a71315ac8e15b67ba26e1c70b49fd5aaae4ff22bca4e76",
+        "model": "bge-m3",
+        "model_pin_sha256": "a0a52b7fa4cd31ef30964d051f60bd220368d6e09fc9737c4d32748f402cd892",
+        "query_instruction": null,
+        "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+        "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+        "schema_version": 1
+      },
+      "model_and_index": {
+        "index_id": "28bb26cf270454a016422225c4533f2691badf5350381184e5e08132db4dd337",
+        "index_vectors_sha256": "ab029511a688de79d255a6ee79212750273b29e84a8752a7bbd16b57b87b68ac",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer": {
+          "effective_context_tokens": 8192,
+          "max_chunk_tokens": 2141,
+          "max_query_tokens": 141
+        }
+      },
+      "origin_git": "aa98704",
+      "rank_receipt": null,
+      "runtime_one_saved_run": {
+        "batch_size": 1,
+        "cold_retrieval_ms": 803.5932,
+        "cold_status": "ok",
+        "concurrency": 1,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "gpu_peak_allocated_bytes": 1149970432,
+        "gpu_peak_reserved_bytes": 1168113664,
+        "peak_process_ram_bytes": 4473393152,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float16",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "setup_ms": 91988.7581,
+        "warm_dense_encoding_ms": {
+          "count": 240,
+          "max": 83.8303,
+          "p50": 18.3471,
+          "p95": 25.8892
+        },
+        "warm_dense_ms": {
+          "count": 240,
+          "max": 303.5231,
+          "p50": 37.5481,
+          "p95": 47.7703
+        },
+        "warm_dense_vector_search_ms": {
+          "count": 240,
+          "max": 279.1667,
+          "p50": 18.0939,
+          "p95": 26.1134
+        },
+        "warm_fusion_ms": {
+          "count": 240,
+          "max": 0.245,
+          "p50": 0.0459,
+          "p95": 0.0687
+        },
+        "warm_lexical_ms": {
+          "count": 240,
+          "max": 5.3534,
+          "p50": 0.7722,
+          "p95": 3.2859
+        },
+        "warm_retrieval_ms": {
+          "count": 240,
+          "max": 303.728,
+          "p50": 38.5884,
+          "p95": 50.6586
+        },
+        "warmup_status_counts": {
+          "ok": 4
+        }
+      },
+      "settings": {
+        "analyzer": "english-arabic-technical-v1",
+        "candidate_limit": 20,
+        "context_budget_estimated_tokens": 2000,
+        "lexical": {
+          "b": 0.75,
+          "k1": 1.2
+        },
+        "rrf": {
+          "branch_limit": 20,
+          "k": 60,
+          "schema_version": 1
+        }
+      }
+    },
+    "bm25+qwen3-0.6b": {
+      "archive_sha256": "e6822e434a6c5418d867b6fbf30655a037d3b9879382f0af8da75ec722db8246",
+      "committed": {
+        "at_cutoffs": {
+          "binary_gold_ndcg": [
+            0.6401579299060971,
+            0.6791585600754568
+          ],
+          "joint_successes": [
+            81,
+            95
+          ],
+          "mrr": [
+            0.6673611111111111,
+            0.6800562169312169
+          ],
+          "passage_recall": [
+            0.7713888888888889,
+            0.8719444444444445
+          ],
+          "required_fact_recall": [
+            0.7375,
+            0.8416666666666667
+          ]
+        },
+        "branch_status_counts": {
+          "dense": {
+            "ok": 240
+          },
+          "lexical": {
+            "empty": 20,
+            "ok": 220
+          }
+        },
+        "duplicate_and_complement_diagnostics": {
+          "duplicate_packed_texts": 9,
+          "missing_restriction_complements": 0,
+          "overlapping_packed_pairs": 1,
+          "packing_losses_with_packed_duplicates_or_overlap": 0,
+          "partial_joint_options": 20,
+          "partially_covered_multi_document": 12,
+          "shared_branch_candidates": 1589
+        },
+        "failure_attribution": {
+          "candidate_retrieval": 17,
+          "context_packing": 8,
+          "covered": 93,
+          "fusion_cutoff": 2
+        },
+        "packed": {
+          "joint_successes": 93,
+          "passage_recall": 0.8586111111111111,
+          "required_fact_recall": 0.8333333333333334
+        },
+        "packed_joint_all_four_languages": 19,
+        "packed_joint_by_language": {
+          "ar_en_mixed": 24,
+          "ar_jo": 22,
+          "en": 24,
+          "msa": 23
+        },
+        "packed_joint_multi_document": 26,
+        "paired_vs_baselines": {
+          "bge-m3": {
+            "all": {
+              "gained": 19,
+              "lost": 7,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 4,
+              "lost": 1,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 7,
+              "lost": 2,
+              "paired": 30
+            },
+            "en": {
+              "gained": 2,
+              "lost": 2,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 6,
+              "lost": 2,
+              "paired": 30
+            }
+          },
+          "bm25": {
+            "all": {
+              "gained": 12,
+              "lost": 3,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 2,
+              "lost": 0,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 4,
+              "lost": 1,
+              "paired": 30
+            },
+            "en": {
+              "gained": 2,
+              "lost": 2,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 4,
+              "lost": 0,
+              "paired": 30
+            }
+          },
+          "qwen3-0.6b": {
+            "all": {
+              "gained": 17,
+              "lost": 2,
+              "paired": 120
+            },
+            "ar_en_mixed": {
+              "gained": 5,
+              "lost": 1,
+              "paired": 30
+            },
+            "ar_jo": {
+              "gained": 6,
+              "lost": 0,
+              "paired": 30
+            },
+            "en": {
+              "gained": 2,
+              "lost": 0,
+              "paired": 30
+            },
+            "msa": {
+              "gained": 4,
+              "lost": 1,
+              "paired": 30
+            }
+          }
+        },
+        "query_status_counts": {
+          "ok": 240
+        },
+        "repeatability": {
+          "live_runs": 1,
+          "matched_branch_rankings_statuses": 240,
+          "replay_equals_live_rankings_scores_and_diagnostics": true
+        },
+        "runtime": {
+          "cold_retrieval_ms": 810.3652,
+          "cuda_build": "12.8",
+          "device": "cuda",
+          "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "gpu_peak_allocated_bytes": 1214536192,
+          "gpu_peak_reserved_bytes": 1226833920,
+          "peak_process_ram_bytes": 3307876352,
+          "precision": "float16",
+          "setup_ms": 22671.9224,
+          "warm_dense_encoding_ms": {
+            "p50": 60.9889,
+            "p95": 97.3205
+          },
+          "warm_dense_ms": {
+            "p50": 79.8333,
+            "p95": 121.914
+          },
+          "warm_dense_vector_search_ms": {
+            "p50": 18.3346,
+            "p95": 24.7544
+          },
+          "warm_fusion_ms": {
+            "p50": 0.0443,
+            "p95": 0.0571
+          },
+          "warm_lexical_ms": {
+            "p50": 0.7409,
+            "p95": 3.008
+          },
+          "warm_retrieval_ms": {
+            "p50": 80.9854,
+            "p95": 123.6759
+          },
+          "warmup_status_counts": {
+            "ok": 4
+          }
+        }
+      },
+      "encoder_implementation": {
+        "backends": {
+          "flagembedding": "1.3.5",
+          "qdrant-client": "1.16.2",
+          "torch": "2.10.0+cu128",
+          "transformers": "4.57.6"
+        },
+        "context_tokens": 32768,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "encoder_sha256": "6dcef6785a97bf4200a71315ac8e15b67ba26e1c70b49fd5aaae4ff22bca4e76",
+        "model": "qwen3-0.6b",
+        "model_pin_sha256": "fa77e5be0f7bf9504e6c9efea22980aa2cf705c27d4460e17d2cb7970be6f256",
+        "query_instruction": "Given a Cloudflare support question, retrieve relevant documentation passages that help answer the question.",
+        "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+        "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+        "schema_version": 1
+      },
+      "model_and_index": {
+        "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+        "index_vectors_sha256": "86ef2bad939648374cc4f88d9386bcc954d5a1b21d83badcd5d2f893e52e8886",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "tokenizer": {
+          "effective_context_tokens": 32768,
+          "max_chunk_tokens": 3995,
+          "max_query_tokens": 154
+        }
+      },
+      "origin_git": "aa98704",
+      "rank_receipt": null,
+      "runtime_one_saved_run": {
+        "batch_size": 1,
+        "cold_retrieval_ms": 810.3652,
+        "cold_status": "ok",
+        "concurrency": 1,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "gpu_peak_allocated_bytes": 1214536192,
+        "gpu_peak_reserved_bytes": 1226833920,
+        "peak_process_ram_bytes": 3307876352,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float16",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "setup_ms": 22671.9224,
+        "warm_dense_encoding_ms": {
+          "count": 240,
+          "max": 145.2305,
+          "p50": 60.9889,
+          "p95": 97.3205
+        },
+        "warm_dense_ms": {
+          "count": 240,
+          "max": 172.0868,
+          "p50": 79.8333,
+          "p95": 121.914
+        },
+        "warm_dense_vector_search_ms": {
+          "count": 240,
+          "max": 44.9719,
+          "p50": 18.3346,
+          "p95": 24.7544
+        },
+        "warm_fusion_ms": {
+          "count": 240,
+          "max": 0.2179,
+          "p50": 0.0443,
+          "p95": 0.0571
+        },
+        "warm_lexical_ms": {
+          "count": 240,
+          "max": 4.4625,
+          "p50": 0.7409,
+          "p95": 3.008
+        },
+        "warm_retrieval_ms": {
+          "count": 240,
+          "max": 176.8182,
+          "p50": 80.9854,
+          "p95": 123.6759
+        },
+        "warmup_status_counts": {
+          "ok": 4
+        }
+      },
+      "settings": {
+        "analyzer": "english-arabic-technical-v1",
+        "candidate_limit": 20,
+        "context_budget_estimated_tokens": 2000,
+        "lexical": {
+          "b": 0.75,
+          "k1": 1.2
+        },
+        "rrf": {
+          "branch_limit": 20,
+          "k": 60,
+          "schema_version": 1
+        }
+      }
+    },
+    "qwen3-0.6b": {
+      "archive_sha256": "dbaf795b1fb6b7d2c7330b26a09b4131e80e4091d0777d7e1b41eb98a71073d6",
+      "committed": {
+        "at_cutoffs": {
+          "binary_gold_ndcg": [
+            0.58923920171242,
+            0.6218449510393363
+          ],
+          "joint_successes": [
+            66,
+            78
+          ],
+          "mrr": [
+            0.6540277777777778,
+            0.6630886243386243
+          ],
+          "passage_recall": [
+            0.6836111111111111,
+            0.7716666666666666
+          ],
+          "required_fact_recall": [
+            0.6375,
+            0.7125
+          ]
+        },
+        "latency_ms_range": {
+          "cold_retrieval": [
+            632.8694,
+            946.5674
+          ],
+          "warm_query_encode_p50": [
+            57.7737,
+            58.3598
+          ],
+          "warm_query_encode_p95": [
+            85.0674,
+            185.29
+          ],
+          "warm_retrieval_p50": [
+            75.9644,
+            76.4182
+          ],
+          "warm_retrieval_p95": [
+            105.3768,
+            234.389
+          ],
+          "warm_vector_search_p50": [
+            17.686,
+            18.0369
+          ],
+          "warm_vector_search_p95": [
+            24.509,
+            52.8098
+          ]
+        },
+        "packed": {
+          "joint_successes": 78,
+          "passage_recall": 0.7588888888888888,
+          "required_fact_recall": 0.7166666666666667
+        },
+        "packed_joint_all_four_languages": 13,
+        "packed_joint_by_language": {
+          "ar_en_mixed": 20,
+          "ar_jo": 16,
+          "en": 22,
+          "msa": 20
+        },
+        "packed_joint_multi_document": 18,
+        "query_status_counts": {
+          "ok": 240
+        }
+      },
+      "encoder_implementation": {
+        "backends": {
+          "flagembedding": "1.3.5",
+          "qdrant-client": "1.16.2",
+          "torch": "2.10.0+cu128",
+          "transformers": "4.57.6"
+        },
+        "context_tokens": 32768,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "encoder_sha256": "6dcef6785a97bf4200a71315ac8e15b67ba26e1c70b49fd5aaae4ff22bca4e76",
+        "model": "qwen3-0.6b",
+        "model_pin_sha256": "fa77e5be0f7bf9504e6c9efea22980aa2cf705c27d4460e17d2cb7970be6f256",
+        "query_instruction": "Given a Cloudflare support question, retrieve relevant documentation passages that help answer the question.",
+        "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+        "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+        "schema_version": 1
+      },
+      "model_and_index": {
+        "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+        "index_vectors_sha256": "86ef2bad939648374cc4f88d9386bcc954d5a1b21d83badcd5d2f893e52e8886",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "tokenizer": {
+          "effective_context_tokens": 32768,
+          "max_chunk_tokens": 3995,
+          "max_query_tokens": 154
+        }
+      },
+      "origin_git": "60de14f",
+      "rank_receipt": {
+        "canonical_query_results_sha256": "c92184620ee963814899170b575749e79d544a88c3e90f7db99f58026a72d9d6",
+        "cosine_score_absolute_tolerance": 1e-06,
+        "max_cosine_score_delta": 0.0,
+        "rankings_and_evidence_match": true,
+        "runs": 2
+      },
+      "runtime_one_saved_run": {
+        "asset_verify_ms": 1168.5631,
+        "batch_size": 1,
+        "cold_query_encode_ms": 603.4665,
+        "cold_retrieval_ms": 632.8694,
+        "cold_vector_search_ms": 28.7772,
+        "concurrency": 1,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "gpu_peak_allocated_bytes": 1214536192,
+        "gpu_peak_reserved_bytes": 1226833920,
+        "index_open_verify_ms": 479.7427,
+        "model_load_ms": 1494.4206,
+        "peak_process_ram_bytes": 3245268992,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float16",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "tokenizer_init_ms": 15372.8356,
+        "warm_query_encode_ms": {
+          "count": 240,
+          "max": 131.0072,
+          "p50": 57.7737,
+          "p95": 85.0674
+        },
+        "warm_retrieval_ms": {
+          "count": 240,
+          "max": 157.8115,
+          "p50": 76.4182,
+          "p95": 105.3768
+        },
+        "warm_vector_search_ms": {
+          "count": 240,
+          "max": 49.1448,
+          "p50": 18.0369,
+          "p95": 24.509
+        },
+        "warmup_queries": 4
+      },
+      "settings": {
+        "candidate_limit": 20,
+        "context_budget_estimated_tokens": 2000
+      }
+    }
+  },
+  "dense_summary_sha256": "e8c2ea871cc50a1345502fa01ff37bd971a9e5c4efacbf2e8815ab71cc546258",
+  "evaluation": {
+    "answerable_formulations": 120,
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "benchmark_version": "cloudflare-v2.0.0",
+    "candidate_limit": 20,
+    "chunks": 1243,
+    "config_sha256": "3b0ee336d4b291f3087444c2dd69fa58f85ac5bad46c5fb410d5451146ad7812",
+    "context_budget_estimated_tokens": 2000,
+    "formulations": 240,
+    "gold_passages": 61,
+    "rank_cutoffs": [
+      5,
+      10
+    ],
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+    "scenario_families": 48,
+    "scenario_groups": 60,
+    "split": "development"
+  },
+  "reproducibility": {
+    "branch_ids_sha256": "9476350140c05d8a8d1c884cbc3d7dbe896690801ee597b021a2e94a8818c16b",
+    "kind": "verified-archive-replay",
+    "matches_stage23_live_ranked_packed_evidence": true,
+    "query_results_sha256": "6570af97f681f0c9b56f37b75672fd65cb42e79919ded9961e104fc9a56073ba",
+    "report_sha256": "bd7be27175f6c7a38ca2bf6741131cdb0db655950e9dfd59dd4be1cf5e882294",
+    "standalone_processes": 2
+  },
+  "schema_version": 1,
+  "selection": {
+    "branch_limit": 20,
+    "candidate_limit": 20,
+    "estimated_token_budget": 2000,
+    "fusion_k": 60,
+    "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+    "index_vectors_sha256": "86ef2bad939648374cc4f88d9386bcc954d5a1b21d83badcd5d2f893e52e8886",
+    "lexical_config_sha256": "3b0ee336d4b291f3087444c2dd69fa58f85ac5bad46c5fb410d5451146ad7812",
+    "method": "bm25+qwen3-0.6b",
+    "packing": "rank",
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+    "schema_version": 1
+  },
+  "source_summary_sha256": "e02696751ccb114216e88593454501d56627045285125adcb441c5b8775cc177",
+  "trials": {
+    "depth30-full": {
+      "at_cutoffs": {
+        "binary_gold_ndcg": [
+          0.6407360622695424,
+          0.6814518241216049
+        ],
+        "joint_successes": [
+          80,
+          95
+        ],
+        "mrr": [
+          0.6690277777777778,
+          0.6801256613756614
+        ],
+        "passage_recall": [
+          0.7713888888888889,
+          0.8752777777777777
+        ],
+        "required_fact_recall": [
+          0.7291666666666666,
+          0.8375
+        ]
+      },
+      "branch_ids_sha256": "70aa593ece031271bb4c6b97940077f496981248b345744773fce48c25c517ef",
+      "branch_limit": 30,
+      "candidate_limit": 20,
+      "context_budget_estimated_tokens": 2000,
+      "failure_attribution": {
+        "candidate_retrieval": 11,
+        "context_packing": 12,
+        "covered": 91,
+        "fusion_cutoff": 6
+      },
+      "formulations": 240,
+      "packed": {
+        "joint_successes": 91,
+        "passage_recall": 0.8544444444444445,
+        "required_fact_recall": 0.8166666666666667
+      },
+      "packed_joint_all_four_languages": 18,
+      "packed_joint_by_language": {
+        "ar_en_mixed": 24,
+        "ar_jo": 21,
+        "en": 23,
+        "msa": 23
+      },
+      "packed_joint_multi_document": 25,
+      "packing": "rank",
+      "paired_vs_finalist": {
+        "ar_en_mixed": {
+          "gains": 0,
+          "losses": 0,
+          "queries": 30
+        },
+        "ar_jo": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "en": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "msa": {
+          "gains": 0,
+          "losses": 0,
+          "queries": 30
+        },
+        "multi_document": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 48
+        },
+        "overall": {
+          "gains": 0,
+          "losses": 2,
+          "queries": 120
+        },
+        "straightforward": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 72
+        }
+      },
+      "query_results_sha256": "bbb2ecabceaa0439f4190e562bfd5a6a3b31a1d26be836d985c425ed05d8db2c",
+      "query_status_counts": {
+        "ok": 240
+      },
+      "rrf_k": 60,
+      "runtime": {
+        "batch_size": 1,
+        "concurrency": 1,
+        "cuda_build": "12.8",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "gpu_peak_allocated_bytes": 1214536192,
+        "gpu_peak_reserved_bytes": 1226833920,
+        "peak_process_ram_bytes": 3305451520,
+        "platform": "Windows-11-10.0.26300-SP0",
+        "precision": "float16",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "python": "3.12.12",
+        "setup_ms": 56884.4467,
+        "warm_dense_encoding_ms": {
+          "count": 240,
+          "max": 251.375,
+          "p50": 79.7285,
+          "p95": 202.3424
+        },
+        "warm_dense_vector_search_ms": {
+          "count": 240,
+          "max": 124.42,
+          "p50": 23.0878,
+          "p95": 58.2538
+        },
+        "warm_lexical_ms": {
+          "count": 240,
+          "max": 8.5352,
+          "p50": 0.91,
+          "p95": 4.9464
+        },
+        "warm_retrieval_ms": {
+          "count": 240,
+          "max": 343.9448,
+          "p50": 104.3429,
+          "p95": 259.4537
+        }
+      }
+    },
+    "depth30-probe": {
+      "queries": 17,
+      "ranked_recovered": 2,
+      "union_recovered": 6
+    },
+    "distinct-sections": {
+      "at_cutoffs": {
+        "binary_gold_ndcg": [
+          0.6401579299060971,
+          0.6791585600754568
+        ],
+        "joint_successes": [
+          81,
+          95
+        ],
+        "mrr": [
+          0.6673611111111111,
+          0.6800562169312169
+        ],
+        "passage_recall": [
+          0.7713888888888889,
+          0.8719444444444445
+        ],
+        "required_fact_recall": [
+          0.7375,
+          0.8416666666666667
+        ]
+      },
+      "branch_ids_sha256": "9476350140c05d8a8d1c884cbc3d7dbe896690801ee597b021a2e94a8818c16b",
+      "branch_limit": 20,
+      "candidate_limit": 20,
+      "context_budget_estimated_tokens": 2000,
+      "failure_attribution": {
+        "candidate_retrieval": 17,
+        "context_packing": 12,
+        "covered": 89,
+        "fusion_cutoff": 2
+      },
+      "formulations": 240,
+      "packed": {
+        "joint_successes": 89,
+        "passage_recall": 0.8419444444444444,
+        "required_fact_recall": 0.8166666666666667
+      },
+      "packed_joint_all_four_languages": 18,
+      "packed_joint_by_language": {
+        "ar_en_mixed": 23,
+        "ar_jo": 21,
+        "en": 23,
+        "msa": 22
+      },
+      "packed_joint_multi_document": 26,
+      "packing": "distinct-sections",
+      "paired_vs_finalist": {
+        "ar_en_mixed": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "ar_jo": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "en": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "msa": {
+          "gains": 0,
+          "losses": 1,
+          "queries": 30
+        },
+        "multi_document": {
+          "gains": 0,
+          "losses": 0,
+          "queries": 48
+        },
+        "overall": {
+          "gains": 0,
+          "losses": 4,
+          "queries": 120
+        },
+        "straightforward": {
+          "gains": 0,
+          "losses": 4,
+          "queries": 72
+        }
+      },
+      "query_results_sha256": "0bb9bb6cbdb78c3c5f2dcd17eabf39f7106735fbe24c481928098d07d429b204",
+      "query_status_counts": {
+        "ok": 240
+      },
+      "rrf_k": 60
+    }
+  }
+}
