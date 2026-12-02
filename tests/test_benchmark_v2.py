@@ -1007,14 +1007,14 @@ def test_custody_generation_compiles_pins_and_resumes_after_rejection(
     monkeypatch.setattr(
         authoring, "_source_pool", lambda *args: {"p1": (document, 1, excerpt)}
     )
-    bad = authoring.Draft(
+    bad = authoring.Draft[authoring.AnswerDraftRubric](
         variants=_scenario("fake-proposal").variants,
         protected_literals=(),
-        rubric={"facts": [_fact("f1", ("unknown",)).model_dump(mode="json")]},
+        rubric=authoring.AnswerDraftRubric(facts=(_fact("f1", ("unknown",)),)),
     )
     good = bad.model_copy(
         update={
-            "rubric": {"facts": [_fact("f1", ("p1",)).model_dump(mode="json")]},
+            "rubric": authoring.AnswerDraftRubric(facts=(_fact("f1", ("p1",)),)),
         }
     )
     model = Mock()
@@ -1024,16 +1024,180 @@ def test_custody_generation_compiles_pins_and_resumes_after_rejection(
     assert finished.scenarios[0].rubric.passages[0].excerpt == excerpt
     assert finished.scenarios[0].review is None
     assert model.ask.call_count == 2 and results == [finished]
+    assert model.ask.call_args.args[0].endswith(
+        authoring._RETRY_GUIDANCE[authoring.RejectionReason.EVIDENCE_REFERENCE]
+    )
+    assert model.ask.call_args.args[1]["passages"] == {
+        "p1": {"article": 1, "text": excerpt}
+    }
+    assert model.ask.call_args.args[-1] is type(good)
+    restored = BenchmarkPartition.model_validate_json(record_bytes(finished))
     assert (
-        authoring.generate_holdout(dev, corpus, model, finished, results.append)
+        authoring.generate_holdout(dev, corpus, model, restored, results.append)
         == finished
     )
     assert model.ask.call_count == 2
-    with pytest.raises(ValueError, match="slot could not be filled"):
-        model.ask.side_effect = None
-        model.ask.return_value = bad
-        authoring.generate_holdout(dev, corpus, model, None, results.append)
+    monkeypatch.setattr(authoring, "_SLOTS", authoring._SLOTS * 2)
+    mismatched = good.model_copy(
+        update={
+            "variants": good.variants.model_copy(
+                update={"en": good.variants.en + " private-sentinel"}
+            ),
+            "protected_literals": ("private-sentinel",),
+        }
+    )
+    translations = authoring.Translations(**good.variants.model_dump(exclude={"en"}))
+    model.ask.side_effect = [bad, mismatched, translations, bad]
+    with pytest.raises(
+        authoring.LocalInferenceError,
+        match=r"slot could not be filled.*\(evidence_reference=2, split_validation=2\)",
+    ) as error:
+        authoring.generate_holdout(dev, corpus, model, restored, results.append)
+    assert error.value.reason == authoring.RejectionReason.SLOT_EXHAUSTED
+    assert "unknown" not in str(error.value)
+    assert "private-sentinel" not in str(error.value)
+    assert model.ask.call_count == 6
+    translation_call = model.ask.call_args_list[-2].args
+    assert translation_call[1] == {
+        "en": good.variants.en + " [[L1]]",
+        "placeholders": ("[[L1]]",),
+    }
+    assert translation_call[2] is authoring.Translations
+    assert model.ask.call_args.args[0].endswith(
+        authoring._RETRY_GUIDANCE[authoring.RejectionReason.SPLIT]
+    )
+    assert "private-sentinel" not in model.ask.call_args.args[0]
     assert results == [finished]
+
+
+def test_custody_translation_retry_keeps_english_literals_and_pinned_evidence(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    dev, _, corpus = portfolio_inputs
+    monkeypatch.setattr(
+        authoring, "_SLOTS", ((BenchmarkTopic.DNS, ScenarioType.STRAIGHTFORWARD),)
+    )
+    document = corpus.prepared["fixture-one"]
+    excerpt = document.text.splitlines()[0]
+    pool = {"p1": (document, 1, excerpt)}
+    monkeypatch.setattr(authoring, "_source_pool", Mock(return_value=pool))
+    variants = PromptVariants(
+        en="Why is the DNS record still cached?",
+        msa="لماذا لا يزال السجل محفوظًا مؤقتًا؟",
+        ar_jo="ليش السجل لسه مخزّن؟",
+        ar_en_mixed="ليش السجل لسه cached؟",
+    )
+    draft = authoring.Draft[authoring.AnswerDraftRubric](
+        variants=variants,
+        protected_literals=("DNS", "DNS record"),
+        rubric=authoring.AnswerDraftRubric(facts=(_fact("f1", ("p1",)),)),
+    )
+    model = Mock()
+    model.ask.side_effect = [
+        draft,
+        authoring.Translations(
+            msa="لماذا لا يزال [[L2]] محفوظًا مؤقتًا؟",
+            ar_jo="ليش [[L2]] لسه مخزّن؟",
+            ar_en_mixed="ليش [[L2]] لسه cached؟",
+        ),
+    ]
+    checkpoint = Mock()
+    finished = authoring.generate_holdout(dev, corpus, model, None, checkpoint)
+    scenario = finished.scenarios[0]
+    assert scenario.variants.en == variants.en
+    assert scenario.protected_literals == ("DNS", "DNS record")
+    assert all(
+        "DNS record" in question and "[[" not in question
+        for question in scenario.variants.model_dump().values()
+    )
+    assert scenario.rubric == authoring.compile_candidate(0, draft, pool).rubric
+    assert model.ask.call_count == 2
+    checkpoint.assert_called_once_with(finished)
+
+
+def test_custody_multi_document_draft_requires_a_fact_from_each_article(
+    portfolio_inputs: tuple[BenchmarkPartition, BenchmarkPartition, Bundle],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, _, corpus = portfolio_inputs
+    monkeypatch.setattr(
+        authoring, "_SLOTS", ((BenchmarkTopic.DNS, ScenarioType.MULTI_DOCUMENT),)
+    )
+    pool = {
+        f"p{index}": (article, 1, article.text.splitlines()[0])
+        for index, article in enumerate(corpus.prepared.values(), 1)
+    }
+    first = authoring.DraftFact(
+        statement="First source establishes one step.", passage_id="p1"
+    )
+    second = authoring.DraftFact(
+        statement="Second source establishes another step.", passage_id="p2"
+    )
+    draft = authoring.Draft[authoring.MultiDocumentDraftRubric](
+        variants=_scenario("synthetic-multi").variants,
+        protected_literals=(),
+        rubric=authoring.MultiDocumentDraftRubric(
+            first_article_fact=first,
+            second_article_fact=second,
+        ),
+    )
+    case = authoring.compile_candidate(0, draft, pool)
+    assert tuple(fact.alternatives[0].passage_ids for fact in case.rubric.facts) == (
+        ("p1",),
+        ("p2",),
+    )
+    assert len({passage.source_span.source for passage in case.rubric.passages}) == 2
+    same_source = draft.model_copy(
+        update={
+            "rubric": draft.rubric.model_copy(
+                update={
+                    "second_article_fact": second.model_copy(
+                        update={"passage_id": "p1"}
+                    )
+                }
+            )
+        }
+    )
+    with pytest.raises(
+        ValidationError, match="multi-document evidence must require distinct"
+    ):
+        authoring.compile_candidate(0, same_source, pool)
+
+
+@pytest.mark.parametrize("kind", list(ScenarioType))
+def test_ollama_authoring_schema_requires_rubric_fields(
+    kind: ScenarioType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    model = authoring.LocalOllama()
+    transport = Mock(
+        return_value={
+            "done": True,
+            "message": {
+                "content": json.dumps(
+                    {
+                        "variants": _scenario("synthetic").variants.model_dump(),
+                        "protected_literals": [],
+                        "rubric": {},
+                    }
+                )
+            },
+        }
+    )
+    monkeypatch.setattr(model, "_request", transport)
+    with pytest.raises(authoring.LocalInferenceError) as error:
+        model.ask("Synthetic", {}, authoring._DRAFT_TYPES[kind])
+    assert error.value.reason == authoring.RejectionReason.OUTPUT_SCHEMA
+    schema = json.loads(transport.call_args.args[1])["format"]
+    ref = schema["properties"]["rubric"]["$ref"].split("/")[-1]
+    assert schema["$defs"][ref]["required"]
+    assert schema["$defs"][ref]["additionalProperties"] is False
+    assert list(schema["$defs"]["PromptVariants"]["properties"]) == [
+        "en",
+        "msa",
+        "ar_jo",
+        "ar_en_mixed",
+    ]
 
 
 @pytest.mark.parametrize("fault", ["account", "offline", "drive", "device", "valid"])
@@ -1116,7 +1280,8 @@ def test_ollama_checks_local_model_and_rejects_invalid_or_truncated_output(
             {"models": [{**tag, "remote_host": "unused.example"}]},
             {"models": [tag]},
             {"done": True, "done_reason": "length"},
-            {"done": True, "message": {"content": "{}"}},
+            {"done": False, "message": {"content": "synthetic-private-text"}},
+            {"done": True, "message": {"content": '{"synthetic-private-key":42}'}},
             {
                 "done": True,
                 "message": {"content": '{"passed":true,"reason":"synthetic"}'},
@@ -1127,11 +1292,15 @@ def test_ollama_checks_local_model_and_rejects_invalid_or_truncated_output(
     with pytest.raises(authoring.LocalInferenceError, match="cached locally"):
         model.model_digest()
     assert model.model_digest() == "e" * 64
-    for _ in range(2):
-        with pytest.raises(
-            authoring.LocalInferenceError, match="incomplete or invalid"
-        ):
+    for reason in (
+        authoring.RejectionReason.OUTPUT_LIMIT,
+        authoring.RejectionReason.RESPONSE,
+        authoring.RejectionReason.OUTPUT_SCHEMA,
+    ):
+        with pytest.raises(authoring.LocalInferenceError) as error:
             model.ask("Synthetic", {}, authoring.Verdict)
+        assert error.value.reason == reason
+        assert "synthetic-private" not in str(error.value)
     assert model.ask("Synthetic", {}, authoring.Verdict).passed
     path, body = transport.call_args.args
     assert path == "/api/chat" and json.loads(body)["model"] == "qwen3.5:4b"
@@ -1351,10 +1520,10 @@ def test_authoring_uses_unrestricted_source_lines_and_allows_scope_cases(
     )
     assert {item[0].document_id for item in pool.values()} == articles.keys()
     assert authoring._source_pool(altered, None, ScenarioType.OUT_OF_DOMAIN, 0) == {}
-    scope = authoring.Draft(
+    scope = authoring.Draft[ScopeRubric](
         variants=_scenario("synthetic-scope").variants,
         protected_literals=(),
-        rubric=_SCOPE.model_dump(mode="json"),
+        rubric=_SCOPE,
     )
     assert (
         authoring.compile_candidate(39, scope, {}).rubric.expected_action

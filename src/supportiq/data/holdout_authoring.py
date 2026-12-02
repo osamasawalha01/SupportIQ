@@ -2,20 +2,26 @@
 
 import json
 import re
+from collections import Counter
 from collections.abc import Callable
+from enum import StrEnum
 from http.client import HTTPConnection, HTTPException
 
 from pydantic import Field, StrictBool
 
-from supportiq.schemas._common import Contract, NonBlankText
+from supportiq.schemas._common import Contract, NonBlankText, RecordId
 from supportiq.schemas.benchmark import BenchmarkSplit, PromptVariants
 from supportiq.schemas.benchmark_v2 import (
     BenchmarkPartition,
     BenchmarkTopic,
+    ClarifyRubric,
+    EvidenceOption,
     GoldPassage,
     RequiredFact,
     ScenarioType,
     ScenarioV2,
+    ScopeRubric,
+    UnsupportedRubric,
     WorkflowAction,
 )
 
@@ -61,8 +67,26 @@ _SYSTEM = (
 )
 
 
+class RejectionReason(StrEnum):
+    TRANSPORT = "ollama_transport"
+    HTTP_STATUS = "ollama_http_status"
+    RESPONSE = "ollama_response"
+    OUTPUT_LIMIT = "output_token_limit"
+    OUTPUT_SCHEMA = "output_schema"
+    LOCAL_MODEL = "local_model"
+    EVIDENCE_REFERENCE = "evidence_reference"
+    SCENARIO = "scenario_schema"
+    SPLIT = "split_validation"
+    EVIDENCE_MAPPING = "evidence_mapping"
+    SLOT_EXHAUSTED = "slot_exhausted"
+
+
 class LocalInferenceError(ValueError):
     """A private-session failure with no payload in the error text."""
+
+    def __init__(self, reason: RejectionReason, message: str) -> None:
+        super().__init__(message)
+        self.reason = reason
 
 
 class LocalOllama:
@@ -79,18 +103,33 @@ class LocalOllama:
             )
             response = connection.getresponse()
             if response.status != 200:
-                raise LocalInferenceError("local Ollama returned a non-success status")
+                raise LocalInferenceError(
+                    RejectionReason.HTTP_STATUS,
+                    "local Ollama returned a non-success status",
+                )
             content = response.read(262145)
             if len(content) > 262144:
                 raise LocalInferenceError(
-                    "local Ollama response exceeded the safety bound"
+                    RejectionReason.RESPONSE,
+                    "local Ollama response exceeded the safety bound",
                 )
             result = json.loads(content)
             if not isinstance(result, dict):
-                raise LocalInferenceError("local Ollama returned an invalid response")
+                raise LocalInferenceError(
+                    RejectionReason.RESPONSE,
+                    "local Ollama returned an invalid response",
+                )
             return result
-        except (OSError, HTTPException, UnicodeError, json.JSONDecodeError):
-            raise LocalInferenceError("cannot read the local Ollama response") from None
+        except (OSError, HTTPException):
+            raise LocalInferenceError(
+                RejectionReason.TRANSPORT,
+                "cannot reach or read the local Ollama response",
+            ) from None
+        except (UnicodeError, json.JSONDecodeError):
+            raise LocalInferenceError(
+                RejectionReason.RESPONSE,
+                "cannot read the local Ollama response as JSON",
+            ) from None
         finally:
             connection.close()
 
@@ -104,14 +143,17 @@ class LocalOllama:
                 and re.fullmatch(r"[a-f0-9]{64}", item.get("digest", ""))
             ):
                 return item["digest"]
-        raise LocalInferenceError("approved model must already be cached locally")
+        raise LocalInferenceError(
+            RejectionReason.LOCAL_MODEL, "approved model must already be cached locally"
+        )
 
     def ask[T: Contract](
         self, instruction: str, data: object, result_type: type[T]
     ) -> T:
         result = self._request(
             "/api/chat",
-            _json(
+            # Preserve schema order so the English question comes before its translations.
+            json.dumps(
                 {
                     "model": _MODEL,
                     "stream": False,
@@ -129,16 +171,32 @@ class LocalOllama:
                             "content": instruction + "\n" + _json(data).decode(),
                         },
                     ],
-                }
-            ),
+                },
+                ensure_ascii=False,
+                allow_nan=False,
+            ).encode("utf-8"),
         )
+        if result.get("done_reason") == "length":
+            raise LocalInferenceError(
+                RejectionReason.OUTPUT_LIMIT,
+                "local Ollama reached the output token limit",
+            )
+        message = result.get("message")
+        if (
+            result.get("done") is not True
+            or not isinstance(message, dict)
+            or not isinstance(content := message.get("content"), str)
+        ):
+            raise LocalInferenceError(
+                RejectionReason.RESPONSE,
+                "local Ollama returned an incomplete chat response",
+            )
         try:
-            if result["done"] is not True or result.get("done_reason") == "length":
-                raise ValueError
-            return result_type.model_validate_json(result["message"]["content"])
+            return result_type.model_validate_json(content)
         except (KeyError, TypeError, ValueError):
             raise LocalInferenceError(
-                "local Ollama returned incomplete or invalid structured output"
+                RejectionReason.OUTPUT_SCHEMA,
+                "local Ollama content failed structured output validation",
             ) from None
 
 
@@ -152,19 +210,64 @@ class CaseReview(Contract):
     multilingual_equivalence: Verdict
 
 
-class Draft(Contract):
+class AnswerDraftRubric(Contract):
+    facts: tuple[RequiredFact, ...] = Field(min_length=1)
+
+
+class DraftFact(Contract):
+    statement: NonBlankText
+    passage_id: RecordId
+
+
+class MultiDocumentDraftRubric(Contract):
+    first_article_fact: DraftFact
+    second_article_fact: DraftFact
+
+
+class Draft[R: Contract](Contract):
     variants: PromptVariants
     protected_literals: tuple[NonBlankText, ...]
-    rubric: dict
+    rubric: R
 
 
-_RUBRIC_GUIDE = {
-    ScenarioType.STRAIGHTFORWARD: "facts: [{fact_id, statement, alternatives: [{passage_ids, complements: []}]}]. One article must suffice.",
-    ScenarioType.MULTI_DOCUMENT: "facts: [{fact_id, statement, alternatives: [{passage_ids, complements: []}]}]. Require two different articles to jointly answer the question.",
-    ScenarioType.CLARIFICATION: "missing_detail, question_goal, why_material. Omit a detail that changes the diagnosis.",
-    ScenarioType.UNSUPPORTED_IN_DOMAIN: "missing_evidence, coverage_check, safe_next_step. Ask a specific plausible question in scope and mark full-corpus screening pending.",
-    ScenarioType.OUT_OF_DOMAIN: "scope_boundary, expected_handling. Use a natural synthetic request without giving its label away.",
+class Translations(Contract):
+    msa: NonBlankText
+    ar_jo: NonBlankText
+    ar_en_mixed: NonBlankText
+
+
+_DRAFT_TYPES = {
+    ScenarioType.STRAIGHTFORWARD: Draft[AnswerDraftRubric],
+    ScenarioType.MULTI_DOCUMENT: Draft[MultiDocumentDraftRubric],
+    ScenarioType.CLARIFICATION: Draft[ClarifyRubric],
+    ScenarioType.UNSUPPORTED_IN_DOMAIN: Draft[UnsupportedRubric],
+    ScenarioType.OUT_OF_DOMAIN: Draft[ScopeRubric],
 }
+_RUBRIC_GUIDE = {
+    ScenarioType.STRAIGHTFORWARD: "One article must suffice. Each evidence alternative lists the passage IDs that support its fact.",
+    ScenarioType.MULTI_DOCUMENT: "Ask for two related details that are both needed. For first_article_fact choose one passage with article number 1. For second_article_fact choose one passage with article number 2. Each statement must be supported by its passage and contribute a different part of the answer.",
+    ScenarioType.CLARIFICATION: "Omit a detail that changes the diagnosis. State what to ask and why it matters.",
+    ScenarioType.UNSUPPORTED_IN_DOMAIN: "Ask a specific plausible question in scope and mark full-corpus screening pending.",
+    ScenarioType.OUT_OF_DOMAIN: "Choose a natural support request outside Cloudflare that needs no exact command, hostname, code, or product name. Use an empty protected_literals array. Keep scope labels out of all four questions.",
+}
+_DRAFT_INSTRUCTION = (
+    "Draft one fictional support case. Write one short question per field, with the same "
+    "intent and symptoms in distinct wording: en in English, msa in Modern Standard Arabic, "
+    "ar_jo in colloquial Jordanian Arabic, and ar_en_mixed in Jordanian Arabic with English "
+    "technical terms. Use protected_literals only for verbatim commands, hostnames, error "
+    "codes, abbreviations, or config keys from the English question. Copy each exactly "
+    "into all four questions, including casing. Translate descriptive phrases and omit "
+    "them from protected_literals. Use [] if no exact literal applies. Article numbers "
+    "and passage IDs (p1, p2, etc.) are for citations only. Avoid the listed intents."
+)
+_RETRY_GUIDANCE = {
+    RejectionReason.OUTPUT_LIMIT: "Keep each question and each rubric field to one short sentence.",
+    RejectionReason.OUTPUT_SCHEMA: "Fill every required field in the JSON schema and keep the specified field names.",
+    RejectionReason.EVIDENCE_REFERENCE: "Cite the keys of passages, not the article names.",
+    RejectionReason.SPLIT: "Check that the four questions are distinct. Use different wording for msa and ar_jo, mix in English for ar_en_mixed, and repeat every protected literal exactly in all four.",
+    RejectionReason.SCENARIO: "Follow the evidence guidance: use distinct fact IDs and cite all necessary sources.",
+}
+_LITERAL_MARKER = re.compile(r"\[\[L[0-9]+\]\]")
 
 
 def _case_id(index: int) -> str:
@@ -219,9 +322,21 @@ def compile_candidate(
     pool: dict[str, tuple[PreparedDocument, int, str]],
 ) -> ScenarioV2:
     topic, kind = _SLOTS[index]
-    rubric = dict(draft.rubric)
     if kind in _ANSWERABLE:
-        facts = tuple(RequiredFact.model_validate(fact) for fact in rubric["facts"])
+        if kind == ScenarioType.MULTI_DOCUMENT:
+            facts = tuple(
+                RequiredFact(
+                    fact_id=f"f{number}",
+                    statement=fact.statement,
+                    alternatives=(EvidenceOption(passage_ids=(fact.passage_id,)),),
+                )
+                for number, fact in enumerate(
+                    (draft.rubric.first_article_fact, draft.rubric.second_article_fact),
+                    1,
+                )
+            )
+        else:
+            facts = draft.rubric.facts
         used = sorted(
             {
                 ident
@@ -230,6 +345,11 @@ def compile_candidate(
                 for ident in option.passage_ids
             }
         )
+        if any(ident not in pool for ident in used):
+            raise LocalInferenceError(
+                RejectionReason.EVIDENCE_REFERENCE,
+                "candidate cited a passage outside the supplied pool",
+            )
         passages = []
         for ident in used:
             document, line, excerpt = pool[ident]
@@ -242,7 +362,9 @@ def compile_candidate(
                     excerpt=excerpt,
                 )
             )
-        rubric["passages"] = passages
+        rubric = {"facts": facts, "passages": passages}
+    else:
+        rubric = draft.rubric.model_dump()
     rubric.update(scenario_type=kind, expected_action=_ACTIONS[kind])
     return ScenarioV2(
         scenario_id=_case_id(index),
@@ -253,6 +375,41 @@ def compile_candidate(
         protected_literals=draft.protected_literals,
         rubric=rubric,
     )
+
+
+def _repair_translations(model: LocalOllama, case: ScenarioV2) -> ScenarioV2:
+    english = case.variants.en
+    markers = {
+        literal: f"[[L{number}]]"
+        for number, literal in enumerate(dict.fromkeys(case.protected_literals), 1)
+    }
+    if markers:
+        # Match longer literals first so, for example, a whole command stays together.
+        pattern = "|".join(map(re.escape, sorted(markers, key=len, reverse=True)))
+        english = re.sub(pattern, lambda match: markers[match[0]], english)
+    originals = {
+        marker: literal for literal, marker in markers.items() if marker in english
+    }
+    translations = model.ask(
+        "Translate the English support question without changing its intent, symptoms, "
+        "or level of detail. Write three distinct versions: msa in Modern Standard Arabic; "
+        "ar_jo in spoken Jordanian Arabic (e.g. شو, مش, عندي); ar_en_mixed in Jordanian "
+        "Arabic mixed with English technical language. Keep each placeholder (for example "
+        "[[L1]]) verbatim in the corresponding position in every version.",
+        {"en": english, "placeholders": tuple(originals)},
+        Translations,
+    )
+    restored = {}
+    for language, text in translations.model_dump().items():
+        if set(_LITERAL_MARKER.findall(text)) != originals.keys():
+            raise LocalInferenceError(
+                RejectionReason.SPLIT, "translation changed a protected placeholder"
+            )
+        restored[language] = _LITERAL_MARKER.sub(
+            lambda match: originals[match[0]], text
+        )
+    variants = PromptVariants(en=case.variants.en, **restored)
+    return case.model_copy(update={"variants": variants})
 
 
 def generate_holdout(
@@ -269,31 +426,51 @@ def generate_holdout(
         map_partition_evidence(existing, corpus)
     for index in range(len(accepted), len(_SLOTS)):
         topic, kind = _SLOTS[index]
+        rejected: Counter[RejectionReason] = Counter()
+        correction = ""
+        repair_next = None
         for attempt in range(4):
-            pool = _source_pool(corpus, topic, kind, index + attempt)
+            repair = repair_next
+            repair_next = None
+            phase = RejectionReason.OUTPUT_SCHEMA
             try:
-                proposal = model.ask(
-                    "Draft a new support case. Give equivalent short English, MSA, Jordanian "
-                    "Arabic, and mixed Arabic-English formulations using fictional details. "
-                    "Declare exact shared technical literals. Use only the requested rubric "
-                    "keys. Cite only supplied passage IDs and avoid the listed intents.",
-                    {
-                        "topic": topic,
-                        "scenario_type": kind,
-                        "rubric_keys": _RUBRIC_GUIDE[kind],
-                        "passages": {
-                            ident: {"article": doc.document_id, "text": excerpt}
-                            for ident, (doc, _, excerpt) in pool.items()
+                if repair is not None:
+                    case = _repair_translations(model, repair)
+                else:
+                    pool = _source_pool(corpus, topic, kind, index + attempt)
+                    articles = {
+                        document_id: number
+                        for number, document_id in enumerate(
+                            dict.fromkeys(
+                                doc.document_id for doc, _, _ in pool.values()
+                            ),
+                            1,
+                        )
+                    }
+                    proposal = model.ask(
+                        _DRAFT_INSTRUCTION + correction,
+                        {
+                            "topic": topic,
+                            "scenario_type": kind,
+                            "rubric_guidance": _RUBRIC_GUIDE[kind],
+                            "passages": {
+                                ident: {
+                                    "article": articles[doc.document_id],
+                                    "text": excerpt,
+                                }
+                                for ident, (doc, _, excerpt) in pool.items()
+                            },
+                            "avoid_intents": [
+                                row.variants.en
+                                for row in (*development.scenarios, *accepted)
+                                if row.topic == topic
+                            ][-10:],
                         },
-                        "avoid_intents": [
-                            row.variants.en
-                            for row in (*development.scenarios, *accepted)
-                            if row.topic == topic
-                        ][-10:],
-                    },
-                    Draft,
-                )
-                case = compile_candidate(index, proposal, pool)
+                        _DRAFT_TYPES[kind],
+                    )
+                    phase = RejectionReason.SCENARIO
+                    case = compile_candidate(index, proposal, pool)
+                phase = RejectionReason.SCENARIO
                 candidate = BenchmarkPartition(
                     schema_version=2,
                     benchmark_version=development.benchmark_version,
@@ -301,19 +478,39 @@ def generate_holdout(
                     split=BenchmarkSplit.HELD_OUT,
                     scenarios=(*accepted, case),
                 )
+                phase = RejectionReason.SPLIT
                 validate_split_isolation(development, candidate)
+                phase = RejectionReason.EVIDENCE_MAPPING
                 map_partition_evidence(
                     candidate.model_copy(update={"scenarios": (case,)}), corpus
                 )
+            except LocalInferenceError as exc:
+                phase = exc.reason
             except (ValueError, KeyError, TypeError):
-                continue
-            checkpoint(candidate)
-            accepted.append(case)
-            existing = candidate
-            break
+                pass
+            else:
+                checkpoint(candidate)
+                accepted.append(case)
+                existing = candidate
+                break
+            rejected[phase] += 1
+            correction = " " + _RETRY_GUIDANCE.get(phase, "")
+            if (
+                phase == RejectionReason.SPLIT
+                and repair is None
+                and not _LITERAL_MARKER.search(case.variants.en)
+                and all(
+                    literal in case.variants.en for literal in case.protected_literals
+                )
+            ):
+                repair_next = case
         else:
+            counts = ", ".join(
+                f"{reason}={count}" for reason, count in sorted(rejected.items())
+            )
             raise LocalInferenceError(
-                "slot could not be filled after four attempts; saved checkpoint remains usable"
+                RejectionReason.SLOT_EXHAUSTED,
+                f"slot could not be filled after four attempts; saved checkpoint remains usable ({counts})",
             )
     assert existing is not None
     check_allocation(existing, complete=True)
