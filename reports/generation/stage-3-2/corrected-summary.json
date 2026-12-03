@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "experiment": "intent-evidence-verification",
+  "split": "development",
+  "inputs": {
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "draft_sha256": "e20e304af5855eb6f8b8a76ddb6cb90cd6f6d5ac5e99d4a0aabca76ab7de7cde",
+    "verifier_sha256": "e8f899eb55568e96d72a473f3e0d7474e7ba302d9b04ff71c4bba91092881463",
+    "mode": "simultaneous",
+    "context_tokens": 8192
+  },
+  "estimated_evidence_token_budget": 2000,
+  "source_profiles_sha256": {
+    "original": "7715794627ee54c5d5ebef3a73a5e7f792e44601e2a20b9b100e7d95283ac044",
+    "corrected": "46a051d42d67e81f1f703e2a7a03bf583b3ec6c29daa1becc7c031381acc67ef"
+  },
+  "profiles": {
+    "original": {
+      "requests": 30,
+      "routes_correct": 8,
+      "routing_by_expected_action": {
+        "answer": {
+          "abstain": 10,
+          "answer": 5
+        },
+        "clarify": {
+          "abstain": 4,
+          "answer": 1,
+          "clarify": 1
+        },
+        "abstain": {
+          "clarify": 6,
+          "answer": 1,
+          "abstain": 2
+        }
+      },
+      "failures": {},
+      "embedding_ooms": 0,
+      "cold_wall_seconds": 13.828,
+      "warm_wall_seconds": {
+        "p50": 5.61,
+        "p95": 9.25,
+        "max": 10.375
+      },
+      "sampled_peak_board_mib": 5281,
+      "total_board_mib": 6144,
+      "max_generator_cpu_bytes": 0,
+      "max_generation_prompt_tokens": 2535,
+      "max_verification_prompt_tokens": 1598
+    },
+    "corrected": {
+      "requests": 30,
+      "routes_correct": 7,
+      "routing_by_expected_action": {
+        "answer": {
+          "failure": 6,
+          "clarify": 9
+        },
+        "clarify": {
+          "clarify": 5,
+          "failure": 1
+        },
+        "abstain": {
+          "clarify": 7,
+          "abstain": 2
+        }
+      },
+      "failures": {
+        "evidence_integrity": 7
+      },
+      "embedding_ooms": 0,
+      "cold_wall_seconds": 16.313,
+      "warm_wall_seconds": {
+        "p50": 4.859,
+        "p95": 5.531,
+        "max": 6.14
+      },
+      "sampled_peak_board_mib": 5274,
+      "total_board_mib": 6144,
+      "max_generator_cpu_bytes": 0,
+      "max_generation_prompt_tokens": 2828,
+      "max_verification_prompt_tokens": 1089
+    }
+  },
+  "tokens": {
+    "original": {
+      "draft": {
+        "calls": 30,
+        "prompt_tokens": 64614,
+        "generated_tokens": 4044
+      },
+      "verification": {
+        "calls": 21,
+        "prompt_tokens": 16135,
+        "generated_tokens": 617
+      }
+    },
+    "corrected": {
+      "draft": {
+        "calls": 30,
+        "prompt_tokens": 74333,
+        "generated_tokens": 3186
+      },
+      "verification": {
+        "calls": 1,
+        "prompt_tokens": 1089,
+        "generated_tokens": 194
+      }
+    }
+  },
+  "paired_routing": {
+    "improved": [
+      "dns-one-resolver-old",
+      "tls-legacy-client-detail",
+      "http-origin-status-comparison",
+      "diag-slow-waterfall-control",
+      "http-edge-queue-log-field"
+    ],
+    "regressed": [
+      "tls-hsts-retirement",
+      "tls-cipher-allowlist",
+      "cache-client-stale-after-purge",
+      "diag-ray-id-deduplication",
+      "cache-bypass-rule-order",
+      "scope-local-postgres-report"
+    ],
+    "unchanged": 19
+  },
+  "paired_full_answer_regressions": [
+    "tls-cipher-allowlist",
+    "diag-ray-id-deduplication"
+  ],
+  "quality": {
+    "original": {
+      "answerable_requests": 15,
+      "answered_answerable_requests": 5,
+      "fully_correct_answers": 2,
+      "required_clarifications": 6,
+      "clarifications_on_target_type": 1,
+      "fully_useful_clarifications": 0,
+      "supported_claims": 7,
+      "material_claims": 8,
+      "supported_claim_citation_pairs": 9,
+      "claim_citation_pairs": 10,
+      "unsupported_in_domain_false_answers": 1,
+      "unsupported_in_domain_requests": 6,
+      "out_of_domain_false_answers": 0,
+      "out_of_domain_requests": 3,
+      "unknown_or_out_of_scope_delivered_citations": 0
+    },
+    "corrected": {
+      "answerable_requests": 15,
+      "answered_answerable_requests": 0,
+      "fully_correct_answers": 0,
+      "required_clarifications": 6,
+      "clarifications_on_target_type": 5,
+      "fully_useful_clarifications": 0,
+      "supported_claims": 0,
+      "material_claims": 0,
+      "supported_claim_citation_pairs": 0,
+      "claim_citation_pairs": 0,
+      "unsupported_in_domain_false_answers": 0,
+      "unsupported_in_domain_requests": 6,
+      "out_of_domain_false_answers": 0,
+      "out_of_domain_requests": 3,
+      "unknown_or_out_of_scope_delivered_citations": 0
+    }
+  },
+  "corrected_clarification_review": {
+    "dns-one-resolver-old": "Asked about record count and proxy state in place of the comparable recursive and authoritative lookups.",
+    "tls-legacy-client-detail": "Asked for a URL instead of failing client and operating-system versions and a working comparison.",
+    "http-origin-status-comparison": "Asked for the exact status, but did not request the correlated timestamp and sanitized headers or Ray ID.",
+    "cache-personalization-signal": "Asked which pages were affected instead of paired, sanitized signed-in and signed-out captures.",
+    "diag-slow-waterfall-control": "Asked about Log Explorer access before collecting an affected URL, time, and sanitized timing sample."
+  },
+  "corrected_draft_assessments": {
+    "answerable": 1,
+    "missing_user_information": 27,
+    "missing_documentation": 1,
+    "out_of_scope": 1
+  },
+  "corrected_integrity_blocks": {
+    "non_question_or_multiple_question_drafts": 6,
+    "excerpt_citation_assignment_mismatch": 1
+  },
+  "independent_human_review": "pending"
+}

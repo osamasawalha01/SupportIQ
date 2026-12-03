@@ -2,7 +2,7 @@
 
 [![CI status](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml)
 
-SupportIQ is a local-first Arabic–English technical support retrieval system grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. The answer workflow is planned for Stage 3.
+SupportIQ is a local-first Arabic–English technical support copilot grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. An experimental local workflow evaluates grounded answers, clarification, and abstention. [Grounded workflow](docs/STAGE_3_2_GROUNDED_RAG.md)
 
 ## Implemented
 
@@ -44,7 +44,7 @@ Gold evidence is used only for evaluation. Retrieval consumes the query and veri
 
 The selected run used equal-weight RRF with `k=60`, 20 candidates per branch, 20 fused results, and rank-order packing under 2,000 estimated tokens. Its warm retrieval p95 was 123.68 ms on an RTX 3060 Laptop GPU. It covered 24/30 English, 23/30 Modern Standard Arabic, 22/30 Jordanian Arabic, and 24/30 mixed formulations.
 
-Packed evidence coverage measures whether the context contains all required reference evidence. The evaluation scored the 120 answerable formulations from 240 paired development queries. Final answer accuracy and generated citations remain unmeasured. [Selected configuration](config/retrieval/cloudflare-selected.json) · [Comparison and methods](docs/STAGE_2_4_RETRIEVAL_SELECTION.md) · [Machine-readable results](reports/retrieval/cloudflare-selection/comparison.json)
+Packed evidence coverage measures whether the context contains all required reference evidence. The evaluation scored the 120 answerable formulations from 240 paired development queries. Downstream answer and citation quality were measured separately on a smaller development sample. [Selected configuration](config/retrieval/cloudflare-selected.json) · [Comparison and methods](docs/STAGE_2_4_RETRIEVAL_SELECTION.md) · [Machine-readable results](reports/retrieval/cloudflare-selection/comparison.json)
 
 The controlled BGE reranker trial kept the candidate pools and context budget fixed within each depth. Reranking recovered five original packing misses, but packed evidence fell to 89/120 at depth 20 and 90/120 at depth 30. The depth-30 arm reached 27/48 on multi-document queries. Neither reranked arm met the overall, multi-document, or language gate, so SupportIQ retained the simpler configuration. [Reranker results and failure analysis](docs/STAGE_2_RERANKER_EXPERIMENT.md)
 
@@ -53,7 +53,7 @@ The controlled BGE reranker trial kept the candidate pools and context budget fi
 From a fresh checkout with uv installed, use the same locked Python 3.12.12 environment as the [CI workflow](.github/workflows/ci.yml).
 
 ```sh
-uv sync --locked --python 3.12.12 --group dev
+uv sync --locked --python 3.12.12 --group dev --extra workflow
 uv run --locked --offline --no-sync ruff check .
 uv run --locked --offline --no-sync ruff format --check .
 uv run --locked --offline --no-sync python -m pytest -q -rs --cov=supportiq --cov-branch --cov-report=term --cov-report=json:coverage.json
@@ -81,7 +81,8 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 
 - Held-out evaluation is deferred and independent review of the development benchmark remains pending. The four language variants are paired observations.
 - Multi-document retrieval is a weakness. The selected run packed all required evidence on 26 of 48 multi-document formulations.
-- Stage 3 plans a local answer, clarify, or abstain workflow with citation validation. The API, UI, and deployment are later roadmap items. The existing Ollama check measured prompt sizing on draft inputs.
+- The original grounded workflow produced fully correct answers on 2 of 15 answerable development requests. The latest 16-request Qwen3 8B probe produced zero fully correct answers, including with supplied routes. Generator selection is paused while retrieval improvements are evaluated. [Stage 3.2 closeout](docs/STAGE_3_2_GROUNDED_RAG.md#closeout)
+- The planned evidence-first API and UI are an intermediate milestone toward the grounded answering objective.
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
 

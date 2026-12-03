@@ -48,6 +48,10 @@ Keep the committed custody infrastructure, validators, tests, and sealing mechan
 
 Use the installed Ollama runtime and its native tokenizer with the pinned Qwen3.5-4B model. Verify the complete rendered chat before generation and use independent prompt-count telemetry as a cross-check. Keep the generation contract independent of Ollama and preserve the selected Stage 2 retrieval configuration. The owner approved 8,192 tokens as the provisional default with a configurable 4,096-token fallback and a 512-token output reserve at either setting. Both profiles produced 29 valid drafts out of 30. The larger context doubled capacity for 210 MiB more sampled peak board VRAM (5.58%). Stage 3.2 will confirm the default against combined retrieval and generation memory, latency, and reliability. Evidence budget changes belong to the separate retrieval experiments. [Stage 3 plan](STAGE_3_PLAN.md) · [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md)
 
+## Stage 3.2 closeout and sequencing
+
+Retain the original grounded workflow and each later experiment with its measured results. The owner accepted the engineering and hardware measurements and declined runtime adoption of the corrective and alternative model configurations. Pause generator selection and prompt tuning. Stage 3.3 evaluates multilingual expansion and decomposition independently against the committed retrieval baseline with the existing budget. The evidence-first MVP that follows reuses scoped retrieval, evidence restrictions, and verified citations. It is an intermediate milestone toward grounded answer generation, which retains its quality and safety gates. [Closeout evidence](STAGE_3_2_GROUNDED_RAG.md#closeout) · [Revised Stage 3 plan](STAGE_3_PLAN.md)
+
 ## Open decisions
 
 - Stage 3 experiments will compare query changes against the selected Stage 2 retrieval configuration and active chunking. [Retrieval selection](STAGE_2_4_RETRIEVAL_SELECTION.md)

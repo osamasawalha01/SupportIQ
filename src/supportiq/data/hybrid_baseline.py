@@ -106,6 +106,27 @@ def load_rankings(root: Path, filenames: list[str]) -> Inputs:
 
 @contextmanager
 def open_live(root: Path, inputs: Inputs, model: EncoderName):
+    with open_pinned_live(
+        root,
+        inputs.bundle,
+        inputs.scope,
+        inputs.config,
+        inputs.reference["method_results"][model],
+        model,
+    ) as components:
+        yield components
+
+
+@contextmanager
+def open_pinned_live(
+    root: Path,
+    bundle: Bundle,
+    scope: dict[str, ChunkRecord],
+    config: BaselineConfig,
+    receipt: dict,
+    model: EncoderName,
+):
+    """Open the committed retrieval components without a benchmark partition."""
     from qdrant_client import QdrantClient
 
     spec = read_spec(root, model)
@@ -113,8 +134,7 @@ def open_live(root: Path, inputs: Inputs, model: EncoderName):
     verify_artifacts(directory, spec)
     encoder = TorchEncoder(model, directory, spec, device="cuda")
     encoder.torch.cuda.reset_peak_memory_stats()
-    identity = index_identity(inputs.bundle, model, spec, encoder)
-    receipt = inputs.reference["method_results"][model]
+    identity = index_identity(bundle, model, spec, encoder)
     if identity.fingerprint != receipt["index_id"]:
         raise ValueError("live encoder does not match the committed index identity")
     index_path = safe_path(
@@ -122,18 +142,17 @@ def open_live(root: Path, inputs: Inputs, model: EncoderName):
     )
     regular_file(index_path, "manifest.json")
     with closing(QdrantClient(path=str(safe_path(index_path, "qdrant")))) as client:
-        manifest = verify_index(client, index_path, identity, inputs.scope)
+        manifest = verify_index(client, index_path, identity, scope)
         if manifest.vectors_sha256 != receipt["index_vectors_sha256"]:
             raise ValueError("live index vectors differ from the committed receipt")
-        config = inputs.config
         lexical = BM25(
-            inputs.scope.values(),
-            allowed_documents=inputs.bundle.prepared,
+            scope.values(),
+            allowed_documents=bundle.prepared,
             k1=config.k1,
             b=config.b,
         )
         encoder.load()
-        yield lexical, DenseRetriever(client, identity, inputs.scope, encoder), encoder
+        yield lexical, DenseRetriever(client, identity, scope, encoder), encoder
 
 
 def compare(

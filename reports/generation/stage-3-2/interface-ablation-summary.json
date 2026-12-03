@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "fixture_sha256": "8af05782248bb66e0a16535fc8e6e9a90dcb5f3ebd0e713b6c6ba6a018663876",
+  "context_tokens": 8192,
+  "output_reserve": 512,
+  "native_prompt_counts_match_in_ablation": true,
+  "source_sha256": {
+    "grammar": "9b9fb9b58c623b6b4b4f0840a12da873cd790811aec8ad94edc9d1b609607425",
+    "compact": "af915377992ee36378ce04bc32f86996793f5848efe35dd0e30c121ee5b2bfc7",
+    "qwen8b": "a1f96fb36f10ddcf51869795d9a6126bff9cbde84c41504509411eb8fef682a9"
+  },
+  "scores": {
+    "grammar_on": {
+      "strict_valid": 6,
+      "supported_technical_answers": 2,
+      "required_clarifications": 0,
+      "cases": [
+        {
+          "id": "answer-dns-only",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-strict-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-cache-hit",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-origin-resolution",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-cache-header",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-origin-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        }
+      ]
+    },
+    "grammar_off": {
+      "strict_valid": 0,
+      "supported_technical_answers": 0,
+      "required_clarifications": 0,
+      "cases": [
+        {
+          "id": "answer-dns-only",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-strict-expiry",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-cache-hit",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-origin-resolution",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-cache-header",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-origin-expiry",
+          "strict_valid": false,
+          "outcome": null,
+          "rubric_pass": false
+        }
+      ]
+    },
+    "ministral_compact": {
+      "strict_valid": 6,
+      "supported_technical_answers": 1,
+      "required_clarifications": 0,
+      "cases": [
+        {
+          "id": "answer-dns-only",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-strict-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-cache-hit",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "answer-origin-resolution",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-cache-header",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-origin-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        }
+      ]
+    },
+    "qwen8b_compact": {
+      "strict_valid": 6,
+      "supported_technical_answers": 4,
+      "required_clarifications": 0,
+      "cases": [
+        {
+          "id": "answer-dns-only",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-strict-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-cache-hit",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "answer-origin-resolution",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": true
+        },
+        {
+          "id": "clarify-cache-header",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        },
+        {
+          "id": "clarify-origin-expiry",
+          "strict_valid": true,
+          "outcome": "answer",
+          "rubric_pass": false
+        }
+      ]
+    }
+  },
+  "hardware": {
+    "grammar": {
+      "peak_board_mib": 3915,
+      "cpu_offload_bytes": 0
+    },
+    "compact": {
+      "peak_board_mib": 3917,
+      "cpu_offload_bytes": 0
+    },
+    "qwen8b": {
+      "peak_board_mib": 4129,
+      "cpu_offload_bytes": 2392567315
+    }
+  },
+  "clarification_review": {
+    "clarify-cache-header": "Previous draft requested the correct header value in two questions. Single-question formatting blocked it.",
+    "clarify-origin-expiry": "Previous draft contained a link and asked for the issuer rather than the expiry date."
+  },
+  "contradicted_claim_control": {
+    "source": "ministral-component-summary.json",
+    "previously_accepted": true,
+    "verifier_changed": false
+  },
+  "full_16_repeated": false
+}

@@ -76,6 +76,7 @@ def service():
         runner_weights = WEIGHTS
         version = "0.32.9"
         capabilities = ["completion", "thinking"]
+        model = ollama.MODEL
         active = [{"digest": MODEL_DIGEST, "context_length": 4096}]
 
         def __init__(self):
@@ -86,7 +87,7 @@ def service():
             if path == "/api/version":
                 return {"version": self.version}
             if path == "/api/tags":
-                return {"models": [{"name": ollama.MODEL, "digest": MODEL_DIGEST}]}
+                return {"models": [{"name": self.model, "digest": MODEL_DIGEST}]}
             if path == "/api/show":
                 return {
                     "modelfile": f"FROM /blob/sha256-{WEIGHTS}\n",
@@ -145,6 +146,25 @@ def query():
             ),
         ),
     )
+
+
+def test_non_thinking_candidate_keeps_schema_and_native_token_checks(
+    pin, service, log, query
+):
+    service.model = ollama.MINISTRAL
+    service.capabilities = ["completion"]
+    candidate = ollama.MinistralPin.model_validate(
+        pin.model_dump() | {"model": ollama.MINISTRAL}
+    )
+    generator = ollama.OllamaGenerator(candidate, log, transport=service.call)
+    result = generator.generate(query)
+    assert result.metrics.prompt_tokens == 125
+    chat = [payload for _, route, payload, _ in service.calls if route == "/api/chat"]
+    assert all(
+        payload["model"] == ollama.MINISTRAL and "think" not in payload
+        for payload in chat
+    )
+    assert chat[-1]["format"] == ollama.SCHEMA
 
 
 def test_successful_drafts_and_native_preflight_use_the_same_bounded_request(

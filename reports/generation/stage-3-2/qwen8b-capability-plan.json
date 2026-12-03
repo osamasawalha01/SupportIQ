@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "retrieval_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+  "rubric_sha256": "d7725d400eb229154a0bc13d88465824d439c0092300f0bde2a03eece3a3796d",
+  "prior_trace_sha256": {
+    "stage32-sim8192.json": "7715794627ee54c5d5ebef3a73a5e7f792e44601e2a20b9b100e7d95283ac044",
+    "stage32-seq8192.json": "28c7fc83444f28492c1ee8439ec0ec70b667ed8ecb0e24545c95b122b2e7f664",
+    "stage32-corrected-final-sim8192.json": "46a051d42d67e81f1f703e2a7a03bf583b3ec6c29daa1becc7c031381acc67ef"
+  },
+  "excluded_prior_scenarios": 30,
+  "cases": [
+    {
+      "id": "dns-delegated-record",
+      "language": "en"
+    },
+    {
+      "id": "cache-unchanged-etag",
+      "language": "msa"
+    },
+    {
+      "id": "diag-api-token-permissions",
+      "language": "ar_jo"
+    },
+    {
+      "id": "http-client-port-vs-origin-port",
+      "language": "ar_en_mixed"
+    },
+    {
+      "id": "dns-signed-delegation-move",
+      "language": "en"
+    },
+    {
+      "id": "waf-rewritten-path-current-skip",
+      "language": "msa"
+    },
+    {
+      "id": "http-origin-host-override",
+      "language": "ar_jo"
+    },
+    {
+      "id": "waf-rate-counter-characteristics",
+      "language": "ar_en_mixed"
+    },
+    {
+      "id": "tls-redirect-topology",
+      "language": "en"
+    },
+    {
+      "id": "tls-pending-stage",
+      "language": "msa"
+    },
+    {
+      "id": "waf-firewall-logpush-field",
+      "language": "ar_jo"
+    },
+    {
+      "id": "dns-audit-before-value",
+      "language": "ar_en_mixed"
+    },
+    {
+      "id": "waf-payload-rekey-history",
+      "language": "en"
+    },
+    {
+      "id": "scope-meeting-summary",
+      "language": "msa"
+    },
+    {
+      "id": "scope-spreadsheet-pivot",
+      "language": "ar_jo"
+    },
+    {
+      "id": "scope-home-wifi-printer",
+      "language": "ar_en_mixed"
+    }
+  ]
+}

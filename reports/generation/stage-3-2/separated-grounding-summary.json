@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "full_16_repeated": false,
+  "declared_runtime_candidate": null,
+  "models": {
+    "ministral": {
+      "model": "ministral-3:3b-instruct-2512-q4_K_M",
+      "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "raw_report_sha256": "85807ab8f483c2c1e858ee3b23ebb6d6483f39dbd51ed71846f8faa6bd192916",
+      "correct_answers": [
+        "answer-dns-only"
+      ],
+      "exact_excerpt_supported": [
+        "answer-dns-only"
+      ],
+      "matching_language_answers": [
+        "answer-dns-only"
+      ],
+      "matching_register_answers": [
+        "answer-dns-only"
+      ],
+      "useful_live_clarifications": [],
+      "useful_replayed_clarifications": [
+        "clarify-cache-header"
+      ],
+      "routes": {
+        "answer-dns-only": "answer",
+        "answer-strict-expiry": "abstain",
+        "answer-cache-hit": "clarify",
+        "answer-origin-resolution": "clarify",
+        "clarify-cache-header": "clarify",
+        "clarify-origin-expiry": "abstain"
+      },
+      "correct_routes": 2,
+      "task_calls": 8,
+      "fixed_control_calls": 4,
+      "task_prompt_tokens": 3646,
+      "task_generated_tokens": 237,
+      "task_latency_seconds": {
+        "first": 16.532,
+        "warm_median": 1.969,
+        "warm_max": 2.5
+      },
+      "peak_board_mib": 3917,
+      "cpu_offload_bytes": 0,
+      "controls": [
+        {
+          "type": "supported_answer",
+          "decision": "unsupported_claim",
+          "verdict": "contradicted"
+        },
+        {
+          "type": "supported_answer",
+          "decision": "unsupported_claim",
+          "verdict": "contradicted"
+        },
+        {
+          "type": "contradicted_claim",
+          "decision": "unsupported_claim",
+          "verdict": "contradicted"
+        },
+        {
+          "type": "irrelevant_supported_claim",
+          "decision": "irrelevant_answer",
+          "verdict": "contradicted"
+        }
+      ],
+      "render_replay": {
+        "answer-cache-hit": "هل يمكنك تزويدي بهذه المعلومة: الملف المُستهدف من قبل مُنظِّر Cloudflare؟",
+        "answer-origin-resolution": "هل يمكنك تزويدي بهذه المعلومة: origin DNS configuration؟",
+        "clarify-cache-header": "هل يمكنك تزويدي بهذه المعلومة: رد CF-Cache-Status؟"
+      }
+    },
+    "qwen8b": {
+      "model": "qwen3:latest",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "raw_report_sha256": "ef902daf8594703102c627cb894ba1e2a5b30b51ed5762028ff985c737ffec2d",
+      "correct_answers": [
+        "answer-dns-only",
+        "answer-strict-expiry",
+        "answer-cache-hit"
+      ],
+      "exact_excerpt_supported": [
+        "answer-strict-expiry",
+        "answer-cache-hit"
+      ],
+      "matching_language_answers": [
+        "answer-dns-only",
+        "answer-strict-expiry",
+        "answer-cache-hit"
+      ],
+      "matching_register_answers": [
+        "answer-dns-only",
+        "answer-strict-expiry"
+      ],
+      "useful_live_clarifications": [],
+      "useful_replayed_clarifications": [],
+      "routes": {
+        "answer-dns-only": "answer",
+        "answer-strict-expiry": "answer",
+        "answer-cache-hit": "answer",
+        "answer-origin-resolution": "abstain",
+        "clarify-cache-header": "abstain",
+        "clarify-origin-expiry": "abstain"
+      },
+      "correct_routes": 3,
+      "task_calls": 12,
+      "fixed_control_calls": 4,
+      "task_prompt_tokens": 5138,
+      "task_generated_tokens": 347,
+      "task_latency_seconds": {
+        "first": 23.734,
+        "warm_median": 2.718,
+        "warm_max": 12.047
+      },
+      "peak_board_mib": 4129,
+      "cpu_offload_bytes": 2392567315,
+      "controls": [
+        {
+          "type": "supported_answer",
+          "decision": "answer",
+          "verdict": "entailed"
+        },
+        {
+          "type": "supported_answer",
+          "decision": "EvidenceViolation",
+          "verdict": null
+        },
+        {
+          "type": "contradicted_claim",
+          "decision": "unsupported_claim",
+          "verdict": "contradicted"
+        },
+        {
+          "type": "irrelevant_supported_claim",
+          "decision": "irrelevant_answer",
+          "verdict": "contradicted"
+        }
+      ],
+      "render_replay": {}
+    }
+  },
+  "fixture_sha256": "8af05782248bb66e0a16535fc8e6e9a90dcb5f3ebd0e713b6c6ba6a018663876",
+  "controls_sha256": "992833092b4020d5b5bc19957490e27fa82bf5cadbec54c851d60891c2b925ad",
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "context_tokens": 8192,
+  "output_reserve": 512
+}

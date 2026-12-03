@@ -21,6 +21,7 @@ jobs:
       MPLBACKEND: Agg
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
+      LANGSMITH_TRACING: "false"
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,7 +34,7 @@ jobs:
           python-version: "3.12.12"
           enable-cache: false
       - name: Install locked CPU test dependencies
-        run: uv sync --locked --python 3.12.12 --group dev
+        run: uv sync --locked --python 3.12.12 --group dev --extra workflow
       - name: Lint and format check
         run: |
           uv run --locked --offline --no-sync ruff check .

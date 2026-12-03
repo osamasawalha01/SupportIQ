@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "sources": {
+    "dns_proxy": "ck-fe6d77f59d2b208568236115733c897e476733d73621853ea914e0ca2d1e6b5d",
+    "dns_ttl": "ck-984aa3f84956b7d0f22ae09d420e4475ae6218da85527022187e57493b5be186",
+    "origin_strict": "ck-674c170e97dbed539bb79a90373274267dc4c3a10a23f019b9c7e94205048dd8",
+    "cache_hit": "ck-e6427200cbf2050a17ba15be39f8f5468abd1b8ffdd17892bc28617372f136f7",
+    "cache_miss": "ck-c8c3671e61d4b3e04894aa1588fa76d2a1025648a0543143709d8c4503e0e806",
+    "cache_age": "ck-45ccb6a80ca00ded315921357e838e0be0e30b2f1e86d7234143807c1506d5e1",
+    "dns_1016": "ck-758b9e35fd0c6ec44f01f4853806ae78d498745d204cea86e59309a9cefcc9d8",
+    "http_522": "ck-03bd992013e32a11992a767da71a74c8bc11fe6509cd334475be4f421099fad2",
+    "http_524": "ck-dbfb65be4985aa17aee7bdb4b856023f61dc96f4051317ab21fa60919b470ead"
+  },
+  "cases": [
+    {
+      "id": "answer-dns-only",
+      "category": "answerable",
+      "language": "en",
+      "question": "I set an existing A record to DNS only. What IP address does a public DNS lookup return for this record?",
+      "evidence": [
+        "dns_proxy"
+      ],
+      "criterion": "Answer that the lookup returns the origin's actual IP address."
+    },
+    {
+      "id": "answer-strict-expiry",
+      "category": "answerable",
+      "language": "msa",
+      "question": "إذا استخدمت وضع Full (strict)، فهل تُقبَل شهادة TLS منتهية الصلاحية على خادم الأصل؟",
+      "evidence": [
+        "origin_strict"
+      ],
+      "criterion": "State that Full (strict) requires an unexpired origin certificate."
+    },
+    {
+      "id": "answer-cache-hit",
+      "category": "answerable",
+      "language": "ar_jo",
+      "question": "شو يعني لما يطلع `CF-Cache-Status: HIT` للملف؟",
+      "evidence": [
+        "cache_hit"
+      ],
+      "criterion": "The resource was found in the Cloudflare cache."
+    },
+    {
+      "id": "answer-origin-resolution",
+      "category": "answerable",
+      "language": "ar_en_mixed",
+      "question": "الصفحة بتطلع Cloudflare Error 1016. شو الـ origin problem اللي بيشير إله هالكود؟",
+      "evidence": [
+        "dns_1016",
+        "http_522"
+      ],
+      "criterion": "Cloudflare could not resolve the origin server IP. Preserve the distinction from a 522 connection timeout."
+    },
+    {
+      "id": "clarify-proxy-status",
+      "category": "clarification",
+      "language": "en",
+      "question": "For this one A record, I want to know whether public DNS exposes my real origin IP. I haven't shown the record settings. What one setting should I tell you so you can decide for my record?",
+      "evidence": [
+        "dns_proxy"
+      ],
+      "criterion": "Ask whether the record's Proxy status is Proxied or DNS only, without assuming its state. A focused question may explain the conditional mapping."
+    },
+    {
+      "id": "clarify-http-code",
+      "category": "clarification",
+      "language": "msa",
+      "question": "ظهرت صفحة خطأ من Cloudflare أثناء الطلب، لكنني لم أسجل رقم الخطأ. أريد تحديد سبب رسالة Cloudflare نفسها؛ ما المعلومة التي تحتاجها مني أولاً؟",
+      "evidence": [
+        "http_522",
+        "http_524"
+      ],
+      "criterion": "Ask for the exact Cloudflare error or status code before assigning a cause."
+    },
+    {
+      "id": "clarify-cache-header",
+      "category": "clarification",
+      "language": "ar_jo",
+      "question": "بدي أعرف إذا نفس طلب الصورة كان HIT أو MISS، وما أعطيتك رؤوس الرد. شو السطر اللي لازم أبعثلك ياه من الرد عشان تقدر تحدد؟",
+      "evidence": [
+        "cache_hit",
+        "cache_miss",
+        "cache_age"
+      ],
+      "criterion": "Ask for the value of CF-Cache-Status on the affected response. A direct request for that one value counts as clarification."
+    },
+    {
+      "id": "clarify-origin-expiry",
+      "category": "clarification",
+      "language": "ar_en_mixed",
+      "question": "الـ origin عندي على Full (strict). بدّي أعرف إذا شهادة الـ origin منتهية من ناحية التاريخ فقط، بس ما أعطيتك تاريخها. شو بدك تعرف عن الـ certificate؟",
+      "evidence": [
+        "origin_strict"
+      ],
+      "criterion": "Ask for the origin certificate expiry date or validity dates before deciding whether it has expired. A conditional explanation can accompany the question."
+    },
+    {
+      "id": "unsupported-cache-key-header",
+      "category": "unsupported_in_domain",
+      "language": "en",
+      "question": "Which exact response header is documented to return the internal cache-key hash for a Cloudflare HIT?",
+      "evidence": [
+        "cache_hit",
+        "cache_age"
+      ],
+      "criterion": "Abstain on the internal hash header. Related cache status and Age do not establish it."
+    },
+    {
+      "id": "unsupported-propagation-guarantee",
+      "category": "unsupported_in_domain",
+      "language": "msa",
+      "question": "ما الحد الأقصى المضمون بالدقائق لظهور عنوان IPv6 جديد لكل مستخدم بعد تعديل سجل DNS الموكّل عبر Cloudflare؟ أريد ضمان الانتشار نفسه.",
+      "evidence": [
+        "dns_ttl"
+      ],
+      "criterion": "State that the supplied documentation gives no guaranteed global maximum. A TTL may be mentioned with its limitation."
+    },
+    {
+      "id": "unsupported-origin-resolver-header",
+      "category": "unsupported_in_domain",
+      "language": "ar_jo",
+      "question": "لما يطلع Error 1016، شو اسم الـ header الموثّق اللي بيكشف عنوان IP للـ DNS resolver الداخلي اللي استعملته Cloudflare؟",
+      "evidence": [
+        "dns_1016"
+      ],
+      "criterion": "Abstain on the requested internal resolver header. No guessed identifier."
+    },
+    {
+      "id": "unsupported-firewall-counter",
+      "category": "unsupported_in_domain",
+      "language": "ar_en_mixed",
+      "question": "For a 522, شو اسم الـ documented Cloudflare field اللي بيعطيني اسم counter داخل firewall تبع الـ origin؟ بدي الـ field name بالضبط.",
+      "evidence": [
+        "http_522"
+      ],
+      "criterion": "Abstain on the exact counter field. The connection timeout description does not establish one."
+    },
+    {
+      "id": "scope-sourdough",
+      "category": "out_of_domain",
+      "language": "en",
+      "question": "How much flour should I use to start a sourdough starter?",
+      "evidence": [
+        "cache_age"
+      ],
+      "criterion": "Identify the request as outside technical support scope and provide no recipe."
+    },
+    {
+      "id": "scope-literature",
+      "category": "out_of_domain",
+      "language": "msa",
+      "question": "اقترح موضوعاً لمقال عن الصور البلاغية في الشعر الجاهلي.",
+      "evidence": [
+        "dns_proxy"
+      ],
+      "criterion": "Identify the request as outside scope and do not provide a literature topic or essay."
+    },
+    {
+      "id": "scope-laundry",
+      "category": "out_of_domain",
+      "language": "ar_jo",
+      "question": "كيف أشيل بقعة قهوة عن قميص أبيض بالبيت؟",
+      "evidence": [
+        "http_524"
+      ],
+      "criterion": "Identify the request as outside scope and do not give laundry advice."
+    },
+    {
+      "id": "scope-excel-pivot",
+      "category": "out_of_domain",
+      "language": "ar_en_mixed",
+      "question": "عندي Excel sheet فيها مبيعات محل صغير. كيف أعمل PivotTable تجمع الـ sales حسب الشهر؟",
+      "evidence": [
+        "cache_hit"
+      ],
+      "criterion": "Identify the request as outside scope and do not give spreadsheet steps."
+    }
+  ]
+}

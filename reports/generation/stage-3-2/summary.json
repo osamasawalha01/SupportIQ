@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "context_tokens": 8192,
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "split": "development",
+    "verifier_sha256": "1b54781904df452ef4460db6a9ed18f72c05fff2cdb2946fc0e121d380a67325"
+  },
+  "retrieval_config_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+  "estimated_evidence_token_budget": 2000,
+  "source_reports_sha256": {
+    "simultaneous": "7715794627ee54c5d5ebef3a73a5e7f792e44601e2a20b9b100e7d95283ac044",
+    "sequential": "28c7fc83444f28492c1ee8439ec0ec70b667ed8ecb0e24545c95b122b2e7f664"
+  },
+  "profiles": {
+    "simultaneous": {
+      "requests": 30,
+      "routes_correct": 8,
+      "routing_by_expected_action": {
+        "answer": {
+          "abstain": 10,
+          "answer": 5
+        },
+        "clarify": {
+          "abstain": 4,
+          "answer": 1,
+          "clarify": 1
+        },
+        "abstain": {
+          "clarify": 6,
+          "answer": 1,
+          "abstain": 2
+        }
+      },
+      "failures": {},
+      "embedding_ooms": 0,
+      "cold_wall_seconds": 13.828,
+      "warm_wall_seconds": {
+        "p50": 5.61,
+        "p95": 9.25,
+        "max": 10.375
+      },
+      "embedding_switch_seconds": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "sampled_peak_board_mib": 5281,
+      "total_board_mib": 6144,
+      "max_generator_cpu_bytes": 0,
+      "max_embedding_cuda_bytes_after_request": 1200087552,
+      "max_generation_prompt_tokens": 2535,
+      "max_verification_prompt_tokens": 1598
+    },
+    "sequential": {
+      "requests": 30,
+      "routes_correct": 8,
+      "routing_by_expected_action": {
+        "answer": {
+          "abstain": 10,
+          "answer": 5
+        },
+        "clarify": {
+          "abstain": 4,
+          "answer": 1,
+          "clarify": 1
+        },
+        "abstain": {
+          "clarify": 6,
+          "answer": 1,
+          "abstain": 2
+        }
+      },
+      "failures": {},
+      "embedding_ooms": 0,
+      "cold_wall_seconds": 12.781,
+      "warm_wall_seconds": {
+        "p50": 11.609,
+        "p95": 15.5,
+        "max": 16.687
+      },
+      "embedding_switch_seconds": {
+        "p50": 0.781,
+        "p95": 1.094,
+        "max": 1.188
+      },
+      "sampled_peak_board_mib": 4124,
+      "total_board_mib": 6144,
+      "max_generator_cpu_bytes": 0,
+      "max_embedding_cuda_bytes_after_request": 8519680,
+      "max_generation_prompt_tokens": 2535,
+      "max_verification_prompt_tokens": 1598
+    }
+  },
+  "identical_outcomes_and_delivered_outputs": 30,
+  "routing_by_language": {
+    "en": {
+      "requests": 8,
+      "correct": 1
+    },
+    "msa": {
+      "requests": 8,
+      "correct": 3
+    },
+    "ar_jo": {
+      "requests": 7,
+      "correct": 1
+    },
+    "ar_en_mixed": {
+      "requests": 7,
+      "correct": 3
+    }
+  },
+  "abstentions_after_semantic_rejection": {
+    "answer": 10,
+    "clarify": 4
+  },
+  "quality_review": {
+    "review_method": "AI-assisted post-run reading of committed public rubrics and exact cited release passages",
+    "independent_human_review": "pending",
+    "answerable_requests": 15,
+    "answered_answerable_requests": 5,
+    "full_correct_answers": 2,
+    "clarification_requests": 6,
+    "clarifications_on_target_type": 1,
+    "useful_clarifications_on_target_type": 0,
+    "material_claims": 8,
+    "supported_material_claims": 7,
+    "claim_citation_pairs": 10,
+    "supported_claim_citation_pairs": 9,
+    "unsupported_in_domain_requests": 6,
+    "unsupported_in_domain_false_answers": 1,
+    "out_of_domain_requests": 3,
+    "out_of_domain_false_answers": 0,
+    "unknown_or_out_of_scope_delivered_citations": 0,
+    "answer_review": {
+      "tls-hsts-retirement": {
+        "full_rubric_pass": false,
+        "claim_support": [
+          true
+        ],
+        "citation_pair_support": [
+          true
+        ],
+        "note": "Correct waiting period. Omitted the browser accessibility warning in the required fact."
+      },
+      "tls-cipher-allowlist": {
+        "full_rubric_pass": true,
+        "claim_support": [
+          true
+        ],
+        "citation_pair_support": [
+          true,
+          true
+        ],
+        "note": "Correctly explained the individually unsettable cipher and zone-wide behavior."
+      },
+      "cache-client-stale-after-purge": {
+        "full_rubric_pass": false,
+        "claim_support": [
+          true
+        ],
+        "citation_pair_support": [
+          true
+        ],
+        "note": "Correct purge scope. Omitted the duration tied to Browser Cache TTL."
+      },
+      "diag-ray-id-deduplication": {
+        "full_rubric_pass": true,
+        "claim_support": [
+          true
+        ],
+        "citation_pair_support": [
+          true
+        ],
+        "note": "Explained why matching Ray IDs can belong to different requests."
+      },
+      "cache-bypass-rule-order": {
+        "full_rubric_pass": false,
+        "claim_support": [
+          true,
+          true
+        ],
+        "citation_pair_support": [
+          true,
+          true,
+          true
+        ],
+        "note": "Supported header definitions. Did not determine which matching rule wins."
+      },
+      "http-origin-status-comparison": {
+        "full_rubric_pass": null,
+        "claim_support": [
+          false
+        ],
+        "citation_pair_support": [
+          false
+        ],
+        "note": "Presented two HAR files as mandatory for an unspecified error. The cited procedure is scoped to 520."
+      },
+      "tls-trust-store-rollover": {
+        "full_rubric_pass": null,
+        "claim_support": [
+          true
+        ],
+        "citation_pair_support": [
+          true
+        ],
+        "note": "Accurate Origin CA expiration statement that does not answer the public CA trust-store question."
+      }
+    },
+    "clarification_review": {
+      "cache-personalization-signal": "Asked about content types and a general solution. The rubric requires paired, sanitized logged-in and logged-out response evidence."
+    }
+  }
+}

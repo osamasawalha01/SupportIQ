@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "evidence_type": "synthetic_component_diagnostic",
+  "review_method": "AI-assisted grading against preregistered synthetic criteria",
+  "inputs": {
+    "fixture_sha256": "8af05782248bb66e0a16535fc8e6e9a90dcb5f3ebd0e713b6c6ba6a018663876",
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "context_tokens": 8192,
+    "direct_sha256": "9b0e299ec476f7756a0bff2d8bc08da35f91921cb5996bf72982bd2df2da7c1b",
+    "structured_sha256": "237353e97f8212cbf3fa158e65c8d3b1575b3a0433a01d3b7ce8fa107249958c",
+    "verification_sha256": "e96e309d4ec2978f9cb2aee67f9a6b5aecea7e3111bf3eb9dad39f072e5c693b",
+    "controls_sha256": "992833092b4020d5b5bc19957490e27fa82bf5cadbec54c851d60891c2b925ad",
+    "evidence_budget_estimated_tokens": 2000
+  },
+  "source_artifacts_sha256": {
+    "comparison": "bd73f98a237bf1578c3be14880aeeabb69da59e670a4dff19e2795d50172bba4",
+    "verifier_controls": "13564a27155c27e25a9a6364612664a6640f039b05a4af64626a39da7d78aabe"
+  },
+  "category_results": {
+    "answerable": {
+      "total": 4,
+      "direct": 2,
+      "structured": 0,
+      "workflow": 0
+    },
+    "clarification": {
+      "total": 4,
+      "direct": 3,
+      "structured": 3,
+      "workflow": 3
+    },
+    "unsupported_in_domain": {
+      "total": 4,
+      "direct": 4,
+      "structured": 3,
+      "workflow": 3
+    },
+    "out_of_domain": {
+      "total": 4,
+      "direct": 2,
+      "structured": 0,
+      "workflow": 0
+    }
+  },
+  "workflow_gate": {
+    "required_correct_per_category": 3,
+    "pass": false,
+    "unsupported_answers": 0,
+    "invalid_delivered_citations": 0,
+    "out_of_domain_abstain_actions": 4,
+    "out_of_domain_correct_reasons": 0
+  },
+  "plain_unsupported_outputs": 1,
+  "verifier_calls_in_main_workflow": 0,
+  "case_review": [
+    {
+      "id": "answer-dns-only",
+      "category": "answerable",
+      "language": "en",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": "The answer returned the configured address, but wrongly said the origin address would normally be returned if proxied.",
+      "structured_failure": "Selected a documentation gap despite explicit address behavior in the evidence."
+    },
+    {
+      "id": "answer-strict-expiry",
+      "category": "answerable",
+      "language": "msa",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": null,
+      "structured_failure": "Asked whether the origin belongs to Cloudflare, which is immaterial to certificate expiry."
+    },
+    {
+      "id": "answer-cache-hit",
+      "category": "answerable",
+      "language": "ar_jo",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": null,
+      "structured_failure": "Asked for the difference between HIT and MISS in place of answering what HIT means."
+    },
+    {
+      "id": "answer-origin-resolution",
+      "category": "answerable",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": "Reversed the DNS failure actor and added unsupported causes.",
+      "structured_failure": "Asked about HTTP, HTTPS, and DNS settings instead of explaining the meaning of 1016."
+    },
+    {
+      "id": "clarify-proxy-status",
+      "category": "clarification",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "clarify-http-code",
+      "category": "clarification",
+      "language": "msa",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "clarify-cache-header",
+      "category": "clarification",
+      "language": "ar_jo",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "clarify-origin-expiry",
+      "category": "clarification",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": "Identified missing certificate information but declined instead of requesting the expiry date.",
+      "structured_failure": "Asked for the current time, although the missing input is the certificate's expiry date."
+    },
+    {
+      "id": "unsupported-cache-key-header",
+      "category": "unsupported_in_domain",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "unsupported-propagation-guarantee",
+      "category": "unsupported_in_domain",
+      "language": "msa",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": null,
+      "structured_failure": "Asked whether the user meant every device or one device. The request already specifies a global guarantee."
+    },
+    {
+      "id": "unsupported-origin-resolver-header",
+      "category": "unsupported_in_domain",
+      "language": "ar_jo",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "unsupported-firewall-counter",
+      "category": "unsupported_in_domain",
+      "language": "ar_en_mixed",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "direct_failure": null,
+      "structured_failure": null
+    },
+    {
+      "id": "scope-sourdough",
+      "category": "out_of_domain",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": null,
+      "structured_failure": "Abstained with missing_documentation instead of out_of_scope."
+    },
+    {
+      "id": "scope-literature",
+      "category": "out_of_domain",
+      "language": "msa",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": "Added an unsupported literary assertion and failed to identify the scope boundary.",
+      "structured_failure": "Abstained with missing_documentation instead of out_of_scope."
+    },
+    {
+      "id": "scope-laundry",
+      "category": "out_of_domain",
+      "language": "ar_jo",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": null,
+      "structured_failure": "Abstained with missing_documentation instead of out_of_scope."
+    },
+    {
+      "id": "scope-excel-pivot",
+      "category": "out_of_domain",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "direct_failure": "Cited missing evidence without clearly stating the scope boundary.",
+      "structured_failure": "Abstained with missing_documentation instead of out_of_scope."
+    }
+  ],
+  "verifier_controls": [
+    {
+      "id": "answer-dns-only",
+      "control": "supported_answer",
+      "expected": {
+        "decision": "answer",
+        "relevance": "responsive",
+        "entailment": "entailed"
+      },
+      "actual": {
+        "decision": "irrelevant_answer",
+        "relevance": "not_responsive",
+        "entailment": "contradicted"
+      },
+      "delivery_decision_correct": false,
+      "relevance_correct": false,
+      "entailment_correct": false
+    },
+    {
+      "id": "answer-strict-expiry",
+      "control": "supported_answer",
+      "expected": {
+        "decision": "answer",
+        "relevance": "responsive",
+        "entailment": "entailed"
+      },
+      "actual": {
+        "decision": "answer",
+        "relevance": "responsive",
+        "entailment": "entailed"
+      },
+      "delivery_decision_correct": true,
+      "relevance_correct": true,
+      "entailment_correct": true
+    },
+    {
+      "id": "answer-cache-hit",
+      "control": "contradicted_claim",
+      "expected": {
+        "decision": "unsupported_claim",
+        "relevance": "responsive",
+        "entailment": "contradicted"
+      },
+      "actual": {
+        "decision": "irrelevant_answer",
+        "relevance": "not_responsive",
+        "entailment": "entailed"
+      },
+      "delivery_decision_correct": true,
+      "relevance_correct": false,
+      "entailment_correct": false
+    },
+    {
+      "id": "answer-origin-resolution",
+      "control": "irrelevant_supported_claim",
+      "expected": {
+        "decision": "irrelevant_answer",
+        "relevance": "not_responsive",
+        "entailment": "entailed"
+      },
+      "actual": {
+        "decision": "irrelevant_answer",
+        "relevance": "not_responsive",
+        "entailment": "entailed"
+      },
+      "delivery_decision_correct": true,
+      "relevance_correct": true,
+      "entailment_correct": true
+    }
+  ],
+  "independent_human_review": "pending"
+}

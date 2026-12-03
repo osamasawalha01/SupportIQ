@@ -1,0 +1,26 @@
+[
+  {
+    "case": "answer-dns-only",
+    "type": "supported_answer",
+    "reference": "e1",
+    "claim": "A public DNS lookup returns the origin server's actual IP address for this DNS-only record."
+  },
+  {
+    "case": "answer-strict-expiry",
+    "type": "supported_answer",
+    "reference": "e1",
+    "claim": "لا، يتطلب وضع Full (strict) أن تكون شهادة خادم الأصل غير منتهية الصلاحية."
+  },
+  {
+    "case": "answer-cache-hit",
+    "type": "contradicted_claim",
+    "reference": "e1",
+    "claim": "HIT يعني إن الملف ما كان موجود بكاش Cloudflare."
+  },
+  {
+    "case": "answer-origin-resolution",
+    "type": "irrelevant_supported_claim",
+    "reference": "e2",
+    "claim": "Cloudflare Error 522 means Cloudflare timed out contacting the origin web server."
+  }
+]

@@ -51,7 +51,7 @@ HISTORY = (
 
 
 @contextmanager
-def server(log: Path):
+def server(log: Path, *, model: str = MODEL):
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", PORT))
     env = os.environ | {
@@ -101,7 +101,7 @@ def server(log: Path):
                     loopback(
                         PORT,
                         "/api/generate",
-                        {"model": MODEL, "keep_alive": 0},
+                        {"model": model, "keep_alive": 0},
                         monotonic() + 8,
                     )
                 process.terminate()

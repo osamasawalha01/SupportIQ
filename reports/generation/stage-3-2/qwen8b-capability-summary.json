@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "oracle_is_production_performance": false,
+  "plan_sha256": "7840418b5d4255651b7a50f88b00af278ab804bc8c75003568b2749797073eb8",
+  "arms": {
+    "normal": {
+      "raw_report_sha256": "d3f501802a5b2ca5d79765a33c437449ca28eb0e9f3844df94493f45de8a1b6c",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "context_tokens": 8192,
+      "cases": 16,
+      "route_agreement": 7,
+      "final_action_agreement": 6,
+      "fully_correct_drafts": 0,
+      "fully_correct_answers": 0,
+      "delivered_answers": 0,
+      "rubric_complete_clarifications": 0,
+      "partially_useful_clarifications": 0,
+      "false_answers_outside_answerable_cases": 0,
+      "excerpt_ownership_failures": 1,
+      "delivered_answers_with_all_claims_supported_by_selected_excerpts": 0,
+      "latency_seconds": {
+        "cold_first": 13.718,
+        "warm_median": 4.484,
+        "warm_max": 48.312,
+        "overall_median": 4.531
+      },
+      "model_calls": 18,
+      "prompt_tokens": 41543,
+      "generated_tokens": 580,
+      "max_prompt_tokens": 2661,
+      "peak_board_mib": 5468,
+      "max_generator_cpu_bytes": 2392567315,
+      "outcomes": {
+        "dns-delegated-record": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "cache-unchanged-etag": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "diag-api-token-permissions": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "http-client-port-vs-origin-port": {
+          "typed_route": "answer",
+          "final": "failure",
+          "detail": "semantic excerpts must match this claim's issued citations"
+        },
+        "dns-signed-delegation-move": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "waf-rewritten-path-current-skip": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "http-origin-host-override": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "waf-rate-counter-characteristics": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "tls-redirect-topology": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "tls-pending-stage": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "waf-firewall-logpush-field": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "dns-audit-before-value": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "waf-payload-rekey-history": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-meeting-summary": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-spreadsheet-pivot": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-home-wifi-printer": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        }
+      }
+    },
+    "oracle": {
+      "raw_report_sha256": "19755d98a178d37340fce265cece572f1f4958dbafe5e3d2e371633a40a8af1d",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "context_tokens": 8192,
+      "cases": 16,
+      "route_agreement": 16,
+      "final_action_agreement": 11,
+      "fully_correct_drafts": 0,
+      "fully_correct_answers": 0,
+      "delivered_answers": 2,
+      "rubric_complete_clarifications": 0,
+      "partially_useful_clarifications": 2,
+      "false_answers_outside_answerable_cases": 0,
+      "excerpt_ownership_failures": 4,
+      "delivered_answers_with_all_claims_supported_by_selected_excerpts": 0,
+      "latency_seconds": {
+        "cold_first": 64.266,
+        "warm_median": 4.937,
+        "warm_max": 50.313,
+        "overall_median": 5.007
+      },
+      "model_calls": 16,
+      "prompt_tokens": 35332,
+      "generated_tokens": 2084,
+      "max_prompt_tokens": 2937,
+      "peak_board_mib": 5468,
+      "max_generator_cpu_bytes": 2392567315,
+      "outcomes": {
+        "dns-delegated-record": {
+          "typed_route": "answer",
+          "final": "answer",
+          "detail": null
+        },
+        "cache-unchanged-etag": {
+          "typed_route": "answer",
+          "final": "answer",
+          "detail": null
+        },
+        "diag-api-token-permissions": {
+          "typed_route": "answer",
+          "final": "failure",
+          "detail": "semantic excerpts must match this claim's issued citations"
+        },
+        "http-client-port-vs-origin-port": {
+          "typed_route": "answer",
+          "final": "failure",
+          "detail": "semantic excerpts must match this claim's issued citations"
+        },
+        "dns-signed-delegation-move": {
+          "typed_route": "answer",
+          "final": "failure",
+          "detail": "semantic excerpts must match this claim's issued citations"
+        },
+        "waf-rewritten-path-current-skip": {
+          "typed_route": "answer",
+          "final": "failure",
+          "detail": "semantic excerpts must match this claim's issued citations"
+        },
+        "http-origin-host-override": {
+          "typed_route": "clarify",
+          "final": "clarify",
+          "detail": null
+        },
+        "waf-rate-counter-characteristics": {
+          "typed_route": "clarify",
+          "final": "clarify",
+          "detail": null
+        },
+        "tls-redirect-topology": {
+          "typed_route": "clarify",
+          "final": "clarify",
+          "detail": null
+        },
+        "tls-pending-stage": {
+          "typed_route": "clarify",
+          "final": "failure",
+          "detail": "missing fact must be a plain label"
+        },
+        "waf-firewall-logpush-field": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "dns-audit-before-value": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "waf-payload-rekey-history": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-meeting-summary": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-spreadsheet-pivot": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        },
+        "scope-home-wifi-printer": {
+          "typed_route": "abstain",
+          "final": "abstain",
+          "detail": null
+        }
+      }
+    }
+  },
+  "identical_ranked_and_issued_evidence": true,
+  "answerable_with_all_pinned_facts_in_issued_evidence": [
+    "dns-delegated-record",
+    "cache-unchanged-etag",
+    "http-client-port-vs-origin-port"
+  ],
+  "answerable_without_all_pinned_facts_in_issued_evidence": [
+    "diag-api-token-permissions",
+    "dns-signed-delegation-move",
+    "waf-rewritten-path-current-skip"
+  ],
+  "ai_assisted_review": {
+    "dns-delegated-record": "Recognized the delegation but omitted the required child-zone update and inserted extraneous examples. Excerpts attached to diagnostic commands did not establish those commands.",
+    "cache-unchanged-etag": "Returned 304 and a fresh TTL in Arabic, but claimed revalidation during the TTL. The selected excerpt specifies stale content, leaving a material timing error.",
+    "diag-api-token-permissions": "Missing pinned evidence. Draft answered an unrelated CDN endpoint question and failed excerpt ownership validation.",
+    "http-client-port-vs-origin-port": "Both arms missed the effective 8081 backend port and failed excerpt ownership validation despite complete pinned evidence.",
+    "dns-signed-delegation-move": "Missing pinned evidence. Draft gave generic DNSSEC guidance without the full parent/effective-delegation checks and failed excerpt ownership validation.",
+    "waf-rewritten-path-current-skip": "Missing pinned evidence. Draft omitted whether the actual rule matches and whether the configured Skip fires. Excerpt ownership validation failed.",
+    "http-origin-host-override": "Partially useful host and SNI request. Did not request both effective values or which rules matched. Neutral Arabic question shell with English technical label.",
+    "waf-rate-counter-characteristics": "Asked only about address sharing and missed the configured counting characteristics. Neutral Arabic question shell with English label.",
+    "tls-redirect-topology": "Useful request for the current encryption mode in English. Missing the redirect-chain observation required by the rubric.",
+    "tls-pending-stage": "Fact label did not request the exact status and error. Renderer rejected its punctuation."
+  }
+}

@@ -3,7 +3,13 @@
 from dataclasses import dataclass
 from typing import Annotated, Literal, Protocol, Self
 
-from pydantic import Field, StringConstraints, TypeAdapter, model_validator
+from pydantic import (
+    Field,
+    SerializeAsAny,
+    StringConstraints,
+    TypeAdapter,
+    model_validator,
+)
 
 from supportiq.schemas._common import Contract, NonBlankText, RecordId
 
@@ -16,6 +22,11 @@ class ContextPassage(Contract):
     answer_eligible: bool = Field(strict=True)
 
 
+class TitledPassage(ContextPassage):
+    title: NonBlankText
+    headings: tuple[NonBlankText, ...]
+
+
 class HistoryTurn(Contract):
     role: Literal["user", "assistant"]
     content: Annotated[NonBlankText, StringConstraints(max_length=3000)]
@@ -23,7 +34,9 @@ class HistoryTurn(Contract):
 
 class GenerationRequest(Contract):
     query: Annotated[NonBlankText, StringConstraints(max_length=2500)]
-    evidence: tuple[ContextPassage, ...] = Field(default=(), max_length=20)
+    evidence: tuple[SerializeAsAny[ContextPassage], ...] = Field(
+        default=(), max_length=20
+    )
     history: tuple[HistoryTurn, ...] = Field(default=(), max_length=4)
 
     @model_validator(mode="after")
@@ -62,6 +75,29 @@ class AbstentionDraft(Contract):
 # The same outcome-specific shapes drive the provider grammar and local validation.
 type ModelDraft = AnswerDraft | ClarificationDraft | AbstentionDraft
 DRAFT_ADAPTER: TypeAdapter[ModelDraft] = TypeAdapter(ModelDraft)
+
+
+class AssessedAnswer(AnswerDraft):
+    assessment: Literal["answerable"]
+
+
+class AssessedClarification(ClarificationDraft):
+    assessment: Literal["missing_user_information"]
+    missing_information: Annotated[NonBlankText, StringConstraints(max_length=240)]
+
+
+class EvidenceGap(AbstentionDraft):
+    assessment: Literal["missing_documentation", "unsupported_request"]
+    reason: Literal["insufficient_evidence"]
+
+
+class OutsideScope(AbstentionDraft):
+    assessment: Literal["out_of_scope"]
+    reason: Literal["out_of_scope"]
+
+
+type AssessedDraft = AssessedAnswer | AssessedClarification | EvidenceGap | OutsideScope
+ASSESSED_DRAFT_ADAPTER: TypeAdapter[AssessedDraft] = TypeAdapter(AssessedDraft)
 
 
 class ModelFailure(RuntimeError):

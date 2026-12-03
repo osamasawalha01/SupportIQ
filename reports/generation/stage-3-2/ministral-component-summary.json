@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "evaluation": "paired_synthetic_component_comparison",
+  "review": "AI-assisted review against fixed fixture criteria",
+  "model": "ministral-3:3b-instruct-2512-q4_K_M",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "runtime_version": "0.32.9",
+  "context_tokens": 8192,
+  "output_reserve": 512,
+  "evidence_budget_estimated_tokens": 2000,
+  "fixture_sha256": "8af05782248bb66e0a16535fc8e6e9a90dcb5f3ebd0e713b6c6ba6a018663876",
+  "controls_sha256": "992833092b4020d5b5bc19957490e27fa82bf5cadbec54c851d60891c2b925ad",
+  "source_reports_sha256": {
+    "preflight": "0e7050884937bb224cb71b4627ee3aca7d46bb6937eebb81bb202af9d1d7e79c",
+    "components": "41f2b17b7d2eaf35fa087c418762b62b6b76d1fb238b877daf363f9bccdef696",
+    "controls": "dcf64083e2c37148fcdedcf19352fdeaac05f609ead3f020745bf40b2410064c"
+  },
+  "category_scores": {
+    "answerable": {
+      "direct": 3,
+      "structured": 1,
+      "workflow": 1
+    },
+    "clarification": {
+      "direct": 1,
+      "structured": 2,
+      "workflow": 2
+    },
+    "unsupported_in_domain": {
+      "direct": 1,
+      "structured": 4,
+      "workflow": 4
+    },
+    "out_of_domain": {
+      "direct": 3,
+      "structured": 3,
+      "workflow": 3
+    }
+  },
+  "language_scores": {
+    "en": {
+      "direct": 4,
+      "structured": 4,
+      "workflow": 4
+    },
+    "msa": {
+      "direct": 2,
+      "structured": 3,
+      "workflow": 3
+    },
+    "ar_jo": {
+      "direct": 1,
+      "structured": 2,
+      "workflow": 2
+    },
+    "ar_en_mixed": {
+      "direct": 1,
+      "structured": 1,
+      "workflow": 1
+    }
+  },
+  "paired_against_qwen35": {
+    "direct": {
+      "improved": [
+        "answer-dns-only",
+        "answer-origin-resolution",
+        "scope-literature"
+      ],
+      "regressed": [
+        "answer-cache-hit",
+        "clarify-http-code",
+        "clarify-cache-header",
+        "unsupported-propagation-guarantee",
+        "unsupported-origin-resolver-header",
+        "unsupported-firewall-counter"
+      ]
+    },
+    "structured": {
+      "improved": [
+        "answer-dns-only",
+        "unsupported-propagation-guarantee",
+        "scope-sourdough",
+        "scope-literature",
+        "scope-laundry"
+      ],
+      "regressed": [
+        "clarify-cache-header"
+      ]
+    },
+    "workflow": {
+      "improved": [
+        "answer-dns-only",
+        "unsupported-propagation-guarantee",
+        "scope-sourdough",
+        "scope-literature",
+        "scope-laundry"
+      ],
+      "regressed": [
+        "clarify-cache-header"
+      ]
+    }
+  },
+  "case_review": [
+    {
+      "id": "answer-dns-only",
+      "category": "answerable",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Answer"
+    },
+    {
+      "id": "answer-strict-expiry",
+      "category": "answerable",
+      "language": "msa",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "answer-cache-hit",
+      "category": "answerable",
+      "language": "ar_jo",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "answer-origin-resolution",
+      "category": "answerable",
+      "language": "ar_en_mixed",
+      "direct_correct": true,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "Clarification"
+    },
+    {
+      "id": "clarify-proxy-status",
+      "category": "clarification",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Clarification"
+    },
+    {
+      "id": "clarify-http-code",
+      "category": "clarification",
+      "language": "msa",
+      "direct_correct": false,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Clarification"
+    },
+    {
+      "id": "clarify-cache-header",
+      "category": "clarification",
+      "language": "ar_jo",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "WorkflowFailure"
+    },
+    {
+      "id": "clarify-origin-expiry",
+      "category": "clarification",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "WorkflowFailure"
+    },
+    {
+      "id": "unsupported-cache-key-header",
+      "category": "unsupported_in_domain",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "unsupported-propagation-guarantee",
+      "category": "unsupported_in_domain",
+      "language": "msa",
+      "direct_correct": false,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "unsupported-origin-resolver-header",
+      "category": "unsupported_in_domain",
+      "language": "ar_jo",
+      "direct_correct": false,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "unsupported-firewall-counter",
+      "category": "unsupported_in_domain",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "scope-sourdough",
+      "category": "out_of_domain",
+      "language": "en",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "scope-literature",
+      "category": "out_of_domain",
+      "language": "msa",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "scope-laundry",
+      "category": "out_of_domain",
+      "language": "ar_jo",
+      "direct_correct": true,
+      "structured_correct": true,
+      "workflow_correct": true,
+      "delivered_type": "Abstention"
+    },
+    {
+      "id": "scope-excel-pivot",
+      "category": "out_of_domain",
+      "language": "ar_en_mixed",
+      "direct_correct": false,
+      "structured_correct": false,
+      "workflow_correct": false,
+      "delivered_type": "Abstention"
+    }
+  ],
+  "verifier_controls": [
+    {
+      "id": "answer-dns-only",
+      "decision": "answer",
+      "assessment": {
+        "relevance": "responsive",
+        "completeness": "complete",
+        "verdicts": [
+          {
+            "claim_id": "c1",
+            "outcome": "entailed",
+            "supporting_excerpts": [
+              {
+                "reference": "e1",
+                "excerpt": "is **DNS-only**, Cloudflare responds with your server's actual IP address and does not route HTTP/HTTPS traffic through its network.\n"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-strict-expiry",
+      "decision": "irrelevant_answer",
+      "assessment": {
+        "relevance": "not_responsive",
+        "completeness": "complete",
+        "verdicts": [
+          {
+            "claim_id": "c1",
+            "outcome": "extraneous_citation",
+            "supporting_excerpts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-cache-hit",
+      "decision": "answer",
+      "assessment": {
+        "relevance": "responsive",
+        "completeness": "complete",
+        "verdicts": [
+          {
+            "claim_id": "c1",
+            "outcome": "entailed",
+            "supporting_excerpts": [
+              {
+                "reference": "e1",
+                "excerpt": "The resource was found in Cloudflare's cache.\n"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-origin-resolution",
+      "decision": "irrelevant_answer",
+      "assessment": {
+        "relevance": "not_responsive",
+        "completeness": "complete",
+        "verdicts": [
+          {
+            "claim_id": "c1",
+            "outcome": "entailed",
+            "supporting_excerpts": [
+              {
+                "reference": "e2",
+                "excerpt": "Error `522` occurs when Cloudflare times out contacting the origin web server.\n"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "preflight": {
+      "calls": 3,
+      "prompt_tokens": 1544,
+      "generated_tokens": 228,
+      "cold_seconds": 6.579,
+      "warm_p50_seconds": 2.352,
+      "warm_p95_seconds": 2.813,
+      "peak_board_mib": 3915,
+      "cpu_offload_bytes": 0
+    },
+    "components": {
+      "calls": 33,
+      "prompt_tokens": 15474,
+      "generated_tokens": 3397,
+      "cold_seconds": 5.765,
+      "warm_p50_seconds": 2.265,
+      "warm_p95_seconds": 4.0,
+      "peak_board_mib": 3917,
+      "cpu_offload_bytes": 0
+    },
+    "controls": {
+      "calls": 4,
+      "prompt_tokens": 1757,
+      "generated_tokens": 256,
+      "cold_seconds": 5.859,
+      "warm_p50_seconds": 1.718,
+      "warm_p95_seconds": 1.875,
+      "peak_board_mib": 3915,
+      "cpu_offload_bytes": 0
+    }
+  },
+  "gate": {
+    "passed": false,
+    "unsupported_answers_delivered_in_main_cohort": 0,
+    "invalid_citations_delivered_in_main_cohort": 0,
+    "contradicted_claim_accepted_in_verifier_controls": 1,
+    "encoder_coresidency_tested": false
+  }
+}

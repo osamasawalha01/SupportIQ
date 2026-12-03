@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "model": "ministral-3:3b-instruct-2512-q4_K_M",
+  "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "weights_digest": "910e4bf4e2338f181e99796d7452404e85c1b6bbbf8cd0bb094672cf9b6f2f22",
+  "runtime_version": "0.32.9",
+  "quantization": "Q4_K_M",
+  "template_sha256": "24c6226aca35b16350187fb9125e7cb4e746795c78edd3cb1de45654c7e77181",
+  "parameters_sha256": "d71cb39ecbb0ab6a7a7c7e344e32505782738ef13bf4d349a5b8bf678b91da7f",
+  "system_sha256": "90fbe283c425d7dcef62cf0bb43ece92dfb7f9a433b98fc5c72038fb3ed7c204",
+  "schema_sha256": "a342d172b85a79a882147509010f5f94565aba692f85644c10b0d5c3869d4af4",
+  "context_length": 8192,
+  "output_reserve": 512,
+  "temperature": 0.1,
+  "seed": 42,
+  "deadline_seconds": 90
+}

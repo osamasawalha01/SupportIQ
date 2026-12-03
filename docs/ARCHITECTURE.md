@@ -47,7 +47,7 @@ The initial local workflow uses a server-configured public corpus scope. A deplo
 
 The development RTX 3060 Laptop GPU has 6 GiB of VRAM. Profile embedding and generation separately, begin with single-request concurrency and bounded context, and select precision and model residency from measured quality, latency, and memory use.
 
-Stage 3.1 introduces a provider-independent draft contract and a pinned loopback Ollama adapter. The adapter checks the fully rendered prompt against the native tokenizer and verifies token telemetry before accepting a draft. The provisional context is 8,192 tokens, with a configurable 4,096-token fallback pending combined GPU profiling. The draft contract separates application decisions from model service failures. Final evidence assessment and citation validation remain Stage 3.2 responsibilities. [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md)
+The pinned loopback Ollama adapter checks the fully rendered prompt against the native tokenizer and verifies token telemetry before accepting a draft. The experimental typed LangGraph workflow uses provider-neutral contracts to retrieve scoped evidence, issue citation IDs, and route answers, clarifications, and abstentions. It checks citation provenance independently from semantic support and keeps execution failures separate. Restricted evidence needs a verified complement before it may be used. The planned evidence-first MVP reuses deterministic retrieval and evidence checks while generator adoption remains paused. [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md) · [Grounded workflow closeout](STAGE_3_2_GROUNDED_RAG.md#closeout)
 
 ## Trust boundaries
 
