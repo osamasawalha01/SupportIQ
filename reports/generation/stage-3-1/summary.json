@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "evaluation_split": "development",
+  "source_profile_sha256": "2d4d82ae23e47b822dcf8fd4c0cc80e34ee012f4339bd1f62325f02acb3b224e",
+  "inputs": {
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+    "benchmark_version": "cloudflare-v2.0.0",
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "retrieval_method": "bm25+qwen3-0.6b",
+    "retrieval_config_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+    "estimated_evidence_tokens": 2000
+  },
+  "environment": {
+    "os": "Windows",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_driver": "610.62",
+    "ollama_version": "0.32.9",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "concurrency": 1,
+    "retrieval_and_generation_coresident": false
+  },
+  "context_selection": {
+    "provisional_context_tokens": 8192,
+    "fallback_context_tokens": 4096,
+    "output_reserve_tokens": 512,
+    "combined_validation_pending": true
+  },
+  "profiles": {
+    "4096": {
+      "context_length": 4096,
+      "allocated_context": 4096,
+      "requests": 30,
+      "language_counts": {
+        "en": 8,
+        "msa": 8,
+        "ar_jo": 7,
+        "ar_en_mixed": 7
+      },
+      "outcomes": {
+        "clarify": 7,
+        "answer": 20,
+        "abstain": 2,
+        "InvalidModelResponse": 1
+      },
+      "valid_drafts": 29,
+      "cold_latency_seconds": 12.297,
+      "warm_latency_seconds": {
+        "p50": 4.312,
+        "p95": 7.812,
+        "max": 10.484
+      },
+      "warm_success_latency_seconds": {
+        "p50": 4.187,
+        "p95": 6.688,
+        "max": 7.812
+      },
+      "prompt_tokens": {
+        "p50": 2266,
+        "p95": 2506,
+        "max": 2530
+      },
+      "generated_tokens": {
+        "p50": 118,
+        "p95": 294,
+        "max": 372
+      },
+      "generation_tokens_per_second": {
+        "p50": 55.15,
+        "p95": 63.079,
+        "max": 64.15
+      },
+      "preflight_seconds_warm": {
+        "p50": 0.422,
+        "p95": 0.563,
+        "max": 0.719
+      },
+      "additional_attempts": 0,
+      "thinking_detected": 0,
+      "device_vram_before_mib": 0,
+      "device_vram_sampled_peak_mib": 3763,
+      "device_vram_total_mib": 6144,
+      "ollama_resident_bytes": 3130009844,
+      "ollama_vram_bytes": 3130009844,
+      "boundary_audit": {
+        "schema_changes_render": false,
+        "overflow_preflight_tokens": 8574
+      },
+      "evidence_reference_rejections": 1
+    },
+    "8192": {
+      "context_length": 8192,
+      "allocated_context": 8192,
+      "requests": 30,
+      "language_counts": {
+        "en": 8,
+        "msa": 8,
+        "ar_jo": 7,
+        "ar_en_mixed": 7
+      },
+      "outcomes": {
+        "clarify": 7,
+        "answer": 20,
+        "abstain": 2,
+        "InvalidModelResponse": 1
+      },
+      "valid_drafts": 29,
+      "cold_latency_seconds": 9.734,
+      "warm_latency_seconds": {
+        "p50": 4.297,
+        "p95": 6.828,
+        "max": 10.422
+      },
+      "warm_success_latency_seconds": {
+        "p50": 4.25,
+        "p95": 6.406,
+        "max": 6.828
+      },
+      "prompt_tokens": {
+        "p50": 2266,
+        "p95": 2506,
+        "max": 2530
+      },
+      "generated_tokens": {
+        "p50": 131,
+        "p95": 261,
+        "max": 326
+      },
+      "generation_tokens_per_second": {
+        "p50": 55.843,
+        "p95": 62.892,
+        "max": 64.015
+      },
+      "preflight_seconds_warm": {
+        "p50": 0.422,
+        "p95": 0.531,
+        "max": 0.563
+      },
+      "additional_attempts": 0,
+      "thinking_detected": 0,
+      "device_vram_before_mib": 0,
+      "device_vram_sampled_peak_mib": 3973,
+      "device_vram_total_mib": 6144,
+      "ollama_resident_bytes": 3343929834,
+      "ollama_vram_bytes": 3343929834,
+      "boundary_audit": {
+        "schema_changes_render": false,
+        "overflow_preflight_tokens": 8574
+      },
+      "evidence_reference_rejections": 1
+    }
+  }
+}

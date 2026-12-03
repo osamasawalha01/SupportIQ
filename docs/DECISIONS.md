@@ -10,7 +10,7 @@ Approved entries summarize the project owner's requirements. When a decision cha
 | D002 | Ground the corpus in official Cloudflare MDX. The original approximately 30-article proposal focused on DNS, SSL/TLS, and HTTP troubleshooting. | D011 revises the corpus size and category targets. Preserve source history and record corpus transformations. |
 | D003 | Create 30 manually verified scenarios with English, MSA, Jordanian Arabic, and mixed Arabic–English variants. Split at the scenario-group level. | Supports multilingual evaluation and reduces leakage across translations. Include answerable, clarification, unsupported in-domain, and out-of-domain cases. |
 | D004 | Use modular provider boundaries, isolated data, versioned evaluation, structured feedback and review, and continuous monitoring. | Allows retrieval and generation changes to be measured while protecting user data and preserving traceability. |
-| D005 | Approve architecture changes and stage transitions with the project owner. | Stage 1 is closed for development under D014. Stage 2 implementation awaits owner approval. |
+| D005 | Approve architecture changes and stage transitions with the project owner. | Stage 1 is closed for development under D014. The current stage and review gate are tracked in the roadmap. |
 
 ## Approved Stage 1 design
 
@@ -44,7 +44,11 @@ Cloudflare generally publishes its documentation under CC BY 4.0 and repository 
 
 Keep the committed custody infrastructure, validators, tests, and sealing mechanisms available. Preserve the private checkpoint in custody. Held-out construction, cross-split leakage verification, sealing, and independent human validation remain incomplete. Use the 60 owner-accepted, AI-assisted development groups and their 240 formulations for development comparisons. Those results describe the development set. Held-out performance and independent generalization require a separately approved evaluation that meets the original isolation, review, sealing, and freeze requirements. [Custody status](STAGE_1_8_3_HOLDOUT_READINESS.md) · [Development benchmark quality report](../reports/benchmark/development-v2/quality.md)
 
+## Stage 3.1 implementation decision
+
+Use the installed Ollama runtime and its native tokenizer with the pinned Qwen3.5-4B model. Verify the complete rendered chat before generation and use independent prompt-count telemetry as a cross-check. Keep the generation contract independent of Ollama and preserve the selected Stage 2 retrieval configuration. The owner approved 8,192 tokens as the provisional default with a configurable 4,096-token fallback and a 512-token output reserve at either setting. Both profiles produced 29 valid drafts out of 30. The larger context doubled capacity for 210 MiB more sampled peak board VRAM (5.58%). Stage 3.2 will confirm the default against combined retrieval and generation memory, latency, and reliability. Evidence budget changes belong to the separate retrieval experiments. [Stage 3 plan](STAGE_3_PLAN.md) · [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md)
+
 ## Open decisions
 
-- Stage 2 will select embedding and retrieval settings after measured development comparisons, including language-level quality, latency, and local resource use. Keep the active chunking as the comparison baseline. [Stage 2 proposal](STAGE_2_RETRIEVAL_PLAN.md)
+- Stage 3 experiments will compare query changes against the selected Stage 2 retrieval configuration and active chunking. [Retrieval selection](STAGE_2_4_RETRIEVAL_SELECTION.md)
 - Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.

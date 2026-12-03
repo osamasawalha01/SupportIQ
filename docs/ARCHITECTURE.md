@@ -47,6 +47,8 @@ The initial local workflow uses a server-configured public corpus scope. A deplo
 
 The development RTX 3060 Laptop GPU has 6 GiB of VRAM. Profile embedding and generation separately, begin with single-request concurrency and bounded context, and select precision and model residency from measured quality, latency, and memory use.
 
+Stage 3.1 introduces a provider-independent draft contract and a pinned loopback Ollama adapter. The adapter checks the fully rendered prompt against the native tokenizer and verifies token telemetry before accepting a draft. The provisional context is 8,192 tokens, with a configurable 4,096-token fallback pending combined GPU profiling. The draft contract separates application decisions from model service failures. Final evidence assessment and citation validation remain Stage 3.2 responsibilities. [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md)
+
 ## Trust boundaries
 
 - Separate public Cloudflare content from user requests, conversation state, telemetry, and feedback. If private corpora are introduced, assign each a scope and enforce it before retrieval across dense and lexical paths and through caches, persistence, exports, and review tools. Derive access scope on the server.

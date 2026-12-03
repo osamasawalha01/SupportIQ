@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. Stage 3 is planned and requires separate approval. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Selected retrieval configuration](STAGE_2_4_RETRIEVAL_SELECTION.md)
+Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. The owner accepted the Stage 3.1 development results and chose a provisional 8,192-token context with a 4,096-token fallback. Stage 3.2 requires separate approval. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Selected retrieval configuration](STAGE_2_4_RETRIEVAL_SELECTION.md) · [Stage 3 plan](STAGE_3_PLAN.md)
 
 | Stage | Scope | Evidence for review |
 | --- | --- | --- |

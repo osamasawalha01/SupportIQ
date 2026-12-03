@@ -20,7 +20,7 @@ ENROLLED_FILES = frozenset(
         "reranker_experiment",
         "reranker_tracking",
     )
-)
+) | {"src/supportiq/generation.py", "src/supportiq/ollama_generation.py"}
 # These modules mix deterministic helpers with live experiment orchestration.
 # Keep the same function enrollment as the Stage 2 closeout.
 ENROLLED_FUNCTIONS = {
