@@ -1,5 +1,7 @@
 # SupportIQ
 
+[![CI status](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml)
+
 SupportIQ is a local-first Arabic–English technical support retrieval system grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. The answer workflow is planned for Stage 3.
 
 ## Implemented
