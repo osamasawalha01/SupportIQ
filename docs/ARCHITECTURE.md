@@ -49,6 +49,8 @@ The development RTX 3060 Laptop GPU has 6 GiB of VRAM. Profile embedding and gen
 
 The pinned loopback Ollama adapter checks the fully rendered prompt against the native tokenizer and verifies token telemetry before accepting a draft. The experimental typed LangGraph workflow uses provider-neutral contracts to retrieve scoped evidence, issue citation IDs, and route answers, clarifications, and abstentions. It checks citation provenance independently from semantic support and keeps execution failures separate. Restricted evidence needs a verified complement before it may be used. The planned evidence-first MVP reuses deterministic retrieval and evidence checks while generator adoption remains paused. [Local generation controls](STAGE_3_1_LOCAL_GENERATION.md) · [Grounded workflow closeout](STAGE_3_2_GROUNDED_RAG.md#closeout)
 
+The selected retrieval path uses the original query, scoped BM25 and Qwen3 dense search, reciprocal rank fusion, and rank-order whole-chunk packing within 2,000 estimated tokens. Expansion, decomposition, and native-cost packing are opt-in development experiments. Native tokenizer calls belong to the packing audit and generation preflight. The planned evidence-first path uses the selected retrieval configuration and can run with Ollama stopped. [Selected configuration](../config/retrieval/cloudflare-selected.json) · [Stage 3.3 closeout](STAGE_3_3_RETRIEVAL_VARIANTS.md#closeout)
+
 ## Trust boundaries
 
 - Separate public Cloudflare content from user requests, conversation state, telemetry, and feedback. If private corpora are introduced, assign each a scope and enforce it before retrieval across dense and lexical paths and through caches, persistence, exports, and review tools. Derive access scope on the server.

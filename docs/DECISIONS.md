@@ -52,7 +52,10 @@ Use the installed Ollama runtime and its native tokenizer with the pinned Qwen3.
 
 Retain the original grounded workflow and each later experiment with its measured results. The owner accepted the engineering and hardware measurements and declined runtime adoption of the corrective and alternative model configurations. Pause generator selection and prompt tuning. Stage 3.3 evaluates multilingual expansion and decomposition independently against the committed retrieval baseline with the existing budget. The evidence-first MVP that follows reuses scoped retrieval, evidence restrictions, and verified citations. It is an intermediate milestone toward grounded answer generation, which retains its quality and safety gates. [Closeout evidence](STAGE_3_2_GROUNDED_RAG.md#closeout) · [Revised Stage 3 plan](STAGE_3_PLAN.md)
 
+## Stage 3.3 retrieval closeout
+
+The owner accepted the independent experiments and retained BM25 + Qwen3-Embedding-0.6B with equal-weight RRF at `k=60`, 20 candidates per branch, 20 fused results, and rank-order packing under 2,000 estimated tokens. Expansion left packed coverage unchanged. Decomposition reached 94/120 overall and 27/48 multi-document, short of 96/120 and 29/48. Native-cost packing traded a mixed-language gain for a Jordanian Arabic loss. All variants passed the one-second warm p95 gate. Preserve the variants and experiment records for reproducibility. The retained configuration is the retrieval baseline for the planned evidence-first MVP, and generator selection remains paused. [Detailed results and commands](STAGE_3_3_RETRIEVAL_VARIANTS.md)
+
 ## Open decisions
 
-- Stage 3 experiments will compare query changes against the selected Stage 2 retrieval configuration and active chunking. [Retrieval selection](STAGE_2_4_RETRIEVAL_SELECTION.md)
 - Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.

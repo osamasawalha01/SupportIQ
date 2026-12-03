@@ -48,6 +48,8 @@ Packed evidence coverage measures whether the context contains all required refe
 
 The controlled BGE reranker trial kept the candidate pools and context budget fixed within each depth. Reranking recovered five original packing misses, but packed evidence fell to 89/120 at depth 20 and 90/120 at depth 30. The depth-30 arm reached 27/48 on multi-document queries. Neither reranked arm met the overall, multi-document, or language gate, so SupportIQ retained the simpler configuration. [Reranker results and failure analysis](docs/STAGE_2_RERANKER_EXPERIMENT.md)
 
+Stage 3.3 compared three independent changes across all 240 development formulations. Multilingual expansion left coverage unchanged. Decomposition reached 94/120 overall and 27/48 multi-document, short of the 96/120 and 29/48 targets. Native-cost packing traded one mixed-language gain for one Jordanian Arabic loss. All three passed the one-second warm p95 gate. SupportIQ retains the committed BM25 + Qwen3 configuration. [Stage 3.3 results and reproduction](docs/STAGE_3_3_RETRIEVAL_VARIANTS.md)
+
 ## Run the CPU checks
 
 From a fresh checkout with uv installed, use the same locked Python 3.12.12 environment as the [CI workflow](.github/workflows/ci.yml).
@@ -81,7 +83,7 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 
 - Held-out evaluation is deferred and independent review of the development benchmark remains pending. The four language variants are paired observations.
 - Multi-document retrieval is a weakness. The selected run packed all required evidence on 26 of 48 multi-document formulations.
-- The original grounded workflow produced fully correct answers on 2 of 15 answerable development requests. The latest 16-request Qwen3 8B probe produced zero fully correct answers, including with supplied routes. Generator selection is paused while retrieval improvements are evaluated. [Stage 3.2 closeout](docs/STAGE_3_2_GROUNDED_RAG.md#closeout)
+- The original grounded workflow produced fully correct answers on 2 of 15 answerable development requests. The 16-request Qwen3 8B probe produced zero fully correct answers, including with supplied routes. Generator selection remains paused. [Stage 3.2 closeout](docs/STAGE_3_2_GROUNDED_RAG.md#closeout)
 - The planned evidence-first API and UI are an intermediate milestone toward the grounded answering objective.
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)

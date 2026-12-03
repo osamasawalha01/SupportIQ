@@ -14,6 +14,7 @@ ENROLLED_FILES = frozenset(
         "hybrid_evaluation",
         "retrieval_context",
         "retrieval_evaluation",
+        "retrieval_variants",
         "generator_context_audit",
         "reranker",
         "reranker_candidates",

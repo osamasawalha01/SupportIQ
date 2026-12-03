@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "extra_rank_weight": 0.82,
+  "extra_rank_k": 60,
+  "packing_window": 3,
+  "warm_p95_limit_ms": 1000,
+  "targets": {
+    "answerable": 96,
+    "multi_document": 29,
+    "no_net_language_regression": true
+  },
+  "glossary": {
+    "DNS record": ["سجل الدي ان اس", "سجل النطاق", "سجل دي ان اس"],
+    "nameservers": ["خوادم الاسماء", "خوادم اسماء النطاق", "نيم سيرفر"],
+    "origin server": ["الخادم الاصلي", "خادم الاصل", "سيرفر الاصل", "اوريجن"],
+    "TLS certificate": ["شهادة التشفير", "شهادة الامان", "شهادة TLS"],
+    "cache": ["ذاكرة التخزين المؤقت", "التخزين المؤقت", "كاش"],
+    "cache status": ["حالة الكاش", "حالة التخزين المؤقت"],
+    "rate limiting": ["تحديد معدل الطلبات", "تقييد معدل الطلبات", "ريت ليمت"],
+    "custom rules": ["قواعد مخصصة", "القواعد المخصصة", "كاستم رولز"],
+    "error code": ["رمز الخطا", "كود الخطا", "رقم الخطا"]
+  }
+}

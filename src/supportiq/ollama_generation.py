@@ -341,11 +341,28 @@ class OllamaGenerator:
             raise PromptIntegrityError(
                 "Ollama did not render every complete prompt message"
             )
+        count = self.native_token_count(
+            rendered, deadline, add_special=True, parse_special=True
+        )
+        if count + self.pin.output_reserve > self.pin.context_length:
+            raise ContextOverflow(
+                count, self.pin.output_reserve, self.pin.context_length
+            )
+        return count
+
+    def native_token_count(
+        self, text: str, deadline: float, *, add_special: bool, parse_special: bool
+    ) -> int:
+        """Count tokens on the verified runner without invoking generation."""
         port = self._active_runner(deadline)
         response = self.transport(
             port,
             "/tokenize",
-            {"content": rendered, "add_special": True, "parse_special": True},
+            {
+                "content": text,
+                "add_special": add_special,
+                "parse_special": parse_special,
+            },
             deadline,
         )
         tokens = response.get("tokens")
@@ -355,12 +372,7 @@ class OllamaGenerator:
             or any(type(token) is not int or token < 0 for token in tokens)
         ):
             raise PromptIntegrityError("native tokenizer returned invalid token IDs")
-        count = len(tokens)
-        if count + self.pin.output_reserve > self.pin.context_length:
-            raise ContextOverflow(
-                count, self.pin.output_reserve, self.pin.context_length
-            )
-        return count
+        return len(tokens)
 
     def _draft(self, result: dict, request: GenerationRequest) -> ModelDraft:
         try:
