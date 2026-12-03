@@ -6,11 +6,18 @@ __pycache__/
 
 # Virtual environment
 .venv/
+.venv-*/
 
 # Secrets and environment variables
 .env
 .env.*
 !.env.example
+.secrets/
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
 
 # Testing and code quality caches
 .pytest_cache/
@@ -19,8 +26,10 @@ __pycache__/
 .mypy_cache/
 .coverage
 .coverage.*
+.coverage-*
 htmlcov/
 /coverage.json
+/coverage-*.json
 /coverage.xml
 /coverage.lcov
 /lcov.info
@@ -37,16 +46,21 @@ htmlcov/
 data/raw/
 data/processed/
 /data/benchmark/private/
+/data/benchmark/holdout*
+/data/benchmark/held-out*
 
 # AI model weights
 models/
 *.safetensors
 *.gguf
+pytorch_model*.bin
+*.pt
+*.pth
+*.ckpt
 
 # MLflow
 mlruns/
 mlartifacts/
-mlflow.db
 
 # Application logs
 logs/
@@ -55,6 +69,24 @@ logs/
 # Local database storage
 qdrant_storage/
 postgres_data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Local handoffs, archives and encrypted containers
+/handoff/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.hc
+*.tc
+*.vc
+*.vhdx
 
 # Operating system files
 .DS_Store

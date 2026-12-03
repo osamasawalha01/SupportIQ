@@ -86,54 +86,6 @@ Run final regression verification in the existing dense environment. A fresh, de
     $env:COVERAGE_FILE = "data/processed/retrieval/.coverage-reranker-$tag"
     & $dense -B -m pytest -q --basetemp "data/processed/retrieval/pytest-reranker-$tag" --cov=supportiq --cov-branch --cov-report=term "--cov-report=json:$report"
     if ($LASTEXITCODE -ne 0) { throw 'Regression suite failed.' }
-    @'
-    import ast
-    import json
-    import sys
-    from pathlib import Path
-
-    report = json.loads(Path(sys.argv[1]).read_bytes())
-    assert report["meta"]["branch_coverage"]
-    entire_files = {
-        "hybrid_retrieval.py", "hybrid_evaluation.py", "retrieval_context.py",
-        "retrieval_evaluation.py", "generator_context_audit.py", "reranker.py",
-        "reranker_candidates.py", "reranker_experiment.py", "reranker_tracking.py",
-    }
-    methods = {
-        "retrieval_selection.py": {"paired", "replay", "aggregate", "require_prefix"},
-        "retrieval_tracking.py": {"run_cards", "numeric_metrics"},
-    }
-    hits = destinations = 0
-    visited = set()
-    for filename, row in report["files"].items():
-        path = Path(filename)
-        if path.name in entire_files:
-            covered = row["summary"]["covered_branches"]
-            total = row["summary"]["num_branches"]
-        elif path.name in methods:
-            functions = [
-                node for node in ast.parse(path.read_text(encoding="utf-8")).body
-                if isinstance(node, ast.FunctionDef) and node.name in methods[path.name]
-            ]
-            def count(arcs):
-                return sum(any(node.lineno <= line <= node.end_lineno for node in functions)
-                           for line, _ in arcs)
-            covered = count(row["executed_branches"])
-            total = covered + count(row["missing_branches"])
-        else:
-            continue
-        visited.add(path.name)
-        hits += covered
-        destinations += total
-    assert visited == entire_files | methods.keys()
-    summary = report["totals"]
-    for name, covered, total in (
-        ("aggregate", summary["covered_branches"], summary["num_branches"]),
-        ("enrolled", hits, destinations),
-    ):
-        print(f"{name}: {covered}/{total} ({covered / total:.4%})")
-        if covered * 100 < 85 * total:
-            raise SystemExit(f"{name} pure branch coverage below 85%")
-    '@ | & $dense -B - $report
+    & $dense -B scripts/check_branch_coverage.py $report
     if ($LASTEXITCODE -ne 0) { throw 'Pure branch coverage gate failed.' }
     Remove-Item Env:COVERAGE_FILE
