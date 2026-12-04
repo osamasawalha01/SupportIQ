@@ -1,0 +1,36 @@
+{
+  "challenger": {
+    "schema_version": 1,
+    "model": "qwen3.5:9b-q4_K_M",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "weights_digest": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "runtime_version": "0.32.9",
+    "quantization": "Q4_K_M",
+    "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "parameters_sha256": "23058d8bd35d660906b523f6dd8fcc04bf9e1a273d0561bac87712497c5b4707",
+    "system_sha256": "90fbe283c425d7dcef62cf0bb43ece92dfb7f9a433b98fc5c72038fb3ed7c204",
+    "schema_sha256": "a342d172b85a79a882147509010f5f94565aba692f85644c10b0d5c3869d4af4",
+    "context_length": 8192,
+    "output_reserve": 512,
+    "temperature": 0.1,
+    "seed": 42,
+    "deadline_seconds": 90
+  },
+  "control": {
+    "schema_version": 1,
+    "model": "qwen3:latest",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "weights_digest": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+    "runtime_version": "0.32.9",
+    "quantization": "Q4_K_M",
+    "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "parameters_sha256": "d6a009e996cefb61821d4bb91b95367cccba9ea602dff61d5c3bb00a6444da90",
+    "system_sha256": "90fbe283c425d7dcef62cf0bb43ece92dfb7f9a433b98fc5c72038fb3ed7c204",
+    "schema_sha256": "a342d172b85a79a882147509010f5f94565aba692f85644c10b0d5c3869d4af4",
+    "context_length": 8192,
+    "output_reserve": 512,
+    "temperature": 0.1,
+    "seed": 42,
+    "deadline_seconds": 90
+  }
+}

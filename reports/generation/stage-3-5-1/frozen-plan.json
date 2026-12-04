@@ -1,0 +1,263 @@
+{
+  "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "retrieval_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+  "draft_contract_sha256": "86f5ae037aa068f2a26cbb6255c7f63b20ad389f8ce5e56a70e6e897d405a97f",
+  "review_rule": "All required rubric facts must be responsive, correct and supported by the cited passages. Each material claim needs valid contributing evidence IDs. Score missing, invalid or partial drafts as unsuccessful. Score language fidelity separately on the matched pair. Pass 13/16 correct overall, 7/8 multi-document, no invalid IDs and no material language regression.",
+  "draft_count": 16,
+  "cases": [
+    {
+      "id": "scope-meeting-summary",
+      "family": "scope-meeting-summary",
+      "language": "en",
+      "type": "out_of_domain"
+    },
+    {
+      "id": "scope-spreadsheet-pivot",
+      "family": "scope-spreadsheet-pivot",
+      "language": "msa",
+      "type": "out_of_domain"
+    },
+    {
+      "id": "scope-local-git-history",
+      "family": "scope-local-git-history",
+      "language": "ar_jo",
+      "type": "out_of_domain"
+    },
+    {
+      "id": "scope-photo-editor",
+      "family": "scope-photo-editor",
+      "language": "ar_en_mixed",
+      "type": "out_of_domain"
+    },
+    {
+      "id": "http-early-hints-rewrite",
+      "family": "http-informational-responses",
+      "language": "en",
+      "type": "unsupported_in_domain"
+    },
+    {
+      "id": "dns-audit-before-value",
+      "family": "dns-audit-before-value",
+      "language": "msa",
+      "type": "unsupported_in_domain"
+    },
+    {
+      "id": "cache-purge-receipt-propagation",
+      "family": "cache-tag-purge-operations",
+      "language": "ar_jo",
+      "type": "unsupported_in_domain"
+    },
+    {
+      "id": "http-edge-queue-log-field",
+      "family": "http-edge-queue-log-field",
+      "language": "ar_en_mixed",
+      "type": "unsupported_in_domain"
+    },
+    {
+      "id": "http-origin-status-comparison",
+      "family": "http-edge-origin-attribution",
+      "language": "en",
+      "type": "clarification"
+    },
+    {
+      "id": "tls-legacy-client-detail",
+      "family": "tls-legacy-client-detail",
+      "language": "en",
+      "type": "clarification"
+    },
+    {
+      "id": "waf-who-challenged",
+      "family": "waf-event-observability",
+      "language": "msa",
+      "type": "clarification"
+    },
+    {
+      "id": "tls-redirect-topology",
+      "family": "tls-http-redirects",
+      "language": "msa",
+      "type": "clarification"
+    },
+    {
+      "id": "waf-rate-counter-characteristics",
+      "family": "waf-rate-counter-characteristics",
+      "language": "ar_jo",
+      "type": "clarification"
+    },
+    {
+      "id": "cache-personalization-signal",
+      "family": "cache-personalization-signal",
+      "language": "ar_jo",
+      "type": "clarification"
+    },
+    {
+      "id": "tls-pending-stage",
+      "family": "tls-pending-stage",
+      "language": "ar_en_mixed",
+      "type": "clarification"
+    },
+    {
+      "id": "dns-zone-transfer-direction",
+      "family": "dns-transfer-operations",
+      "language": "ar_en_mixed",
+      "type": "clarification"
+    },
+    {
+      "id": "http-read-timeout-measurement",
+      "family": "http-read-timeout-measurement",
+      "language": "en",
+      "type": "multi_document",
+      "chunks": [
+        "ck-1da1150cb8ef5af8f90913a4c9da3ad971382e6ff6485102976d5b67359d5af1",
+        "ck-dbfb65be4985aa17aee7bdb4b856023f61dc96f4051317ab21fa60919b470ead"
+      ]
+    },
+    {
+      "id": "diag-entry-vs-processing-hop",
+      "family": "diag-entry-vs-processing-hop",
+      "language": "en",
+      "type": "multi_document",
+      "chunks": [
+        "ck-96a45f85e7933404cc16ca60503847ad4a3a52c5acfb0d350300b3b836c03aa9",
+        "ck-a94fdf71ec3140858c823815a8ceef469050ffe44ec49d25ae8f3516c3c56c5f"
+      ]
+    },
+    {
+      "id": "http-client-port-vs-origin-port",
+      "family": "http-client-port-vs-origin-port",
+      "language": "msa",
+      "type": "multi_document",
+      "chunks": [
+        "ck-1de1b7eb60c61afbe96aaa4474dea7129cf74f00f1126e34b01efa05444690f2",
+        "ck-ed99a1e64846c0602b53317edf2c7b70162750081ab10078cd3367ca067e4232"
+      ]
+    },
+    {
+      "id": "tls-origin-client-auth",
+      "family": "tls-origin-client-auth",
+      "language": "msa",
+      "type": "multi_document",
+      "chunks": [
+        "ck-13d72ec2a0987ba62891775d836a13e5a45e3d30428ab1d75231bf9e2a155337",
+        "ck-b8bc86a97da845bb7c57f64b155caa9325a1e590560712c37acf698545190aed"
+      ]
+    },
+    {
+      "id": "waf-rewritten-path-current-skip",
+      "family": "waf-rewritten-path-current-skip",
+      "language": "ar_jo",
+      "type": "multi_document",
+      "chunks": [
+        "ck-5959f0bad6078576968c3a60df6b159ddba29f3980d9cf7e1e03ccc077fb27db",
+        "ck-a2b5196a1f0a16175a75bff5129f8132fc2f4878b7c8b67aba913807b0e3cc99",
+        "ck-acbe3354aa61cdea6e76a25b69cfd2aa3a59196f5278cc3f5420e8018f3f89fe"
+      ]
+    },
+    {
+      "id": "cache-bypass-rule-order",
+      "family": "cache-bypass-rule-order",
+      "language": "ar_jo",
+      "type": "multi_document",
+      "chunks": [
+        "ck-495b1d2d88dd04729e568b2ca682532af3ab4e0225c486b82c40d554cb230f05",
+        "ck-d8da27beb578fbfd84313ba9ecb69579ff1f4c6f1a804042dfe97d6f2ebce156"
+      ]
+    },
+    {
+      "id": "dns-signed-delegation-move",
+      "family": "dns-parent-dnssec",
+      "language": "ar_en_mixed",
+      "type": "multi_document",
+      "chunks": [
+        "ck-01018529feeae594a8281a2d33331bf8fb73ed2dd3470fce274378492525b0d1",
+        "ck-791c35e33784a85909bed522608f0bcbc2c0a12c04ea161174ff5ac90b5df948",
+        "ck-c74d216f3e180bd0f9f46313554d3e75359c5f2acef3b8c69e1e65b04b4f00aa",
+        "ck-dce6ade61deb4b499c11e397d1e123424425dbb38336bfd0316aa44c55817500"
+      ]
+    },
+    {
+      "id": "dns-wildcard-tls-depth",
+      "family": "dns-wildcard-tls-depth",
+      "language": "ar_en_mixed",
+      "type": "multi_document",
+      "chunks": [
+        "ck-ca227048fd60c834ef1c4be7d19b70bf03fc614def4cf05e7767658d25d67b25",
+        "ck-d3782f5424f9bdb7cfb03f9581a4615709476319bc0ccffe7e2b0a2f2825d562"
+      ]
+    },
+    {
+      "id": "tls-caa-cname-target",
+      "family": "tls-caa-cname-target",
+      "language": "en",
+      "type": "straightforward",
+      "chunks": [
+        "ck-42744983e4f0ee918bd6597ee424663db7131fa2ae2c33166f71f2de7c3f3ac5"
+      ]
+    },
+    {
+      "id": "tls-direct-origin-ca",
+      "family": "tls-direct-origin-ca",
+      "language": "en",
+      "type": "straightforward",
+      "chunks": [
+        "ck-445026cfa43aeec8f990fb8f774e4c78dcc82705a1e10c5ace51296fe5691a8f"
+      ]
+    },
+    {
+      "id": "http-origin-refused",
+      "family": "http-origin-refused",
+      "language": "msa",
+      "type": "straightforward",
+      "chunks": [
+        "ck-c3e7d9e20f8368485b03a57986e72140e062c837f1c936545f3ce1234b96a5f1",
+        "ck-f49619c15a557ecf0a2cf4ac03227e816c9400708f6f8ce76a8107a594293fc3"
+      ]
+    },
+    {
+      "id": "http-idle-websocket",
+      "family": "http-idle-websocket",
+      "language": "msa",
+      "type": "straightforward",
+      "chunks": [
+        "ck-3201767d1023ca29836a8ac89d764dece1ba0a6f291f9752d1f04ec272b1c498"
+      ]
+    },
+    {
+      "id": "http-upload-request-size",
+      "family": "http-upload-request-size",
+      "language": "ar_jo",
+      "type": "straightforward",
+      "chunks": [
+        "ck-28a44ac8ed5c444f929bda9a7d60066e89791d415d25d3df33346be2fe09e96c"
+      ]
+    },
+    {
+      "id": "diag-ray-id-deduplication",
+      "family": "diag-ray-id-deduplication",
+      "language": "ar_jo",
+      "type": "straightforward",
+      "chunks": [
+        "ck-10f373ca4119e0a948789876ba346dd99e4cf6a3afe5a6dc8c7b407191b898cf"
+      ]
+    },
+    {
+      "id": "diag-api-token-permissions",
+      "family": "diag-api-token-permissions",
+      "language": "ar_en_mixed",
+      "type": "straightforward",
+      "chunks": [
+        "ck-996c781c1c8f528fbe6fd588a3939cf8d1fa2f56b60ad8e51ee1392301fa347e",
+        "ck-a824d4ea98ac63f213d2c7dbca337189c2f588a407bff0f51e6934ff82385f05"
+      ]
+    },
+    {
+      "id": "dns-delegated-record",
+      "family": "dns-parent-delegation",
+      "language": "ar_en_mixed",
+      "type": "straightforward",
+      "chunks": [
+        "ck-3f7a64543aff87c32bd80cc329b78490f1defa0697bbab65fd9a1d018509308c"
+      ]
+    }
+  ]
+}

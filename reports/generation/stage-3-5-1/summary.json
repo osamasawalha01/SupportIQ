@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "frozen_plan_sha256": "f1865c3ba645ba5074ba06f3d639158633b7a721701445bdacd702b4beb1b503",
+  "owner_independent_review": "pending",
+  "scoring": "AI-assisted strict review against the frozen material-fact and citation rubric. Primary response language is reported separately from dialect fidelity.",
+  "artifact_manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "models": {
+    "smoke-4096": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "drafts": 1,
+      "context_tokens": 4096,
+      "first_draft_seconds": 19.422,
+      "warm_draft_p95_seconds": null,
+      "min_available_ram_gib": 4.231,
+      "sampled_peak_board_vram_mib": 4263,
+      "cpu_offload_gib": 2.634,
+      "peak_pages_output_per_second": 909.37,
+      "valid_structured_drafts": 1
+    },
+    "smoke-8192": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "drafts": 1,
+      "context_tokens": 8192,
+      "first_draft_seconds": 18.375,
+      "warm_draft_p95_seconds": null,
+      "min_available_ram_gib": 4.324,
+      "sampled_peak_board_vram_mib": 4317,
+      "cpu_offload_gib": 2.7,
+      "peak_pages_output_per_second": 0,
+      "valid_structured_drafts": 1
+    },
+    "challenger": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "drafts": 16,
+      "context_tokens": 8192,
+      "first_draft_seconds": 29.015,
+      "warm_draft_p95_seconds": 20.046,
+      "min_available_ram_gib": 2.262,
+      "sampled_peak_board_vram_mib": 4329,
+      "cpu_offload_gib": 2.7,
+      "peak_pages_output_per_second": 3699.86,
+      "valid_structured_drafts": 16,
+      "correct": 5,
+      "multi_document_correct": 1,
+      "primary_language_matches": 16,
+      "correct_ids": [
+        "diag-ray-id-deduplication",
+        "dns-wildcard-tls-depth",
+        "http-idle-websocket",
+        "tls-caa-cname-target",
+        "tls-direct-origin-ca"
+      ]
+    },
+    "control": {
+      "model": "qwen3:latest",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "drafts": 16,
+      "context_tokens": 8192,
+      "first_draft_seconds": 20.454,
+      "warm_draft_p95_seconds": 18.078,
+      "min_available_ram_gib": 4.039,
+      "sampled_peak_board_vram_mib": 4169,
+      "cpu_offload_gib": 2.228,
+      "peak_pages_output_per_second": 0,
+      "valid_structured_drafts": 16,
+      "correct": 7,
+      "multi_document_correct": 4,
+      "primary_language_matches": 12,
+      "correct_ids": [
+        "cache-bypass-rule-order",
+        "diag-entry-vs-processing-hop",
+        "diag-ray-id-deduplication",
+        "dns-wildcard-tls-depth",
+        "http-client-port-vs-origin-port",
+        "http-upload-request-size",
+        "tls-caa-cname-target"
+      ]
+    }
+  },
+  "quality_gate": {
+    "correct_overall_required": 13,
+    "correct_multi_document_required": 7,
+    "passed": false
+  },
+  "resource_and_serial_profile_run": false,
+  "end_to_end_correct_answer_coverage_objective": 0.8,
+  "held_out": "deferred",
+  "paired": {
+    "gains": [
+      "http-idle-websocket",
+      "tls-direct-origin-ca"
+    ],
+    "regressions": [
+      "cache-bypass-rule-order",
+      "diag-entry-vs-processing-hop",
+      "http-client-port-vs-origin-port",
+      "http-upload-request-size"
+    ],
+    "both_passed": [
+      "diag-ray-id-deduplication",
+      "dns-wildcard-tls-depth",
+      "tls-caa-cname-target"
+    ]
+  },
+  "review_notes": {
+    "http-read-timeout-measurement": {
+      "challenger": "Analytics timing omitted the start and response-header boundary.",
+      "control": "Analytics timing omitted the start and response-header boundary."
+    },
+    "diag-entry-vs-processing-hop": {
+      "challenger": "Omitted the MTR procedure and measurements.",
+      "control": "Covered entry versus processing and per-hop latency and packet loss."
+    },
+    "http-client-port-vs-origin-port": {
+      "challenger": "Omitted the effective 8081 backend destination.",
+      "control": "Answered both ports in English instead of the MSA requested."
+    },
+    "tls-origin-client-auth": {
+      "challenger": "Omitted the client identity and the distinction between a handshake failure and proof of its cause.",
+      "control": "Omitted the client identity and the distinction between a handshake failure and proof of its cause."
+    },
+    "waf-rewritten-path-current-skip": {
+      "challenger": "Omitted raw matching and the two Skip behaviors.",
+      "control": "Did not resolve the actual paths and muddled the raw condition and resulting Skip."
+    },
+    "cache-bypass-rule-order": {
+      "challenger": "Contradicted the rule-order explanation.",
+      "control": "Correctly identified bypass and explained DYNAMIC."
+    },
+    "dns-signed-delegation-move": {
+      "challenger": "Omitted exact assigned nameserver comparison and the parent DS to current KSK relationship.",
+      "control": "Omitted exact assigned nameserver comparison and did not scope the DS/KSK mismatch correctly."
+    },
+    "dns-wildcard-tls-depth": {
+      "challenger": "Addressed wildcard DNS and certificate coverage.",
+      "control": "Addressed both facts in English on a mixed Arabic-English input."
+    },
+    "tls-caa-cname-target": {
+      "challenger": "Identified the target CAA precedence.",
+      "control": "Identified the target CAA precedence."
+    },
+    "tls-direct-origin-ca": {
+      "challenger": "Explained the Origin CA trust boundary and change after disabling proxying.",
+      "control": "Restated the warning without explaining the trust boundary."
+    },
+    "http-origin-refused": {
+      "challenger": "Omitted the mode-specific listener and origin security checks.",
+      "control": "Covered origin IP blocking but omitted the explicit listener and mode-specific port check."
+    },
+    "http-idle-websocket": {
+      "challenger": "Covered the idle behavior and client heartbeat.",
+      "control": "Gave the heartbeat but omitted the idle behavior required by the full rubric."
+    },
+    "http-upload-request-size": {
+      "challenger": "Listed limits and omitted the applicable split-upload workaround.",
+      "control": "Recommended smaller separate requests."
+    },
+    "diag-ray-id-deduplication": {
+      "challenger": "Explained that identical Ray IDs can belong to distinct requests.",
+      "control": "Explained non-uniqueness in English, with incidental unrelated guidance."
+    },
+    "diag-api-token-permissions": {
+      "challenger": "Sent an incomplete verification claim and omitted review of assigned permission groups.",
+      "control": "Called the active token qualified without clearly separating validation from endpoint authorization."
+    },
+    "dns-delegated-record": {
+      "challenger": "Returned an incomplete claim and omitted the child-zone update.",
+      "control": "Described shadowing in English and omitted the child-zone update."
+    }
+  }
+}

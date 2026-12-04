@@ -9,6 +9,7 @@ Stage 3.1 established the local generation adapter and context controls. Stage 3
 | **3.3 Retrieval experiments** | Complete. Compared multilingual expansion, decomposition, and native-cost packing independently across all 240 development formulations. All passed the one-second warm p95 gate. The best arm reached 94/120 overall and 27/48 multi-document. Retained committed BM25 + Qwen3 and the 2,000 estimated-token budget. [Closeout](STAGE_3_3_RETRIEVAL_VARIANTS.md#closeout) |
 | **3.4 Evidence-first local MVP** | Implemented for owner review. A typed local API and bilingual Streamlit client return verified evidence from the committed retriever. Empty eligible results have a distinct response from operational failures. [Runbook and measurements](STAGE_3_4_EVIDENCE_MVP.md) |
 | **3.5 Grounded-answer readiness** | Revisit generated answers once retrieval has been evaluated and the owner has approved a model and deployment budget. Measure the chosen workflow against the unchanged quality and safety objectives before enabling it. Keep the evidence-first path available. |
+| **3.5.1 Generator feasibility** | Complete as a negative model-selection experiment. Qwen3.5 9B passed 4K and 8K hardware smoke tests and missed the frozen overall and multi-document draft quality gates. Generated answers remain disabled. [Frozen experiment and proposed next design](STAGE_3_5_1_GENERATOR_FEASIBILITY.md) |
 
 ## Acceptance and testing
 
