@@ -9,6 +9,7 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 - **Versioned corpus.** Pinned Cloudflare MDX, reviewed textual dependencies, validated releases and rollback, and 1,243 structure-aware chunks from 152 articles. Chunks keep canonical URLs, source ranges, and evidence restrictions.
 - **Multilingual retrieval.** BM25 and local Qdrant dense search were evaluated separately and with reciprocal rank fusion. The selected configuration uses BM25 + Qwen3-Embedding-0.6B.
 - **Reproducible evaluation.** The synthetic development benchmark has 60 scenarios in 48 families, with English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English formulations. Pinned source passages support scoring, and a local SQLite-backed MLflow ledger records aggregate runs.
+- **Local evidence MVP.** A typed FastAPI service and bilingual Streamlit UI return ranked, source-linked excerpts from the verified release. The evidence path runs with Ollama stopped. [Install and start](docs/STAGE_3_4_EVIDENCE_MVP.md)
 
 [Architecture and boundaries](docs/ARCHITECTURE.md) · [Corpus releases](docs/STAGE_1_7_4_RELEASES.md) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
@@ -55,7 +56,7 @@ Stage 3.3 compared three independent changes across all 240 development formulat
 From a fresh checkout with uv installed, use the same locked Python 3.12.12 environment as the [CI workflow](.github/workflows/ci.yml).
 
 ```sh
-uv sync --locked --python 3.12.12 --group dev --extra workflow
+uv sync --locked --python 3.12.12 --group dev --extra workflow --extra api --extra ui
 uv run --locked --offline --no-sync ruff check .
 uv run --locked --offline --no-sync ruff format --check .
 uv run --locked --offline --no-sync python -m pytest -q -rs --cov=supportiq --cov-branch --cov-report=term --cov-report=json:coverage.json
@@ -84,7 +85,7 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 - Held-out evaluation is deferred and independent review of the development benchmark remains pending. The four language variants are paired observations.
 - Multi-document retrieval is a weakness. The selected run packed all required evidence on 26 of 48 multi-document formulations.
 - The original grounded workflow produced fully correct answers on 2 of 15 answerable development requests. The 16-request Qwen3 8B probe produced zero fully correct answers, including with supplied routes. Generator selection remains paused. [Stage 3.2 closeout](docs/STAGE_3_2_GROUNDED_RAG.md#closeout)
-- The planned evidence-first API and UI are an intermediate milestone toward the grounded answering objective.
+- The evidence-first API and UI are an intermediate milestone toward grounded answering. Search results display available evidence, and the workflow for generating answers remains experimental.
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
 

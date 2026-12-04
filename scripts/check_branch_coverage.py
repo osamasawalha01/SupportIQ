@@ -25,6 +25,8 @@ ENROLLED_FILES = frozenset(
     f"src/supportiq/{name}.py"
     for name in (
         "generation",
+        "evidence_contracts",
+        "evidence_service",
         "ollama_diagnostic",
         "ollama_generation",
         "ollama_support",

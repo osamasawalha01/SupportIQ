@@ -62,8 +62,8 @@ def test_pure_scopes_include_all_sources_and_keep_function_enrollment(
     report, tmp_path, capsys
 ):
     assert CHECKER["coverage_scopes"](report, tmp_path) == {
-        "aggregate": (1235, 1268),
-        "enrolled": (150, 166),
+        "aggregate": (1253, 1288),
+        "enrolled": (168, 186),
         "schemas": (85, 100),
     }
     assert CHECKER["check_report"](report, tmp_path)
@@ -74,7 +74,7 @@ def test_pure_scopes_include_all_sources_and_keep_function_enrollment(
     ("scope", "file", "covered", "total"),
     [
         ("aggregate", OTHER, 100, 1000),
-        ("enrolled", sorted(CHECKER["ENROLLED_FILES"])[0], 0, 10),
+        ("enrolled", sorted(CHECKER["ENROLLED_FILES"])[0], 0, 20),
         ("schemas", SCHEMA, 84, 100),
     ],
 )
@@ -91,7 +91,7 @@ def test_windows_report_paths_are_normalized(report, tmp_path):
     report["files"] = {
         name.replace("/", "\\"): row for name, row in report["files"].items()
     }
-    assert CHECKER["coverage_scopes"](report, tmp_path)["enrolled"] == (150, 166)
+    assert CHECKER["coverage_scopes"](report, tmp_path)["enrolled"] == (168, 186)
 
 
 def test_rejects_missing_package_file_even_when_not_enrolled(report, tmp_path):

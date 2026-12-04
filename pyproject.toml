@@ -20,6 +20,8 @@ workflow = [
     "langchain-core==1.8.5",
     "langgraph==1.2.24",
 ]
+api = ["fastapi==0.165.0", "uvicorn==0.55.0"]
+ui = ["streamlit==1.68.0"]
 
 [tool.uv.sources]
 torch = [
@@ -33,6 +35,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "httpx2==2.17.0",
     "markdown-it-py>=4,<5",
     "matplotlib>=3.10,<4",
     "pandas>=2.3,<4",

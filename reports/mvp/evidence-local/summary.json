@@ -1,0 +1,44 @@
+{
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "requests": 30,
+  "language_counts": {
+    "en": 8,
+    "msa": 8,
+    "ar_jo": 7,
+    "mixed": 7
+  },
+  "outcomes": {
+    "evidence_found": 30
+  },
+  "first_request_ms": 163.76819999993586,
+  "warm_http_ms": {
+    "count": 29,
+    "p50": 85.27349999997114,
+    "p95": 148.28939999995328,
+    "max": 161.51360000003478
+  },
+  "warm_retrieval_ms": {
+    "count": 29,
+    "p50": 82.546,
+    "p95": 145.228,
+    "max": 158.24
+  },
+  "sampled_peak_board_mib": 1293,
+  "schema_version": 1,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "ollama_running": false,
+  "serial_concurrency": 1,
+  "startup_ms": 110251.05,
+  "api_peak_working_set_bytes": 3326795776,
+  "parity": {
+    "en": 11,
+    "msa": 8,
+    "ar_jo": 9,
+    "ar_en_mixed": 10
+  },
+  "restart": {
+    "graceful_shutdown": true,
+    "ready_on_same_release": true,
+    "startup_ms": 120938.655
+  }
+}

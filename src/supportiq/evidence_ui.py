@@ -1,0 +1,163 @@
+"""Local Streamlit client for the evidence API."""
+
+from html import escape
+from http.client import HTTPConnection, HTTPException
+
+import streamlit as st
+from pydantic import ValidationError
+
+from supportiq.evidence_contracts import (
+    EvidenceError,
+    EvidenceItem,
+    EvidenceQuery,
+    EvidenceResult,
+    pinned_source_url,
+)
+
+MAX_RESPONSE_BYTES = 256 * 1024
+COPY = {
+    "en": {
+        "subtitle": "Search official Cloudflare troubleshooting documentation.",
+        "query": "Describe the issue",
+        "search": "Find evidence",
+        "placeholder": "What does Cloudflare Error 522 mean?",
+        "empty": "No eligible evidence was found for this query. Try a specific error code or symptom.",
+        "unavailable": "The local retrieval service is unavailable. Check its readiness and try again.",
+        "invalid": "Enter a query of 1–2,000 characters.",
+        "busy": "The local retriever is busy. Try again in a moment.",
+        "timeout": "The search deadline expired. Try again in a moment.",
+        "results": "Ranked evidence",
+        "official": "Cloudflare documentation",
+        "source": "Pinned source and attribution",
+    },
+    "ar": {
+        "subtitle": "ابحث في وثائق Cloudflare الرسمية لاستكشاف المشكلات وإصلاحها.",
+        "query": "صِف المشكلة",
+        "search": "ابحث عن الأدلة",
+        "placeholder": "ماذا يعني خطأ Cloudflare 522؟",
+        "empty": "لم يُعثر على أدلة مؤهلة لهذا البحث. جرّب رمز الخطأ أو وصف العَرَض.",
+        "unavailable": "خدمة البحث المحلية غير متاحة. تحقّق من جاهزيتها ثم أعد المحاولة.",
+        "invalid": "أدخل عبارة بحث من حرف واحد إلى ٢٠٠٠ حرف.",
+        "busy": "خدمة البحث المحلية مشغولة. أعد المحاولة بعد قليل.",
+        "timeout": "انتهت مهلة البحث. أعد المحاولة بعد قليل.",
+        "results": "الأدلة بالترتيب",
+        "official": "وثائق Cloudflare",
+        "source": "المصدر المثبّت وحقوق النشر",
+    },
+}
+
+
+def request_evidence(query: EvidenceQuery) -> EvidenceResult | EvidenceError | None:
+    client = HTTPConnection("127.0.0.1", 8000, timeout=12)
+    try:
+        client.request(
+            "POST",
+            "/v1/evidence/search",
+            query.model_dump_json().encode(),
+            {"Content-Type": "application/json"},
+        )
+        with client.getresponse() as response:
+            content = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(content) <= MAX_RESPONSE_BYTES:
+                if response.status == 200:
+                    return EvidenceResult.model_validate_json(content)
+                return EvidenceError.model_validate_json(content)
+    except (HTTPException, OSError, ValidationError):
+        return None
+    finally:
+        client.close()
+    return None
+
+
+def evidence_html(item: EvidenceItem) -> str:
+    headings = " / ".join(escape(heading) for heading in item.headings)
+    return (
+        '<article class="supportiq-passage" dir="auto">'
+        f'<header><bdi class="supportiq-rank">#{item.rank}</bdi>'
+        f"<strong>{escape(item.title)}</strong></header>"
+        f'<div class="supportiq-headings">{headings}</div>'
+        f'<pre dir="auto">{escape(item.excerpt)}</pre>'
+        "</article>"
+    )
+
+
+def render():
+    st.set_page_config(page_title="SupportIQ", page_icon="🔎", layout="centered")
+    language = (
+        st.radio(
+            "Language / اللغة",
+            ["en", "ar"],
+            horizontal=True,
+            format_func={"en": "English", "ar": "العربية"}.get,
+        )
+        or "en"
+    )
+    copy = COPY[language]
+    direction = "rtl" if language == "ar" else "ltr"
+    # All CSS and plain interface text below are controlled by the application.
+    st.html(
+        """
+        <style>
+        .stMainBlockContainer { max-width: 54rem; padding-top: 2.6rem; }
+        .supportiq-head { border-inline-start: 4px solid #129e93; padding-inline-start: 1rem; }
+        .supportiq-head h1 { font-size: 2.45rem; padding: 0; line-height: 1.2; }
+        .supportiq-head p { opacity: .78; margin: .55rem 0 1.15rem; }
+        .supportiq-passage { border: 1px solid rgba(120,150,150,.35); border-radius: .75rem;
+            padding: 1rem 1.2rem; margin-top: .5rem; }
+        .supportiq-passage header { display: flex; gap: .65rem; align-items: baseline; }
+        .supportiq-rank { color: #08786f; font: bold .9rem monospace; }
+        .supportiq-headings { opacity: .73; margin: .35rem 0 .8rem; }
+        .supportiq-passage pre { white-space: pre-wrap; overflow-wrap: anywhere;
+            unicode-bidi: plaintext; max-height: 21rem; overflow: auto;
+            background: rgba(125,145,145,.12); padding: .8rem; border-radius: .45rem; }
+        </style>
+        """
+        + f"<style>.stForm {{ direction: {direction}; }} .stForm textarea {{ unicode-bidi: plaintext; }}</style>"
+        + f'<div class="supportiq-head" dir="{direction}"><h1>SupportIQ</h1>'
+        + f"<p>{copy['subtitle']}</p></div>"
+    )
+    with st.form("evidence-search"):
+        query = st.text_area(
+            copy["query"], placeholder=copy["placeholder"], max_chars=2000
+        )
+        submitted = st.form_submit_button(copy["search"], type="primary")
+    if submitted:
+        try:
+            validated = EvidenceQuery(query=query)
+        except ValidationError:
+            st.session_state["last_search"] = EvidenceError(
+                code="invalid_request", request_id=""
+            )
+        else:
+            st.session_state["last_search"] = request_evidence(validated)
+    if "last_search" not in st.session_state:
+        return
+    result = st.session_state["last_search"]
+    if isinstance(result, EvidenceResult):
+        if result.status == "no_eligible_evidence":
+            st.info(copy["empty"])
+            return
+        st.html(f'<h2 dir="{direction}">{copy["results"]}</h2>')
+        st.caption(f"{len(result.evidence)} · {result.retrieval_ms:.0f} ms")
+        for item in result.evidence:
+            st.html(evidence_html(item))
+            st.link_button(copy["official"], str(item.canonical_url))
+            with st.expander(copy["source"]):
+                st.text(f"{item.attribution} · {item.license}")
+                for span in item.source_spans:
+                    st.text(f"{span.source.path} · {span.start_line}–{span.end_line}")
+                    st.link_button(
+                        copy["source"],
+                        pinned_source_url(span),
+                    )
+        return
+    message = {
+        "invalid_request": "invalid",
+        "busy": "busy",
+        "deadline_exceeded": "timeout",
+    }.get(result.code if isinstance(result, EvidenceError) else "", "unavailable")
+    st.error(copy[message])
+
+
+if __name__ == "__main__":
+    render()
