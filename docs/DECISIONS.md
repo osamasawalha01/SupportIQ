@@ -60,7 +60,11 @@ The owner accepted the independent experiments and retained BM25 + Qwen3-Embeddi
 
 The owner accepted the negative local and Groq feasibility results and directed that the seven remaining Qwen drafts stay unsent. Retain the evidence-first MVP with generated answers disabled. Preserve experimental adapters, validation, reproducible measurements, and the frozen benchmark. Grounded generation and safe streaming remain deferred under the existing quality and safety gates. Stage 4 will include independent adjudication of flagged development cases.
 
-Retain the 2,000-estimated-token runtime. The fixed-ranking 3,000-token replay is a candidate for separate runtime acceptance because it reached 99/120 overall and 30/48 multi-document with no language regression. The replay provides no evidence of improved answer accuracy. [Closeout and Stage 4 handoff](STAGE_3_5_CLOSEOUT.md) · [Audit findings and reproduction](STAGE_3_5_ARCHITECTURE_DATA_AUDIT.md)
+Stage 3.5 retained the 2,000-estimated-token runtime pending separate acceptance of the fixed-ranking 3,000-token candidate. The replay reached 99/120 overall and 30/48 multi-document with no language regression. [Closeout and Stage 4 handoff](STAGE_3_5_CLOSEOUT.md) · [Audit findings and reproduction](STAGE_3_5_ARCHITECTURE_DATA_AUDIT.md)
+
+## Stage 4.1 evidence budget promotion
+
+The owner accepted the paired development and runtime results and promoted the 3,000-estimated-token evidence budget. The candidate changed only packing budget, gained six complete-evidence cases and stayed below the one-second warm HTTP p95 gate. The 2,000-token profile and Stage 2 evaluation receipt are preserved. Use `--profile selected` to roll back. Generated answers remain disabled. [Acceptance report and reproduction](STAGE_4_1_RETRIEVAL_RUNTIME.md)
 
 ## Open decisions
 

@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
+from typing import Literal
 
 from supportiq.data.chunk_models import ChunkRecord
 from supportiq.data.hybrid_baseline import open_pinned_live
@@ -20,6 +21,35 @@ from supportiq.data.retrieval_context import (
 from supportiq.evidence_contracts import EvidenceItem, EvidenceResult
 from supportiq.rag_evidence import issue_evidence
 from supportiq.retrieval import Retriever
+from supportiq.schemas._common import SHA256, VersionedRecord
+
+type EvidenceProfile = Literal["selected", "stage41-budget3000"]
+CANDIDATE_PROFILE = "stage41-budget3000"
+DEFAULT_EVIDENCE_PROFILE: EvidenceProfile = CANDIDATE_PROFILE
+CANDIDATE_CONFIG = "config/retrieval/cloudflare-stage41-budget3000.json"
+
+
+class EvidenceBudgetCandidate(VersionedRecord):
+    profile: Literal["stage41-budget3000"]
+    baseline_sha256: SHA256
+    estimated_token_budget: Literal[3000]
+
+
+def read_evidence_profile(
+    root: Path, profile: EvidenceProfile
+) -> tuple[SelectedRetrieval, Literal[2000, 3000]]:
+    baseline = regular_file(root, SELECTED_CONFIG).read_bytes()
+    selected = SelectedRetrieval.model_validate_json(baseline)
+    if profile == "selected":
+        return selected, selected.estimated_token_budget
+    if profile != CANDIDATE_PROFILE:
+        raise ValueError("unknown evidence profile")
+    candidate = EvidenceBudgetCandidate.model_validate_json(
+        regular_file(root, CANDIDATE_CONFIG).read_bytes()
+    )
+    if sha256(baseline).hexdigest() != candidate.baseline_sha256:
+        raise ValueError("candidate baseline checksum mismatch")
+    return selected, candidate.estimated_token_budget
 
 
 class EvidenceService:
@@ -28,10 +58,17 @@ class EvidenceService:
         selected: SelectedRetrieval,
         scope: Mapping[str, ChunkRecord],
         retriever: Retriever,
+        *,
+        evidence_budget: Literal[2000, 3000] | None = None,
     ) -> None:
         self.selected = selected
         self.scope = scope
         self.retriever = retriever
+        self.evidence_budget = (
+            selected.estimated_token_budget
+            if evidence_budget is None
+            else evidence_budget
+        )
 
     def search(self, query: str, request_id: str) -> EvidenceResult:
         context = retrieve_context(
@@ -40,7 +77,7 @@ class EvidenceService:
             release_id=self.selected.release_id,
             scope=self.scope,
             candidate_limit=self.selected.candidate_limit,
-            context_budget=self.selected.estimated_token_budget,
+            context_budget=self.evidence_budget,
         )
         if context.status == "timeout":
             raise TimeoutError
@@ -75,10 +112,10 @@ class EvidenceService:
 
 
 @contextmanager
-def open_evidence_service(root: Path):
-    selected = SelectedRetrieval.model_validate_json(
-        regular_file(root, SELECTED_CONFIG).read_bytes()
-    )
+def open_evidence_service(
+    root: Path, *, profile: EvidenceProfile = DEFAULT_EVIDENCE_PROFILE
+):
+    selected, evidence_budget = read_evidence_profile(root, profile)
     lexical_bytes = regular_file(
         root, "config/retrieval/cloudflare-bm25.json"
     ).read_bytes()
@@ -113,6 +150,8 @@ def open_evidence_service(root: Path):
             k=selected.fusion_k,
             branch_limit=selected.branch_limit,
         )
-        service = EvidenceService(selected, scope, retriever)
+        service = EvidenceService(
+            selected, scope, retriever, evidence_budget=evidence_budget
+        )
         service.search("Cloudflare DNS records", "startup")
         yield service

@@ -1,5 +1,6 @@
 """Loopback FastAPI boundary for the evidence-first MVP."""
 
+import argparse
 import asyncio
 import json
 import logging
@@ -25,7 +26,11 @@ from supportiq.evidence_contracts import (
     EvidenceResult,
     Health,
 )
-from supportiq.evidence_service import open_evidence_service
+from supportiq.evidence_service import (
+    CANDIDATE_PROFILE,
+    DEFAULT_EVIDENCE_PROFILE,
+    open_evidence_service,
+)
 
 SEARCH = "/v1/evidence/search"
 BODY_LIMIT = 32 * 1024
@@ -244,6 +249,13 @@ def create_app(loader=None, *, deadline_seconds: float = 5.0) -> FastAPI:
 def main() -> None:
     import uvicorn
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--profile",
+        choices=("selected", CANDIDATE_PROFILE),
+        default=DEFAULT_EVIDENCE_PROFILE,
+    )
+    args = parser.parse_args()
     os.environ.update(
         HF_HUB_OFFLINE="1",
         HF_HUB_DISABLE_TELEMETRY="1",
@@ -258,7 +270,7 @@ def main() -> None:
     LOG.addHandler(handler)
     LOG.propagate = False
     uvicorn.run(
-        create_app(),
+        create_app(partial(open_evidence_service, Path.cwd(), profile=args.profile)),
         host="127.0.0.1",
         port=8000,
         workers=1,

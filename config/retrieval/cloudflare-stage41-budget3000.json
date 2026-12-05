@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "profile": "stage41-budget3000",
+  "baseline_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+  "estimated_token_budget": 3000
+}

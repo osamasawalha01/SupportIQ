@@ -1,6 +1,6 @@
 # Stage 3.4 evidence-first local MVP
 
-SupportIQ exposes ranked excerpts from the verified Cloudflare corpus. The browser displays the document excerpt and source links so the reader can check them. The service has no generation endpoint. The committed BM25 + Qwen3 configuration retains equal-weight RRF, depth 20, and the 2,000 estimated-token packing budget. [Configuration](../config/retrieval/cloudflare-selected.json)
+SupportIQ exposes ranked excerpts from the verified Cloudflare corpus. The browser displays the document excerpt and source links so the reader can check them. The service has no generation endpoint. The Stage 3.4 comparison below used BM25 + Qwen3, equal-weight RRF, depth 20, and the 2,000-estimated-token packing budget. Stage 4.1 promoted the 3,000-token default. [Runtime acceptance and rollback](STAGE_4_1_RETRIEVAL_RUNTIME.md)
 
 ## API
 
@@ -64,6 +64,6 @@ The CPU suite passed 703 tests with five optional Qdrant skips. Pure branch cove
 
 The owner accepted the engineering and performance results. Readiness took **110.25 seconds** at initial startup and **120.94 seconds** after the measured graceful restart. Both include release and index verification, encoder loading, and warm-up. The **148.29 ms** warm HTTP p95 covers serial requests after readiness on the measured laptop. The profile covers neither concurrent traffic nor startup on other hardware.
 
-The committed development evidence coverage remains **93/120 overall** and **26/48 multi-document**. A successful response shows eligible excerpts. An empty result cannot establish that a topic is unsupported. Held-out evaluation and independent review remain pending. [Retrieval results](STAGE_3_3_RETRIEVAL_VARIANTS.md)
+The 2,000-token development baseline covered **93/120 overall** and **26/48 multi-document**. A successful response shows eligible excerpts. An empty result cannot establish that a topic is unsupported. Held-out evaluation and independent review remain pending. [Retrieval results](STAGE_3_3_RETRIEVAL_VARIANTS.md)
 
 Generated answers remain disabled and generator selection remains paused. Stage 3.2 missed its answer-quality objectives. The evidence-first MVP is an intermediate milestone toward grounded answering. Authentication, private corpora, persistent feedback, and broad deployment are later stages. [Generation closeout](STAGE_3_2_GROUNDED_RAG.md#closeout)

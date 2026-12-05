@@ -1,7 +1,9 @@
 import asyncio
 import json
 import logging
+import sys
 from contextlib import contextmanager
+from hashlib import sha256
 from pathlib import Path
 from threading import Event, get_ident
 from types import SimpleNamespace
@@ -25,7 +27,13 @@ from supportiq.data.retrieval_context import (
 )
 from supportiq.evidence_api import BODY_LIMIT, SEARCH, SearchBodyLimit, create_app
 from supportiq.evidence_contracts import EvidenceError, EvidenceQuery, pinned_source_url
-from supportiq.evidence_service import EvidenceService
+from supportiq.evidence_service import (
+    CANDIDATE_CONFIG,
+    CANDIDATE_PROFILE,
+    DEFAULT_EVIDENCE_PROFILE,
+    EvidenceService,
+    read_evidence_profile,
+)
 from supportiq.evidence_ui import evidence_html
 from supportiq.retrieval import SearchHit
 from supportiq.schemas.corpus import SourceFile, SourceSpan
@@ -67,6 +75,133 @@ def client_for(service, *, deadline=5.0):
     return TestClient(
         create_app(loader, deadline_seconds=deadline), base_url="http://127.0.0.1"
     )
+
+
+def test_stage41_profile_changes_only_the_budget():
+    baseline, original = read_evidence_profile(Path.cwd(), "selected")
+    candidate, expanded = read_evidence_profile(Path.cwd(), CANDIDATE_PROFILE)
+    assert candidate == baseline
+    assert (original, expanded, baseline.estimated_token_budget) == (2000, 3000, 2000)
+
+
+def test_stage41_promoted_profile_matches_the_evaluation_receipts():
+    baseline, budget = read_evidence_profile(Path.cwd(), DEFAULT_EVIDENCE_PROFILE)
+    receipt = json.loads(
+        Path("reports/mvp/evidence-budget-candidate/summary.json").read_bytes()
+    )
+    assert receipt["status"] == "promoted_default"
+    assert (
+        receipt["baseline_config_sha256"]
+        == sha256(Path(SELECTED_CONFIG).read_bytes()).hexdigest()
+    )
+    assert (
+        receipt["replay"]["candidate_sha256"]
+        == sha256(Path(CANDIDATE_CONFIG).read_bytes()).hexdigest()
+    )
+    assert (
+        receipt["replay"]["release_id"]
+        == receipt["live"]["candidate"]["release_id"]
+        == baseline.release_id
+    )
+    assert (
+        receipt["live"]["candidate"]["profile"],
+        receipt["live"]["candidate"]["budget"],
+    ) == (
+        DEFAULT_EVIDENCE_PROFILE,
+        budget,
+    )
+    historical = json.loads(
+        Path("reports/retrieval/cloudflare-dense/summary.json").read_bytes()
+    )
+    baseline.verify_pins(
+        historical["evaluation"], historical["method_results"]["qwen3-0.6b"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        ([], CANDIDATE_PROFILE),
+        (["--profile", "selected"], "selected"),
+    ],
+)
+def test_evidence_cli_uses_promoted_default_and_explicit_rollback(
+    monkeypatch, flags, expected
+):
+    import uvicorn
+
+    from supportiq import evidence_api
+
+    app = Mock()
+    server = Mock()
+    monkeypatch.setattr(evidence_api, "create_app", app)
+    monkeypatch.setattr(evidence_api, "os", SimpleNamespace(environ={}))
+    monkeypatch.setattr(evidence_api, "LOG", Mock())
+    monkeypatch.setattr(uvicorn, "run", server)
+    monkeypatch.setattr(sys, "argv", ["supportiq.evidence_api", *flags])
+    evidence_api.main()
+    assert app.call_args.args[0].keywords == {"profile": expected}
+    assert server.call_args.kwargs["host"] == "127.0.0.1"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"baseline_sha256": "a" * 64}, {"estimated_token_budget": 4000}, {"fusion_k": 61}],
+)
+def test_stage41_candidate_fails_closed_for_changed_pins(tmp_path, change):
+    for config in (SELECTED_CONFIG, CANDIDATE_CONFIG):
+        path = tmp_path / config
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(Path(config).read_bytes())
+    candidate = tmp_path / CANDIDATE_CONFIG
+    candidate.write_text(
+        json.dumps(json.loads(candidate.read_bytes()) | change), encoding="utf-8"
+    )
+    with pytest.raises(ValueError):
+        read_evidence_profile(tmp_path, CANDIDATE_PROFILE)
+    assert read_evidence_profile(tmp_path, "selected")[1] == 2000
+
+
+def test_stage41_rejects_an_unknown_profile():
+    with pytest.raises(ValueError, match="unknown evidence profile"):
+        read_evidence_profile(Path.cwd(), "unsupported")
+
+
+def test_stage41_expands_pack_without_issuing_restricted_evidence(service):
+    template = service.scope["one"]
+    chunks = (
+        template.model_copy(update={"estimated_tokens": 1200}),
+        template.model_copy(
+            update={
+                "chunk_id": "restricted",
+                "estimated_tokens": 850,
+                "evidence": Mock(requires_additional_evidence=True),
+            }
+        ),
+        template.model_copy(update={"chunk_id": "three", "estimated_tokens": 400}),
+        template.model_copy(update={"chunk_id": "four", "estimated_tokens": 550}),
+    )
+    scope = {chunk.chunk_id: chunk for chunk in chunks}
+    service.retriever.search.return_value = tuple(
+        SearchHit(chunk, 4 - index) for index, chunk in enumerate(chunks)
+    )
+    baseline = EvidenceService(service.selected, scope, service.retriever)
+    candidate = EvidenceService(
+        service.selected, scope, service.retriever, evidence_budget=3000
+    )
+    with client_for(baseline) as client:
+        old = client.post(SEARCH, json={"query": "Cloudflare DNS"}).json()["evidence"]
+    with client_for(candidate) as client:
+        new = client.post(SEARCH, json={"query": "Cloudflare DNS"}).json()["evidence"]
+    assert [(i["evidence_id"], i["rank"], i["chunk_id"]) for i in old] == [
+        ("e1", 1, "one"),
+        ("e2", 3, "three"),
+    ]
+    assert [(i["evidence_id"], i["rank"], i["chunk_id"]) for i in new] == [
+        ("e1", 1, "one"),
+        ("e3", 3, "three"),
+        ("e4", 4, "four"),
+    ]
 
 
 def test_search_preserves_literal_and_returns_verified_escaped_evidence(

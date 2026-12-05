@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "status": "promoted_default",
+  "split": "development",
+  "baseline_config_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+  "promoted_default_smoke": {
+    "profile": "stage41-budget3000",
+    "entry_point": "implicit_default",
+    "budget": 3000,
+    "startup_to_readiness_ms": 25100.43,
+    "languages": ["en", "mixed"],
+    "matched_candidate_receipts": 2
+  },
+  "startup_order": [
+    "baseline",
+    "candidate",
+    "candidate_restart",
+    "baseline_rollback"
+  ],
+  "startup_note": "Fresh processes in sequence without clearing the operating-system file cache; compare warm latency separately.",
+  "replay": {
+    "split": "development",
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "candidate_sha256": "89a02f07e53ee56acbb34ea62feb072b8498bc77b4f48acd0fa6430beb259908",
+    "formulations_per_arm": 240,
+    "baseline": {
+      "budget": 2000,
+      "coverage": {
+        "overall": 93,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 24
+        }
+      },
+      "statuses": {
+        "evidence_found": 240
+      },
+      "payload_bytes": {
+        "count": 240,
+        "p50": 15795,
+        "p95": 19642,
+        "max": 25262
+      },
+      "evidence_count": {
+        "count": 240,
+        "p50": 11,
+        "p95": 16,
+        "max": 19
+      },
+      "ui": [
+        {
+          "language": "en",
+          "payload_bytes": 25262,
+          "rendered_excerpts": 16
+        },
+        {
+          "language": "ar",
+          "payload_bytes": 21515,
+          "rendered_excerpts": 19
+        }
+      ]
+    },
+    "candidate": {
+      "budget": 3000,
+      "coverage": {
+        "overall": 99,
+        "multi_document": 30,
+        "languages": {
+          "en": 26,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 25
+        }
+      },
+      "statuses": {
+        "evidence_found": 240
+      },
+      "payload_bytes": {
+        "count": 240,
+        "p50": 22256,
+        "p95": 26331,
+        "max": 31287
+      },
+      "evidence_count": {
+        "count": 240,
+        "p50": 15,
+        "p95": 19,
+        "max": 20
+      },
+      "ui": [
+        {
+          "language": "en",
+          "payload_bytes": 31287,
+          "rendered_excerpts": 16
+        },
+        {
+          "language": "ar",
+          "payload_bytes": 24208,
+          "rendered_excerpts": 20
+        }
+      ]
+    },
+    "paired_gains": [
+      [
+        "cache-unchanged-etag",
+        "ar_en_mixed",
+        "straightforward"
+      ],
+      [
+        "diag-entry-vs-processing-hop",
+        "ar_jo",
+        "multi_document"
+      ],
+      [
+        "diag-entry-vs-processing-hop",
+        "en",
+        "multi_document"
+      ],
+      [
+        "http-cancelled-client",
+        "en",
+        "straightforward"
+      ],
+      [
+        "tls-redirect-versus-rewrite",
+        "ar_jo",
+        "multi_document"
+      ],
+      [
+        "tls-redirect-versus-rewrite",
+        "msa",
+        "multi_document"
+      ]
+    ],
+    "paired_losses": [],
+    "paired_evidence_lists_changed": 238,
+    "ui_byte_limit": 262144
+  },
+  "live": {
+    "baseline": {
+      "profile": "selected",
+      "budget": 2000,
+      "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+      "startup_to_readiness_ms": 67722.33369999958,
+      "requests": 30,
+      "languages": {
+        "en": 8,
+        "msa": 8,
+        "ar_jo": 7,
+        "mixed": 7
+      },
+      "outcomes": {
+        "evidence_found": 30
+      },
+      "first_http_ms": 132.06759999957285,
+      "peak_working_set_bytes": 3329257472,
+      "sampled_peak_board_mib": 1303,
+      "total_board_mib": 6144,
+      "payload_bytes": {
+        "count": 30,
+        "p50": 15937,
+        "p95": 21703,
+        "max": 22217
+      },
+      "evidence_count": {
+        "count": 30,
+        "p50": 11,
+        "p95": 19,
+        "max": 19
+      },
+      "warm_http_ms": {
+        "count": 29,
+        "p50": 82.54769999985001,
+        "p95": 111.16199999923992,
+        "max": 118.53039999914472
+      },
+      "warm_retrieval_ms": {
+        "count": 29,
+        "p50": 80.358,
+        "p95": 107.4545,
+        "max": 114.6427
+      }
+    },
+    "candidate": {
+      "profile": "stage41-budget3000",
+      "budget": 3000,
+      "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+      "startup_to_readiness_ms": 22598.87230000095,
+      "requests": 30,
+      "languages": {
+        "en": 8,
+        "msa": 8,
+        "ar_jo": 7,
+        "mixed": 7
+      },
+      "outcomes": {
+        "evidence_found": 30
+      },
+      "first_http_ms": 145.94919999944977,
+      "peak_working_set_bytes": 3328258048,
+      "sampled_peak_board_mib": 1303,
+      "total_board_mib": 6144,
+      "payload_bytes": {
+        "count": 30,
+        "p50": 22840,
+        "p95": 27485,
+        "max": 27687
+      },
+      "evidence_count": {
+        "count": 30,
+        "p50": 14,
+        "p95": 20,
+        "max": 20
+      },
+      "warm_http_ms": {
+        "count": 29,
+        "p50": 86.99209999940649,
+        "p95": 158.83150000081514,
+        "max": 213.89389999967534
+      },
+      "warm_retrieval_ms": {
+        "count": 29,
+        "p50": 84.8894,
+        "p95": 155.4598,
+        "max": 211.6038
+      }
+    },
+    "candidate_restart": {
+      "profile": "stage41-budget3000",
+      "budget": 3000,
+      "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+      "startup_to_readiness_ms": 22611.425000000963,
+      "requests": 1,
+      "languages": {
+        "en": 1
+      },
+      "outcomes": {
+        "evidence_found": 1
+      },
+      "first_http_ms": 108.67220000000088,
+      "peak_working_set_bytes": 3321700352,
+      "sampled_peak_board_mib": 1303,
+      "total_board_mib": 6144,
+      "payload_bytes": {
+        "count": 1,
+        "p50": 18908,
+        "p95": 18908,
+        "max": 18908
+      },
+      "evidence_count": {
+        "count": 1,
+        "p50": 11,
+        "p95": 11,
+        "max": 11
+      }
+    },
+    "baseline_rollback": {
+      "profile": "selected",
+      "budget": 2000,
+      "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+      "startup_to_readiness_ms": 19141.113899999254,
+      "requests": 1,
+      "languages": {
+        "en": 1
+      },
+      "outcomes": {
+        "evidence_found": 1
+      },
+      "first_http_ms": 129.06160000056843,
+      "peak_working_set_bytes": 3330379776,
+      "sampled_peak_board_mib": 1303,
+      "total_board_mib": 6144,
+      "payload_bytes": {
+        "count": 1,
+        "p50": 12005,
+        "p95": 12005,
+        "max": 12005
+      },
+      "evidence_count": {
+        "count": 1,
+        "p50": 7,
+        "p95": 7,
+        "max": 7
+      }
+    },
+    "paired_unchanged_rankings": 30,
+    "paired_responses_with_different_evidence": 29,
+    "all_live_responses_match_replayed_evidence": true,
+    "excerpt_occurrences_added": 108,
+    "excerpt_occurrences_displaced": 3,
+    "requests_with_excerpt_displacement": 3
+  }
+}
