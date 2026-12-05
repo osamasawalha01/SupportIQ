@@ -66,6 +66,10 @@ Stage 3.5 retained the 2,000-estimated-token runtime pending separate acceptance
 
 The owner accepted the paired development and runtime results and promoted the 3,000-estimated-token evidence budget. The candidate changed only packing budget, gained six complete-evidence cases and stayed below the one-second warm HTTP p95 gate. The 2,000-token profile and Stage 2 evaluation receipt are preserved. Use `--profile selected` to roll back. Generated answers remain disabled. [Acceptance report and reproduction](STAGE_4_1_RETRIEVAL_RUNTIME.md)
 
+## Stage 4.2 evaluation closeout
+
+The owner accepted the reproducible development replay and local MLflow tracking. The receipt uses the frozen benchmark rubric and records denominators for complete-evidence coverage. Evidence availability is recorded separately across all formulations. The seven-case blind packet is ready for independent human adjudication, which remains pending. Record any later approved rubric revisions separately from the original scores. [Evaluation and review procedure](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
+
 ## Open decisions
 
 - Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.

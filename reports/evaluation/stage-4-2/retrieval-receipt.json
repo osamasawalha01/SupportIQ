@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "method": "bm25+qwen3-0.6b-stage42-budget3000",
+  "kind": "development-evidence-replay",
+  "evaluation": {
+    "split": "development",
+    "benchmark_version": "cloudflare-v2.0.0",
+    "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+    "scenario_groups": 60,
+    "scenario_families": 48,
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "release_manifest_sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+    "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+    "index_vectors_sha256": "86ef2bad939648374cc4f88d9386bcc954d5a1b21d83badcd5d2f893e52e8886",
+    "encoder_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "retrieval_profile": "stage41-budget3000",
+    "estimated_token_budget": 3000,
+    "baseline_config_sha256": "b266bc47e9f2bd745d3eb52015747f9e6a3830683e4a7f007c9d5a5e86c53346",
+    "lexical_config_sha256": "3b0ee336d4b291f3087444c2dd69fa58f85ac5bad46c5fb410d5451146ad7812",
+    "retrieval_config_sha256": "89a02f07e53ee56acbb34ea62feb072b8498bc77b4f48acd0fa6430beb259908",
+    "promotion_receipt_sha256": "47ea6dd7fbf4f188c9b5b6d9dc5d5cc96ff089fc87b7be7f09703cac10adea13",
+    "branch_ranking_ids_sha256": "9476350140c05d8a8d1c884cbc3d7dbe896690801ee597b021a2e94a8818c16b",
+    "scorer_version": "issued-required-source-evidence-v1",
+    "scorer_files_sha256": {
+      "scripts/stage42_evaluation.py": "c2087545a86a3f0ddb243bffcf7bdf22758feff3a37d3b57c53aa86b02a10342",
+      "src/supportiq/data/development_receipt.py": "969c5e86acb44aa6d2a44c2158abd678749c97062565596fbe8dc2fdfc8f3799",
+      "src/supportiq/data/benchmark_validation.py": "a6e14c9a3e8b39ade3d1c82f64598ba3c24850a60965fe10fd2f799c742e7b48",
+      "src/supportiq/data/retrieval_evaluation.py": "d12568c50a215e5cfc44f46703c1101cad35f9d796ecc81fd6307d2f648ed727",
+      "src/supportiq/data/retrieval_context.py": "8b25432f3d687b82250dad6f3acb3b882f47288da3a39f708220ebfeda3822cb",
+      "src/supportiq/data/hybrid_retrieval.py": "ef27bb49ec380e2fc72cf57aaf843ab20ec6124d44a92b9fbddbfef501d23816",
+      "src/supportiq/rag_evidence.py": "3a7cbd566e76c463671aa49de5643f713dadb807a84d3c7d3c1ebbc1e7efbd4b"
+    },
+    "ranking_artifact_digests": {
+      "bm25": "c951543a200f685670c09d5ad674816a5b97a4402e3ca654cf2821978d8fc9d5",
+      "qwen3-0.6b": "c92184620ee963814899170b575749e79d544a88c3e90f7db99f58026a72d9d6"
+    }
+  },
+  "result": {
+    "overall": {
+      "formulations": 240,
+      "evidence_found": 240,
+      "no_eligible_evidence": 0,
+      "complete_evidence": {
+        "numerator": 99,
+        "denominator": 120
+      }
+    },
+    "by_language": {
+      "en": {
+        "formulations": 60,
+        "evidence_found": 60,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 26,
+          "denominator": 30
+        }
+      },
+      "msa": {
+        "formulations": 60,
+        "evidence_found": 60,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 24,
+          "denominator": 30
+        }
+      },
+      "ar_jo": {
+        "formulations": 60,
+        "evidence_found": 60,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 24,
+          "denominator": 30
+        }
+      },
+      "ar_en_mixed": {
+        "formulations": 60,
+        "evidence_found": 60,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 25,
+          "denominator": 30
+        }
+      }
+    },
+    "by_scenario_type": {
+      "straightforward": {
+        "formulations": 72,
+        "evidence_found": 72,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 69,
+          "denominator": 72
+        }
+      },
+      "multi_document": {
+        "formulations": 48,
+        "evidence_found": 48,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 30,
+          "denominator": 48
+        }
+      },
+      "clarification": {
+        "formulations": 48,
+        "evidence_found": 48,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "unsupported_in_domain": {
+        "formulations": 48,
+        "evidence_found": 48,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "out_of_domain": {
+        "formulations": 24,
+        "evidence_found": 24,
+        "no_eligible_evidence": 0,
+        "complete_evidence": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "issued_passages": 3488,
+    "evidence_count_distribution": {
+      "10": 13,
+      "11": 12,
+      "12": 23,
+      "13": 26,
+      "14": 30,
+      "15": 33,
+      "16": 27,
+      "17": 15,
+      "18": 21,
+      "19": 16,
+      "20": 11,
+      "7": 3,
+      "8": 3,
+      "9": 7
+    },
+    "outcomes_sha256": "dbc2bf7f9e460b3b4330c93164b0699921312090e3b9f24beda69ac1a47ae42f"
+  },
+  "measurement_scope": {
+    "retrieval": "verified saved-ranking replay with runtime evidence restrictions",
+    "latency_and_operational_failures": null,
+    "runtime_generation": null,
+    "runtime_generation_reason": "generated answers are disabled",
+    "historical_generation_diagnostics": [
+      "reports/generation/stage-3-5-1/summary.json",
+      "reports/generation/evidence-extraction/summary.json",
+      "reports/generation/groq-feasibility/summary.json"
+    ]
+  }
+}

@@ -12,6 +12,7 @@ ENROLLED_FILES = frozenset(
     for name in (
         "hybrid_retrieval",
         "hybrid_evaluation",
+        "development_receipt",
         "retrieval_context",
         "retrieval_evaluation",
         "retrieval_variants",

@@ -85,7 +85,7 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 - Held-out evaluation is deferred and independent review of the development benchmark remains pending. The four language variants are paired observations.
 - The evidence-first MVP defaults to 3,000 estimated tokens after Stage 4.1 runtime acceptance. The fixed-ranking development replay reached 99/120 overall and 30/48 multi-document, up from 93/120 and 26/48 at 2,000, with no net language regression. The 2,000-token profile remains available for rollback. [Runtime acceptance and rollback](docs/STAGE_4_1_RETRIEVAL_RUNTIME.md)
 - Local generation, controlled synthesis, and the opt-in Groq study missed their quality gates. The local MVP displays verified evidence with generated answers disabled. Grounded answers and safe streaming remain deferred. [Feasibility results and reproduction](docs/STAGE_3_5_CLOSEOUT.md#experiment-records)
-- Stage 4 will focus on evidence-first evaluation, feedback, and independent adjudication of selected development cases. [Stage 4 handoff](docs/STAGE_3_5_CLOSEOUT.md#stage-4-handoff)
+- Stage 4.2 reproduced retrieval coverage across all 240 development formulations and prepared blind materials for seven priority cases. Independent human adjudication remains pending. Evidence availability records retrieval output. Answerability still requires sufficient evidence for the question. [Evaluation and reviewer procedures](docs/STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
 
