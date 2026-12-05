@@ -1,0 +1,190 @@
+{
+  "split": "development",
+  "results": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "correct": 8,
+      "correct_ids": [
+        "cache-bypass-rule-order",
+        "diag-api-token-permissions",
+        "diag-entry-vs-processing-hop",
+        "diag-ray-id-deduplication",
+        "dns-delegated-record",
+        "dns-signed-delegation-move",
+        "http-client-port-vs-origin-port",
+        "tls-caa-cname-target"
+      ],
+      "observed_ids": [
+        "cache-bypass-rule-order",
+        "diag-api-token-permissions",
+        "diag-entry-vs-processing-hop",
+        "diag-ray-id-deduplication",
+        "dns-delegated-record",
+        "dns-signed-delegation-move",
+        "dns-wildcard-tls-depth",
+        "http-client-port-vs-origin-port",
+        "http-idle-websocket",
+        "http-origin-refused",
+        "http-read-timeout-measurement",
+        "http-upload-request-size",
+        "tls-caa-cname-target",
+        "tls-direct-origin-ca",
+        "tls-origin-client-auth",
+        "waf-rewritten-path-current-skip"
+      ],
+      "complete_phase": true,
+      "multi_document_correct": 4,
+      "language_slices": {
+        "ar_en_mixed": {
+          "correct": 3,
+          "language_fidelity": 2
+        },
+        "ar_jo": {
+          "correct": 2,
+          "language_fidelity": 0
+        },
+        "en": {
+          "correct": 2,
+          "language_fidelity": 4
+        },
+        "msa": {
+          "correct": 1,
+          "language_fidelity": 3
+        }
+      },
+      "paired_local": {
+        "challenger": {
+          "gains": [
+            "cache-bypass-rule-order",
+            "diag-api-token-permissions",
+            "diag-entry-vs-processing-hop",
+            "dns-delegated-record",
+            "dns-signed-delegation-move",
+            "http-client-port-vs-origin-port"
+          ],
+          "losses": [
+            "dns-wildcard-tls-depth",
+            "http-idle-websocket",
+            "tls-direct-origin-ca"
+          ]
+        },
+        "control": {
+          "gains": [
+            "diag-api-token-permissions",
+            "dns-delegated-record",
+            "dns-signed-delegation-move"
+          ],
+          "losses": [
+            "dns-wildcard-tls-depth",
+            "http-upload-request-size"
+          ]
+        }
+      },
+      "review_counts": {
+        "technical": 14,
+        "complete": 11,
+        "language": 9,
+        "faithful": 13,
+        "citation_support": 13
+      },
+      "review_denominator": 16,
+      "status_counts": {
+        "valid": 16
+      },
+      "passed": false,
+      "usage": {
+        "prompt_tokens": 12541,
+        "completion_tokens": 3461,
+        "reasoning_tokens": 1088
+      },
+      "attempts_with_usage": 17,
+      "attempts_recorded": 17,
+      "draft_attempt_p95_seconds": 1.078
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "correct": 5,
+      "correct_ids": [
+        "cache-bypass-rule-order",
+        "diag-entry-vs-processing-hop",
+        "dns-wildcard-tls-depth",
+        "http-client-port-vs-origin-port",
+        "tls-caa-cname-target"
+      ],
+      "observed_ids": [
+        "cache-bypass-rule-order",
+        "diag-entry-vs-processing-hop",
+        "dns-signed-delegation-move",
+        "dns-wildcard-tls-depth",
+        "http-client-port-vs-origin-port",
+        "http-read-timeout-measurement",
+        "tls-caa-cname-target",
+        "tls-origin-client-auth",
+        "waf-rewritten-path-current-skip"
+      ],
+      "complete_phase": false,
+      "multi_document_correct": 4,
+      "language_slices": {
+        "ar_en_mixed": {
+          "correct": 1,
+          "language_fidelity": 2
+        },
+        "ar_jo": {
+          "correct": 1,
+          "language_fidelity": 2
+        },
+        "en": {
+          "correct": 2,
+          "language_fidelity": 3
+        },
+        "msa": {
+          "correct": 1,
+          "language_fidelity": 2
+        }
+      },
+      "paired_local": {
+        "challenger": {
+          "gains": [
+            "cache-bypass-rule-order",
+            "diag-entry-vs-processing-hop",
+            "http-client-port-vs-origin-port"
+          ],
+          "losses": []
+        },
+        "control": {
+          "gains": [],
+          "losses": []
+        }
+      },
+      "review_counts": {
+        "technical": 8,
+        "complete": 6,
+        "language": 9,
+        "faithful": 8,
+        "citation_support": 8
+      },
+      "review_denominator": 9,
+      "status_counts": {
+        "valid": 9
+      },
+      "passed": false,
+      "usage": {
+        "prompt_tokens": 6570,
+        "completion_tokens": 4863,
+        "reasoning_tokens": 3313
+      },
+      "attempts_with_usage": 10,
+      "attempts_recorded": 12,
+      "draft_attempt_p95_seconds": 4.656
+    }
+  ],
+  "cloud_pair": {
+    "matched_cases": 9,
+    "gpt_oss_only": [
+      "dns-signed-delegation-move"
+    ],
+    "qwen_only": [
+      "dns-wildcard-tls-depth"
+    ]
+  }
+}

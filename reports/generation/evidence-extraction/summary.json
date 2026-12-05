@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "frozen_plan_sha256": "864e4cc93f050208d0abaffeb5dc18aa35c1bb1e9094d183e789aefa76cfd3a3",
+  "component_report_sha256": "226312de5e8739fbaaae1f3e4191b9b32224fd624f1f05a42d34284b3771315c",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "context_tokens": 8192,
+  "extraction": {
+    "requests": 16,
+    "accepted_atoms": 0,
+    "fully_complete_cases": 0,
+    "required_facts_recovered": 0,
+    "required_facts": 26,
+    "accepted_atom_precision": null,
+    "recall": 0.0,
+    "failure_classes": {
+      "EvidenceViolation": 15,
+      "InvalidModelResponse": 1
+    },
+    "warm_model_latency": {
+      "count": 15,
+      "p50_seconds": 2.156,
+      "p95_seconds": 10.515
+    },
+    "first_request_seconds": 8.516
+  },
+  "synthesis": {
+    "requests_supplied_complete_reviewed_facts": 16,
+    "structurally_rendered": 11,
+    "fully_correct_technical_results": 9,
+    "structural_rejections": 5,
+    "required_fully_correct_rate": 0.9,
+    "fidelity_notes": [
+      "The four English cases were deterministic identity renders.",
+      "Translated texts generally preserved primary Arabic and mixed technical identifiers where output was accepted. Natural Jordanian register and technical terminology were inconsistent."
+    ],
+    "by_language": {
+      "en": {
+        "total": 4,
+        "structurally_rendered": 4,
+        "correct": 4
+      },
+      "msa": {
+        "total": 4,
+        "structurally_rendered": 1,
+        "correct": 0
+      },
+      "ar_jo": {
+        "total": 4,
+        "structurally_rendered": 3,
+        "correct": 2
+      },
+      "ar_en_mixed": {
+        "total": 4,
+        "structurally_rendered": 3,
+        "correct": 3
+      }
+    },
+    "localization_latency": {
+      "count": 12,
+      "p50_seconds": 2.1485,
+      "p95_seconds": 2.469
+    },
+    "by_case": [
+      {
+        "id": "waf-rewritten-path-current-skip",
+        "language": "en",
+        "correct": true
+      },
+      {
+        "id": "http-client-port-vs-origin-port",
+        "language": "en",
+        "correct": true
+      },
+      {
+        "id": "http-read-timeout-measurement",
+        "language": "msa",
+        "correct": false,
+        "failure": "EvidenceViolation"
+      },
+      {
+        "id": "diag-entry-vs-processing-hop",
+        "language": "msa",
+        "correct": false,
+        "failure": "EvidenceViolation"
+      },
+      {
+        "id": "dns-wildcard-tls-depth",
+        "language": "ar_jo",
+        "correct": false,
+        "failure": "EvidenceViolation"
+      },
+      {
+        "id": "tls-redirect-versus-rewrite",
+        "language": "ar_jo",
+        "correct": false,
+        "review_note": "Changed application hosts to application guests and recast the feature description as an instruction."
+      },
+      {
+        "id": "tls-origin-client-auth",
+        "language": "ar_en_mixed",
+        "correct": false,
+        "failure": "EvidenceViolation"
+      },
+      {
+        "id": "cache-bypass-rule-order",
+        "language": "ar_en_mixed",
+        "correct": true
+      },
+      {
+        "id": "dns-verification-flatten",
+        "language": "en",
+        "correct": true
+      },
+      {
+        "id": "dns-disable-signing",
+        "language": "en",
+        "correct": true
+      },
+      {
+        "id": "tls-direct-origin-ca",
+        "language": "msa",
+        "correct": false,
+        "failure": "EvidenceViolation"
+      },
+      {
+        "id": "http-upload-request-size",
+        "language": "msa",
+        "correct": false,
+        "review_note": "Changed separate requests to less-overlapping requests."
+      },
+      {
+        "id": "cache-client-stale-after-purge",
+        "language": "ar_jo",
+        "correct": true
+      },
+      {
+        "id": "dns-delegated-record",
+        "language": "ar_jo",
+        "correct": true
+      },
+      {
+        "id": "tls-hsts-retirement",
+        "language": "ar_en_mixed",
+        "correct": true
+      },
+      {
+        "id": "cache-unchanged-etag",
+        "language": "ar_en_mixed",
+        "correct": true
+      }
+    ]
+  },
+  "resources": {
+    "sampled_peak_board_mib": 3971,
+    "initial_available_ram_bytes": 7328657408,
+    "min_available_ram_bytes": 4660088832,
+    "cpu_offload_bytes": 0
+  },
+  "integrated_evaluation_run": false,
+  "correct_answer_coverage_objective": 0.8,
+  "held_out": "deferred",
+  "independent_review": "pending"
+}

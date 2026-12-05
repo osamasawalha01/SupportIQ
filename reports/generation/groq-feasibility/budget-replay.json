@@ -1,0 +1,250 @@
+{
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "benchmark_sha256": "c683082a8b5bb5cac31a913f326667d7d564d2760c802bcf860467c7dd3b44d4",
+  "split": "development",
+  "formulations": 240,
+  "results": [
+    {
+      "budget": 2000,
+      "packed": {
+        "overall": 93,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 24
+        }
+      },
+      "issued": {
+        "overall": 93,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 24
+        }
+      },
+      "eligibility_first": {
+        "overall": 93,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 24
+        }
+      },
+      "eligible_tokens_median": 1967.5,
+      "restricted_requests": 71,
+      "restricted_chunk_occurrences": 104,
+      "restricted_estimated_tokens": 21941,
+      "max_groq_input_reservation": 11357,
+      "groq_requests_exceeding_8000_tpm": 239,
+      "gains": [],
+      "losses": []
+    },
+    {
+      "budget": 2500,
+      "packed": {
+        "overall": 94,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 25
+        }
+      },
+      "issued": {
+        "overall": 94,
+        "multi_document": 26,
+        "languages": {
+          "en": 24,
+          "msa": 23,
+          "ar_jo": 22,
+          "ar_en_mixed": 25
+        }
+      },
+      "eligibility_first": {
+        "overall": 96,
+        "multi_document": 28,
+        "languages": {
+          "en": 24,
+          "msa": 24,
+          "ar_jo": 23,
+          "ar_en_mixed": 25
+        }
+      },
+      "eligible_tokens_median": 2436.5,
+      "restricted_requests": 84,
+      "restricted_chunk_occurrences": 145,
+      "restricted_estimated_tokens": 31469,
+      "max_groq_input_reservation": 13687,
+      "groq_requests_exceeding_8000_tpm": 240,
+      "gains": [
+        [
+          "cache-unchanged-etag",
+          "ar_en_mixed",
+          "straightforward"
+        ]
+      ],
+      "losses": []
+    },
+    {
+      "budget": 3000,
+      "packed": {
+        "overall": 99,
+        "multi_document": 30,
+        "languages": {
+          "en": 26,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 25
+        }
+      },
+      "issued": {
+        "overall": 99,
+        "multi_document": 30,
+        "languages": {
+          "en": 26,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 25
+        }
+      },
+      "eligibility_first": {
+        "overall": 99,
+        "multi_document": 30,
+        "languages": {
+          "en": 26,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 25
+        }
+      },
+      "eligible_tokens_median": 2903.5,
+      "restricted_requests": 94,
+      "restricted_chunk_occurrences": 180,
+      "restricted_estimated_tokens": 38886,
+      "max_groq_input_reservation": 15843,
+      "groq_requests_exceeding_8000_tpm": 240,
+      "gains": [
+        [
+          "cache-unchanged-etag",
+          "ar_en_mixed",
+          "straightforward"
+        ],
+        [
+          "diag-entry-vs-processing-hop",
+          "ar_jo",
+          "multi_document"
+        ],
+        [
+          "diag-entry-vs-processing-hop",
+          "en",
+          "multi_document"
+        ],
+        [
+          "http-cancelled-client",
+          "en",
+          "straightforward"
+        ],
+        [
+          "tls-redirect-versus-rewrite",
+          "ar_jo",
+          "multi_document"
+        ],
+        [
+          "tls-redirect-versus-rewrite",
+          "msa",
+          "multi_document"
+        ]
+      ],
+      "losses": []
+    },
+    {
+      "budget": 4000,
+      "packed": {
+        "overall": 101,
+        "multi_document": 32,
+        "languages": {
+          "en": 27,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 26
+        }
+      },
+      "issued": {
+        "overall": 101,
+        "multi_document": 32,
+        "languages": {
+          "en": 27,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 26
+        }
+      },
+      "eligibility_first": {
+        "overall": 101,
+        "multi_document": 32,
+        "languages": {
+          "en": 27,
+          "msa": 24,
+          "ar_jo": 24,
+          "ar_en_mixed": 26
+        }
+      },
+      "eligible_tokens_median": 3575.5,
+      "restricted_requests": 117,
+      "restricted_chunk_occurrences": 254,
+      "restricted_estimated_tokens": 60218,
+      "max_groq_input_reservation": 20296,
+      "groq_requests_exceeding_8000_tpm": 240,
+      "gains": [
+        [
+          "cache-unchanged-etag",
+          "ar_en_mixed",
+          "straightforward"
+        ],
+        [
+          "diag-entry-vs-processing-hop",
+          "ar_jo",
+          "multi_document"
+        ],
+        [
+          "diag-entry-vs-processing-hop",
+          "en",
+          "multi_document"
+        ],
+        [
+          "dns-signed-delegation-move",
+          "ar_en_mixed",
+          "multi_document"
+        ],
+        [
+          "dns-signed-delegation-move",
+          "en",
+          "multi_document"
+        ],
+        [
+          "http-cancelled-client",
+          "en",
+          "straightforward"
+        ],
+        [
+          "tls-redirect-versus-rewrite",
+          "ar_jo",
+          "multi_document"
+        ],
+        [
+          "tls-redirect-versus-rewrite",
+          "msa",
+          "multi_document"
+        ]
+      ],
+      "losses": []
+    }
+  ]
+}

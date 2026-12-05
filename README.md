@@ -83,9 +83,9 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 ## Limitations and next stage
 
 - Held-out evaluation is deferred and independent review of the development benchmark remains pending. The four language variants are paired observations.
-- Multi-document retrieval is a weakness. The selected run packed all required evidence on 26 of 48 multi-document formulations.
-- The original grounded workflow produced fully correct answers on 2 of 15 answerable development requests. The 16-request Qwen3 8B probe produced zero fully correct answers, including with supplied routes. Generator selection remains paused. [Stage 3.2 closeout](docs/STAGE_3_2_GROUNDED_RAG.md#closeout)
-- The evidence-first API and UI are an intermediate milestone toward grounded answering. Search results display available evidence, and the workflow for generating answers remains experimental.
+- The 2,000-estimated-token runtime packs all required evidence on 93/120 answerable and 26/48 multi-document development formulations. A 3,000-token offline replay reached 99/120 and 30/48 with no net language regression. It remains a candidate pending separate runtime acceptance. [Stage 3.5 closeout](docs/STAGE_3_5_CLOSEOUT.md)
+- Local generation, controlled synthesis, and the opt-in Groq study missed their quality gates. The local MVP displays verified evidence with generated answers disabled. Grounded answers and safe streaming remain deferred. [Feasibility results and reproduction](docs/STAGE_3_5_CLOSEOUT.md#experiment-records)
+- Stage 4 will focus on evidence-first evaluation, feedback, and independent adjudication of selected development cases. [Stage 4 handoff](docs/STAGE_3_5_CLOSEOUT.md#stage-4-handoff)
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
 

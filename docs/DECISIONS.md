@@ -56,6 +56,12 @@ Retain the original grounded workflow and each later experiment with its measure
 
 The owner accepted the independent experiments and retained BM25 + Qwen3-Embedding-0.6B with equal-weight RRF at `k=60`, 20 candidates per branch, 20 fused results, and rank-order packing under 2,000 estimated tokens. Expansion left packed coverage unchanged. Decomposition reached 94/120 overall and 27/48 multi-document, short of 96/120 and 29/48. Native-cost packing traded a mixed-language gain for a Jordanian Arabic loss. All variants passed the one-second warm p95 gate. Preserve the variants and experiment records for reproducibility. The retained configuration is the retrieval baseline for the planned evidence-first MVP, and generator selection remains paused. [Detailed results and commands](STAGE_3_3_RETRIEVAL_VARIANTS.md)
 
+## Stage 3.5 generator feasibility and retrieval budget
+
+The owner accepted the negative local and Groq feasibility results and directed that the seven remaining Qwen drafts stay unsent. Retain the evidence-first MVP with generated answers disabled. Preserve experimental adapters, validation, reproducible measurements, and the frozen benchmark. Grounded generation and safe streaming remain deferred under the existing quality and safety gates. Stage 4 will include independent adjudication of flagged development cases.
+
+Retain the 2,000-estimated-token runtime. The fixed-ranking 3,000-token replay is a candidate for separate runtime acceptance because it reached 99/120 overall and 30/48 multi-document with no language regression. The replay provides no evidence of improved answer accuracy. [Closeout and Stage 4 handoff](STAGE_3_5_CLOSEOUT.md) · [Audit findings and reproduction](STAGE_3_5_ARCHITECTURE_DATA_AUDIT.md)
+
 ## Open decisions
 
 - Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.

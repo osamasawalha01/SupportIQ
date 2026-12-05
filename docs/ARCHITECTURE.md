@@ -53,6 +53,8 @@ The selected retrieval path uses the original query, scoped BM25 and Qwen3 dense
 
 The evidence MVP connects a loopback Streamlit client to FastAPI and a retrieval service through typed Pydantic contracts. A single worker owns the verified corpus, encoder, and Qdrant index. The service filters restricted passages, issues source references, and keeps empty evidence separate from transport and retrieval errors. The contracts are available through OpenAPI for a future React client. [Evidence MVP](STAGE_3_4_EVIDENCE_MVP.md)
 
+Stage 3.5 retained the 2,000-estimated-token runtime and kept generated answers disabled after the local and opt-in Groq experiments missed the quality gates. The 3,000-token fixed-ranking replay met both development evidence targets and awaits separate runtime acceptance. Experimental generation adapters remain outside the evidence MVP. A future streaming workflow may emit processing statuses immediately and must buffer answer content until grounding and citations pass verification. [Stage 3.5 closeout](STAGE_3_5_CLOSEOUT.md)
+
 ## Trust boundaries
 
 - Separate public Cloudflare content from user requests, conversation state, telemetry, and feedback. If private corpora are introduced, assign each a scope and enforce it before retrieval across dense and lexical paths and through caches, persistence, exports, and review tools. Derive access scope on the server.
