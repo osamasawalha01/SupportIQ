@@ -38,18 +38,28 @@ class EvidenceBudgetCandidate(VersionedRecord):
 def read_evidence_profile(
     root: Path, profile: EvidenceProfile
 ) -> tuple[SelectedRetrieval, Literal[2000, 3000]]:
+    selected, budget, _ = _verified_profile(root, profile)
+    return selected, budget
+
+
+def _verified_profile(
+    root: Path, profile: EvidenceProfile
+) -> tuple[SelectedRetrieval, Literal[2000, 3000], str]:
     baseline = regular_file(root, SELECTED_CONFIG).read_bytes()
     selected = SelectedRetrieval.model_validate_json(baseline)
     if profile == "selected":
-        return selected, selected.estimated_token_budget
+        return selected, selected.estimated_token_budget, sha256(baseline).hexdigest()
     if profile != CANDIDATE_PROFILE:
         raise ValueError("unknown evidence profile")
-    candidate = EvidenceBudgetCandidate.model_validate_json(
-        regular_file(root, CANDIDATE_CONFIG).read_bytes()
-    )
+    candidate_bytes = regular_file(root, CANDIDATE_CONFIG).read_bytes()
+    candidate = EvidenceBudgetCandidate.model_validate_json(candidate_bytes)
     if sha256(baseline).hexdigest() != candidate.baseline_sha256:
         raise ValueError("candidate baseline checksum mismatch")
-    return selected, candidate.estimated_token_budget
+    return (
+        selected,
+        candidate.estimated_token_budget,
+        sha256(candidate_bytes).hexdigest(),
+    )
 
 
 class EvidenceService:
@@ -60,10 +70,12 @@ class EvidenceService:
         retriever: Retriever,
         *,
         evidence_budget: Literal[2000, 3000] | None = None,
+        profile_sha256: str | None = None,
     ) -> None:
         self.selected = selected
         self.scope = scope
         self.retriever = retriever
+        self.profile_sha256 = profile_sha256
         self.evidence_budget = (
             selected.estimated_token_budget
             if evidence_budget is None
@@ -115,7 +127,7 @@ class EvidenceService:
 def open_evidence_service(
     root: Path, *, profile: EvidenceProfile = DEFAULT_EVIDENCE_PROFILE
 ):
-    selected, evidence_budget = read_evidence_profile(root, profile)
+    selected, evidence_budget, profile_sha256 = _verified_profile(root, profile)
     lexical_bytes = regular_file(
         root, "config/retrieval/cloudflare-bm25.json"
     ).read_bytes()
@@ -151,7 +163,11 @@ def open_evidence_service(
             branch_limit=selected.branch_limit,
         )
         service = EvidenceService(
-            selected, scope, retriever, evidence_budget=evidence_budget
+            selected,
+            scope,
+            retriever,
+            evidence_budget=evidence_budget,
+            profile_sha256=profile_sha256,
         )
         service.search("Cloudflare DNS records", "startup")
         yield service

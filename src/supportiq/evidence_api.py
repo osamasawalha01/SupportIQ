@@ -6,7 +6,7 @@ import json
 import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager
 from functools import partial
 from pathlib import Path
 from time import perf_counter
@@ -24,16 +24,32 @@ from supportiq.evidence_contracts import (
     EvidenceError,
     EvidenceQuery,
     EvidenceResult,
+    FeedbackReceipt,
+    FeedbackSubmission,
     Health,
+)
+from supportiq.evidence_feedback import (
+    FEEDBACK_DEADLINE,
+    OBSERVATION_DEADLINE,
+    FeedbackWorker,
+    query_language,
 )
 from supportiq.evidence_service import (
     CANDIDATE_PROFILE,
     DEFAULT_EVIDENCE_PROFILE,
     open_evidence_service,
 )
+from supportiq.persistence import (
+    FeedbackRepository,
+    InvalidCapability,
+    RecordConflict,
+    UnknownEvidence,
+)
 
 SEARCH = "/v1/evidence/search"
+FEEDBACK = "/v1/feedback"
 BODY_LIMIT = 32 * 1024
+FEEDBACK_BODY_LIMIT = 2 * 1024
 LOG = logging.getLogger("supportiq.evidence")
 FAILURES = {
     "invalid_request": 422,
@@ -45,6 +61,10 @@ FAILURES = {
     "deadline_exceeded": 504,
     "integrity_error": 500,
     "internal_error": 500,
+    "feedback_unavailable": 503,
+    "invalid_feedback_capability": 403,
+    "feedback_citation_unavailable": 422,
+    "feedback_conflict": 409,
 }
 
 
@@ -66,14 +86,16 @@ class SearchBodyLimit:
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if (scope["type"], scope.get("method"), scope.get("path")) != (
-            "http",
-            "POST",
-            SEARCH,
+        path = scope.get("path")
+        if (
+            scope["type"] != "http"
+            or scope.get("method") != "POST"
+            or path not in (SEARCH, FEEDBACK)
         ):
             await self.app(scope, receive, send)
             return
         request_id = uuid4().hex
+        limit = BODY_LIMIT if path == SEARCH else FEEDBACK_BODY_LIMIT
         scope.setdefault("state", {})["request_id"] = request_id
         headers = dict(scope["headers"])
         if (
@@ -88,7 +110,7 @@ class SearchBodyLimit:
             if not declared.isdigit() or len(declared) > 10:
                 await failure("invalid_request", request_id)(scope, receive, send)
                 return
-            if int(declared) > BODY_LIMIT:
+            if int(declared) > limit:
                 await failure("body_too_large", request_id)(scope, receive, send)
                 return
         body = bytearray()
@@ -99,7 +121,7 @@ class SearchBodyLimit:
                     if message["type"] == "http.disconnect":
                         return
                     block = message.get("body", b"")
-                    if len(body) + len(block) > BODY_LIMIT:
+                    if len(body) + len(block) > limit:
                         await failure("body_too_large", request_id)(
                             scope, receive, send
                         )
@@ -142,7 +164,12 @@ class SerialWorker:
             future.exception()
 
 
-def create_app(loader=None, *, deadline_seconds: float = 5.0) -> FastAPI:
+def create_app(
+    loader=None,
+    *,
+    deadline_seconds: float = 5.0,
+    feedback_repository: FeedbackRepository | None = None,
+) -> FastAPI:
     if loader is None:
         loader = partial(open_evidence_service, Path.cwd())
 
@@ -150,10 +177,19 @@ def create_app(loader=None, *, deadline_seconds: float = 5.0) -> FastAPI:
     async def lifespan(app: FastAPI):
         started = perf_counter()
         app.state.worker = None
+        app.state.feedback_worker = None
         loop = asyncio.get_running_loop()
-        with ThreadPoolExecutor(
-            max_workers=1, thread_name_prefix="evidence"
-        ) as executor:
+        with ExitStack() as stack:
+            executor = stack.enter_context(
+                ThreadPoolExecutor(max_workers=1, thread_name_prefix="evidence")
+            )
+            if feedback_repository is not None:
+                feedback_executor = stack.enter_context(
+                    ThreadPoolExecutor(max_workers=1, thread_name_prefix="feedback")
+                )
+                app.state.feedback_worker = FeedbackWorker(
+                    feedback_executor, feedback_repository
+                )
             manager = None
             try:
                 manager = loader()
@@ -206,7 +242,8 @@ def create_app(loader=None, *, deadline_seconds: float = 5.0) -> FastAPI:
         SEARCH,
         response_model=EvidenceResult,
         responses={
-            status: {"model": EvidenceError} for status in set(FAILURES.values())
+            status: {"model": EvidenceError}
+            for status in (413, 415, 422, 500, 503, 504)
         },
     )
     async def search(body: EvidenceQuery, request: Request):
@@ -239,8 +276,52 @@ def create_app(loader=None, *, deadline_seconds: float = 5.0) -> FastAPI:
             retrieval_ms=round(result.retrieval_ms, 3),
             duration_ms=round((perf_counter() - started) * 1000, 3),
         )
+        feedback_worker = app.state.feedback_worker
+        payload = result.model_dump(mode="json", exclude={"feedback"})
+        if feedback_worker is not None:
+            try:
+                grant = await feedback_worker.run(
+                    feedback_worker.service.observe,
+                    result,
+                    query_language(body.query),
+                    worker.service.profile_sha256,
+                    deadline=OBSERVATION_DEADLINE,
+                )
+                payload["feedback"] = grant.model_dump(mode="json")
+            except Exception:
+                event("feedback_observation_unavailable", request_id=request_id)
         return JSONResponse(
-            result.model_dump(mode="json"), headers={"Cache-Control": "no-store"}
+            payload,
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @app.post(
+        FEEDBACK,
+        response_model=FeedbackReceipt,
+        responses={
+            status: {"model": EvidenceError}
+            for status in (403, 409, 413, 415, 422, 503, 504)
+        },
+    )
+    async def feedback(body: FeedbackSubmission, request: Request):
+        request_id = request.state.request_id
+        worker = app.state.feedback_worker
+        if worker is None:
+            return failure("feedback_unavailable", request_id)
+        try:
+            await worker.run(worker.service.submit, body, deadline=FEEDBACK_DEADLINE)
+        except InvalidCapability:
+            return failure("invalid_feedback_capability", request_id)
+        except UnknownEvidence:
+            return failure("feedback_citation_unavailable", request_id)
+        except RecordConflict:
+            return failure("feedback_conflict", request_id)
+        except Exception:
+            return failure("feedback_unavailable", request_id)
+        event("feedback_saved", request_id=request_id)
+        return JSONResponse(
+            FeedbackReceipt(status="saved").model_dump(),
+            headers={"Cache-Control": "no-store"},
         )
 
     return app
@@ -255,6 +336,11 @@ def main() -> None:
         choices=("selected", CANDIDATE_PROFILE),
         default=DEFAULT_EVIDENCE_PROFILE,
     )
+    parser.add_argument(
+        "--feedback-database",
+        help="enable structured feedback using this local database",
+    )
+    parser.add_argument("--feedback-port", type=int, default=5432)
     args = parser.parse_args()
     os.environ.update(
         HF_HUB_OFFLINE="1",
@@ -269,14 +355,37 @@ def main() -> None:
     handler.setFormatter(logging.Formatter("%(message)s"))
     LOG.addHandler(handler)
     LOG.propagate = False
-    uvicorn.run(
-        create_app(partial(open_evidence_service, Path.cwd(), profile=args.profile)),
-        host="127.0.0.1",
-        port=8000,
-        workers=1,
-        access_log=False,
-        proxy_headers=False,
-    )
+    engine = repository = None
+    if args.feedback_database:
+        from getpass import getpass
+
+        try:
+            from supportiq.postgres import PostgresOperationalRepository, local_engine
+        except ImportError:
+            parser.error("feedback requires the optional persistence extra")
+        engine = local_engine(
+            "supportiq_app",
+            getpass("Application role password: "),
+            database=args.feedback_database,
+            port=args.feedback_port,
+            feedback_runtime=True,
+        )
+        repository = PostgresOperationalRepository(engine)
+    try:
+        uvicorn.run(
+            create_app(
+                partial(open_evidence_service, Path.cwd(), profile=args.profile),
+                feedback_repository=repository,
+            ),
+            host="127.0.0.1",
+            port=8000,
+            workers=1,
+            access_log=False,
+            proxy_headers=False,
+        )
+    finally:
+        if engine is not None:
+            engine.dispose()
 
 
 if __name__ == "__main__":

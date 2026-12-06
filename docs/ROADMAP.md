@@ -13,6 +13,11 @@ Stages 1 and 2 are complete for development purposes. The active Cloudflare rele
 
 Deterministic integrity and security gates are strict. AI quality and performance thresholds remain provisional through development baselines, then freeze before the final held-out run. Record measured memory, cold and warm latency, and failure counts on the 6 GiB RTX 3060 Laptop GPU. Stage 3 includes an initial target of zero out-of-memory failures in 30 representative serial requests.
 
+### Stage 4 status
+
+- **4.3 complete.** Optional native PostgreSQL supports scoped operational records and structured English and Arabic feedback. Owner acceptance covered the 30-pair combined workload, outage recovery, retention, deletion, and a separate PostgreSQL-free cold start. [Stage 4.3 closeout](STAGE_4_3_FEEDBACK.md#stage-43-closeout)
+- **4.4 planned.** Use scoped, redacted feedback and unanswered signals for knowledge-gap detection, clustering, and human review. Dashboard and regression integration follow in Stages 4.5 and 4.6.
+
 ## Stage 1 implementation plan
 
 ### Stage 1.1. Project and schema foundation

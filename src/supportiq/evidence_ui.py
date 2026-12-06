@@ -1,5 +1,6 @@
 """Local Streamlit client for the evidence API."""
 
+from datetime import UTC, datetime
 from html import escape
 from http.client import HTTPConnection, HTTPException
 
@@ -11,6 +12,8 @@ from supportiq.evidence_contracts import (
     EvidenceItem,
     EvidenceQuery,
     EvidenceResult,
+    FeedbackReceipt,
+    FeedbackSubmission,
     pinned_source_url,
 )
 
@@ -29,6 +32,22 @@ COPY = {
         "results": "Ranked evidence",
         "official": "Cloudflare documentation",
         "source": "Pinned source and attribution",
+        "feedback": "Feedback",
+        "feedback_code": "How useful was this search?",
+        "feedback_citation": "Evidence item (optional)",
+        "feedback_general": "Overall search",
+        "feedback_submit": "Send feedback",
+        "feedback_required": "Choose a feedback option.",
+        "feedback_saved": "Feedback saved.",
+        "feedback_expired": "This feedback link is no longer available. Search again to leave feedback.",
+        "feedback_unknown": "Could not confirm feedback. Retry with the same choices.",
+        "feedback_conflict": "Different feedback was already saved for this search.",
+        "feedback_invalid_citation": "Select an evidence item from this search.",
+        "useful": "Useful",
+        "irrelevant_evidence": "Evidence was irrelevant",
+        "missing_detail": "Missing detail",
+        "wrong_language": "Language mismatch",
+        "citation_issue": "Citation issue",
     },
     "ar": {
         "subtitle": "ابحث في وثائق Cloudflare الرسمية لاستكشاف المشكلات وإصلاحها.",
@@ -43,24 +62,50 @@ COPY = {
         "results": "الأدلة بالترتيب",
         "official": "وثائق Cloudflare",
         "source": "المصدر المثبّت وحقوق النشر",
+        "feedback": "تقييم البحث",
+        "feedback_code": "ما مدى فائدة هذا البحث؟",
+        "feedback_citation": "الدليل المعني (اختياري)",
+        "feedback_general": "البحث بشكل عام",
+        "feedback_submit": "إرسال التقييم",
+        "feedback_required": "اختر تقييمًا لإرساله.",
+        "feedback_saved": "تم حفظ التقييم.",
+        "feedback_expired": "انتهت صلاحية التقييم لهذا البحث. أعد البحث لإرسال تقييم.",
+        "feedback_unknown": "تعذّر تأكيد حفظ التقييم. أعد المحاولة بالخيارات نفسها.",
+        "feedback_conflict": "تم حفظ تقييم مختلف لهذا البحث مسبقًا.",
+        "feedback_invalid_citation": "اختر دليلًا من نتائج هذا البحث.",
+        "useful": "مفيد",
+        "irrelevant_evidence": "الأدلة غير مرتبطة بالسؤال",
+        "missing_detail": "تفاصيل ناقصة",
+        "wrong_language": "اللغة غير مناسبة",
+        "citation_issue": "مشكلة في الإحالة إلى المصدر",
     },
 }
 
 
 def request_evidence(query: EvidenceQuery) -> EvidenceResult | EvidenceError | None:
-    client = HTTPConnection("127.0.0.1", 8000, timeout=12)
+    return _post("/v1/evidence/search", query, EvidenceResult, timeout=12)
+
+
+def request_feedback(
+    body: FeedbackSubmission,
+) -> FeedbackReceipt | EvidenceError | None:
+    return _post("/v1/feedback", body, FeedbackReceipt, timeout=3)
+
+
+def _post(path, body, response_type, *, timeout):
+    client = HTTPConnection("127.0.0.1", 8000, timeout=timeout)
     try:
         client.request(
             "POST",
-            "/v1/evidence/search",
-            query.model_dump_json().encode(),
+            path,
+            body.model_dump_json().encode(),
             {"Content-Type": "application/json"},
         )
         with client.getresponse() as response:
             content = response.read(MAX_RESPONSE_BYTES + 1)
             if len(content) <= MAX_RESPONSE_BYTES:
                 if response.status == 200:
-                    return EvidenceResult.model_validate_json(content)
+                    return response_type.model_validate_json(content)
                 return EvidenceError.model_validate_json(content)
     except (HTTPException, OSError, ValidationError):
         return None
@@ -79,6 +124,74 @@ def evidence_html(item: EvidenceItem) -> str:
         f'<pre dir="auto">{escape(item.excerpt)}</pre>'
         "</article>"
     )
+
+
+def render_feedback(result: EvidenceResult, copy: dict[str, str]) -> None:
+    grant = result.feedback
+    if grant is None:
+        return
+    status = st.session_state.get("feedback_outcome")
+    if status == "saved":
+        st.success(copy["feedback_saved"])
+        return
+    if status == "invalid_feedback_capability" or grant.expires_at <= datetime.now(UTC):
+        st.info(copy["feedback_expired"])
+        return
+    if status == "feedback_conflict":
+        st.info(copy["feedback_conflict"])
+        return
+    ranks = {item.chunk_id: item.rank for item in result.evidence}
+    with st.form(f"feedback-{result.request_id}"):
+        st.caption(copy["feedback"])
+        code = st.selectbox(
+            copy["feedback_code"],
+            [
+                "useful",
+                "irrelevant_evidence",
+                "missing_detail",
+                "wrong_language",
+                "citation_issue",
+            ],
+            index=None,
+            format_func=copy.__getitem__,
+        )
+        citation = (
+            st.selectbox(
+                copy["feedback_citation"],
+                ["", *ranks],
+                format_func=lambda key: (
+                    f"#{ranks[key]}" if key else copy["feedback_general"]
+                ),
+            )
+            if ranks
+            else None
+        )
+        submitted = st.form_submit_button(copy["feedback_submit"])
+    if submitted:
+        if code is None:
+            st.warning(copy["feedback_required"])
+            return
+        reply = request_feedback(
+            FeedbackSubmission(
+                capability=grant.capability, code=code, citation=citation or None
+            )
+        )
+        status = (
+            "saved"
+            if isinstance(reply, FeedbackReceipt)
+            else (reply.code if isinstance(reply, EvidenceError) else "unavailable")
+        )
+        st.session_state["feedback_outcome"] = status
+        if status in {"saved", "invalid_feedback_capability", "feedback_conflict"}:
+            st.rerun()
+    if status is not None:
+        st.warning(
+            copy[
+                "feedback_invalid_citation"
+                if status == "feedback_citation_unavailable"
+                else "feedback_unknown"
+            ]
+        )
 
 
 def render():
@@ -122,6 +235,7 @@ def render():
         )
         submitted = st.form_submit_button(copy["search"], type="primary")
     if submitted:
+        st.session_state.pop("feedback_outcome", None)
         try:
             validated = EvidenceQuery(query=query)
         except ValidationError:
@@ -136,6 +250,7 @@ def render():
     if isinstance(result, EvidenceResult):
         if result.status == "no_eligible_evidence":
             st.info(copy["empty"])
+            render_feedback(result, copy)
             return
         st.html(f'<h2 dir="{direction}">{copy["results"]}</h2>')
         st.caption(f"{len(result.evidence)} · {result.retrieval_ms:.0f} ms")
@@ -150,6 +265,7 @@ def render():
                         copy["source"],
                         pinned_source_url(span),
                     )
+        render_feedback(result, copy)
         return
     message = {
         "invalid_request": "invalid",

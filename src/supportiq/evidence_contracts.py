@@ -1,12 +1,13 @@
 """Version-one evidence API contracts shared by local clients."""
 
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from urllib.parse import quote
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import AwareDatetime, ConfigDict, Field, field_validator, model_validator
 
 from supportiq.schemas._common import Contract
 from supportiq.schemas.corpus import CanonicalUrl, SourceSpan
+from supportiq.schemas.persistence import ChunkId, FeedbackCode
 
 type ErrorCode = Literal[
     "invalid_request",
@@ -18,7 +19,29 @@ type ErrorCode = Literal[
     "deadline_exceeded",
     "integrity_error",
     "internal_error",
+    "feedback_unavailable",
+    "invalid_feedback_capability",
+    "feedback_citation_unavailable",
+    "feedback_conflict",
 ]
+type Capability = Annotated[str, Field(strict=True, pattern=r"^[A-Za-z0-9_-]{43}$")]
+
+
+class FeedbackGrant(Contract):
+    capability: Capability = Field(repr=False)
+    expires_at: AwareDatetime
+
+
+class FeedbackSubmission(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+    capability: Capability = Field(repr=False)
+    code: FeedbackCode
+    citation: ChunkId | None = None
+
+
+class FeedbackReceipt(Contract):
+    status: Literal["saved"]
 
 
 class EvidenceQuery(Contract):
@@ -55,6 +78,7 @@ class EvidenceResult(Contract):
     release_id: str
     retrieval_ms: float = Field(ge=0, allow_inf_nan=False)
     evidence: tuple[EvidenceItem, ...] = Field(max_length=20)
+    feedback: FeedbackGrant | None = None
 
     @model_validator(mode="after")
     def validate_status(self) -> Self:

@@ -27,6 +27,7 @@ ENROLLED_FILES = frozenset(
     for name in (
         "generation",
         "evidence_contracts",
+        "evidence_feedback",
         "evidence_service",
         "ollama_diagnostic",
         "ollama_generation",

@@ -3,6 +3,7 @@ import json
 import logging
 import sys
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from threading import Event, get_ident
@@ -25,8 +26,21 @@ from supportiq.data.retrieval_context import (
     RetrievalExecutionError,
     SelectedRetrieval,
 )
-from supportiq.evidence_api import BODY_LIMIT, SEARCH, SearchBodyLimit, create_app
-from supportiq.evidence_contracts import EvidenceError, EvidenceQuery, pinned_source_url
+from supportiq.evidence_api import (
+    BODY_LIMIT,
+    FEEDBACK,
+    SEARCH,
+    SearchBodyLimit,
+    create_app,
+)
+from supportiq.evidence_contracts import (
+    EvidenceError,
+    EvidenceQuery,
+    FeedbackGrant,
+    FeedbackReceipt,
+    FeedbackSubmission,
+    pinned_source_url,
+)
 from supportiq.evidence_service import (
     CANDIDATE_CONFIG,
     CANDIDATE_PROFILE,
@@ -35,6 +49,7 @@ from supportiq.evidence_service import (
     read_evidence_profile,
 )
 from supportiq.evidence_ui import evidence_html
+from supportiq.persistence import InvalidCapability, RecordConflict, UnknownEvidence
 from supportiq.retrieval import SearchHit
 from supportiq.schemas.corpus import SourceFile, SourceSpan
 
@@ -67,13 +82,14 @@ def service():
     return EvidenceService(config, {"one": chunk}, retriever)
 
 
-def client_for(service, *, deadline=5.0):
+def client_for(service, *, deadline=5.0, repository=None):
     @contextmanager
     def loader():
         yield service
 
     return TestClient(
-        create_app(loader, deadline_seconds=deadline), base_url="http://127.0.0.1"
+        create_app(loader, deadline_seconds=deadline, feedback_repository=repository),
+        base_url="http://127.0.0.1",
     )
 
 
@@ -474,3 +490,232 @@ def test_loader_rejects_wrong_release_before_loading_native_resources(
         with module.open_evidence_service(Path.cwd()):
             pytest.fail("unverified service opened")
     load_native.assert_not_called()
+
+
+def test_feedback_requires_a_committed_observation_and_submits_only_hashes(
+    service, caplog
+):
+    caplog.set_level(logging.INFO, logger="supportiq.evidence")
+    repo = Mock()
+    service.profile_sha256 = "b" * 64
+    query = "شو DNS synthetic-email@example.invalid؟"
+    with client_for(service, repository=repo) as client:
+        search = client.post(SEARCH, json={"query": query})
+        grant = search.json()["feedback"]
+        capability = grant["capability"]
+        digest = sha256(capability.encode()).hexdigest()
+        scope, observation, stored_digest, expiry = (
+            repo.issue_feedback_observation.call_args.args
+        )
+        assert (stored_digest, observation.citations, observation.language) == (
+            digest,
+            ("one",),
+            "mixed",
+        )
+        assert observation.profile_sha256 == service.profile_sha256
+        assert observation.observation_id != scope
+        assert expiry > datetime.now(UTC)
+        assert query not in repr(observation) and capability not in repr(
+            repo.mock_calls
+        )
+        assert search.headers["cache-control"] == "no-store"
+        body = {"capability": capability, "code": "useful", "citation": "one"}
+        for _ in range(2):
+            response = client.post(FEEDBACK, json=body)
+            assert response.json() == {"status": "saved"}
+            assert response.headers["cache-control"] == "no-store"
+        assert repo.submit_capability_feedback.call_count == 2
+        repo.submit_capability_feedback.assert_called_with(digest, "useful", "one")
+        assert (
+            client.post(FEEDBACK, json={**body, "scope": str(scope)}).status_code == 422
+        )
+        assert client.post(FEEDBACK, json={**body, "comment": query}).status_code == 422
+        assert (
+            client.post(FEEDBACK, json={**body, "code": "fake-code"}).status_code == 422
+        )
+        assert (
+            client.post(FEEDBACK, json={**body, "capability": "malformed"}).status_code
+            == 422
+        )
+        assert (
+            client.post(FEEDBACK, json={**body, "comment": "x" * 3000}).status_code
+            == 413
+        )
+        assert client.post(FEEDBACK, data={"capability": capability}).status_code == 415
+        assert repo.submit_capability_feedback.call_count == 2
+    for private in (query, capability, digest, str(scope)):
+        assert private not in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("error", "status", "code"),
+    [
+        (InvalidCapability, 403, "invalid_feedback_capability"),
+        (UnknownEvidence, 422, "feedback_citation_unavailable"),
+        (RecordConflict, 409, "feedback_conflict"),
+        (RuntimeError, 503, "feedback_unavailable"),
+    ],
+)
+def test_feedback_failures_are_typed_and_sanitized(
+    service, caplog, error, status, code
+):
+    secret = "synthetic database exception detail"
+    repo = Mock()
+    repo.submit_capability_feedback.side_effect = error(secret)
+    with client_for(service, repository=repo) as client:
+        response = client.post(
+            FEEDBACK, json={"capability": "a" * 43, "code": "useful"}
+        )
+        assert (response.status_code, response.json()["code"]) == (status, code)
+        assert secret not in response.text
+    assert secret not in caplog.text
+
+
+def test_feedback_opt_out_observation_outage_and_recovery(service):
+    with client_for(service) as client:
+        assert "feedback" not in client.post(SEARCH, json={"query": "DNS"}).json()
+        response = client.post(
+            FEEDBACK, json={"capability": "a" * 43, "code": "useful"}
+        )
+        assert response.status_code == 503
+    service.profile_sha256 = "b" * 64
+    service.retriever.search.return_value = ()
+    repo = Mock()
+    repo.issue_feedback_observation.side_effect = [OSError("connection refused"), None]
+    with client_for(service, repository=repo) as client:
+        for expected_grant in (False, True):
+            result = client.post(SEARCH, json={"query": "سؤال؟"})
+            assert result.status_code == 200
+            assert result.json()["status"] == "no_eligible_evidence"
+            assert ("feedback" in result.json()) is expected_grant
+            observation = repo.issue_feedback_observation.call_args.args[1]
+            assert observation.unanswered_reason == "no_eligible_evidence"
+            assert observation.language == "ar"
+
+
+def test_timed_out_feedback_owns_worker_until_it_stops(service, monkeypatch):
+    import supportiq.evidence_api as api
+
+    monkeypatch.setattr(api, "FEEDBACK_DEADLINE", 0.015)
+    repo = Mock()
+    entered, release, completed = Event(), Event(), Event()
+    accepted = {}
+
+    def slow_commit(digest, code, citation):
+        entered.set()
+        assert release.wait(5)
+        accepted.setdefault(digest, (code, citation))
+        completed.set()
+
+    repo.submit_capability_feedback.side_effect = slow_commit
+    service.profile_sha256 = "b" * 64
+    payload = {"capability": "a" * 43, "code": "useful"}
+    with client_for(service, repository=repo) as client:
+        try:
+            first = client.post(FEEDBACK, json=payload)
+            assert entered.is_set() and first.status_code == 503
+            search = client.post(SEARCH, json={"query": "DNS"})
+            assert search.status_code == 200 and "feedback" not in search.json()
+            assert client.post(FEEDBACK, json=payload).status_code == 503
+            repo.issue_feedback_observation.assert_not_called()
+            assert repo.submit_capability_feedback.call_count == 1
+        finally:
+            release.set()
+        assert completed.wait(2)
+        assert client.get("/health/ready").status_code == 200
+        monkeypatch.setattr(api, "FEEDBACK_DEADLINE", 0.75)
+        assert client.post(FEEDBACK, json=payload).json() == {"status": "saved"}
+        assert len(accepted) == 1
+
+
+def test_streamlit_feedback_is_bilingual_and_reports_only_acknowledged_writes(
+    service, monkeypatch
+):
+    import supportiq.evidence_ui as ui
+
+    result = service.search("DNS", "local")
+    grant = FeedbackGrant(
+        capability="a" * 43, expires_at=datetime.now(UTC) + timedelta(minutes=2)
+    )
+    replies = iter([result, result.model_copy(update={"feedback": grant})])
+    monkeypatch.setattr(ui, "request_evidence", lambda _query: next(replies))
+    submit = Mock(side_effect=[None, FeedbackReceipt(status="saved")])
+    monkeypatch.setattr(ui, "request_feedback", submit)
+    app = AppTest.from_string(
+        "from supportiq.evidence_ui import render\nrender()", default_timeout=10
+    ).run()
+    app.text_area[0].set_value("DNS")
+    app.button[0].click().run()
+    assert len(app.button) == 1 and not app.selectbox
+    app.button[0].click().run()
+    assert app.button[1].label == "Send feedback"
+    app.radio[0].set_value("ar").run()
+    assert app.button[1].label == "إرسال التقييم"
+    assert len(app.text_area) == 1
+    app.button[1].click().run()
+    assert app.warning[0].value == "اختر تقييمًا لإرساله."
+    submit.assert_not_called()
+    app.selectbox[0].select("citation_issue")
+    app.selectbox[1].select("one")
+    app.button[1].click().run()
+    assert not app.success and app.warning
+    app.button[1].click().run()
+    assert app.success[0].value == "تم حفظ التقييم."
+    assert submit.call_args.args[0].citation == "one"
+    assert submit.call_args.args[0].capability == grant.capability
+
+
+def test_search_delivers_evidence_if_observation_exceeds_deadline(service, monkeypatch):
+    import supportiq.evidence_api as api
+
+    monkeypatch.setattr(api, "OBSERVATION_DEADLINE", 0.02)
+    service.profile_sha256 = "d" * 64
+    repo = Mock()
+    completion = Event()
+    repo.issue_feedback_observation.side_effect = lambda *_: completion.wait(4)
+    with client_for(service, repository=repo) as client:
+        try:
+            reply = client.post(SEARCH, json={"query": "522"})
+            assert reply.status_code == 200
+            assert "feedback" not in reply.json()
+            assert reply.json()["evidence"][0]["chunk_id"] == "one"
+            assert repo.issue_feedback_observation.call_args.args[1].language == "und"
+        finally:
+            completion.set()
+
+
+def test_feedback_http_transport_never_treats_bad_acknowledgment_as_saved(monkeypatch):
+    import supportiq.evidence_ui as ui
+
+    class Response:
+        def __init__(self, status, data):
+            self.status = status
+            self.data = data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self, limit):
+            return self.data[:limit]
+
+    wire = Mock()
+    wire.getresponse.side_effect = [
+        Response(200, b'{"status":"saved"}'),
+        Response(200, b'{"status":"uncertain"}'),
+        Response(503, b'{"code":"feedback_unavailable","request_id":"synthetic"}'),
+        Response(200, b" " * (ui.MAX_RESPONSE_BYTES + 1)),
+        OSError,
+    ]
+    monkeypatch.setattr(ui, "HTTPConnection", lambda *_args, **_kwargs: wire)
+    body = FeedbackSubmission(capability="b" * 43, code="useful")
+    assert isinstance(ui.request_feedback(body), FeedbackReceipt)
+    assert ui.request_feedback(body) is None
+    assert ui.request_feedback(body).code == "feedback_unavailable"
+    assert ui.request_feedback(body) is None
+    assert ui.request_feedback(body) is None
+    assert wire.close.call_count == 5
+    assert wire.request.call_args.args[:2] == ("POST", FEEDBACK)
+    assert wire.request.call_args.args[2] == body.model_dump_json().encode()

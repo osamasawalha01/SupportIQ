@@ -70,6 +70,10 @@ The owner accepted the paired development and runtime results and promoted the 3
 
 The owner accepted the reproducible development replay and local MLflow tracking. The receipt uses the frozen benchmark rubric and records denominators for complete-evidence coverage. Evidence availability is recorded separately across all formulations. The seven-case blind packet is ready for independent human adjudication, which remains pending. Record any later approved rubric revisions separately from the original scores. [Evaluation and review procedure](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
+## Stage 4.3 optional native persistence
+
+The owner approved native PostgreSQL 17.12 based on database-only feasibility, then accepted the combined runtime trial and a separate PostgreSQL-free cold start. Use separate schema-owner and application roles with scoped repository operations. Expire observations after 30 days and unlink feedback before retaining it for up to 90 days. Keep persistence opt-in and treat structured feedback as signals for human review. [Persistence design](STAGE_4_3_PERSISTENCE.md) · [Runtime closeout](STAGE_4_3_FEEDBACK.md#stage-43-closeout)
+
 ## Open decisions
 
-- Stages 3–6 will finalize workflow thresholds, feedback retention and access, deployment controls, and tool authorization within their own approval gates.
+- Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

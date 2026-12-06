@@ -10,6 +10,7 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 - **Multilingual retrieval.** BM25 and local Qdrant dense search were evaluated separately and with reciprocal rank fusion. The selected configuration uses BM25 + Qwen3-Embedding-0.6B.
 - **Reproducible evaluation.** The synthetic development benchmark has 60 scenarios in 48 families, with English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English formulations. Pinned source passages support scoring, and a local SQLite-backed MLflow ledger records aggregate runs.
 - **Local evidence MVP.** A typed FastAPI service and bilingual Streamlit UI return ranked, source-linked excerpts from the verified release. The evidence path runs with Ollama stopped. [Install and start](docs/STAGE_3_4_EVIDENCE_MVP.md)
+- **Optional PostgreSQL feedback.** Stage 4.3 verified structured bilingual feedback, short-lived capabilities, scoped retention and deletion, and evidence search during a database outage. PostgreSQL is opt-in. In the accepted Windows trial of 30 synthetic search and feedback pairs, warm HTTP p95 was 207.61 ms for evidence and 27.16 ms for feedback. [Runbook and closeout](docs/STAGE_4_3_FEEDBACK.md#stage-43-closeout)
 
 [Architecture and boundaries](docs/ARCHITECTURE.md) · [Corpus releases](docs/STAGE_1_7_4_RELEASES.md) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
@@ -63,7 +64,7 @@ uv run --locked --offline --no-sync python -m pytest -q -rs --cov=supportiq --co
 uv run --locked --offline --no-sync python scripts/check_branch_coverage.py coverage.json
 ```
 
-The CPU job uses tracked fixtures and synthetic data. It needs no GPU, model downloads, external API keys, private benchmark, or generated corpus. The checker uses covered branch destinations divided by total branch destinations and enforces the 85% aggregate and enrolled gates, plus the existing schema gate. The test output lists skips for optional Qdrant integration and Windows-specific device guards.
+The CPU job uses tracked fixtures and synthetic data. It needs no GPU, model downloads, external API keys, private benchmark, or generated corpus. The checker uses covered branch destinations divided by total branch destinations and enforces the 85% aggregate and enrolled gates, plus the existing schema gate. Optional native PostgreSQL and Qdrant integration tests have separate local procedures. [PostgreSQL verification](docs/STAGE_4_3_PERSISTENCE.md#installation-and-verification-on-windows)
 
 On Windows, if pytest cannot reuse its temporary directory, add a fresh `--basetemp` path:
 
@@ -86,6 +87,7 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 - The evidence-first MVP defaults to 3,000 estimated tokens after Stage 4.1 runtime acceptance. The fixed-ranking development replay reached 99/120 overall and 30/48 multi-document, up from 93/120 and 26/48 at 2,000, with no net language regression. The 2,000-token profile remains available for rollback. [Runtime acceptance and rollback](docs/STAGE_4_1_RETRIEVAL_RUNTIME.md)
 - Local generation, controlled synthesis, and the opt-in Groq study missed their quality gates. The local MVP displays verified evidence with generated answers disabled. Grounded answers and safe streaming remain deferred. [Feasibility results and reproduction](docs/STAGE_3_5_CLOSEOUT.md#experiment-records)
 - Stage 4.2 reproduced retrieval coverage across all 240 development formulations and prepared blind materials for seven priority cases. Independent human adjudication remains pending. Evidence availability records retrieval output. Answerability still requires sufficient evidence for the question. [Evaluation and reviewer procedures](docs/STAGE_4_2_DEVELOPMENT_EVALUATION.md)
+- Stage 4.3 is complete for the loopback, single-owner MVP. The serial trials establish local behavior on one laptop. Stage 4.4 knowledge-gap detection, clustering, and review are planned. [Roadmap](docs/ROADMAP.md)
 
 [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
 

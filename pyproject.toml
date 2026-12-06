@@ -16,6 +16,11 @@ tracking = [
     "mlflow-skinny==3.18.0",
     "sqlalchemy==2.0.44",
 ]
+persistence = [
+    "alembic==1.17.2",
+    "psycopg[binary]==3.3.9",
+    "sqlalchemy==2.0.44",
+]
 workflow = [
     "langchain-core==1.8.5",
     "langgraph==1.2.24",
