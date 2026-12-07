@@ -1,0 +1,12 @@
+{
+  "additional_working_set_mib_upper_bound": 0.94921875,
+  "bucket_count": 18,
+  "dataset_freeze_sha256": "a8b861e5c1c728650bd980d967a51fd0e115a6e58563502e04d00e3fedafebb7",
+  "fixture_rows": 10000,
+  "grouping_sha256": "8304e3b56b23cfed0a82f34499ecd9eeb9e01ace528f43bb957e48f7eff2c9cc",
+  "passes": true,
+  "sampled_intervals": 3,
+  "seconds": 0.049557499999991705,
+  "working_set_before_mib": 55.93359375,
+  "working_set_peak_mib": 56.8828125
+}

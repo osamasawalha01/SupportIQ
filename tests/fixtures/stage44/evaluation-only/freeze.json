@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "dataset_version": "stage44-synthetic-v1",
+  "signals_sha256": "fd39fbe6b5e22c6a201437138cc11ad52aa785c09ea728c8b5c1b5a74f1aff22",
+  "references_sha256": "9b8f0ba9d523027a5464af17335aa310536a6805a5cb23d436d784bd49b32432",
+  "family_split": [
+    {
+      "schema_version": 1,
+      "family_id": "cache-purge",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "cache-purge-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "cache-vary",
+      "split": "development",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "cache-vary-confounders",
+      "split": "development",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "cdn-video",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "cdn-video-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-empty",
+      "split": "development",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-incompatible-release",
+      "split": "acceptance",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-language-quality",
+      "split": "acceptance",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-restricted-domain",
+      "split": "acceptance",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-uncited",
+      "split": "development",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "control-unresolved-anchor",
+      "split": "acceptance",
+      "stratum": "abstention_control"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "diag-ray",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "diag-ray-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "dns-delegation",
+      "split": "development",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "dns-delegation-confounders",
+      "split": "development",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "dns-ds",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "dns-ds-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "http-health",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "http-health-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "origin-timeout",
+      "split": "development",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "origin-timeout-confounders",
+      "split": "development",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "tls-mtls",
+      "split": "development",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "tls-mtls-confounders",
+      "split": "development",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "tls-sni",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "tls-sni-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "waf-phase",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "waf-phase-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "waf-rewrite",
+      "split": "acceptance",
+      "stratum": "incident_variant"
+    },
+    {
+      "schema_version": 1,
+      "family_id": "waf-rewrite-confounders",
+      "split": "acceptance",
+      "stratum": "hard_negative"
+    }
+  ],
+  "observation_count": 120,
+  "minimum_merge_precision": 0.9,
+  "minimum_eligible_pair_recall": 0.6,
+  "minimum_proposed_pairs": 30,
+  "minimum_represented_true_families": 3,
+  "performance_fixture_rows": 10000,
+  "max_grouping_seconds": 5,
+  "max_additional_memory_mib": 256
+}

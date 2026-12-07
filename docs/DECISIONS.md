@@ -74,6 +74,12 @@ The owner accepted the reproducible development replay and local MLflow tracking
 
 The owner approved native PostgreSQL 17.12 based on database-only feasibility, then accepted the combined runtime trial and a separate PostgreSQL-free cold start. Use separate schema-owner and application roles with scoped repository operations. Expire observations after 30 days and unlink feedback before retaining it for up to 90 days. Keep persistence opt-in and treat structured feedback as signals for human review. [Persistence design](STAGE_4_3_PERSISTENCE.md) · [Runtime closeout](STAGE_4_3_FEEDBACK.md#stage-43-closeout)
 
+## Stage 4.4 knowledge-gap review
+
+The owner accepted deterministic review buckets and explicit manual incident merging. The frozen metadata candidate reached 46.15% merge precision on the AI-assisted synthetic acceptance split, below the 90% gate. Retain the dataset, experiment, and performance receipts for reproduction. Independent validation of the synthetic labels remains pending. Require a verifiable reproduction and pinned source evidence before an owner can confirm a corpus gap. Withdraw review records when supporting operational records are deleted or expire. [Synthetic evaluation](STAGE_4_4_PHASE_2.md) · [Owner review closeout](STAGE_4_4_PHASE_3.md)
+
+Stage 4.5 will use owner-only access, server-bound scope and reviewer credentials, and controlled aggregate reporting. Suppression within one snapshot cannot prevent disclosure through differences across windows or refreshes. Verify those comparisons and deletion behavior before any expansion of access or exports. [Privacy requirements](ARCHITECTURE.md#feedback-and-continuous-monitoring)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

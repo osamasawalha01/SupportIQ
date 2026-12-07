@@ -1,0 +1,197 @@
+{
+  "candidate_version": "section-and-delivered-context-v1",
+  "conflicting_signal_signatures": 3,
+  "dataset_freeze_sha256": "a8b861e5c1c728650bd980d967a51fd0e115a6e58563502e04d00e3fedafebb7",
+  "evaluator_sha256": "32407cd4fb74e01178a54873f5d0a3df8071f05672c13f6227d2a6722355e783",
+  "families_in_conflicting_signatures": [
+    "tls-mtls",
+    "tls-mtls-confounders"
+  ],
+  "grouping_sha256": "8304e3b56b23cfed0a82f34499ecd9eeb9e01ace528f43bb957e48f7eff2c9cc",
+  "label_provenance": {
+    "ai_assisted_pending_human_review": 40
+  },
+  "metadata_candidate": {
+    "abstained_eligible_true_pairs": 0,
+    "abstention_reasons": {
+      "different_sections": 54,
+      "incompatible_feedback": 12
+    },
+    "all_gates_passed": false,
+    "by_family": {
+      "cache-vary": {
+        "correct_pairs": 6,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 6
+      },
+      "cache-vary-confounders": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      },
+      "control-empty": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      },
+      "control-uncited": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      },
+      "dns-delegation": {
+        "correct_pairs": 6,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 6
+      },
+      "dns-delegation-confounders": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      },
+      "origin-timeout": {
+        "correct_pairs": 6,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 6
+      },
+      "origin-timeout-confounders": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 0,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      },
+      "tls-mtls": {
+        "correct_pairs": 6,
+        "false_pairs_touching_family": 16,
+        "missed_pairs": 0,
+        "true_pairs": 6
+      },
+      "tls-mtls-confounders": {
+        "correct_pairs": 0,
+        "false_pairs_touching_family": 22,
+        "missed_pairs": 0,
+        "true_pairs": 0
+      }
+    },
+    "control_rows_proposed": 0,
+    "correct": 24,
+    "explicit_abstentions": 66,
+    "false": 22,
+    "gates": {
+      "eligible_recall": true,
+      "minimum_pairs": true,
+      "minimum_true_families": true,
+      "no_control_rows": true,
+      "precision": false
+    },
+    "missed": 0,
+    "precision": 0.5217391304347826,
+    "proposed": 46,
+    "recall": 1.0,
+    "reference_eligible_true_pairs": 24,
+    "represented_true_families": 4,
+    "version": "section-and-delivered-context-v1"
+  },
+  "observations": 40,
+  "observations_in_conflicting_signatures": 8,
+  "review_buckets": {
+    "counts": {
+      "no_evidence": 1,
+      "shared_source": 16,
+      "unanchored_feedback": 1
+    },
+    "manual_merge_baseline": {
+      "abstained_eligible_true_pairs": 0,
+      "abstention_reasons": {},
+      "all_gates_passed": false,
+      "by_family": {
+        "cache-vary": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 6,
+          "true_pairs": 6
+        },
+        "cache-vary-confounders": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        },
+        "control-empty": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        },
+        "control-uncited": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        },
+        "dns-delegation": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 6,
+          "true_pairs": 6
+        },
+        "dns-delegation-confounders": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        },
+        "origin-timeout": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 6,
+          "true_pairs": 6
+        },
+        "origin-timeout-confounders": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        },
+        "tls-mtls": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 6,
+          "true_pairs": 6
+        },
+        "tls-mtls-confounders": {
+          "correct_pairs": 0,
+          "false_pairs_touching_family": 0,
+          "missed_pairs": 0,
+          "true_pairs": 0
+        }
+      },
+      "control_rows_proposed": 0,
+      "correct": 0,
+      "explicit_abstentions": 0,
+      "false": 0,
+      "gates": {
+        "eligible_recall": false,
+        "minimum_pairs": false,
+        "minimum_true_families": false,
+        "no_control_rows": true,
+        "precision": false
+      },
+      "missed": 24,
+      "precision": null,
+      "proposed": 0,
+      "recall": 0.0,
+      "reference_eligible_true_pairs": 24,
+      "represented_true_families": 0
+    },
+    "version": "exact-buckets-v1"
+  },
+  "split": "development"
+}
