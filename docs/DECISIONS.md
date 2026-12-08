@@ -82,6 +82,12 @@ The owner accepted deterministic review buckets and explicit manual incident mer
 
 The owner accepted the separate CPU-only bilingual dashboard for trusted loopback deployment. Use short-lived owner sessions and a dedicated read-only PostgreSQL role for operational aggregates. Preserve verified historical views with PostgreSQL disabled. Keep operational results within fixed UTC cohorts and release at most one aggregate per cohort. Withdraw it after a membership change without publishing replacement counts. Restore and rollback require the trusted-operator procedure so previously decided cohorts stay closed. [API and recovery](STAGE_4_5_PHASE_2.md) · [Acceptance results](STAGE_4_5_CLOSEOUT.md)
 
+## Stage 4.6 evidence-first integration closeout
+
+The owner accepted the local integration of evidence search, secure feedback, review, and dashboard reporting. The trial used frozen rankings, real HTTP APIs, and disposable PostgreSQL. It verified that deletion withdraws a review case, revokes its capability, and suppresses a previously disclosed cohort without replacing its counts. After restoring the current schema, the trial replayed deletion and retention before activating a new guard. Preserve the trusted-operator recovery requirement for uncertain restore history. [Stage 4 acceptance](STAGE_4_6_ACCEPTANCE.md)
+
+Keep the earlier live retrieval and serial performance receipts as their own evidence. Controlled overlap checks establish transaction and disclosure behavior. Concurrent-load measurements, manual bilingual screen-reader verification, independent benchmark validation, and generated-answer quality remain open.
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.
