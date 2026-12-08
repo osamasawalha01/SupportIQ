@@ -17,7 +17,7 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 
 - **4.3 complete.** Optional native PostgreSQL supports scoped operational records and structured English and Arabic feedback. Owner acceptance covered the 30-pair combined workload, outage recovery, retention, deletion, and a separate PostgreSQL-free cold start. [Stage 4.3 closeout](STAGE_4_3_FEEDBACK.md#stage-43-closeout)
 - **4.4 complete.** The optional PostgreSQL review repository uses deterministic buckets, controlled review states, and explicit owner-authorized merges. The rejected metadata merge experiment and frozen synthetic evaluation are preserved. [Owner review](STAGE_4_4_PHASE_3.md) · [Rejected merge experiment](STAGE_4_4_PHASE_2.md)
-- **4.5 planned.** Build the owner-only dashboard on the typed aggregate contracts. Verify server-side authorization and privacy across reporting periods, filters, refreshes, and deletion before expanding access or offering exports. [Dashboard requirements](ARCHITECTURE.md#feedback-and-continuous-monitoring)
+- **4.5 complete.** The owner accepted the bilingual dashboard after the 10,000-observation CPU profile, live database recovery and withdrawal checks, and PostgreSQL-free API check passed. Manual screen-reader verification remains pending. [Dashboard UI](STAGE_4_5_PHASE_3.md) · [Acceptance report](STAGE_4_5_CLOSEOUT.md)
 
 ## Stage 1 implementation plan
 

@@ -78,7 +78,9 @@ The owner approved native PostgreSQL 17.12 based on database-only feasibility, t
 
 The owner accepted deterministic review buckets and explicit manual incident merging. The frozen metadata candidate reached 46.15% merge precision on the AI-assisted synthetic acceptance split, below the 90% gate. Retain the dataset, experiment, and performance receipts for reproduction. Independent validation of the synthetic labels remains pending. Require a verifiable reproduction and pinned source evidence before an owner can confirm a corpus gap. Withdraw review records when supporting operational records are deleted or expire. [Synthetic evaluation](STAGE_4_4_PHASE_2.md) · [Owner review closeout](STAGE_4_4_PHASE_3.md)
 
-Stage 4.5 will use owner-only access, server-bound scope and reviewer credentials, and controlled aggregate reporting. Suppression within one snapshot cannot prevent disclosure through differences across windows or refreshes. Verify those comparisons and deletion behavior before any expansion of access or exports. [Privacy requirements](ARCHITECTURE.md#feedback-and-continuous-monitoring)
+## Stage 4.5 owner dashboard
+
+The owner accepted the separate CPU-only bilingual dashboard for trusted loopback deployment. Use short-lived owner sessions and a dedicated read-only PostgreSQL role for operational aggregates. Preserve verified historical views with PostgreSQL disabled. Keep operational results within fixed UTC cohorts and release at most one aggregate per cohort. Withdraw it after a membership change without publishing replacement counts. Restore and rollback require the trusted-operator procedure so previously decided cohorts stay closed. [API and recovery](STAGE_4_5_PHASE_2.md) · [Acceptance results](STAGE_4_5_CLOSEOUT.md)
 
 ## Open decisions
 

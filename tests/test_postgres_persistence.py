@@ -105,6 +105,119 @@ def test_upgrade_downgrade_and_reupgrade(trial):
         migrate(owner, SCRIPTS)
 
 
+def test_dashboard_read_role_and_migration_rollback(trial):
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+
+    from supportiq.dashboard_release import DashboardAccessDenied, closed_cohort
+    from supportiq.postgres import PostgresOperationalRepository, local_engine, migrate
+    from supportiq.postgres_dashboard import PostgresDashboardReader
+    from supportiq.schemas.knowledge_gap import OwnerReviewContext
+
+    engines, _, port = trial
+    admin, app = engines["supportiq_migrate"], engines["supportiq_app"]
+    password = os.environ.get("SUPPORTIQ_TEST_PASSWORD_SUPPORTIQ_DASHBOARD") or getpass(
+        "Synthetic supportiq_dashboard password: "
+    )
+    engine = local_engine("supportiq_dashboard", password, database=DB, port=port)
+    principal = OwnerReviewContext(
+        schema_version=1, owner_id=uuid4(), review_domain_id=uuid4()
+    )
+    cohort = closed_cohort(datetime.now(UTC))
+    scope, record = uuid4(), observation()
+    PostgresOperationalRepository(app).record_observation(scope, record)
+    try:
+        with admin.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO supportiq.review_owner(owner_id,domain_id) VALUES(:owner,:domain)"
+                ),
+                {"owner": principal.owner_id, "domain": principal.review_domain_id},
+            )
+            conn.execute(
+                text(
+                    "UPDATE supportiq.observation SET created_at=:day WHERE scope=:scope"
+                ),
+                {
+                    "day": datetime.combine(
+                        cohort.week_start_utc, datetime.min.time(), UTC
+                    ),
+                    "scope": scope,
+                },
+            )
+        reader = PostgresDashboardReader(engine, principal)
+        assert reader(cohort).members == ((scope, record.observation_id, True),)
+        with engine.connect() as conn:
+            assert conn.scalar(text("SHOW default_transaction_read_only")) == "on"
+        with pytest.raises(DashboardAccessDenied):
+            PostgresDashboardReader(
+                engine, principal.model_copy(update={"review_domain_id": uuid4()})
+            )(cohort)
+
+        for denied in (
+            "SELECT * FROM supportiq.observation",
+            "SELECT * FROM supportiq.citation",
+            "SELECT * FROM supportiq.feedback",
+            "SELECT * FROM supportiq.feedback_capability",
+            "SELECT * FROM supportiq.review_signals",
+            "SELECT * FROM supportiq.review_case",
+            "SELECT * FROM supportiq.evaluation",
+            "DELETE FROM supportiq.dashboard_owner",
+            "CREATE TEMP TABLE dashboard_private_test(id int)",
+            "CREATE TABLE public.dashboard_private_test(id int)",
+            "SET ROLE supportiq_reviewer",
+        ):
+            # Explicitly disable the role's default read-only setting for this
+            # transaction to exercise the underlying PostgreSQL privilege boundary.
+            with pytest.raises(DBAPIError) as error, engine.begin() as conn:
+                conn.execute(text("SET TRANSACTION READ WRITE"))
+                conn.execute(text(denied))
+            assert error.value.orig.sqlstate == "42501"
+        with pytest.raises(DBAPIError), app.begin() as conn:
+            conn.execute(text("SELECT * FROM supportiq.dashboard_population"))
+
+        cfg = Config()
+        cfg.set_main_option(
+            "script_location", str(SCRIPTS.resolve()).replace("%", "%%")
+        )
+        with admin.begin() as conn:
+            cfg.attributes["connection"] = conn
+            command.downgrade(cfg, "0003_owner_review")
+            assert (
+                conn.scalar(
+                    text("SELECT to_regclass('supportiq.dashboard_population')")
+                )
+                is None
+            )
+            assert (
+                conn.scalar(
+                    text(
+                        "SELECT count(*) FROM supportiq.observation WHERE scope=:scope"
+                    ),
+                    {"scope": scope},
+                )
+                == 1
+            )
+            assert (
+                conn.scalar(text("SELECT owner_id FROM supportiq.review_owner"))
+                == principal.owner_id
+            )
+        with pytest.raises(DashboardAccessDenied):
+            reader(cohort)
+        migrate(admin, SCRIPTS)
+        assert reader(cohort).members == ((scope, record.observation_id, True),)
+    finally:
+        engine.dispose()
+        with admin.begin() as conn:
+            conn.execute(text("DELETE FROM supportiq.review_owner"))
+            conn.execute(
+                text("DELETE FROM supportiq.observation WHERE scope=:scope"),
+                {"scope": scope},
+            )
+
+
 def test_concurrent_writes_scope_citations_and_rollback(trial):
     from sqlalchemy import text
     from sqlalchemy.exc import DBAPIError, IntegrityError

@@ -10,6 +10,7 @@ DATA = "src/supportiq/data"
 ENROLLED_FILES = frozenset(
     f"{DATA}/{name}.py"
     for name in (
+        "dashboard_receipts",
         "hybrid_retrieval",
         "hybrid_evaluation",
         "development_receipt",
@@ -25,6 +26,9 @@ ENROLLED_FILES = frozenset(
 ) | {
     f"src/supportiq/{name}.py"
     for name in (
+        "dashboard_auth",
+        "dashboard_client",
+        "dashboard_release",
         "generation",
         "evidence_contracts",
         "evidence_feedback",

@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
@@ -9,12 +10,16 @@ from pathlib import Path
 from threading import Event, get_ident
 from types import SimpleNamespace
 from unittest.mock import Mock
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from streamlit.testing.v1 import AppTest
 
+from supportiq.dashboard_api import OPERATIONS, SESSION, create_dashboard_app
+from supportiq.dashboard_auth import OwnerSessions
+from supportiq.dashboard_release import CohortReleaseGuard, DashboardUnavailable
 from supportiq.data.chunk_models import (
     ChunkRecord,
     InheritedMetadata,
@@ -547,6 +552,38 @@ def test_feedback_requires_a_committed_observation_and_submits_only_hashes(
         assert private not in caplog.text
 
 
+def test_reported_missing_detail_does_not_mark_search_as_no_evidence(service):
+    repo = Mock()
+    service.profile_sha256 = "b" * 64
+    with client_for(service, repository=repo) as client:
+        search = client.post(SEARCH, json={"query": "DNS"}).json()
+        observation = repo.issue_feedback_observation.call_args.args[1]
+        assert search["status"] == "evidence_found"
+        assert observation.unanswered_reason is None
+        assert observation.citations == ("one",)
+        response = client.post(
+            FEEDBACK,
+            json={
+                "capability": search["feedback"]["capability"],
+                "code": "missing_detail",
+                "citation": "one",
+            },
+        )
+        assert response.json() == {"status": "saved"}
+        assert repo.submit_capability_feedback.call_args.args[1:] == (
+            "missing_detail",
+            "one",
+        )
+
+        service.retriever.search.return_value = ()
+        search = client.post(SEARCH, json={"query": "DNS"}).json()
+        observation = repo.issue_feedback_observation.call_args.args[1]
+        assert search["status"] == "no_eligible_evidence"
+        assert observation.unanswered_reason == "no_eligible_evidence"
+        assert observation.citations == ()
+        assert repo.submit_capability_feedback.call_count == 1
+
+
 @pytest.mark.parametrize(
     ("error", "status", "code"),
     [
@@ -591,6 +628,65 @@ def test_feedback_opt_out_observation_outage_and_recovery(service):
             observation = repo.issue_feedback_observation.call_args.args[1]
             assert observation.unanswered_reason == "no_eligible_evidence"
             assert observation.language == "ar"
+
+
+def test_dashboard_outage_does_not_block_evidence_search_without_postgres(
+    service, tmp_path
+):
+    root = Path.cwd()
+    selected, budget = read_evidence_profile(root, DEFAULT_EVIDENCE_PROFILE)
+    evidence = EvidenceService(
+        selected, service.scope, service.retriever, evidence_budget=budget
+    )
+    now = datetime(2026, 12, 9, 12, tzinfo=UTC)
+    secret = "siq-owner." + "a" * 43
+    guard = CohortReleaseGuard(
+        tmp_path / "release.sqlite", tmp_path / "witness", b"z" * 32, uuid4()
+    )
+    guard.initialize(now - timedelta(days=14))
+    started, release = Event(), Event()
+
+    def database_outage(_cohort):
+        started.set()
+        if not release.wait(5):
+            pytest.fail("the dashboard snapshot was not released")
+        raise DashboardUnavailable
+
+    dashboard = create_dashboard_app(
+        root,
+        OwnerSessions(sha256(secret.encode()).digest()),
+        guard=guard,
+        snapshot=database_outage,
+        now=lambda: now,
+    )
+    with (
+        TestClient(dashboard, base_url="http://127.0.0.1") as owner,
+        client_for(evidence) as search,
+        ThreadPoolExecutor(max_workers=1) as requests,
+    ):
+        login = owner.post(SESSION, json={"secret": secret})
+        assert login.status_code == 200
+        headers = {"Authorization": f"Bearer {login.json()['token']}"}
+        pending = requests.submit(owner.get, OPERATIONS, headers=headers)
+        try:
+            assert started.wait(2)
+            assert not pending.done()
+            result = search.post(SEARCH, json={"query": "Cloudflare DNS"})
+            assert result.status_code == 200
+            body = result.json()
+            assert body["status"] == "evidence_found"
+            assert (
+                body["evidence"][0]["canonical_url"]
+                == "https://developers.cloudflare.com/dns/"
+            )
+            assert "feedback" not in body
+            service.retriever.search.assert_called_once()
+        finally:
+            release.set()
+        operation = pending.result(timeout=5)
+        assert operation.status_code == 200
+        assert operation.json()["state"] == "unavailable"
+        assert "value" not in operation.json()
 
 
 def test_timed_out_feedback_owns_worker_until_it_stops(service, monkeypatch):
