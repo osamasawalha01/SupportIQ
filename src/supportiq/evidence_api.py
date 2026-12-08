@@ -39,6 +39,7 @@ from supportiq.evidence_service import (
     DEFAULT_EVIDENCE_PROFILE,
     open_evidence_service,
 )
+from supportiq.evidence_web import mount_evidence_web
 from supportiq.persistence import (
     FeedbackRepository,
     InvalidCapability,
@@ -169,6 +170,7 @@ def create_app(
     *,
     deadline_seconds: float = 5.0,
     feedback_repository: FeedbackRepository | None = None,
+    frontend_directory: Path | None = None,
 ) -> FastAPI:
     if loader is None:
         loader = partial(open_evidence_service, Path.cwd())
@@ -324,6 +326,8 @@ def create_app(
             headers={"Cache-Control": "no-store"},
         )
 
+    if frontend_directory is not None:
+        mount_evidence_web(app, frontend_directory)
     return app
 
 
@@ -341,6 +345,11 @@ def main() -> None:
         help="enable structured feedback using this local database",
     )
     parser.add_argument("--feedback-port", type=int, default=5432)
+    parser.add_argument(
+        "--frontend",
+        type=Path,
+        help="serve a built React workspace on this loopback listener",
+    )
     args = parser.parse_args()
     os.environ.update(
         HF_HUB_OFFLINE="1",
@@ -376,6 +385,7 @@ def main() -> None:
             create_app(
                 partial(open_evidence_service, Path.cwd(), profile=args.profile),
                 feedback_repository=repository,
+                frontend_directory=args.frontend,
             ),
             host="127.0.0.1",
             port=8000,

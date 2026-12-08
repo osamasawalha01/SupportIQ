@@ -9,7 +9,7 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 - **Versioned corpus.** Pinned Cloudflare MDX, reviewed textual dependencies, validated releases and rollback, and 1,243 structure-aware chunks from 152 articles. Chunks keep canonical URLs, source ranges, and evidence restrictions.
 - **Multilingual retrieval.** BM25 and local Qdrant dense search were evaluated separately and with reciprocal rank fusion. The selected configuration uses BM25 + Qwen3-Embedding-0.6B.
 - **Reproducible evaluation.** The synthetic development benchmark has 60 scenarios in 48 families, with English, Modern Standard Arabic, Jordanian Arabic, and mixed Arabic–English formulations. Pinned source passages support scoring, and a local SQLite-backed MLflow ledger records aggregate runs.
-- **Local evidence MVP.** A typed FastAPI service and bilingual Streamlit UI return ranked, source-linked excerpts from the verified release. The evidence path runs with Ollama stopped. [Install and start](docs/STAGE_3_4_EVIDENCE_MVP.md)
+- **Local evidence workspace.** React and FastAPI provide bilingual search, ranked excerpts, pinned citations, and capability-scoped feedback. Streamlit provides a fallback. The evidence path runs with Ollama stopped. [React setup and verification](docs/STAGE_5_2_EVIDENCE_WEB.md) · [Streamlit runbook](docs/STAGE_3_4_EVIDENCE_MVP.md)
 - **Optional PostgreSQL feedback.** Stage 4.3 verified structured bilingual feedback, short-lived capabilities, scoped retention and deletion, and evidence search during a database outage. PostgreSQL is opt-in. In the accepted Windows trial of 30 synthetic search and feedback pairs, warm HTTP p95 was 207.61 ms for evidence and 27.16 ms for feedback. [Runbook and closeout](docs/STAGE_4_3_FEEDBACK.md#stage-43-closeout)
 - **Owner-only knowledge-gap review.** Deterministic buckets group related support signals for inspection. The owner can explicitly merge confirmed incidents and must attach a reproducible case and verified source before confirming a corpus gap. Review work stays outside the evidence search path. [Review workflow and verification](docs/STAGE_4_4_PHASE_3.md)
 - **Bilingual AI quality dashboard.** Four owner-only pages present verified retrieval, corpus, and experiment receipts alongside privacy-protected weekly operational aggregates. The CPU dashboard runs independently of evidence search and supports historical views with PostgreSQL disabled. [Start the dashboard](docs/STAGE_4_5_PHASE_3.md) · [Acceptance results](docs/STAGE_4_5_CLOSEOUT.md)
@@ -17,7 +17,7 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 
 [Architecture and boundaries](docs/ARCHITECTURE.md) · [Corpus releases](docs/STAGE_1_7_4_RELEASES.md) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
-Stage 5.1 delivered a bilingual React shell with RTL layout, a reproducible local build, and API contract checks. Streamlit continues to serve evidence search, feedback, and the authenticated owner dashboard. [React setup and accepted verification](docs/STAGE_5_1_FRONTEND.md)
+The React workspace supports Arabic RTL and isolates mixed-direction identifiers inside evidence. Streamlit serves the authenticated owner dashboard. [Frontend toolchain](docs/STAGE_5_1_FRONTEND.md)
 
 ## Architecture
 

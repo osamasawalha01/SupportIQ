@@ -49,4 +49,29 @@
   .panel {
     @apply min-w-0 rounded-2xl border border-line bg-white p-6 sm:p-10;
   }
+
+  .field {
+    @apply w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2;
+  }
+
+  .primary-action, .secondary-action {
+    @apply min-h-11 rounded-lg px-4 py-2 font-semibold disabled:opacity-55;
+  }
+
+  .primary-action {
+    @apply bg-accent text-white;
+  }
+
+  .secondary-action {
+    @apply border border-line text-ink;
+  }
+
+  .evidence-card {
+    @apply min-w-0 rounded-xl border border-line p-4 sm:p-5;
+    overflow-wrap: anywhere;
+  }
+
+  .source-link {
+    @apply text-accent underline underline-offset-4;
+  }
 }

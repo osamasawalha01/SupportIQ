@@ -3,6 +3,7 @@ import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from '
 import { messages } from './messages'
 import { dashboardSections, isLocale, pagePath } from './navigation'
 import type { Locale, Page } from './navigation'
+import { SupportWorkspace } from './support-workspace'
 
 export function App() {
   return (
@@ -79,9 +80,10 @@ function Layout({ locale }: { locale: Locale }) {
         )}
         <main id="main" tabIndex={-1} className={`panel ${dashboard ? '' : 'md:col-span-2'}`}>
           <h1 className="text-3xl font-semibold sm:text-4xl">{heading}</h1>
-          {page && (
+          {page === 'support' && <SupportWorkspace locale={locale} />}
+          {dashboard && (
             <p className="mt-4 max-w-prose text-ink-muted">
-              {dashboard ? copy.dashboardUnavailable : copy.supportUnavailable}
+              {copy.dashboardUnavailable}
             </p>
           )}
         </main>

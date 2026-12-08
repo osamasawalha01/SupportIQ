@@ -6,7 +6,6 @@ type Messages = {
   support: string
   dashboard: string
   language: string
-  supportUnavailable: string
   dashboardUnavailable: string
   pageMissing: string
   pages: Record<Page, string>
@@ -19,7 +18,6 @@ export const messages = {
     support: 'Support',
     dashboard: 'Owner dashboard',
     language: 'العربية',
-    supportUnavailable: 'Evidence search is currently available in the local Streamlit app.',
     dashboardUnavailable: 'Use the local Streamlit dashboard for authenticated owner access.',
     pageMissing: 'Page not found',
     pages: {
@@ -36,7 +34,6 @@ export const messages = {
     support: 'الدعم',
     dashboard: 'لوحة المالك',
     language: 'English',
-    supportUnavailable: 'يمكنك حالياً البحث عن الأدلة في تطبيق Streamlit المحلي.',
     dashboardUnavailable: 'للدخول بصفتك مالك المشروع، استخدم لوحة Streamlit المحلية.',
     pageMissing: 'الصفحة غير موجودة',
     pages: {

@@ -22,7 +22,8 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 
 ### Stage 5 status
 
-- **5.1 complete.** The owner accepted the bilingual React shell, pinned local toolchain, and generated API types after Windows verification. The first hosted Ubuntu run remains pending. Evidence search, feedback, and dashboard access continue in Streamlit. Phase 5.2 begins after owner approval. [Frontend foundation and runbook](STAGE_5_1_FRONTEND.md)
+- **5.1 complete.** The owner accepted the bilingual React shell, pinned local toolchain, and generated API types. Hosted CI #13 passed. [Frontend foundation and runbook](STAGE_5_1_FRONTEND.md)
+- **5.2 complete.** The owner accepted React search, evidence presentation, and capability-scoped feedback. Warm browser rendering reached **49.8 ms p95** across 30 fixtures. The live smoke verified retrieval and Streamlit fallback with persistence disabled. Browser fixtures and API tests cover feedback. [Evidence workspace and closeout](STAGE_5_2_EVIDENCE_WEB.md)
 
 ## Stage 1 implementation plan
 
