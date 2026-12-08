@@ -17,6 +17,8 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 
 [Architecture and boundaries](docs/ARCHITECTURE.md) · [Corpus releases](docs/STAGE_1_7_4_RELEASES.md) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
+Stage 5.1 delivered a bilingual React shell with RTL layout, a reproducible local build, and API contract checks. Streamlit continues to serve evidence search, feedback, and the authenticated owner dashboard. [React setup and accepted verification](docs/STAGE_5_1_FRONTEND.md)
+
 ## Architecture
 
 ```mermaid

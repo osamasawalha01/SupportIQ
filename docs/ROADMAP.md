@@ -20,6 +20,10 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 - **4.5 complete.** The owner accepted the bilingual dashboard after the 10,000-observation CPU profile, live database recovery and withdrawal checks, and PostgreSQL-free API check passed. Manual screen-reader verification remains pending. [Dashboard UI](STAGE_4_5_PHASE_3.md) · [Acceptance report](STAGE_4_5_CLOSEOUT.md)
 - **4.6 complete.** The owner accepted nine integrated checks covering secure feedback, source-linked review, controlled overlaps, outage recovery, deletion-driven suppression, and a disposable restore of the current schema. The evidence API consumed frozen rankings. Live retrieval and serial performance retain their earlier receipts. Concurrent-load performance and manual bilingual screen-reader verification remain open. [Stage 4 acceptance matrix](STAGE_4_6_ACCEPTANCE.md)
 
+### Stage 5 status
+
+- **5.1 complete.** The owner accepted the bilingual React shell, pinned local toolchain, and generated API types after Windows verification. The first hosted Ubuntu run remains pending. Evidence search, feedback, and dashboard access continue in Streamlit. Phase 5.2 begins after owner approval. [Frontend foundation and runbook](STAGE_5_1_FRONTEND.md)
+
 ## Stage 1 implementation plan
 
 ### Stage 1.1. Project and schema foundation

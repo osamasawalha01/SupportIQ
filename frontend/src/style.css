@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #132839;
+  --color-ink-muted: #465d70;
+  --color-canvas: #f6f8fa;
+  --color-line: #d7e3eb;
+  --color-accent: #08635c;
+  --color-accent-light: #e8f4f0;
+  --font-sans: 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .brand {
+    @apply inline-flex items-center gap-3 rounded-lg text-lg font-semibold;
+  }
+
+  .brand-mark {
+    @apply grid size-9 place-items-center rounded-lg bg-accent text-base text-white;
+  }
+
+  .nav-link, .language-link {
+    @apply inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-start text-sm font-medium text-ink-muted hover:bg-canvas;
+  }
+
+  .nav-link[aria-current='page'] {
+    @apply bg-accent-light text-accent;
+  }
+
+  .language-link {
+    @apply border border-line;
+  }
+
+  .skip {
+    @apply sr-only focus:not-sr-only focus:absolute focus:start-3 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2;
+  }
+
+  .panel {
+    @apply min-w-0 rounded-2xl border border-line bg-white p-6 sm:p-10;
+  }
+}

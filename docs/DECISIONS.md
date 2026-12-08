@@ -88,6 +88,10 @@ The owner accepted the local integration of evidence search, secure feedback, re
 
 Keep the earlier live retrieval and serial performance receipts as their own evidence. Controlled overlap checks establish transaction and disclosure behavior. Concurrent-load measurements, manual bilingual screen-reader verification, independent benchmark validation, and generated-answer quality remain open.
 
+## Stage 5.1 native-first frontend foundation
+
+The owner accepted React, React Router, Vite, and Tailwind for the local bilingual shell. Pin Node and npm with strict engine and peer checks. Use TypeScript 6.0.3 within the supported lint range and verify generated browser types against the existing FastAPI contracts in CI. Keep the build-only `cross-spawn` and `js-yaml` overrides until compatible upstream pins address the documented advisories. The local Windows checks are accepted. Hosted Ubuntu verification remains pending, and the existing Streamlit clients continue serving all live workflows. [Pinned dependencies and acceptance results](STAGE_5_1_FRONTEND.md)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

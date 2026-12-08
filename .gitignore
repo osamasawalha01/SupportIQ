@@ -8,6 +8,13 @@ __pycache__/
 .venv/
 .venv-*/
 
+# Frontend dependencies, build output, and local verification artifacts
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.contracts/
+/frontend/playwright-report/
+/frontend/test-results/
+
 # Secrets and environment variables
 .env
 .env.*
