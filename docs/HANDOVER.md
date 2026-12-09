@@ -15,7 +15,7 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
    ```
 
 3. Read the [verification index](VERIFICATION_INDEX.md) and the relevant stage reports. Distinguish verified source, saved execution output, documented historical claims, owner reports, inferences, and gaps. Compare worktree fingerprints with recorded snapshots where they affect the task. Use the [engineering log](ENGINEERING_LOG.md) before repeating an experiment or diagnosing a recurring symptom.
-4. Check the latest explicit owner instruction. The owner accepted Phase 6.1 and authorized its closeout, publication, and hosted CI verification. Check the result for the exact closeout commit. Wait for separate Phase 6.2 architecture approval before any new implementation, installation, live diagnostics, or deployment.
+4. Check the latest explicit owner instruction. The owner accepted Phase 6.2 and the two independent-review corrections. Verify the hosted result for the exact closeout commit. Wait for separate owner approval before any live trial, deployment, or Phase 6.3 work.
 
 ## Mandatory phase closeout
 
@@ -27,4 +27,4 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
 
 ## First review to resume
 
-Open the [Phase 6.1 threat model](STAGE_6_1_DIAGNOSTIC_POLICY.md), the [source-bound owner acceptance receipt](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance), and the [live integration obligations](SECURITY.md#stage-6-integration-obligations). The historical ten-file checkpoint retains its original attestation limits. Use the later receipt for the exact Windows-tested source and the commit-specific Actions result for hosted verification.
+Open the [Phase 6.2 record](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md), its [owner-acceptance entry](VERIFICATION_INDEX.md#phase-62-owner-acceptance), and the [live integration obligations](SECURITY.md#stage-6-integration-obligations). The earlier verification receipts and their evidence limits remain available in the index.

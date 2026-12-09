@@ -59,6 +59,35 @@ The owner independently reviewed the final verification package and accepted the
 
 Deterministic authorization and evidence isolation are covered by this acceptance. Live DNS and TLS, MCP transport, cancellation and child cleanup, and native resource measurements remain subject to the [Stage 6 integration obligations](SECURITY.md#stage-6-integration-obligations).
 
+## Phase 6.2 offline verification
+
+The [adapter record](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md) identifies the optional wheel, the test boundaries, and the remaining native gates.
+
+| Item | Verified result |
+| --- | --- |
+| Tested source | HEAD `fc9969c2d546fd6d92a747cc9f527f82504a2fbe` plus the working-tree paths in the receipt. The pre- and post-run SHA-256 manifests matched across 390 paths. Manifest SHA-256 `b55e43d748fb79ee8bdf02ffb7e60d8042e65811fdb5bdbe87befe0c87ebb4d1`. Subsequent documentation records these results while all non-documentation hashes remain unchanged. |
+| Locked Windows CPU | **1,157 passed, 29 expected skips** in 123.81 seconds. Five cases require optional Qdrant, 15 require optional SQLAlchemy, and nine require a dedicated native PostgreSQL trial cluster. The separate focused run passed **227 tests**. The isolated base-profile check passed with dnspython absent. |
+| Pure branch gates | **2,606/3,024 aggregate (86.1772%)**, **711/748 enrolled (95.0535%)**, and **153/154 schemas (99.3506%)**. The original diagnostic policy and schema retained **68/68**. The six new diagnostic modules recorded **170/186**. |
+| Receipt | `data/processed/phase62-verification/final/receipt.json` in ignored local storage. SHA-256 `8d020a7502fe76909b052abcdcb60242569b56eae4c90b6805076748243ad16f`. The associated directory contains commands, versions, focused-scope source files in the complete manifest, full-suite outputs, coverage JSON, and both source digests. Ruff, formatting, offline lock consistency, and whitespace checks passed. |
+| Evidence boundary | [CI #20](https://github.com/osamasawalha01/SupportIQ/actions/runs/48362774807) passed for the Phase 6.1 parent commit. This initial Phase 6.2 receipt records local Windows evidence. |
+
+## Phase 6.2 independent review corrections
+
+The independent review identified F62-01 and F62-02. The [correction record](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md#independent-review-corrections) identifies the affected code and test boundaries. The initial Phase 6.2 receipt above remains historical evidence.
+
+| Item | Verified result |
+| --- | --- |
+| Tested source | Same HEAD as the initial Phase 6.2 review. The pre- and post-run manifests matched across 390 paths. Manifest SHA-256 `751c8437074457e6b43f6636cf2f7de309386d10ea2cf7941f13c2cb831c4c38`. Only this index changed between the run and the final review archive. |
+| Locked Windows CPU | **238 focused passed**, then **1,168 full CPU passed with 29 expected skips** in 107.20 seconds. Ruff lint and formatting, offline lockfile consistency, the isolated base-profile check, and whitespace checks passed. |
+| Pure branch gates | **2,618/3,036 aggregate (86.2319%)**, **723/760 enrolled (95.1316%)**, and **153/154 schemas (99.3506%)**. Phase 6.1 retained **68/68** diagnostic destinations. The corrected IPC and supervisor modules reached **24/24** and **70/82**, respectively. |
+| Receipt | `data/processed/phase62-verification/review-corrections/receipt.json` in ignored local storage. SHA-256 `aaa4d662eba99767e87f1fa1b4c0673fc9ce8836736ab51b25efb50ba4a553b6`. The directory contains both test outputs, coverage JSON, the pure-branch checker output, and both source manifests. |
+
+## Phase 6.2 owner acceptance
+
+The owner accepted Phase 6.2 and the independently reviewed F62-01 and F62-02 corrections. The locally retained `SupportIQ-Phase6.2-Final-Review.zip` has SHA-256 `4b434548a1f2ab6de41bcd3e2b7d439e6922e2d93f2615991c2b2f049887dc07`. Its review manifest covers the 390 paths checked before closeout. Owner-acceptance edits after that check are documentation only, and the reviewed non-documentation fingerprints carry forward to the closeout commit.
+
+Use the [CI workflow's main-branch runs](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml?query=branch%3Amain) for hosted evidence tied to the exact published commit. [Live egress, resource acceptance, and integration obligations](SECURITY.md#stage-6-integration-obligations) remain open.
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |

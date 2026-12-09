@@ -17,7 +17,7 @@ SupportIQ's accepted deployment is a trusted local Windows workstation on loopba
 
 ## Stage 6 integration obligations
 
-Phase 6.1 tests decision logic with synthetic data only. It implements operator target IDs, absolute hostname and alias constraints, explicit IPv4 and IPv6 destination policy, session-bound admission and delivery, and bounded versioned output. Authorized DNS observations remain separate from pinned evidence. There is no active diagnostics endpoint or worker. [Pure policy](../src/supportiq/diagnostic_policy.py) · [Result contracts](../src/supportiq/schemas/diagnostics.py) · [Threat model](STAGE_6_1_DIAGNOSTIC_POLICY.md)
+Phase 6.1 established operator target IDs, absolute hostname and alias constraints, explicit IPv4 and IPv6 destination policy, and bounded versioned output. Phase 6.2 implements the adapters and private worker lifecycle without mounting them in the application. DNS observations remain separate from pinned evidence. The obligations below apply before live runtime adoption. [Pure policy](../src/supportiq/diagnostic_policy.py) · [Result contracts](../src/supportiq/schemas/diagnostics.py) · [Phase 6.2 boundaries](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md)
 
 | Obligation | Required evidence before adoption |
 | --- | --- |
@@ -28,4 +28,8 @@ Phase 6.1 tests decision logic with synthetic data only. It implements operator 
 | Numeric peer and real egress | Complete IPv4/IPv6 validation before connecting. Enforce the exact approved numeric peer at connection time with the authorized hostname retained for verified TLS. Prove no implicit fallback, redirects, proxies, or prohibited network traffic. Explicit prefixes do not establish safety under arbitrary routing or operator-specific translation. |
 | Cancellation and cleanup | Hold the diagnostic slot after a timeout or cancellation until handles close and the child is reaped. Test forced cleanup, blocked pipes, busy behavior, and recovery on Windows and Ubuntu. Measure five seconds end to end, 32 KiB result bytes, and 192 MiB incremental working set using the frozen boundaries. Report unsupported workloads explicitly. |
 
-No later integration begins without explicit owner approval. Destination and protocol tests need controlled fixtures before a separately authorized live trial.
+Phase 6.2 synchronizes permission dispatch and final result consumption with catalog and owner invalidation. A permission already issued may race revocation while the child starts native I/O. Revocation stops subsequent permissions and result publication, and the supervisor retains capacity through cleanup. Native egress and platform routing behavior need independent measurement.
+
+The private Phase 6.2 transport checks the absolute envelope length before parsing and applies the 4 KiB control limit before schema validation. A one-second monotonic budget bounds process and pipe-thread waits. A failed reap or pipe shutdown suppresses observations and keeps the slot occupied, including during catalog replacement or session changes. Treat shutdown as unconfirmed until the process and pipe resources are verified closed. [Independent review corrections](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md#independent-review-corrections)
+
+No later integration begins without explicit owner approval. A separately authorized live trial is required for native egress and resource acceptance.

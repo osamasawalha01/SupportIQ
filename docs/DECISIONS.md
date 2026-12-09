@@ -112,7 +112,13 @@ The owner approved an opt-in local diagnostic worker through MCP stdio in a late
 
 The owner closed Stage 5 on the verified native Windows release from commit `9e4558b`. Preserve the package identity, accepted single-active-search capacity, explicit busy responses, and independent app, corpus, and PostgreSQL rollback. Retain the original disconnected trial and finite scope of the Python socket audit. Docker Compose remains deferred. [Native release](STAGE_5_5_NATIVE_RELEASE.md) · [Release identity](VERIFICATION_INDEX.md#stage-55-final-release)
 
-The owner accepted the reconstructed continuity baseline, permanent documentation, and Phase 6.1 deterministic implementation after independently reviewing the final source-bound verification package. The repository handover is the session entry point. Preserve the earlier audit-time fingerprints and their historical attestation limitations alongside the later receipt. The approved closeout covers commit, push, and hosted verification. Live integration and Phase 6.2 architecture remain at a separate approval gate. [Handover](HANDOVER.md) · [Owner acceptance](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance)
+The owner accepted the reconstructed continuity baseline, permanent documentation, and Phase 6.1 deterministic implementation after independently reviewing the final source-bound verification package. The repository handover is the session entry point. Preserve the earlier audit-time fingerprints and their historical attestation limitations alongside the later receipt. The approved closeout covers commit, push, and hosted verification. Live integration remains at a separate approval gate. [Handover](HANDOVER.md) · [Owner acceptance](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance)
+
+## Phase 6.2 bounded diagnostic adapters
+
+The owner approved optional `dnspython==2.9.2` for message encoding and parsing, explicit socket I/O, and the standard-library TLS verifier with platform trust and DNS SAN verification. Use one supervised worker and one deterministic numeric peer. A server-owned catalog generation and call ID bind permission and final publication. Keep live targets disabled by default and retain the approval gates for external trials and application integration. [Adapters and verification](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md)
+
+The owner accepted the implementation and F62-01 and F62-02 after independent review. Control frames have a separate 4 KiB limit, and unconfirmed cleanup suppresses results and retains worker capacity. This approval covers publication and hosted verification. Live trials and Phase 6.3 require separate approval. [Owner acceptance](VERIFICATION_INDEX.md#phase-62-owner-acceptance)
 
 ## Open decisions
 

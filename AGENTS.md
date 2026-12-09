@@ -16,6 +16,11 @@ SupportIQ is a local-first Arabic–English technical support workspace grounded
 - Preserve the versioned v1 benchmark policy. Keep all four language variants and related scenario families together. Use only the approved development set for iteration. Retain held-out or custody artifacts in their protected environment. Never access them from normal development or include them in a handover.
 - Keep generated data, operational records, queries, credentials, private logs, and model weights out of Git and shared receipts. Preserve technical literals and source attribution. Do not infer approval, answer accuracy, independent review, or production capacity from weaker evidence.
 
+## Execution efficiency
+
+- Start from the current checkpoint and read only the contracts, evidence, and files relevant to the approved task. Reuse valid receipts. Reopen historical work only when a specific discrepancy or changed input affects the decision.
+- Use targeted tests during iteration and one applicable final regression run after executable changes settle. Keep tool output and closeout reports focused on exact changes, measured results, failures, and unresolved limits.
+
 ## Mandatory phase closeout
 
 1. Review the exact changed files against the approved scope. Preserve reviewed code and artifacts unless the owner authorizes revision. Run only verification needed for that scope, and reuse valid evidence where the implementation and environment still match.
