@@ -1,0 +1,30 @@
+# SupportIQ project state
+
+Use this page for the active product and review checkpoint. The [roadmap](ROADMAP.md) owns future sequence, the [decision log](DECISIONS.md) owns durable decisions, and the [handover](HANDOVER.md) defines how to refresh this page.
+
+## Current checkpoint
+
+| Item | Accepted Phase 6.1 checkpoint |
+| --- | --- |
+| Stage 5 release baseline | Stage 5 closed at `9e4558b2fabab102e485270f251a1b448a4e5948`. Public main and hosted CI #19 were verified in the accepted continuity audit. The released application archive retains this identity. |
+| Accepted release | Native Windows application archive `supportiq-9e4558b-windows.zip`; exact digests and verification are in the [verification index](VERIFICATION_INDEX.md#stage-55-final-release). |
+| Phase 6.1 | The owner accepted the continuity baseline, permanent documentation, and deterministic diagnostic implementation after independent review of the [source-bound verification](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance). Acceptance covers closeout, commit, push, and verification of hosted CI for that commit. |
+| Next gate | Confirm the hosted result for the exact closeout commit, then wait for separate owner approval of the Phase 6.2 architecture. No live diagnostics or deployment are authorized. |
+
+## Capability status
+
+| Status | Capability |
+| --- | --- |
+| Implemented and supported | Trusted local evidence search with bilingual React and Streamlit fallback, source-mapped Cloudflare excerpts, verified index, 3,000-estimated-token profile, and one active search with explicit busy responses. |
+| Implemented, opt-in | Native PostgreSQL operations and structured feedback, owner knowledge-gap review with deterministic buckets, CPU dashboard with historical receipts and guarded operational aggregates, and bounded redacted telemetry. |
+| Implemented and owner-accepted | Phase 6.1 v1 diagnostic contracts and deterministic policy. There is no active diagnostic route, live adapter, MCP worker, or UI. |
+| Experimental | Retained offline LangGraph/Ollama and opt-in Groq evaluation paths, dense model comparisons, alternative retrieval variants, and custody tooling. These preserve reproducibility. |
+| Rejected for adoption | Tested BGE reranking, tested automated incident merging, and tested generation or synthesis configurations that missed their gates. Reopen only with new evidence and owner approval. |
+| Disabled or deferred | Generated answers and safe answer streaming are disabled. Expanded held-out construction, cross-split verification, sealing, independent benchmark adjudication, and Docker deployment are deferred. |
+| Planned | Phase 6.2 bounded DNS and verified TLS, Phase 6.3 MCP and bilingual integration, and Phase 6.4 acceptance. HTTPS HEAD requires a separate decision. |
+
+## Active inputs and limits
+
+- Public corpus release `cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249` contains 152 articles and 1,243 chunks from Cloudflare upstream `be75601da344ef0b015d0c3b6d31b97b26f684cd`. The promoted retrieval profile is BM25 + Qwen3 with RRF at `k=60`, 20 candidates per branch, 20 fused outputs, and 3,000 estimated tokens. The 2,000-token profile is the historical baseline and explicit rollback. [Release manifest](../data/manifests/cloudflare-expanded.release.json) · [Promoted profile](../config/retrieval/cloudflare-stage41-budget3000.json)
+- Owner-accepted development benchmark `cloudflare-v2.0.0` has 60 scenarios, 48 families, and 240 paired formulations. The promoted profile packed all required evidence on 99/120 answerable formulations and 30/48 multi-document formulations in fixed-ranking replay. These metrics describe evidence coverage. Independent human review, held-out performance, and runtime generated-answer quality remain unavailable. [Evaluation receipt](../reports/evaluation/stage-4-2/retrieval-receipt.json)
+- The disconnected acceptance trial measured one active search on the Windows laptop. Concurrent feedback or dashboard workloads, multi-user capacity, arbitrary native-library egress, and manual bilingual screen-reader verification are outside that evidence. Database restore and disclosure recovery depend on trusted operator procedures. [Acceptance matrix](STAGE_5_5_NATIVE_RELEASE.md#acceptance-evidence) · [Security guide](SECURITY.md)

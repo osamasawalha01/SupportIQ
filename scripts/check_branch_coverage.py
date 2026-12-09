@@ -29,6 +29,7 @@ ENROLLED_FILES = frozenset(
         "dashboard_auth",
         "dashboard_client",
         "dashboard_release",
+        "diagnostic_policy",
         "generation",
         "evidence_contracts",
         "evidence_feedback",

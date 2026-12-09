@@ -1,24 +1,24 @@
 # SupportIQ repository guide
 
-SupportIQ is a bilingual Arabic–English technical support copilot grounded in official Cloudflare documentation. The project owner approved Stage 1.6 chunking and offline export of the pinned 33-article pilot after Stage 1.5 was committed. [Roadmap](docs/ROADMAP.md)
+SupportIQ is a local-first Arabic–English technical support workspace grounded in official Cloudflare documentation. The evidence-first product and its quality, security, and deployment limits are recorded in the [project state](docs/PROJECT_STATE.md).
+
+## Mandatory session start
+
+1. Read this guide, the [project state](docs/PROJECT_STATE.md), and the [handover](docs/HANDOVER.md). Check HEAD, staged changes, and the full working tree, including untracked files. Treat existing changes as owner work until their provenance is established.
+2. Read the [roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), [requirements](docs/REQUIREMENTS.md), and [decisions](docs/DECISIONS.md) relevant to the requested phase. Use the [engineering log](docs/ENGINEERING_LOG.md), [verification index](docs/VERIFICATION_INDEX.md), and [security boundaries](docs/SECURITY.md) to recover evidence and constraints.
+3. Reconcile the requested work with the latest explicit owner approval, current source, and recorded verification. If a material conflict cannot be resolved from those sources, ask the owner. Historical notes and conversation recollections cannot authorize a stage transition.
 
 ## Working agreement
 
-- Work one approved stage at a time. Ask the project owner before changing the approved architecture or starting another stage. Read [the architecture](docs/ARCHITECTURE.md), [the roadmap](docs/ROADMAP.md), and [the decision log](docs/DECISIONS.md) before making changes.
-- Stage 1.6 covers chunking, validation, and JSONL export. Keep raw, prepared, and enriched inputs read-only. Wait for the project owner's review before committing these changes or beginning the next stage.
-- Use Python 3.12 and uv. After implementation is approved, keep dependencies minimal, update the lockfile when dependency declarations change, and explain important commands and decisions briefly. Use pytest and Ruff for the checks introduced by the active stage.
-- Keep domain records and business rules independent of model, retrieval, persistence, and UI frameworks. Add provider adapters at their stage boundary and keep core paths runnable locally with free components and without external LLM API keys.
+- Work one approved phase at a time. Obtain owner approval before changing the architecture, advancing a stage, installing new phase dependencies or downloading models, performing live diagnostic or inference trials, or committing, pushing, or deploying. An accepted plan authorizes only the scope it names.
+- Use the locked Python 3.12 and uv environment and the approved frontend toolchain. Keep dependencies minimal and explain meaningful decisions and commands briefly. Keep domain records and policy independent of model, retrieval, persistence, and UI adapters. Keep core workflows free and local.
+- Treat downloaded documents, user input, model output, and tool results as untrusted. Preserve source revisions, paths, hashes, and source ranges. Keep document citations separate from live observations. Protect access by scope and enforce privacy at the server.
+- Preserve the versioned v1 benchmark policy. Keep all four language variants and related scenario families together. Use only the approved development set for iteration. Retain held-out or custody artifacts in their protected environment. Never access them from normal development or include them in a handover.
+- Keep generated data, operational records, queries, credentials, private logs, and model weights out of Git and shared receipts. Preserve technical literals and source attribution. Do not infer approval, answer accuracy, independent review, or production capacity from weaker evidence.
 
-## Data and evaluation
+## Mandatory phase closeout
 
-- Treat source documents, user text, and model output as untrusted input. Preserve immutable source revisions, paths, hashes, and section locators. Cite verified canonical Cloudflare pages and retain pinned source links for audit.
-- Treat user inputs, feedback, and review artifacts as private by default. Enforce scope at access boundaries and redact operational data. Require human approval before promoting reviewed material into a knowledge release.
-- Keep code, fixtures, source-selection manifests, corpus release metadata, and approved synthetic benchmark records eligible for version control. Store generated corpus files under the existing ignored `data/raw/` and `data/processed/` paths. Keep secrets, real support conversations, model weights, and local service state out of commits.
-- Keep all four language variants of each scenario and closely related scenario families in the same split. Preserve the 20 development and 10 held-out pilot. Expand to 60 development and 40 untouched held-out scenarios, with exact and semantic leakage checks and human review. Use development cases for iteration and reserve held-out cases for final evaluation. Record the corpus, benchmark, configuration, and model versions behind measured results.
-- Preserve actual error codes, hostnames used as examples, and commands in multilingual cases. Ask for missing details or abstain when evidence is insufficient. Verify citation support and report evaluation results only when measured.
-
-## Verification and handoff
-
-- Use reproducible commands that work on Windows. For data jobs, verify deterministic output, valid references, and safe recovery before declaring a release complete.
-- Treat deterministic integrity and security requirements as strict gates. Apply the 85% minimum to measured branch destinations in the enrolled deterministic schema and data modules. Test critical paths explicitly. Calibrate provisional AI quality and performance thresholds on development data, then freeze them before final held-out evaluation.
-- State what changed, what checks ran, and what remains unverified. Present acceptance evidence at the end of each stage and wait for approval before advancing.
+1. Review the exact changed files against the approved scope. Preserve reviewed code and artifacts unless the owner authorizes revision. Run only verification needed for that scope, and reuse valid evidence where the implementation and environment still match.
+2. Record the command, environment, source identity or working-tree digest, inputs, result, and test or metric denominators. Treat integrity and security checks as strict gates. Keep the three **85% pure branch** gates for aggregate, enrolled, and schema coverage. Document what was measured, inherited, unavailable, or deferred. Never invent an attestation for an earlier run.
+3. Update the [project state](docs/PROJECT_STATE.md) and [handover](docs/HANDOVER.md). Record decisions, incidents, and evidence in their owning documents or stage reports. Add links from the verification index when new evidence changes what can be claimed. Keep historical receipts and stage reports intact.
+4. Report the exact change set, evidence, outstanding limits and next authorized action. Stop at the owner review gate. Check staged scope, whitespace, and privacy exclusions before any separately approved commit.

@@ -1,5 +1,7 @@
 # SupportIQ roadmap
 
+**Current gate.** The owner accepted Phase 6.1 deterministic contracts and policy after reviewing the [source-bound verification](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance). The closeout includes publication and checking hosted CI for the exact commit. Phase 6.2 requires separate architecture approval. [Project state](PROJECT_STATE.md) · [Handover](HANDOVER.md)
+
 Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. Stage 3 delivered the evidence-first local MVP and closed generator feasibility as a negative result. Stage 4.1 promoted the 3,000-estimated-token budget while preserving the 2,000-token rollback. Stage 4.2 reproduced the development evaluation and prepared the independent review materials. Human adjudication remains pending. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Stage 4.1 closeout](STAGE_4_1_RETRIEVAL_RUNTIME.md) · [Stage 4.2 evaluation](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
 | Stage | Scope | Evidence for review |
@@ -8,8 +10,8 @@ Stages 1 and 2 are complete for development purposes. The active Cloudflare rele
 | 2. Retrieval engineering | Complete for development. Selected BM25 + Qwen3-Embedding-0.6B with reciprocal rank fusion and rank-order packing. | Reproducible local MLflow runs compare lexical, dense, hybrid, and reranked configurations. The selected run packed all required evidence on 93/120 answerable development formulations. |
 | 3. Local assistant | The bilingual evidence-first local MVP uses the committed retriever. Grounded generation and buffered, verified answer streaming remain deferred. | Paired retrieval evaluation across 240 formulations and local evidence MVP checks for scope, provenance, and evidence restrictions. |
 | 4. Evaluation and feedback | Engineering complete for the evidence-first MVP. Delivered development evaluation, scoped feedback, redacted unanswered signals, deterministic review, and the owner dashboard. Independent benchmark adjudication and held-out evaluation remain pending. | Accepted live retrieval, feedback, and dashboard measurements remain separate from the frozen-retrieval end-to-end acceptance. Retain the generated-answer quality measures for a future grounded workflow. [Stage 4 closeout](STAGE_4_6_ACCEPTANCE.md) |
-| 5. UI, security, and delivery | Improve the support and review UI, with React and TypeScript as the later UI stack. Harden FastAPI and automate checks and deployment using GitHub Actions and Docker Compose. | End-to-end checks for startup, restart, backup, restore, rollback, and Arabic and mixed-direction UI. Require zero scope or secret leaks in security fixtures. Run fast offline CI checks and opt in to service and model jobs. |
-| 6. Controlled diagnostics | Add authorized, read-only DNS and SSL/TLS diagnostics through MCP. | Integration checks for authorization, timeouts, cancellation, and audit records. Deny every disallowed target and operation in the gate suite. |
+| 5. UI, security, and delivery | Closed with the bilingual React workspace and owner dashboard, Streamlit fallback, bounded telemetry, pinned hosted CPU CI, and native Windows release tooling. Docker Compose remains deferred. | Verified package, startup, shutdown, app/corpus/database rollback evidence, and disconnected evidence trial. Supports one active search with explicit busy responses. [Stage 5.5 closeout](STAGE_5_5_NATIVE_RELEASE.md) |
+| 6. Controlled diagnostics | Phase 6.1 delivered typed contracts, a deterministic target policy, and synthetic acceptance fixtures. Later phases add bounded DNS and TLS adapters, an opt-in owner-only MCP stdio workflow, and deployment acceptance. HTTPS HEAD requires a separate decision after DNS and TLS acceptance. | Deny disallowed targets and operations before network I/O. Test SSRF controls, session withdrawal, deadlines, child cleanup, and audit redaction. Preserve offline search and the supported single-active-search capacity. [Phase 6.1 contracts and threat model](STAGE_6_1_DIAGNOSTIC_POLICY.md) |
 
 Deterministic integrity and security gates are strict. AI quality and performance thresholds remain provisional through development baselines, then freeze before the final held-out run. Record measured memory, cold and warm latency, and failure counts on the 6 GiB RTX 3060 Laptop GPU. Stage 3 includes an initial target of zero out-of-memory failures in 30 representative serial requests.
 
@@ -26,6 +28,18 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 - **5.2 complete.** The owner accepted React search, evidence presentation, and capability-scoped feedback. Warm browser rendering reached **49.8 ms p95** across 30 fixtures. The live smoke verified retrieval and Streamlit fallback with persistence disabled. Browser fixtures and API tests cover feedback. [Evidence workspace and closeout](STAGE_5_2_EVIDENCE_WEB.md)
 - **5.3 complete.** The owner accepted the bilingual React dashboard, HTTPS owner sessions, privacy withdrawal, and live PostgreSQL-enabled feedback. Dashboard rendering reached **28.7 ms p95** after response completion and added **109.66 MiB** of application working set in the native trial. Streamlit remains the fallback. [Owner dashboard and closeout](STAGE_5_3_OWNER_WEB.md)
 - **5.4 complete.** The owner accepted bounded local telemetry and feedback diagnostics. Controlled faults verified that the service distinguishes grant issuance from browser receipt and preserves ambiguous outcomes. The original missing-grant cause remains unresolved. [Observability runbook and verification](STAGE_5_4_OBSERVABILITY.md)
+- **5.5 complete.** The final native archive was verified against the accepted commit and a separately trusted manifest digest. CI #19 passed. The disconnected trial accepted one active search. The trial did not measure concurrent feedback, dashboard loads, or multi-user operation. [Release identity](VERIFICATION_INDEX.md#stage-55-final-release)
+
+## Stage 6 controlled diagnostics
+
+| Phase | Scope and gate |
+| --- | --- |
+| 6.1 | Pure diagnostic contracts, owner and scope checks, destination and alias policy, and synthetic fixtures. Implemented and owner-accepted after source-bound offline verification. |
+| 6.2 | After explicit approval, verify pins and implement bounded DNS and verified TLS. Require complete per-family status, exact numeric-peer enforcement, real egress validation, cancellation, and cleanup evidence. |
+| 6.3 | After separate approval, integrate bounded MCP stdio and an owner-only bilingual diagnostics surface. Require framing and schema checks, duplicate-key rejection, scoped request correlation, revocation, and one-time result publication. |
+| 6.4 | Run separately approved CPU portability and native resource acceptance. Preserve the five-second deadline, 32 KiB result cap, and 192 MiB incremental-memory gates as provisional until measured. |
+
+HTTPS HEAD requires a separate decision after DNS and TLS acceptance. Grounded generation and streaming, independent benchmark adjudication, the expanded holdout, manual bilingual screen-reader verification, and multi-user capacity remain deferred or pending. [Security obligations](SECURITY.md#stage-6-integration-obligations)
 
 ## Stage 1 implementation plan
 

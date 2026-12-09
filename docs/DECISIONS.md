@@ -86,15 +86,15 @@ The owner accepted the separate CPU-only bilingual dashboard for trusted loopbac
 
 The owner accepted the local integration of evidence search, secure feedback, review, and dashboard reporting. The trial used frozen rankings, real HTTP APIs, and disposable PostgreSQL. It verified that deletion withdraws a review case, revokes its capability, and suppresses a previously disclosed cohort without replacing its counts. After restoring the current schema, the trial replayed deletion and retention before activating a new guard. Preserve the trusted-operator recovery requirement for uncertain restore history. [Stage 4 acceptance](STAGE_4_6_ACCEPTANCE.md)
 
-Keep the earlier live retrieval and serial performance receipts as their own evidence. Controlled overlap checks establish transaction and disclosure behavior. Concurrent-load measurements, manual bilingual screen-reader verification, independent benchmark validation, and generated-answer quality remain open.
+Keep the earlier live retrieval and serial performance receipts as their own evidence. Controlled overlap checks establish transaction and disclosure behavior. At Stage 4.6, concurrent-load measurements remained open. Stage 5.5 later measured bounded evidence-search contention. Manual bilingual screen-reader verification, independent benchmark validation, and generated-answer quality remain open.
 
 ## Stage 5.1 native-first frontend foundation
 
-The owner accepted React, React Router, Vite, and Tailwind for the local bilingual shell. Pin Node and npm with strict engine and peer checks. Use TypeScript 6.0.3 within the supported lint range and verify generated browser types against the existing FastAPI contracts in CI. Keep the build-only `cross-spawn` and `js-yaml` overrides until compatible upstream pins address the documented advisories. The local Windows checks are accepted. Hosted Ubuntu verification remains pending, and the existing Streamlit clients continue serving all live workflows. [Pinned dependencies and acceptance results](STAGE_5_1_FRONTEND.md)
+The owner accepted React, React Router, Vite, and Tailwind for the local bilingual shell. Pin Node and npm with strict engine and peer checks. Use TypeScript 6.0.3 within the supported lint range and verify generated browser types against the existing FastAPI contracts in CI. Keep the build-only `cross-spawn` and `js-yaml` overrides until compatible upstream pins address the documented advisories. Stage 5.1 accepted the initial Windows checks while Ubuntu verification awaited CI. The latest verified hosted run for the Stage 5 release is CI #19. Streamlit remains a supported fallback. [Pinned dependencies](STAGE_5_1_FRONTEND.md) · [Hosted verification](VERIFICATION_INDEX.md#stage-55-final-release)
 
 ## Stage 5.2 same-origin evidence workspace
 
-The owner accepted the bilingual React evidence workspace. Host the build through the existing loopback listener and keep capability authorization in the feedback repository. Keep the promoted 3,000-token retrieval profile and Streamlit fallback. The live smoke verified retrieval and fallback with persistence disabled. React feedback acceptance rests on browser fixtures and API tests. A PostgreSQL-enabled React browser session remains unverified. [Closeout and verification](STAGE_5_2_EVIDENCE_WEB.md)
+The owner accepted the bilingual React evidence workspace. Host the build through the existing loopback listener and keep capability authorization in the feedback repository. Keep the promoted 3,000-token retrieval profile and Streamlit fallback. The Stage 5.2 live smoke verified retrieval and fallback with persistence disabled. React feedback verification used browser fixtures and API tests at that stage. Stage 5.3 later verified a live PostgreSQL-enabled React feedback workflow. [Stage 5.2 closeout](STAGE_5_2_EVIDENCE_WEB.md) · [Stage 5.3 closeout](STAGE_5_3_OWNER_WEB.md)
 
 ## Stage 5.3 React owner dashboard and live feedback
 
@@ -103,6 +103,16 @@ The owner accepted the four bilingual React dashboard pages and the loopback HTT
 ## Stage 5.4 local observability
 
 The owner accepted opt-in local diagnostics with bounded queues, rotation, and seven-day retention. Keep grant issuance independent of browser receipt and preserve unknown and unconfirmed-commit outcomes. Telemetry stays outside application decisions and uses fixed, redacted event fields. The original missing grant remains unresolved. The accepted overhead profile isolates instrumentation using frozen CPU evidence and synthetic persistence. Earlier live receipts remain the reference for retrieval and PostgreSQL performance. [Closeout and verification](STAGE_5_4_OBSERVABILITY.md)
+
+## Stage 6.1 diagnostic contracts and policy
+
+The owner approved an opt-in local diagnostic worker through MCP stdio in a later phase. Phase 6.1 uses operator-configured target IDs, exact approved DNS aliases, a single public resolver, and an explicit destination policy. Keep admission and result delivery tied to trusted owner session state. Keep fixture execution out of the production configuration and preserve typed observations separately from evidence citations. The initial limits are five seconds end to end, 32 KiB per result, and 192 MiB incremental combined working set. [Contracts, policy limits, and acceptance boundaries](STAGE_6_1_DIAGNOSTIC_POLICY.md)
+
+## Stage 5.5 release and continuity decisions
+
+The owner closed Stage 5 on the verified native Windows release from commit `9e4558b`. Preserve the package identity, accepted single-active-search capacity, explicit busy responses, and independent app, corpus, and PostgreSQL rollback. Retain the original disconnected trial and finite scope of the Python socket audit. Docker Compose remains deferred. [Native release](STAGE_5_5_NATIVE_RELEASE.md) · [Release identity](VERIFICATION_INDEX.md#stage-55-final-release)
+
+The owner accepted the reconstructed continuity baseline, permanent documentation, and Phase 6.1 deterministic implementation after independently reviewing the final source-bound verification package. The repository handover is the session entry point. Preserve the earlier audit-time fingerprints and their historical attestation limitations alongside the later receipt. The approved closeout covers commit, push, and hosted verification. Live integration and Phase 6.2 architecture remain at a separate approval gate. [Handover](HANDOVER.md) · [Owner acceptance](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance)
 
 ## Open decisions
 

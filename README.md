@@ -2,7 +2,7 @@
 
 [![CI status](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml)
 
-SupportIQ is a local-first Arabic–English technical support copilot grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. An experimental local workflow evaluates grounded answers, clarification, and abstention. [Grounded workflow](docs/STAGE_3_2_GROUNDED_RAG.md)
+SupportIQ is a local-first Arabic–English technical support workspace grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. Generated answers are disabled in the supported product. Start with the [current project state](docs/PROJECT_STATE.md) or the [session handover](docs/HANDOVER.md).
 
 ## Implemented
 
@@ -14,7 +14,8 @@ SupportIQ is a local-first Arabic–English technical support copilot grounded i
 - **Owner-only knowledge-gap review.** Deterministic buckets group related support signals for inspection. The owner can explicitly merge confirmed incidents and must attach a reproducible case and verified source before confirming a corpus gap. Review work stays outside the evidence search path. [Review workflow and verification](docs/STAGE_4_4_PHASE_3.md)
 - **Bilingual AI quality dashboard.** Four owner-only React pages present verified retrieval, corpus, and experiment receipts alongside privacy-protected weekly operational aggregates. The CPU dashboard runs independently of evidence search and supports historical views with PostgreSQL disabled. [React setup and acceptance](docs/STAGE_5_3_OWNER_WEB.md) · [Streamlit fallback](docs/STAGE_4_5_PHASE_3.md)
 - **Accepted end-to-end evidence workflow.** Stage 4 used frozen retrieval results with the real APIs and disposable PostgreSQL to verify citation provenance, secure feedback, owner review, dashboard suppression, and recovery after a restore. Earlier live retrieval measurements remain the performance baseline. [Stage 4 closeout](docs/STAGE_4_6_ACCEPTANCE.md)
-- **Optional local diagnostics.** Bounded logs record redacted request outcomes, latency, worker saturation, and server-issued feedback grant outcomes. Browser receipt requires separate client-side evidence. [Observability runbook](docs/STAGE_5_4_OBSERVABILITY.md)
+- **Optional local observability.** Bounded logs record redacted request outcomes, latency, worker saturation, and server-issued feedback grant outcomes. Browser receipt requires separate client-side evidence. [Observability runbook](docs/STAGE_5_4_OBSERVABILITY.md)
+- **Verified native Windows release.** The locked local release has reproducible packaging, independently verified manifest and archive checksums, and separate app, corpus, and database recovery procedures. [Deployment runbook](docs/STAGE_5_5_NATIVE_RELEASE.md) · [Release identity and verification](docs/VERIFICATION_INDEX.md#stage-55-final-release)
 
 [Architecture and boundaries](docs/ARCHITECTURE.md) · [Corpus releases](docs/STAGE_1_7_4_RELEASES.md) · [Development benchmark](reports/benchmark/development-v2/quality.md)
 
@@ -50,7 +51,7 @@ Gold evidence is used only for evaluation. Retrieval consumes the query and veri
 | BM25 + BGE-M3 | 88 (73.3%) | 26 |
 | **BM25 + Qwen3-Embedding-0.6B** | **93 (77.5%)** | **26** |
 
-The selected run used equal-weight RRF with `k=60`, 20 candidates per branch, 20 fused results, and rank-order packing under 2,000 estimated tokens. Its warm retrieval p95 was 123.68 ms on an RTX 3060 Laptop GPU. It covered 24/30 English, 23/30 Modern Standard Arabic, 22/30 Jordanian Arabic, and 24/30 mixed formulations.
+The Stage 2 selection run used equal-weight RRF with `k=60`, 20 candidates per branch, 20 fused results, and rank-order packing under 2,000 estimated tokens. Its warm retrieval p95 was 123.68 ms on an RTX 3060 Laptop GPU. It covered 24/30 English, 23/30 Modern Standard Arabic, 22/30 Jordanian Arabic, and 24/30 mixed formulations. Stage 4.1 promoted the 3,000-token packing profile after separate runtime acceptance.
 
 Packed evidence coverage measures whether the context contains all required reference evidence. The evaluation scored the 120 answerable formulations from 240 paired development queries. Downstream answer and citation quality were measured separately on a smaller development sample. [Selected configuration](config/retrieval/cloudflare-selected.json) · [Comparison and methods](docs/STAGE_2_4_RETRIEVAL_SELECTION.md) · [Machine-readable results](reports/retrieval/cloudflare-selection/comparison.json)
 
@@ -94,9 +95,10 @@ Initial setup may download Python, packages, or the public corpus. Model downloa
 - Local generation, controlled synthesis, and the opt-in Groq study missed their quality gates. The local MVP displays verified evidence with generated answers disabled. Grounded answers and safe streaming remain deferred. [Feasibility results and reproduction](docs/STAGE_3_5_CLOSEOUT.md#experiment-records)
 - Stage 4.2 reproduced retrieval coverage across all 240 development formulations and prepared blind materials for seven priority cases. Independent human adjudication remains pending. Evidence availability records retrieval output. Answerability still requires sufficient evidence for the question. [Evaluation and reviewer procedures](docs/STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 - A metadata-based merge candidate reached 46.15% precision on the frozen synthetic acceptance split, below the 90% gate. Incident merging requires owner authorization. [Merge evaluation](docs/STAGE_4_4_PHASE_2.md)
-- The runtime trials cover serial loopback use with synthetic data on one workstation. Controlled overlap checks cover transaction and privacy behavior. Collaborative access, concurrent-load performance, and manual bilingual screen-reader verification remain open. Restoring operational data or both privacy guard files requires trusted-operator recovery. [Stage 4 acceptance and limitations](docs/STAGE_4_6_ACCEPTANCE.md)
+- The native release supports one active evidence search. In a disconnected two-client trial, 30 of 60 attempts succeeded and 30 returned explicit busy responses. The trial measured evidence search on one workstation. Concurrent feedback and dashboard capacity, collaborative access, and manual bilingual screen-reader verification remain open. The network gate and Python audit hook do not trace arbitrary native-library traffic. [Native release acceptance](docs/STAGE_5_5_NATIVE_RELEASE.md#acceptance-evidence)
+- The owner accepted the Phase 6.1 diagnostic contracts and destination policy after source-bound offline verification. Live DNS and TLS adapters, MCP transport, and owner UI integration require later phases. [Stage 6 roadmap](docs/ROADMAP.md#stage-6-controlled-diagnostics) · [Security boundaries](docs/SECURITY.md)
 
-[Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md)
+[Requirements](docs/REQUIREMENTS.md) · [Roadmap](docs/ROADMAP.md) · [Engineering decisions](docs/DECISIONS.md) · [Engineering history](docs/ENGINEERING_LOG.md) · [Verification index](docs/VERIFICATION_INDEX.md)
 
 ## License
 

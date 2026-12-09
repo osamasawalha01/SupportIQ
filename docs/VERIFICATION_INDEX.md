@@ -1,0 +1,74 @@
+# SupportIQ verification index
+
+This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
+
+## Stage 5.5 final release
+
+| Item | Verified identity or scope |
+| --- | --- |
+| Commit | `9e4558b2fabab102e485270f251a1b448a4e5948`, public `main` verified during the continuity audit. [Commit](https://github.com/osamasawalha01/SupportIQ/commit/9e4558b2fabab102e485270f251a1b448a4e5948) |
+| Hosted CI | [CI #19](https://github.com/osamasawalha01/SupportIQ/actions/runs/48293946579), success, 82-second observed run interval for that commit. This verifies the published Stage 5 baseline. |
+| Final archive | `supportiq-9e4558b-windows.zip`, 2,416,559 bytes, 121 manifest entries. SHA-256 `36921c8f5d12a11c1ae728e75cad8f9f7f92ae134f7864e468274f0419f5ae20`. |
+| Separately trusted manifest | SHA-256 `9e58f7f775d0c41328da1f54524a2fe16f598b7a883e005ead27eeef82457845`. The closeout matched committed Git blobs and frontend output, compared independent archives, and verified a fresh extraction. The continuity audit rehashed the archive and named members against the trusted record. |
+| Original local receipt | Ignored path `data/processed/phase55-release-9e4558b/trust/release-receipt.json`. The accepted audit includes a sanitized copy and the separate manifest trust record. Neither the archive nor local trust files are Git inputs. |
+| Disconnected runtime | The accepted trial used the verified candidate from `2d12750`. Startup 85.828 seconds; 30/60 successes, 30 busy, zero unexpected; successful p95 109 ms; busy p95 16 ms; 5.304 successful requests/s. Bilingual smoke, post-burst recovery and shutdown passed. Zero recorded non-loopback Python socket attempts. This is measured single-active-search capacity. The Python hook is not a trace of native-library traffic. [Acceptance matrix](STAGE_5_5_NATIVE_RELEASE.md#acceptance-evidence) |
+| CPU and correction evidence | 936 passed, 29 expected skips in accepted Windows CPU run. Branch destinations 2,368/2,770 aggregate (85.4874%), 499/520 enrolled (95.9615%), and 127/128 schemas (99.2188%). Six focused runner regressions passed after the parent-only import and cleanup reporting correction. The accepted CPU application-source coverage remains applicable. [Native release runbook](STAGE_5_5_NATIVE_RELEASE.md) |
+
+## Phase 6.1 review baseline
+
+At the accepted audit, HEAD was the Stage 5.5 commit above, with five modified and five new paths. No Phase 6.1 commit or hosted result was observed. The table records the audit-time raw SHA-256 bytes, not a claim about what a historical test process read.
+
+| Repository-relative path | Audit-time SHA-256 |
+| --- | --- |
+| `docs/ARCHITECTURE.md` | `248d4766e0131386b9ae22d5372fdb88f2108b31dc06973c52d4117a543784e3` |
+| `docs/DECISIONS.md` | `c699244c5d00108f7fa2cd428ee551ee4f0e14a5c34852cb3ed667b569ab88d4` |
+| `docs/ROADMAP.md` | `28c1afdca887fa5d892e65bb2c533c1d25d9f962a99e9e57c1c634df8fa5314f` |
+| `docs/STAGE_6_1_DIAGNOSTIC_POLICY.md` | `e0812c20cefee4fa6ccfe60b609dea3700ae937da25a9b258e295a7e66c34715` |
+| `scripts/check_branch_coverage.py` | `85e7fac90b71fe1f5650cb307796d8508c2724097c895088c70f91f024fea3d3` |
+| `src/supportiq/diagnostic_policy.py` | `53d5b895345b2411a9c23b2b2e50820ca5db4b60dac06dab0bf7ed1a95f36908` |
+| `src/supportiq/schemas/diagnostics.py` | `5e4769f61feaf441e6bf05f1e9c6a16df5a9157032689ba6fbcfb487551c3dfd` |
+| `tests/fixtures/diagnostics/policy-v1.json` | `be6e808dceb2335d78ab19490f7c3fefda5ef77e71769e909482114e67f69dc3` |
+| `tests/test_branch_coverage_checker.py` | `f77fd35fd131782e1e8b717a58e2725031f68047d7d914e9201c7f703f0bf0bd` |
+| `tests/test_diagnostic_policy.py` | `10bce08952b491a6a3ff148fbdb758a7e4541d639dcb658c055128e6b0112874` |
+
+At the documentation-finalization checkpoint, only these three members had changed. At that checkpoint, the Phase 6.1 policy report and six non-documentation paths still matched their audit-time hashes.
+
+| Reconciled path | Post-finalization raw SHA-256 |
+| --- | --- |
+| `docs/ARCHITECTURE.md` | `74e71a175c6867a05d7363b75391268d9d54c0e3f3f3d076bf1e638595862bc4` |
+| `docs/DECISIONS.md` | `361b1b8b9e07d962212592deffb6bf577b5c00c70df3e7a457967ed5683f09f2` |
+| `docs/ROADMAP.md` | `36c7646722a298afa4dc182925c9b3d27e9962583336510c0865334bff1bb389` |
+
+- **Saved full suite.** Locked Windows Python 3.12.12 CPU output records **1,061 passed, 29 optional skips**. Saved pure branch counts are **2,436/2,838 aggregate (85.8351%)**, **541/562 enrolled (96.2633%)**, and **153/154 schemas (99.3506%)**. The diagnostic policy covers 42/42 and diagnostic schemas 26/26. The original `pytest.txt` and `coverage.json` reside in the ignored Stage 6.1 CPU receipt directory, with reviewed copies in the accepted audit.
+- **Focused run.** The visible prior execution recorded **131 passed** for the diagnostic policy and coverage-checker tests, with 68/68 new branch destinations. The matching local coverage database names both diagnostic modules and records branch arcs. A separate focused stdout file was not located.
+- **Attestation limitation.** Neither original output binds the run to contemporaneous source-file digests. The current hashes, matching coverage scope, and visible run history corroborate the review checkpoint. They cannot retroactively attest execution against an exact content manifest. Future runs should capture source fingerprints with the command and environment. Documentation finalization executed no tests or runtime checks.
+
+[Phase 6.1 contracts, threat model and reproduction](STAGE_6_1_DIAGNOSTIC_POLICY.md)
+
+## Phase 6.1 source-bound owner acceptance
+
+The owner independently reviewed the final verification package and accepted the Phase 6.1 implementation, continuity baseline, and permanent documentation. The historical verification above retains its original limits. This later receipt binds a fresh Windows execution to the exact pre-closeout source bytes.
+
+| Item | Verified identity or scope |
+| --- | --- |
+| Tested snapshot | HEAD `9e4558b2fabab102e485270f251a1b448a4e5948` plus the 18 paths recorded in the receipt's working-tree inventory. All 379 repository-visible files had identical pre- and post-execution SHA-256 manifests. Both manifests have SHA-256 `951b1d754b885b7c3434054eb29be7b0e62016dfb03a1738f62fb5eab253d690`. |
+| Review package | `SupportIQ-Phase6.1-Final-Verification.zip`, SHA-256 `08a64f6c102ac821927268cf4812733fd0c8963e3536f4be6a975f9b7f2caaaa`. The archive is kept outside Git under ignored `data/processed/`. It contains the commands, environment, exit codes, outputs, coverage JSON, security review, and member checksums. |
+| Windows CPU verification | Python 3.12.12 and uv 0.12.7 in the existing locked offline environment. **131 focused passed** and **1,061 full CPU passed with 29 expected skips**. Skips included five optional Qdrant cases, 15 optional SQLAlchemy cases, and nine cases requiring a disposable native PostgreSQL cluster. Ruff, offline lockfile, whitespace, and documentation link checks passed. |
+| Pure branch gates | **2,436/2,838 aggregate (85.8351%)**, **541/562 enrolled (96.2633%)**, and **153/154 schemas (99.3506%)**. The diagnostic policy covered 42/42 and diagnostic schemas 26/26. |
+| Closeout and hosted evidence | Owner-acceptance edits after verification are documentation only. The six Phase 6.1 implementation, test, fixture, and checker paths retain their tested hashes. Take hosted results from the [CI workflow's main-branch runs](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml?query=branch%3Amain) for the exact published closeout commit. The Windows receipt supplies no hosted result. |
+
+Deterministic authorization and evidence isolation are covered by this acceptance. Live DNS and TLS, MCP transport, cancellation and child cleanup, and native resource measurements remain subject to the [Stage 6 integration obligations](SECURITY.md#stage-6-integration-obligations).
+
+## Historical evidence map
+
+| Evidence family | Authoritative artifact and boundaries |
+| --- | --- |
+| Public corpus and releases | [Expanded manifest](../data/manifests/cloudflare-expanded.release.json), [expanded processing](STAGE_1_7_3_EXPANDED_PROCESSING.md), and [release/rollback tests and procedure](STAGE_1_7_4_RELEASES.md). The continuity audit independently rehashed the active local manifest and all 15 named artifacts. |
+| Benchmarks and custody | [Development quality and canonical checksum](../reports/benchmark/development-v2/quality.md), [partition protocol](STAGE_1_8_1_BENCHMARK_PROTOCOL.md), [holdout deferral](STAGE_1_8_3_HOLDOUT_READINESS.md). Owner acceptance of AI-assisted cases is documented. Independent review and holdout verification remain pending. |
+| Retrieval and optional models | [Selected comparison](../reports/retrieval/cloudflare-selection/comparison.json), [dense model pins](../config/retrieval/dense-models.json), [reranker](STAGE_2_RERANKER_EXPERIMENT.md), and [retrieval variants](STAGE_3_3_RETRIEVAL_VARIANTS.md). Keep original 2,000-token arm and the promoted 3,000-token profile identity distinct. |
+| Budget and development scoring | [Paired replay and live profile](STAGE_4_1_RETRIEVAL_RUNTIME.md) and [Stage 4.2 machine receipt](../reports/evaluation/stage-4-2/retrieval-receipt.json). 99/120 overall and 30/48 multi-document are all-required evidence coverage over development, with measure-specific denominators. These do not measure runtime answer accuracy. |
+| Experimental generation | [Grounded workflow](STAGE_3_2_GROUNDED_RAG.md) and [generator closeout and experiment records](STAGE_3_5_CLOSEOUT.md#experiment-records). Historical quality and resource measurements remain scoped to their configurations, evidence and sample sets. |
+| Feedback, review, dashboard and recovery | [Native feedback](STAGE_4_3_FEEDBACK.md), [rejected metadata grouping](STAGE_4_4_PHASE_2.md), [dashboard resource and privacy gates](STAGE_4_5_CLOSEOUT.md), and [Stage 4.6 acceptance](STAGE_4_6_ACCEPTANCE.md). The integration used frozen input ranks with real HTTP and disposable PostgreSQL. Use separate live receipts for performance. |
+| Browser, security and telemetry | [React evidence](STAGE_5_2_EVIDENCE_WEB.md), [owner HTTPS and live feedback](STAGE_5_3_OWNER_WEB.md), and [observability and CI incidents](STAGE_5_4_OBSERVABILITY.md). Telemetry overhead used synthetic persistence and frozen CPU evidence. Historical hosted failures and corrections remain recorded. |
+
+The accepted continuity audit archive SHA-256 is `c95d17268664138906ef05d092866df55554698ade5a4690efd6167040085228`. Its portable file, commit, claim, and receipt indexes supplement these links. Do not copy the archive, temporary local paths, credentials, or non-exportable artifacts into Git.
