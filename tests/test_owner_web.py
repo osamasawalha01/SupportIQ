@@ -117,6 +117,12 @@ def test_origin_and_csrf_checked_for_all_browser_actions(owner):
     )
     upstream.sign_in.assert_not_called()
     csrf = login(client).json()["csrf"]
+    denied = client.get(
+        f"{PREFIX}/evaluation", headers={**GET, "Sec-Fetch-Site": "cross-site"}
+    )
+    assert denied.status_code == 403
+    assert denied.headers["cache-control"] == "no-store"
+    upstream.evaluation.assert_not_called()
     assert client.get(f"{PREFIX}/operations", headers=GET).status_code == 405
     for action in ("operations", "logout"):
         assert client.post(f"{PREFIX}/{action}", headers=POST).status_code == 403

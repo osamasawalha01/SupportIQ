@@ -96,6 +96,24 @@ def test_record_boundary_and_aggregate_disk_budget(tmp_path):
     assert sum(path.stat().st_size for path in paths) <= 24 * 1024 * 1024
 
 
+def test_linked_telemetry_segment_is_neither_read_nor_written(tmp_path, monkeypatch):
+    sink = telemetry.LocalTelemetry(tmp_path, "evidence")
+    active = sink.files[0]
+    private_content = json.dumps(
+        {"at": time(), "event": "request", "outcome": "completed"}
+    )
+    active.write_text(private_content, encoding="ascii")
+    # Stub the filesystem metadata check without requiring symlink privileges.
+    monkeypatch.setattr(Path, "is_symlink", lambda path: path == active)
+
+    with pytest.raises(OSError, match="linked telemetry file"):
+        sink._maintain(time())
+    with pytest.raises(OSError, match="linked telemetry file"):
+        sink._write({"at": time(), "event": "request", "outcome": "completed"})
+    assert telemetry.summarize(tmp_path) == {}
+    assert active.read_text(encoding="ascii") == private_content
+
+
 def test_queue_saturation_and_sink_exceptions_never_reach_request(
     tmp_path, monkeypatch
 ):

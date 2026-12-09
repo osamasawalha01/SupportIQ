@@ -46,6 +46,7 @@ from supportiq.evidence_contracts import (
     FeedbackSubmission,
     pinned_source_url,
 )
+from supportiq.evidence_feedback import FeedbackWorker
 from supportiq.evidence_service import (
     CANDIDATE_CONFIG,
     CANDIDATE_PROFILE,
@@ -387,6 +388,42 @@ def test_streamed_body_is_bounded_with_no_content_length():
     app.assert_not_called()
 
 
+def test_malformed_length_and_disconnected_feedback_do_not_enter_handler(service):
+    repository = Mock()
+    with client_for(service, repository=repository) as client:
+        rejected = client.post(
+            FEEDBACK,
+            json={"capability": "a" * 43, "code": "useful"},
+            headers={"Content-Length": "not-a-length"},
+        )
+        assert rejected.status_code == 422
+        assert rejected.json()["code"] == "invalid_request"
+        assert rejected.headers["cache-control"] == "no-store"
+        repository.submit_capability_feedback.assert_not_called()
+
+    handler = Mock()
+    scope = {
+        "type": "http",
+        "method": "POST",
+        "path": FEEDBACK,
+        "headers": [(b"content-type", b"application/json")],
+    }
+    chunks = iter(
+        [
+            {"type": "http.request", "body": b'{"capability":', "more_body": True},
+            {"type": "http.disconnect"},
+        ]
+    )
+
+    async def receive():
+        return next(chunks)
+
+    send = Mock()
+    asyncio.run(SearchBodyLimit(handler)(scope, receive, send))
+    handler.assert_not_called()
+    send.assert_not_called()
+
+
 def test_startup_failure_keeps_health_available(caplog):
     @contextmanager
     def loader():
@@ -714,6 +751,29 @@ def test_unavailable_telemetry_directory_does_not_change_grant_or_feedback(
         repo.submit_capability_feedback.assert_called_once()
 
 
+def test_cancelled_feedback_worker_never_emits_commit(monkeypatch):
+    from supportiq import evidence_feedback
+
+    diagnostic = Mock()
+    monkeypatch.setattr(evidence_feedback, "emit", diagnostic)
+
+    async def cancelled_work():
+        loop = asyncio.get_running_loop()
+        pending = loop.create_future()
+        pending.cancel()
+        monkeypatch.setattr(loop, "run_in_executor", Mock(return_value=pending))
+        worker = FeedbackWorker(Mock(), Mock())
+        with pytest.raises(asyncio.CancelledError):
+            await worker.run(Mock(), deadline=1, request_id="a" * 32)
+
+    asyncio.run(cancelled_work())
+    assert [call.args for call in diagnostic.call_args_list] == [
+        ("worker", "admitted"),
+        ("feedback_worker", "cancelled"),
+    ]
+    assert diagnostic.call_args.kwargs["request_id"] == "a" * 32
+
+
 @pytest.mark.parametrize(
     ("error", "status", "code"),
     [
@@ -721,6 +781,7 @@ def test_unavailable_telemetry_directory_does_not_change_grant_or_feedback(
         (UnknownEvidence, 422, "feedback_citation_unavailable"),
         (RecordConflict, 409, "feedback_conflict"),
         (RuntimeError, 503, "feedback_unavailable"),
+        (TimeoutError, 503, "feedback_unavailable"),
     ],
 )
 def test_feedback_failures_are_typed_and_sanitized(

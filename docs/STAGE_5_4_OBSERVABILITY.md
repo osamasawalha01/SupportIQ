@@ -47,3 +47,19 @@ Run `tests/test_grant_postgres_diagnostics.py` in an existing environment with t
 The accepted Windows Python 3.12.12 CPU suite passed **892 tests** with **29 optional skips**. These were five Qdrant cases, nine native PostgreSQL cases, and fifteen SQLAlchemy fault-injection cases. The fifteen new skips are expected in the CPU environment, which omits the optional persistence extra. All fifteen passed separately in the existing persistence environment. Pure branch coverage passed at **2,293/2,690 aggregate (85.2416%)**, **495/520 enrolled (95.1923%)**, and **127/128 schemas (99.2188%)**.
 
 The closeout telemetry suite passed **eight targeted tests**. It confirmed queue saturation and drop accounting, rotation, idle expiry, and restart preservation of current logs with removal at the seven-day boundary. It also verified the exact 1,024-byte record limit and the combined disk bound across the three writer prefixes. Production code did not change during closeout, so the accepted CPU suite and overhead measurements still apply. Ruff, formatting, offline lock consistency, whitespace, and ignore checks passed. Regression fixtures and an inspection of the profiling logs found no matching privacy sentinels for queries, capabilities, provider errors, or source content. No native database, browser, or GPU trial was repeated.
+
+### CI #16 coverage correction
+
+On commit `297dbba`, Ubuntu 24.04 passed 889 tests with 34 skips. The **Run regressions and verify pure branch coverage** step exited with code 1 because aggregate coverage was **2,284/2,690 (84.9071%)**. Enrolled coverage was **495/520 (95.1923%)** and schema coverage was **127/128 (99.2188%)**. React checks passed. Five Windows-only custody fixtures accounted for eight of the nine fewer covered branch destinations compared with the original Windows run. The remaining one-branch difference was unattributed. [Hosted Python job](https://github.com/osamasawalha01/SupportIQ/actions/runs/48268455516/job/148179791080#step:6:1)
+
+The tests now use pure Windows paths and mock the platform and native checks, while explicitly testing that the production guard refuses a non-Windows host. Additional fixtures exercise linked log-file rejection, feedback cancellation and provider timeouts, malformed or disconnected requests, cross-site dashboard access, and privacy guard reinitialization. The coverage thresholds, enrollment, lockfile, and production code are unchanged.
+
+The corrective verification used the CI dependency groups, Python 3.12.12, uv 0.12.7, and the same branch coverage checks. All shared dependency pins matched, with `colorama` present only on Windows. The targeted suite passed **172 tests**, and the full Windows CPU suite passed **904 tests with 29 expected skips**. Ruff, formatting, lockfile consistency, and whitespace checks passed.
+
+| Coverage scope | Measured Windows after correction | Projected Ubuntu after correction |
+| --- | ---: | ---: |
+| Aggregate | 2,305/2,690 (85.6877%) | 2,304/2,690 (85.6506%) |
+| Enrolled | 499/520 (95.9615%) | Pending hosted confirmation |
+| Schemas | 127/128 (99.2188%) | Pending hosted confirmation |
+
+The Ubuntu aggregate projection adds eight restored custody guard destinations and twelve additional measured Windows destinations to the CI #16 count. It assumes the other hosted coverage remains stable. Hosted verification of the correction is pending. The accepted overhead measurements were retained.

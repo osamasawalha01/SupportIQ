@@ -3,7 +3,8 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from datetime import date
 from hashlib import sha256
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
@@ -1200,42 +1201,62 @@ def test_ollama_authoring_schema_requires_rubric_fields(
     ]
 
 
-@pytest.mark.parametrize("fault", ["account", "offline", "drive", "device", "valid"])
+@pytest.mark.parametrize(
+    "fault", ["platform", "account", "offline", "drive", "device", "valid"]
+)
 def test_custody_checks_run_before_writing(
     fault: str,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    if custody.os.name != "nt":
-        pytest.skip("the Microsoft DOS device guard is Windows-specific")
     monkeypatch.setattr(
         custody,
-        "_identity",
-        lambda: "ordinary-dev" if fault == "account" else "supportiqcustody",
-    )
-    monkeypatch.setenv("OLLAMA_NO_CLOUD", "1")
-    monkeypatch.setattr(
-        custody,
-        "_device",
-        lambda drive: (
-            r"\Device\Fake"
-            if fault == "device"
-            else r"\Device\VeraCryptVolumeX".casefold()
+        "os",
+        SimpleNamespace(
+            name="posix" if fault == "platform" else "nt", environ=custody.os.environ
         ),
     )
-    safe = Mock(return_value=Path("X:/SupportIQHoldout"))
+    identity = Mock(
+        return_value="ordinary-dev" if fault == "account" else "supportiqcustody"
+    )
+    monkeypatch.setattr(custody, "_identity", identity)
+    monkeypatch.setenv("OLLAMA_NO_CLOUD", "1")
+    device = Mock(
+        return_value=(
+            r"\Device\Fake" if fault == "device" else r"\Device\VeraCryptVolumeX"
+        ).casefold()
+    )
+    monkeypatch.setattr(custody, "_device", device)
+    vault_directory = PureWindowsPath("X:/SupportIQHoldout")
+    safe = Mock(return_value=vault_directory)
     monkeypatch.setattr(custody, "safe_path", safe)
-    drive = Path("C:/") if fault == "drive" else Path("X:/")
+    drive = PureWindowsPath("C:/" if fault == "drive" else "X:/")
+    checkout = Mock(spec=Path)
+    checkout.resolve.return_value = PureWindowsPath("C:/SupportIQ")
     if fault == "valid":
-        assert custody.require_custody(
-            drive, Path("C:/"), offline_confirmed=True
-        ) == Path("X:/SupportIQHoldout")
-        safe.assert_called_once()
+        assert (
+            custody.require_custody(drive, checkout, offline_confirmed=True)
+            == vault_directory
+        )
+        safe.assert_called_once_with(drive, custody._DIRECTORY)
     else:
-        with pytest.raises(custody.CustodyError):
+        reason = {
+            "platform": "dedicated Windows custody account",
+            "account": "dedicated Windows custody account",
+            "offline": "confirm disconnected networking",
+            "drive": "drive root on a different drive",
+            "device": "not a mounted VeraCrypt volume",
+        }[fault]
+        with pytest.raises(custody.CustodyError, match=reason):
             custody.require_custody(
-                drive, Path("C:/"), offline_confirmed=fault != "offline"
+                drive, checkout, offline_confirmed=fault != "offline"
             )
         safe.assert_not_called()
+    if fault in {"device", "valid"}:
+        device.assert_called_once_with(drive.drive)
+    else:
+        device.assert_not_called()
+    if fault == "platform":
+        identity.assert_not_called()
 
 
 @pytest.mark.parametrize(

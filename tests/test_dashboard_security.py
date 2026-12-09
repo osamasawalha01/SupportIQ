@@ -142,6 +142,49 @@ def test_login_body_limits_and_global_rate_limit():
         assert (limited.status_code, limited.headers["Retry-After"]) == (429, "60")
 
 
+@pytest.mark.parametrize(
+    ("header", "status"),
+    [
+        ({"Content-Encoding": "gzip"}, 415),
+        ({"Content-Length": "-1"}, 400),
+    ],
+)
+def test_dashboard_login_rejects_unsafe_transport_before_authentication(header, status):
+    with client_for() as client:
+        for _ in range(6):
+            response = client.post(SESSION, json={"secret": SECRET}, headers=header)
+            assert response.status_code == status
+            assert response.json() == {"detail": "invalid_login_request"}
+            assert response.headers["cache-control"] == "no-store"
+        sign_in(client)
+
+
+def test_dashboard_refuses_partial_operational_wiring(guard):
+    with pytest.raises(ValueError, match="requires both reader and release guard"):
+        create_dashboard_app(ROOT, owner_sessions(), guard=guard)
+    with pytest.raises(ValueError, match="requires both reader and release guard"):
+        create_dashboard_app(ROOT, owner_sessions(), snapshot=lambda _: None)
+
+
+def test_privacy_guard_cannot_reinitialize_with_an_existing_witness(guard, tmp_path):
+    original = guard.witness.read_bytes()
+    replacement = tmp_path / "replacement.sqlite"
+    new_guard = CohortReleaseGuard(replacement, guard.witness, guard.key, guard.domain)
+    with pytest.raises(FileExistsError, match="witness already exists"):
+        new_guard.initialize(NOW)
+    assert not replacement.exists()
+    assert guard.witness.read_bytes() == original
+
+
+def test_privacy_guard_requires_distinct_files_and_a_full_length_key(tmp_path):
+    database = tmp_path / "release.sqlite"
+    witness = tmp_path / "witness"
+    for candidate, key in ((database, b"a" * 32), (witness, b"a" * 31)):
+        with pytest.raises(ValueError, match="invalid dashboard release guard"):
+            CohortReleaseGuard(database, candidate, key, uuid4())
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_login_rate_recovers_and_sessions_expire_and_are_bounded():
     moment = 0
     sessions = owner_sessions(clock=lambda: moment)
