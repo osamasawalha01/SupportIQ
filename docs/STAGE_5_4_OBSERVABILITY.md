@@ -63,3 +63,9 @@ The corrective verification used the CI dependency groups, Python 3.12.12, uv 0.
 | Schemas | 127/128 (99.2188%) | Pending hosted confirmation |
 
 The Ubuntu aggregate projection adds eight restored custody guard destinations and twelve additional measured Windows destinations to the CI #16 count. It assumes the other hosted coverage remains stable. Hosted verification of the correction is pending. The accepted overhead measurements were retained.
+
+### CI #17 custody fixture correction
+
+On Ubuntu, the `device` and `valid` custody tests failed at the drive-root check before reaching device validation. The fixture passed a `PureWindowsPath` vault, but the custody module's native `Path(vault.anchor)` constructed a `PosixPath`. The fixture now substitutes `PureWindowsPath` for the custody module's path constructor for the duration of each test. Production custody safeguards and the existing test assertions are unchanged.
+
+A local reproduction using `PurePosixPath` confirmed both failures. With that POSIX default in place, the corrected fixture passed **all six cases** and covered **8/8 custody guard branch destinations**. Ruff, formatting, and whitespace checks passed. These results were measured on Windows with POSIX path semantics simulated. The aggregate Ubuntu projection above remains pending hosted verification.

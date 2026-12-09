@@ -1208,6 +1208,8 @@ def test_custody_checks_run_before_writing(
     fault: str,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    # Model drive roots with Windows semantics for both path operands.
+    monkeypatch.setattr(custody, "Path", PureWindowsPath)
     monkeypatch.setattr(
         custody,
         "os",
