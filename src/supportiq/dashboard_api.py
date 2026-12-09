@@ -117,7 +117,7 @@ def create_dashboard_app(
         response.headers["Cache-Control"] = "no-store"
         return response
 
-    def require_owner(request: Request) -> str:
+    def require_owner(request: Request, *, touch: bool = True) -> str:
         headers = request.headers.getlist("authorization")
         scheme, _, token = (
             headers[0].partition(" ") if len(headers) == 1 else ("", "", "")
@@ -125,7 +125,7 @@ def create_dashboard_app(
         try:
             if scheme.lower() != "bearer":
                 raise AuthenticationDenied
-            sessions.require(token)
+            sessions.require(token, touch=touch)
         except AuthenticationDenied:
             raise HTTPException(401, "owner_session_required") from None
         return token
@@ -148,7 +148,10 @@ def create_dashboard_app(
 
     @app.get("/v1/dashboard/status", response_model=DashboardStatus)
     async def status(request: Request):
-        require_owner(request)
+        require_owner(
+            request,
+            touch=request.headers.getlist("x-supportiq-session-check") != ["passive"],
+        )
         return DashboardStatus(
             schema_version=1, persistence="configured" if snapshot else "disabled"
         )

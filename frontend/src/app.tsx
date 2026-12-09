@@ -4,6 +4,7 @@ import { messages } from './messages'
 import { dashboardSections, isLocale, pagePath } from './navigation'
 import type { Locale, Page } from './navigation'
 import { SupportWorkspace } from './support-workspace'
+import { OwnerWorkspace } from './owner-workspace'
 
 export function App() {
   return (
@@ -81,11 +82,7 @@ function Layout({ locale }: { locale: Locale }) {
         <main id="main" tabIndex={-1} className={`panel ${dashboard ? '' : 'md:col-span-2'}`}>
           <h1 className="text-3xl font-semibold sm:text-4xl">{heading}</h1>
           {page === 'support' && <SupportWorkspace locale={locale} />}
-          {dashboard && (
-            <p className="mt-4 max-w-prose text-ink-muted">
-              {copy.dashboardUnavailable}
-            </p>
-          )}
+          {dashboard && <OwnerWorkspace key={`${locale}:${page}`} locale={locale} page={page} />}
         </main>
       </div>
     </>

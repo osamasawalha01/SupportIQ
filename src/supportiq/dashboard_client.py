@@ -31,9 +31,12 @@ def _request[T: BaseModel](
     *,
     token: str | None = None,
     login: OwnerLogin | None = None,
+    passive: bool = False,
 ) -> T | None:
     connection = HTTPConnection("127.0.0.1", 8766, timeout=3.5)
     headers = {"Accept": "application/json"}
+    if passive:
+        headers["X-SupportIQ-Session-Check"] = "passive"
     if token is not None:
         headers["Authorization"] = f"Bearer {token}"
     if login is not None:
@@ -74,8 +77,8 @@ def sign_out(token: str) -> None:
     _request("DELETE", "session", None, token=token)
 
 
-def status(token: str) -> DashboardStatus:
-    return _request("GET", "status", DashboardStatus, token=token)
+def status(token: str, *, passive: bool = False) -> DashboardStatus:
+    return _request("GET", "status", DashboardStatus, token=token, passive=passive)
 
 
 def operations(token: str) -> OperationalMeasurement:

@@ -74,4 +74,21 @@
   .source-link {
     @apply text-accent underline underline-offset-4;
   }
+
+  .owner-card {
+    @apply min-w-0 rounded-xl border border-line bg-canvas p-4 sm:p-5;
+    overflow-wrap: anywhere;
+  }
+
+  .owner-table {
+    @apply w-full text-sm;
+  }
+
+  .owner-table caption {
+    @apply pb-3 text-start text-lg font-semibold;
+  }
+
+  .owner-table th, .owner-table td {
+    @apply border-b border-line px-2 py-2 text-start;
+  }
 }

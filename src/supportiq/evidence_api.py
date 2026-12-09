@@ -350,7 +350,21 @@ def main() -> None:
         type=Path,
         help="serve a built React workspace on this loopback listener",
     )
+    parser.add_argument(
+        "--owner-cert",
+        type=Path,
+        help="enable the owner gateway with this trusted localhost certificate",
+    )
+    parser.add_argument(
+        "--owner-key", type=Path, help="TLS private key for the owner gateway"
+    )
     args = parser.parse_args()
+    if bool(args.owner_cert) != bool(args.owner_key) or (
+        args.owner_cert and not args.frontend
+    ):
+        parser.error(
+            "the owner gateway requires --frontend, --owner-cert and --owner-key together"
+        )
     os.environ.update(
         HF_HUB_OFFLINE="1",
         HF_HUB_DISABLE_TELEMETRY="1",
@@ -381,17 +395,24 @@ def main() -> None:
         )
         repository = PostgresOperationalRepository(engine)
     try:
+        app = create_app(
+            partial(open_evidence_service, Path.cwd(), profile=args.profile),
+            feedback_repository=repository,
+            frontend_directory=args.frontend,
+        )
+        if args.owner_cert:
+            from supportiq.owner_web import mount_owner_gateway
+
+            mount_owner_gateway(app, 8000)
         uvicorn.run(
-            create_app(
-                partial(open_evidence_service, Path.cwd(), profile=args.profile),
-                feedback_repository=repository,
-                frontend_directory=args.frontend,
-            ),
+            app,
             host="127.0.0.1",
             port=8000,
             workers=1,
             access_log=False,
             proxy_headers=False,
+            ssl_certfile=args.owner_cert,
+            ssl_keyfile=args.owner_key,
         )
     finally:
         if engine is not None:

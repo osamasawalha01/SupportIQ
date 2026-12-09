@@ -24,6 +24,7 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 
 - **5.1 complete.** The owner accepted the bilingual React shell, pinned local toolchain, and generated API types. Hosted CI #13 passed. [Frontend foundation and runbook](STAGE_5_1_FRONTEND.md)
 - **5.2 complete.** The owner accepted React search, evidence presentation, and capability-scoped feedback. Warm browser rendering reached **49.8 ms p95** across 30 fixtures. The live smoke verified retrieval and Streamlit fallback with persistence disabled. Browser fixtures and API tests cover feedback. [Evidence workspace and closeout](STAGE_5_2_EVIDENCE_WEB.md)
+- **5.3 complete.** The owner accepted the bilingual React dashboard, HTTPS owner sessions, privacy withdrawal, and live PostgreSQL-enabled feedback. Dashboard rendering reached **28.7 ms p95** after response completion and added **109.66 MiB** of application working set in the native trial. Streamlit remains the fallback. [Owner dashboard and closeout](STAGE_5_3_OWNER_WEB.md)
 
 ## Stage 1 implementation plan
 

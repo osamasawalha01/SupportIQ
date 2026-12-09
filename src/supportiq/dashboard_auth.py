@@ -61,7 +61,7 @@ class OwnerSessions:
         )
         return token
 
-    def require(self, token: str) -> bytes:
+    def require(self, token: str, *, touch: bool = True) -> bytes:
         if not SESSION_TOKEN.fullmatch(token):
             raise AuthenticationDenied
         now = self.clock()
@@ -69,8 +69,9 @@ class OwnerSessions:
         digest = sha256(token.encode("ascii")).digest()
         if digest not in self.sessions:
             raise AuthenticationDenied
-        absolute, _ = self.sessions[digest]
-        self.sessions[digest] = (absolute, now + IDLE_SECONDS)
+        if touch:
+            absolute, _ = self.sessions[digest]
+            self.sessions[digest] = (absolute, now + IDLE_SECONDS)
         return digest
 
     def revoke(self, token: str) -> None:

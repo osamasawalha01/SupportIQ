@@ -96,6 +96,10 @@ The owner accepted React, React Router, Vite, and Tailwind for the local bilingu
 
 The owner accepted the bilingual React evidence workspace. Host the build through the existing loopback listener and keep capability authorization in the feedback repository. Keep the promoted 3,000-token retrieval profile and Streamlit fallback. The live smoke verified retrieval and fallback with persistence disabled. React feedback acceptance rests on browser fixtures and API tests. A PostgreSQL-enabled React browser session remains unverified. [Closeout and verification](STAGE_5_2_EVIDENCE_WEB.md)
 
+## Stage 5.3 React owner dashboard and live feedback
+
+The owner accepted the four bilingual React dashboard pages and the loopback HTTPS gateway. Keep browser sessions opaque and server-side, and use passive probes for automatic revalidation. The dashboard API retains authority for verified receipts and operational disclosure. The guarded live feedback trial verified exactly one persisted row after React retried the same payload. The cause of the initial missing grant remains unresolved. The first guarded shutdown smoke with the bounded listener settings exited cleanly. [Closeout and verification](STAGE_5_3_OWNER_WEB.md)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.
