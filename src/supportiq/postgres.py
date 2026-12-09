@@ -9,9 +9,21 @@ from uuid import UUID
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import URL, Engine, create_engine, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import (
+    DBAPIError,
+    IntegrityError,
+    InterfaceError,
+    OperationalError,
+    SQLAlchemyError,
+)
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 
-from supportiq.persistence import InvalidCapability, RecordConflict, UnknownEvidence
+from supportiq.persistence import (
+    GrantPersistenceError,
+    InvalidCapability,
+    RecordConflict,
+    UnknownEvidence,
+)
 from supportiq.schemas.persistence import (
     ChunkId,
     EvaluationRecord,
@@ -81,6 +93,37 @@ def _check_digest(existing: str, proposed: str) -> None:
         raise RecordConflict("operation identity already used for another payload")
 
 
+def grant_failure(error: SQLAlchemyError, stage: str) -> str:
+    if stage == "checkout" and isinstance(error, PoolTimeout):
+        return "pool_timeout"
+    state = (
+        getattr(error.orig, "sqlstate", None) if isinstance(error, DBAPIError) else None
+    )
+    if state in ("08007", "40003") and stage == "commit":
+        return "commit_unconfirmed"
+    if state == "55P03":
+        return "lock_unavailable"
+    if state == "57014":
+        return "statement_cancelled"
+    if isinstance(error, IntegrityError) or (
+        isinstance(state, str) and state.startswith(("23", "40")) and state != "40003"
+    ):
+        return "transaction_failure"
+    if stage == "commit":
+        return "commit_unconfirmed"
+    if isinstance(error, DBAPIError) and (
+        error.connection_invalidated
+        or (isinstance(state, str) and state.startswith("08"))
+        or (
+            stage == "checkout"
+            and state is None
+            and isinstance(error, (OperationalError, InterfaceError))
+        )
+    ):
+        return "connection_failure"
+    return "unknown"
+
+
 class PostgresOperationalRepository:
     def __init__(self, engine: Engine) -> None:
         self.engine = engine
@@ -98,21 +141,27 @@ class PostgresOperationalRepository:
         capability_sha256: str,
         expires_at: datetime,
     ) -> None:
-        with self.engine.begin() as conn:
-            _set_scope(conn, scope)
-            self._insert_observation(conn, scope, record)
-            conn.execute(
-                text("""
+        stage = "checkout"
+        try:
+            with self.engine.begin() as conn:
+                stage = "transaction"
+                _set_scope(conn, scope)
+                self._insert_observation(conn, scope, record)
+                conn.execute(
+                    text("""
                     INSERT INTO supportiq.feedback_capability (digest,scope,observation_id,expires_at)
                     VALUES (:digest,:scope,:observation,:expires)
                 """),
-                {
-                    "digest": capability_sha256,
-                    "scope": scope,
-                    "observation": record.observation_id,
-                    "expires": expires_at,
-                },
-            )
+                    {
+                        "digest": capability_sha256,
+                        "scope": scope,
+                        "observation": record.observation_id,
+                        "expires": expires_at,
+                    },
+                )
+                stage = "commit"
+        except SQLAlchemyError as error:
+            raise GrantPersistenceError(grant_failure(error, stage)) from None
 
     @staticmethod
     def _insert_observation(conn, scope: UUID, record: Observation) -> None:

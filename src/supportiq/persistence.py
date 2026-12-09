@@ -13,6 +13,14 @@ from supportiq.schemas.persistence import (
 )
 
 
+class GrantPersistenceError(RuntimeError):
+    """Allowlisted diagnostic for failed grant persistence."""
+
+    def __init__(self, outcome: str):
+        super().__init__(outcome)
+        self.outcome = outcome
+
+
 class RecordConflict(ValueError):
     """A previously used operation identity has a different payload."""
 

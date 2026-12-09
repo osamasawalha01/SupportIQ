@@ -54,9 +54,15 @@ from supportiq.evidence_service import (
     read_evidence_profile,
 )
 from supportiq.evidence_ui import evidence_html
-from supportiq.persistence import InvalidCapability, RecordConflict, UnknownEvidence
+from supportiq.persistence import (
+    GrantPersistenceError,
+    InvalidCapability,
+    RecordConflict,
+    UnknownEvidence,
+)
 from supportiq.retrieval import SearchHit
 from supportiq.schemas.corpus import SourceFile, SourceSpan
+from supportiq.telemetry import local_telemetry
 
 
 @pytest.fixture
@@ -582,6 +588,130 @@ def test_reported_missing_detail_does_not_mark_search_as_no_evidence(service):
         assert observation.unanswered_reason == "no_eligible_evidence"
         assert observation.citations == ()
         assert repo.submit_capability_feedback.call_count == 1
+
+
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        "connection_failure",
+        "pool_timeout",
+        "lock_unavailable",
+        "statement_cancelled",
+        "transaction_failure",
+        "commit_unconfirmed",
+        "unknown",
+        "disabled",
+        "issued",
+    ],
+)
+def test_grant_diagnostics_preserve_evidence_and_hide_payload(
+    service, tmp_path, monkeypatch, outcome
+):
+    service.profile_sha256 = "b" * 64
+    monkeypatch.setenv("SUPPORTIQ_TELEMETRY_DIR", str(tmp_path))
+    repo = None if outcome == "disabled" else Mock()
+    if outcome == "unknown":
+        repo.issue_feedback_observation.side_effect = OSError("private-provider-data")
+    elif outcome not in {"issued", "disabled"}:
+        repo.issue_feedback_observation.side_effect = GrantPersistenceError(outcome)
+    query = "private-query DNS"
+    with local_telemetry("evidence"), client_for(service, repository=repo) as client:
+        response = client.post(SEARCH, json={"query": query})
+        assert response.status_code == 200
+        result = response.json()
+        assert result["evidence"][0]["chunk_id"] == "one"
+        assert ("feedback" in result) == (outcome == "issued")
+        assert client.post(SEARCH, json={}).status_code == 422
+        assert client.get("/private-probe?key=private-query").status_code == 404
+    logs = (tmp_path / "evidence.jsonl").read_text()
+    records = [json.loads(line) for line in logs.splitlines()]
+    assert any(
+        row.get("event") == "grant_response"
+        and row["outcome"] == outcome
+        and row["request_id"] == result["request_id"]
+        and row["browser_receipt"] == "unobserved"
+        for row in records
+    )
+    assert any(row.get("outcome") == "search_failed" for row in records)
+    for secret in (
+        "private-",
+        "chunk_id",
+        "evidence_found",
+        "alert(1)",
+        "cloudflare.com",
+    ):
+        assert secret not in logs
+    if grant := result.get("feedback"):
+        assert grant["capability"] not in logs
+
+
+def test_grant_timeout_reports_late_commit_saturation_and_recovery(
+    service, tmp_path, monkeypatch
+):
+    from supportiq import evidence_api
+
+    service.profile_sha256 = "b" * 64
+    monkeypatch.setenv("SUPPORTIQ_TELEMETRY_DIR", str(tmp_path))
+    monkeypatch.setattr(evidence_api, "OBSERVATION_DEADLINE", 0.02)
+    entered, release, committed = Event(), Event(), Event()
+
+    def write(*_args):
+        entered.set()
+        assert release.wait(4)
+        committed.set()
+
+    repo = Mock()
+    repo.issue_feedback_observation.side_effect = write
+    with local_telemetry("evidence"), client_for(service, repository=repo) as client:
+        try:
+            first = client.post(SEARCH, json={"query": "DNS"}).json()
+            assert entered.is_set()
+            second = client.post(SEARCH, json={"query": "DNS"}).json()
+            assert "feedback" not in first and "feedback" not in second
+            assert repo.issue_feedback_observation.call_count == 1
+        finally:
+            release.set()
+        assert committed.wait(2)
+        monkeypatch.setattr(evidence_api, "OBSERVATION_DEADLINE", 0.35)
+        # The completion callback and the next request share the same event loop.
+        assert client.get("/health/live").status_code == 200
+        assert "feedback" in client.post(SEARCH, json={"query": "DNS"}).json()
+    records = [
+        json.loads(line)
+        for line in (tmp_path / "evidence.jsonl").read_text().splitlines()
+    ]
+    first_events = {
+        (row["event"], row["outcome"])
+        for row in records
+        if row.get("request_id") == first["request_id"]
+    }
+    assert {
+        ("grant_response", "deadline"),
+        ("grant_worker", "committed"),
+    } <= first_events
+    assert any(
+        row.get("request_id") == second["request_id"] and row["outcome"] == "busy"
+        for row in records
+    )
+
+
+def test_unavailable_telemetry_directory_does_not_change_grant_or_feedback(
+    service, tmp_path, monkeypatch
+):
+    service.profile_sha256 = "b" * 64
+    inaccessible = tmp_path / "not-a-directory"
+    inaccessible.touch()
+    monkeypatch.setenv("SUPPORTIQ_TELEMETRY_DIR", str(inaccessible))
+    repo = Mock()
+    with local_telemetry("evidence"), client_for(service, repository=repo) as client:
+        result = client.post(SEARCH, json={"query": "DNS"})
+        assert result.status_code == 200
+        capability = result.json()["feedback"]["capability"]
+        receipt = client.post(
+            FEEDBACK, json={"capability": capability, "code": "useful"}
+        )
+        assert receipt.json() == {"status": "saved"}
+        repo.submit_capability_feedback.assert_called_once()
 
 
 @pytest.mark.parametrize(

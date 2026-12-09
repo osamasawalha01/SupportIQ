@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from getpass import getpass
 from pathlib import Path
+from time import monotonic
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Request
@@ -39,6 +40,7 @@ from supportiq.schemas.dashboard import (
     OwnerLogin,
     SessionGrant,
 )
+from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
 
 SESSION = "/v1/dashboard/session"
 OPERATIONS = "/v1/dashboard/operations"
@@ -97,10 +99,12 @@ def create_dashboard_app(
         ) as worker:
             app.state.worker = worker
             app.state.pending = None
+            emit("readiness", "ready")
             yield
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    app.add_middleware(RequestTelemetry)
 
     @app.middleware("http")
     async def boundary(request: Request, call_next):
@@ -181,6 +185,13 @@ def create_dashboard_app(
             state = "unavailable"
             pending = app.state.pending
             if pending is None or pending.done():
+                started = monotonic()
+                emit(
+                    "worker",
+                    "admitted",
+                    worker="dashboard_snapshot",
+                    route="dashboard_operations",
+                )
                 pending = asyncio.get_running_loop().run_in_executor(
                     app.state.worker, guard.release, current, snapshot
                 )
@@ -190,14 +201,40 @@ def create_dashboard_app(
                     result = await asyncio.wait_for(asyncio.shield(pending), deadline)
                 except DashboardAccessDenied:
                     raise HTTPException(403, "owner_domain_denied") from None
-                except (DashboardUnavailable, TimeoutError):
-                    pass
+                except TimeoutError:
+                    emit(
+                        "worker",
+                        "deadline",
+                        worker="dashboard_snapshot",
+                        route="dashboard_operations",
+                    )
+                except DashboardUnavailable:
+                    emit(
+                        "worker",
+                        "unavailable",
+                        worker="dashboard_snapshot",
+                        route="dashboard_operations",
+                    )
                 except Exception:
                     # Keep adapter errors and tracebacks away from HTTP and access logs.
                     pass
                 else:
                     require_owner(request)
+                    emit(
+                        "worker",
+                        "completed",
+                        worker="dashboard_snapshot",
+                        route="dashboard_operations",
+                        elapsed=monotonic() - started,
+                    )
                     return result
+            else:
+                emit(
+                    "worker",
+                    "busy",
+                    worker="dashboard_snapshot",
+                    route="dashboard_operations",
+                )
         return OperationalMeasurement(
             schema_version=1,
             cohort=closed_cohort(current),
@@ -265,15 +302,18 @@ def main() -> None:
                     review_domain_id=args.domain_id,
                 ),
             )
-        uvicorn.run(
-            create_dashboard_app(Path.cwd(), sessions, guard=guard, snapshot=snapshot),
-            host="127.0.0.1",
-            port=args.port,
-            proxy_headers=False,
-            access_log=False,
-            limit_concurrency=12,
-            timeout_keep_alive=2,
-        )
+        with local_telemetry("dashboard"):
+            uvicorn.run(
+                create_dashboard_app(
+                    Path.cwd(), sessions, guard=guard, snapshot=snapshot
+                ),
+                host="127.0.0.1",
+                port=args.port,
+                proxy_headers=False,
+                access_log=False,
+                limit_concurrency=12,
+                timeout_keep_alive=2,
+            )
     except (KeyError, ValueError, OSError, ImportError) as error:
         parser.exit(
             2, f"Dashboard configuration or startup failed ({type(error).__name__}).\n"

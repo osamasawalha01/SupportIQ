@@ -31,6 +31,8 @@ from supportiq.evidence_contracts import (
 from supportiq.evidence_feedback import (
     FEEDBACK_DEADLINE,
     OBSERVATION_DEADLINE,
+    FeedbackBusy,
+    FeedbackDeadline,
     FeedbackWorker,
     query_language,
 )
@@ -42,10 +44,12 @@ from supportiq.evidence_service import (
 from supportiq.evidence_web import mount_evidence_web
 from supportiq.persistence import (
     FeedbackRepository,
+    GrantPersistenceError,
     InvalidCapability,
     RecordConflict,
     UnknownEvidence,
 )
+from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
 
 SEARCH = "/v1/evidence/search"
 FEEDBACK = "/v1/feedback"
@@ -70,11 +74,15 @@ FAILURES = {
 
 
 def event(name: str, **values) -> None:
-    LOG.info(json.dumps({"event": name, **values}, allow_nan=False))
+    try:
+        LOG.info(json.dumps({"event": name, **values}, allow_nan=False))
+    except Exception:
+        pass
 
 
 def failure(code: ErrorCode, request_id: str) -> JSONResponse:
     event("request_rejected", code=code, request_id=request_id)
+    emit("rejected", code, request_id=request_id)
     return JSONResponse(
         EvidenceError(code=code, request_id=request_id).model_dump(),
         status_code=FAILURES[code],
@@ -95,9 +103,8 @@ class SearchBodyLimit:
         ):
             await self.app(scope, receive, send)
             return
-        request_id = uuid4().hex
         limit = BODY_LIMIT if path == SEARCH else FEEDBACK_BODY_LIMIT
-        scope.setdefault("state", {})["request_id"] = request_id
+        request_id = scope.setdefault("state", {}).setdefault("request_id", uuid4().hex)
         headers = dict(scope["headers"])
         if (
             headers.get(b"content-type", b"").partition(b";")[0].strip().lower()
@@ -198,14 +205,11 @@ def create_app(
                 service = await loop.run_in_executor(executor, manager.__enter__)
             except Exception:
                 event("startup_unavailable")
+                emit("readiness", "unavailable", elapsed=perf_counter() - started)
                 yield
                 return
             app.state.worker = SerialWorker(executor, service)
-            event(
-                "startup_ready",
-                release_id=service.selected.release_id,
-                duration_ms=round((perf_counter() - started) * 1000, 3),
-            )
+            emit("readiness", "ready", elapsed=perf_counter() - started)
             try:
                 yield
             finally:
@@ -216,10 +220,12 @@ def create_app(
                     )
                 except Exception:
                     event("shutdown_cleanup_failed")
+                    emit("readiness", "cleanup_failed")
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)
     app.add_middleware(SearchBodyLimit)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+    app.add_middleware(RequestTelemetry)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, _error: RequestValidationError):
@@ -254,14 +260,35 @@ def create_app(
         if worker is None:
             return failure("not_ready", request_id)
         if worker.busy:
+            emit(
+                "worker",
+                "busy",
+                route="search",
+                worker="retrieval",
+                request_id=request_id,
+            )
             return failure("busy", request_id)
         started = perf_counter()
+        emit(
+            "worker",
+            "admitted",
+            route="search",
+            worker="retrieval",
+            request_id=request_id,
+        )
         try:
             result = await asyncio.wait_for(
                 asyncio.shield(worker.submit(body.query, request_id)),
                 timeout=deadline_seconds,
             )
         except TimeoutError:
+            emit(
+                "worker",
+                "deadline",
+                route="search",
+                worker="retrieval",
+                request_id=request_id,
+            )
             return failure("deadline_exceeded", request_id)
         except RetrievalExecutionError:
             return failure("retrieval_unavailable", request_id)
@@ -269,17 +296,17 @@ def create_app(
             return failure("integrity_error", request_id)
         except Exception:
             return failure("internal_error", request_id)
-        event(
-            "retrieval_finished",
+        emit(
+            "worker",
+            "completed",
+            route="search",
+            worker="retrieval",
             request_id=request_id,
-            status=result.status,
-            count=len(result.evidence),
-            release_id=result.release_id,
-            retrieval_ms=round(result.retrieval_ms, 3),
-            duration_ms=round((perf_counter() - started) * 1000, 3),
+            elapsed=perf_counter() - started,
         )
         feedback_worker = app.state.feedback_worker
         payload = result.model_dump(mode="json", exclude={"feedback"})
+        outcome = "disabled"
         if feedback_worker is not None:
             try:
                 grant = await feedback_worker.run(
@@ -288,10 +315,20 @@ def create_app(
                     query_language(body.query),
                     worker.service.profile_sha256,
                     deadline=OBSERVATION_DEADLINE,
+                    request_id=request_id,
+                    operation="grant",
                 )
                 payload["feedback"] = grant.model_dump(mode="json")
+                outcome = "issued"
+            except FeedbackBusy:
+                outcome = "busy"
+            except FeedbackDeadline:
+                outcome = "deadline"
+            except GrantPersistenceError as error:
+                outcome = error.outcome
             except Exception:
-                event("feedback_observation_unavailable", request_id=request_id)
+                outcome = "unknown"
+        emit("grant_response", outcome, route="search", request_id=request_id)
         return JSONResponse(
             payload,
             headers={"Cache-Control": "no-store"},
@@ -311,7 +348,12 @@ def create_app(
         if worker is None:
             return failure("feedback_unavailable", request_id)
         try:
-            await worker.run(worker.service.submit, body, deadline=FEEDBACK_DEADLINE)
+            await worker.run(
+                worker.service.submit,
+                body,
+                deadline=FEEDBACK_DEADLINE,
+                request_id=request_id,
+            )
         except InvalidCapability:
             return failure("invalid_feedback_capability", request_id)
         except UnknownEvidence:
@@ -320,7 +362,6 @@ def create_app(
             return failure("feedback_conflict", request_id)
         except Exception:
             return failure("feedback_unavailable", request_id)
-        event("feedback_saved", request_id=request_id)
         return JSONResponse(
             FeedbackReceipt(status="saved").model_dump(),
             headers={"Cache-Control": "no-store"},
@@ -373,11 +414,6 @@ def main() -> None:
         LANGCHAIN_TRACING_V2="false",
     )
     logging.basicConfig(level=logging.WARNING)
-    LOG.setLevel(logging.INFO)
-    handler = logging.StreamHandler()
-    handler.setFormatter(logging.Formatter("%(message)s"))
-    LOG.addHandler(handler)
-    LOG.propagate = False
     engine = repository = None
     if args.feedback_database:
         from getpass import getpass
@@ -404,16 +440,17 @@ def main() -> None:
             from supportiq.owner_web import mount_owner_gateway
 
             mount_owner_gateway(app, 8000)
-        uvicorn.run(
-            app,
-            host="127.0.0.1",
-            port=8000,
-            workers=1,
-            access_log=False,
-            proxy_headers=False,
-            ssl_certfile=args.owner_cert,
-            ssl_keyfile=args.owner_key,
-        )
+        with local_telemetry("evidence"):
+            uvicorn.run(
+                app,
+                host="127.0.0.1",
+                port=8000,
+                workers=1,
+                access_log=False,
+                proxy_headers=False,
+                ssl_certfile=args.owner_cert,
+                ssl_keyfile=args.owner_key,
+            )
     finally:
         if engine is not None:
             engine.dispose()

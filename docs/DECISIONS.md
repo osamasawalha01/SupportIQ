@@ -100,6 +100,10 @@ The owner accepted the bilingual React evidence workspace. Host the build throug
 
 The owner accepted the four bilingual React dashboard pages and the loopback HTTPS gateway. Keep browser sessions opaque and server-side, and use passive probes for automatic revalidation. The dashboard API retains authority for verified receipts and operational disclosure. The guarded live feedback trial verified exactly one persisted row after React retried the same payload. The cause of the initial missing grant remains unresolved. The first guarded shutdown smoke with the bounded listener settings exited cleanly. [Closeout and verification](STAGE_5_3_OWNER_WEB.md)
 
+## Stage 5.4 local observability
+
+The owner accepted opt-in local diagnostics with bounded queues, rotation, and seven-day retention. Keep grant issuance independent of browser receipt and preserve unknown and unconfirmed-commit outcomes. Telemetry stays outside application decisions and uses fixed, redacted event fields. The original missing grant remains unresolved. The accepted overhead profile isolates instrumentation using frozen CPU evidence and synthetic persistence. Earlier live receipts remain the reference for retrieval and PostgreSQL performance. [Closeout and verification](STAGE_5_4_OBSERVABILITY.md)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

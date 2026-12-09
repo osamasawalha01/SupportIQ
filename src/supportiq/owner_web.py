@@ -20,6 +20,7 @@ from supportiq import dashboard_client
 from supportiq.dashboard_auth import IDLE_SECONDS, SESSION_SECONDS
 from supportiq.evidence_web import mount_evidence_web
 from supportiq.schemas.dashboard import OwnerLogin
+from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
 
 COOKIE = "__Host-supportiq-owner"
 PREFIX = "/v1/browser-dashboard"
@@ -59,7 +60,9 @@ def mount_owner_gateway(
     async def dispatch(fn, *args):
         nonlocal pending
         if pending is not None and not pending.done():
+            emit("worker", "busy", worker="owner_gateway")
             raise dashboard_client.DashboardRejected(503)
+        emit("worker", "admitted", worker="owner_gateway")
         pending = asyncio.create_task(asyncio.to_thread(fn, *args))
         # A disconnected browser does not release the upstream slot early.
         pending.add_done_callback(
@@ -211,6 +214,7 @@ def create_owner_app(
 ) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost"])
+    app.add_middleware(RequestTelemetry)
     mount_evidence_web(app, directory)
     mount_owner_gateway(app, port, client=client, clock=clock)
     return app
@@ -225,17 +229,18 @@ def main() -> None:
     parser.add_argument("--key", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8443)
     args = parser.parse_args()
-    uvicorn.run(
-        create_owner_app(args.frontend, args.port),
-        host="127.0.0.1",
-        port=args.port,
-        ssl_certfile=args.cert,
-        ssl_keyfile=args.key,
-        proxy_headers=False,
-        access_log=False,
-        timeout_keep_alive=2,
-        timeout_graceful_shutdown=5,
-    )
+    with local_telemetry("owner"):
+        uvicorn.run(
+            create_owner_app(args.frontend, args.port),
+            host="127.0.0.1",
+            port=args.port,
+            ssl_certfile=args.cert,
+            ssl_keyfile=args.key,
+            proxy_headers=False,
+            access_log=False,
+            timeout_keep_alive=2,
+            timeout_graceful_shutdown=5,
+        )
 
 
 if __name__ == "__main__":
