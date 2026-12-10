@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-**Current gate.** The owner accepted Phase 6.2 and its independent-review corrections. Closeout covers publication and hosted CI verification for the exact commit. Live activation and Phase 6.3 remain separate gates. [Project state](PROJECT_STATE.md) · [Handover](HANDOVER.md)
+**Current gate.** Phase 6.2 is accepted. Phase 6.3 private MCP and owner UI integration is under review. Live activation and Phase 6.4 remain separate gates. [Project state](PROJECT_STATE.md) · [Handover](HANDOVER.md)
 
 Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. Stage 3 delivered the evidence-first local MVP and closed generator feasibility as a negative result. Stage 4.1 promoted the 3,000-estimated-token budget while preserving the 2,000-token rollback. Stage 4.2 reproduced the development evaluation and prepared the independent review materials. Human adjudication remains pending. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Stage 4.1 closeout](STAGE_4_1_RETRIEVAL_RUNTIME.md) · [Stage 4.2 evaluation](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
@@ -36,7 +36,7 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 | --- | --- |
 | 6.1 | Pure diagnostic contracts, owner and scope checks, destination and alias policy, and synthetic fixtures. Implemented and owner-accepted after source-bound offline verification. |
 | 6.2 | Owner-accepted bounded DNS and verified TLS, including per-family DNS outcomes, numeric-peer checks, frame limits, cancellation, and bounded worker cleanup. Live egress and native resource acceptance remain pending. [Phase 6.2 record](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md) |
-| 6.3 | After separate approval, integrate bounded MCP stdio and an owner-only bilingual diagnostics surface. Require framing and schema checks, duplicate-key rejection, scoped request correlation, revocation, and one-time result publication. |
+| 6.3 | Review the bounded private MCP bridge and bilingual owner Diagnostics panel with offline fixture evidence. [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md) |
 | 6.4 | Run separately approved CPU portability and native resource acceptance. Preserve the five-second deadline, 32 KiB result cap, and 192 MiB incremental-memory gates as provisional until measured. |
 
 HTTPS HEAD requires a separate decision after DNS and TLS acceptance. Grounded generation and streaming, independent benchmark adjudication, the expanded holdout, manual bilingual screen-reader verification, and multi-user capacity remain deferred or pending. [Security obligations](SECURITY.md#stage-6-integration-obligations)

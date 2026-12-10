@@ -1,6 +1,6 @@
 # SupportIQ architecture
 
-This document describes the supported native evidence workspace, its experimental components, and the planned diagnostic integration. The [project state](PROJECT_STATE.md) identifies the active versions and review gate. The [security guide](SECURITY.md) distinguishes enforced controls from later integration requirements.
+This document describes the supported native evidence workspace, its experimental components, and the optional diagnostic integration. The [project state](PROJECT_STATE.md) identifies the active versions and review gate. The [security guide](SECURITY.md) distinguishes enforced controls from later integration requirements.
 
 Stage 1.4 uses the verified acquisition artifact as its trust boundary. It expands literal, allowlisted partials at the same revision and records which output lines came from which source file and inclusive line range. The prepared document contract carries the acquisition category and preserves compatibility with the existing v1 document and benchmark contracts. [Preprocessing design and commands](STAGE_1_4_PREPROCESSING.md)
 
@@ -66,7 +66,7 @@ Stage 4.1 accepted and promoted the larger evidence pack after verifying the sam
 - Treat retrieved text and user input as untrusted data. Constrain source acquisition to the approved upstream and selected files. Parse MDX without executing imports, JSX, or expressions. Validate inputs, outputs, and citation identifiers at each boundary.
 - Restrict telemetry and review access. Redact secrets and personal data, limit stored content and retention, and keep the feedback workflow separate from corpus publishing. A reviewer approves any knowledge change before a new release.
 - Before deployment, verify authentication, authorization, secret handling, rate limits, least privilege, logging and retention, transport security, and isolation between scopes. Keep development and evaluation artifacts out of runtime discovery and indexing.
-- Keep Stage 6 diagnostics opt-in and outside the search path. A transport-independent policy enforces session scope, configured target IDs, allowed operations, aliases, and public destinations. Phase 6.2 adds an optional one-shot DNS/TLS worker over private framed pipes. The application mounts no diagnostic route. MCP stdio and browser integration belong to Phase 6.3. Diagnostic observations and pinned evidence retain separate contracts. [Diagnostic policy](STAGE_6_1_DIAGNOSTIC_POLICY.md) · [Phase 6.2 worker](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md)
+- Keep Stage 6 diagnostics opt-in and outside the search path. An explicitly configured HTTPS owner gateway binds one catalog target and operation to a private MCP peer. The peer delegates to the existing one-shot DNS/TLS supervisor. The gateway retains the slot until it confirms the peer and its descendants have exited. The React owner panel presents diagnostic observations separately from pinned evidence. Live activation remains an owner approval gate. [Diagnostic policy](STAGE_6_1_DIAGNOSTIC_POLICY.md) · [Phase 6.2 worker](STAGE_6_2_DIAGNOSTIC_ADAPTERS.md) · [Private bridge](STAGE_6_3_PRIVATE_MCP.md)
 
 ## Feedback and continuous monitoring
 

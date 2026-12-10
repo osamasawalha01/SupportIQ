@@ -6,6 +6,7 @@ dependencies = ["pydantic>=2.12,<3"]
 
 [project.optional-dependencies]
 diagnostics = ["dnspython==2.9.2"]
+diagnostic-mcp = ["dnspython==2.9.2", "mcp==2.3.0"]
 dense = [
     "flagembedding==1.3.5",
     "qdrant-client==1.16.2",

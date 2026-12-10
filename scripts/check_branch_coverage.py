@@ -31,6 +31,7 @@ ENROLLED_FILES = frozenset(
         "dashboard_release",
         "diagnostic_dns",
         "diagnostic_ipc",
+        "diagnostic_mcp_protocol",
         "diagnostic_policy",
         "diagnostic_supervisor",
         "diagnostic_tls",

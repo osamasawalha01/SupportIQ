@@ -4,11 +4,13 @@ import argparse
 import asyncio
 import hmac
 import re
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
 from secrets import token_urlsafe
 from time import monotonic
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
@@ -18,8 +20,11 @@ from starlette.requests import ClientDisconnect
 
 from supportiq import dashboard_client
 from supportiq.dashboard_auth import IDLE_SECONDS, SESSION_SECONDS
+from supportiq.diagnostic_bridge import DiagnosticBridge
+from supportiq.diagnostic_mcp_protocol import strict_object
 from supportiq.evidence_web import mount_evidence_web
 from supportiq.schemas.dashboard import OwnerLogin
+from supportiq.schemas.diagnostics import DEADLINE_SECONDS, DiagnosticRequest
 from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
 
 COOKIE = "__Host-supportiq-owner"
@@ -33,9 +38,11 @@ class Session:
     csrf: str = field(repr=False)
     absolute: float
     idle: float
+    diagnostic_ticket: UUID | None = None
+    pending_diagnostic_ticket: UUID | None = None
 
 
-async def read_login(request: Request) -> OwnerLogin:
+async def read_body(request: Request, limit: int) -> bytes:
     if (
         request.headers.get("content-type") != "application/json"
         or request.headers.get("content-encoding", "identity") != "identity"
@@ -44,18 +51,24 @@ async def read_login(request: Request) -> OwnerLogin:
     body = bytearray()
     async with asyncio.timeout(2):
         async for chunk in request.stream():
-            if len(body) + len(chunk) > 256:
+            if len(body) + len(chunk) > limit:
                 raise ValueError("owner request too large")
             body.extend(chunk)
-    return OwnerLogin.model_validate_json(body)
+    return bytes(body)
 
 
 def mount_owner_gateway(
-    app: FastAPI, port: int, *, client=dashboard_client, clock=monotonic
+    app: FastAPI,
+    port: int,
+    *,
+    client=dashboard_client,
+    clock=monotonic,
+    diagnostics: DiagnosticBridge | None = None,
 ) -> None:
     origin = f"https://localhost:{port}" if port != 443 else "https://localhost"
     sessions: dict[bytes, Session] = {}
     pending: asyncio.Task | None = None
+    diagnostic_owner: Session | None = None
 
     async def dispatch(fn, *args):
         nonlocal pending
@@ -82,10 +95,19 @@ def mount_owner_gateway(
             )
         )
 
+    def drop(digest: bytes) -> None:
+        session = sessions.pop(digest, None)
+        if (
+            diagnostics is not None
+            and diagnostics.active is not None
+            and session is diagnostic_owner
+        ):
+            diagnostics.active.cancel()
+
     def purge(now: float) -> None:
         for digest, session in list(sessions.items()):
             if now >= min(session.idle, session.absolute):
-                del sessions[digest]
+                drop(digest)
 
     def lookup(request: Request):
         purge(clock())
@@ -117,12 +139,20 @@ def mount_owner_gateway(
             ),
         }
 
+    def csrf_ok(request: Request, session: Session) -> bool:
+        csrf = request.headers.getlist("x-csrf-token")
+        return (
+            len(csrf) == 1
+            and HANDLE.fullmatch(csrf[0]) is not None
+            and hmac.compare_digest(csrf[0], session.csrf)
+        )
+
     @app.post(f"{PREFIX}/login", include_in_schema=False)
     async def login(request: Request):
         if not boundary(request):
             return invalid(403)
         try:
-            body = await read_login(request)
+            body = OwnerLogin.model_validate_json(await read_body(request, 256))
         except (ValueError, ValidationError, TimeoutError, ClientDisconnect):
             return invalid(400)
         started = clock()
@@ -131,9 +161,9 @@ def mount_owner_gateway(
         except dashboard_client.DashboardRejected as exc:
             return invalid(exc.status if exc.status in (400, 401, 429) else 503)
         previous, _ = lookup(request)
-        sessions.pop(previous, None)
+        drop(previous)
         if len(sessions) >= 4:
-            del sessions[next(iter(sessions))]
+            drop(next(iter(sessions)))
         handle = token_urlsafe(32)
         session = Session(
             grant.token,
@@ -160,16 +190,10 @@ def mount_owner_gateway(
         digest, session = lookup(request)
         if session is None:
             return invalid()
-        if request.method == "POST":
-            csrf = request.headers.getlist("x-csrf-token")
-            if (
-                len(csrf) != 1
-                or not HANDLE.fullmatch(csrf[0])
-                or not hmac.compare_digest(csrf[0], session.csrf)
-            ):
-                return invalid(403)
+        if request.method == "POST" and not csrf_ok(request, session):
+            return invalid(403)
         if operation == "logout":
-            del sessions[digest]
+            drop(digest)
             try:
                 await dispatch(client.sign_out, session.bearer)
             except dashboard_client.DashboardRejected:
@@ -183,7 +207,7 @@ def mount_owner_gateway(
             value = await dispatch(reads[operation], session.bearer)
         except dashboard_client.DashboardRejected as exc:
             if exc.status == 401:
-                sessions.pop(digest, None)
+                drop(digest)
                 return invalid()
             return invalid(503)
         if lookup(request)[1] is not session:
@@ -208,15 +232,202 @@ def mount_owner_gateway(
     for operation in ("operations", "logout"):
         mount(operation, "POST")
 
+    if diagnostics is None:
+        return
+
+    def diagnostic_response(payload: dict, status: int = 200):
+        return JSONResponse(payload, status, headers={"Cache-Control": "no-store"})
+
+    async def diagnostic_authorized(digest: bytes, session: Session) -> bool:
+        try:
+            await dispatch(
+                lambda bearer: client.status(bearer, passive=True), session.bearer
+            )
+        except dashboard_client.DashboardRejected as error:
+            if error.status == 401:
+                drop(digest)
+            return False
+        return sessions.get(digest) is session and clock() < min(
+            session.idle, session.absolute
+        )
+
+    @app.get(f"{PREFIX}/diagnostics", include_in_schema=False)
+    async def diagnostic_targets(request: Request):
+        if not boundary(request):
+            return diagnostic_response({"code": "denied"}, 403)
+        digest, session = lookup(request)
+        if session is None or not await diagnostic_authorized(digest, session):
+            return diagnostic_response({"code": "denied"}, 401)
+        if not diagnostics.available():
+            return diagnostic_response({"code": "unavailable"})
+        session.diagnostic_ticket = uuid4()
+        return diagnostic_response(
+            {
+                "code": "ready",
+                "ticket": str(session.diagnostic_ticket),
+                "targets": [
+                    {"target_id": t.target_id, "operations": t.operations}
+                    for t in diagnostics.policy.targets
+                ],
+            }
+        )
+
+    @app.post(f"{PREFIX}/diagnostics/{{action}}", include_in_schema=False)
+    async def diagnostic_action(request: Request, action: str):
+        nonlocal diagnostic_owner
+        deadline = clock() + DEADLINE_SECONDS
+        if action not in ("run", "cancel") or not boundary(request):
+            return diagnostic_response({"code": "denied"}, 403)
+        digest, session = lookup(request)
+        if session is None or not csrf_ok(request, session):
+            return diagnostic_response({"code": "denied"}, 403)
+        try:
+            payload = strict_object(await read_body(request, 4096))
+            ticket = UUID(payload.pop("ticket"))
+        except (
+            KeyError,
+            TypeError,
+            AttributeError,
+            ValueError,
+            TimeoutError,
+            ClientDisconnect,
+        ):
+            return diagnostic_response({"code": "invalid"}, 400)
+        if action == "cancel":
+            if payload:
+                return diagnostic_response({"code": "invalid"}, 400)
+            if session.diagnostic_ticket == ticket:
+                session.diagnostic_ticket = None
+            if session.pending_diagnostic_ticket == ticket:
+                session.pending_diagnostic_ticket = None
+            current = diagnostics.active
+            if (
+                current is not None
+                and diagnostic_owner is session
+                and current.lease.call == ticket
+            ):
+                current.cancel()
+            return diagnostic_response({"code": "cancelled"})
+        if ticket != session.diagnostic_ticket:
+            return diagnostic_response({"code": "denied"}, 403)
+        session.diagnostic_ticket = None
+        try:
+            check = DiagnosticRequest.model_validate(payload, strict=True)
+        except ValidationError:
+            return diagnostic_response({"code": "invalid"}, 400)
+        session.pending_diagnostic_ticket = ticket
+        try:
+            async with asyncio.timeout(max(0.0, deadline - clock())):
+                if not await diagnostic_authorized(digest, session):
+                    return diagnostic_response({"code": "denied"}, 403)
+            if session.pending_diagnostic_ticket != ticket:
+                return diagnostic_response({"code": "cancelled"})
+        except TimeoutError:
+            return diagnostic_response({"code": "timeout"})
+        finally:
+            if session.pending_diagnostic_ticket == ticket:
+                session.pending_diagnostic_ticket = None
+        # Keep the cancellation check and admission in the same event-loop turn.
+        try:
+            invocation = diagnostics.acquire(
+                check,
+                call=ticket,
+                revision=1,
+                expires=min(session.idle, session.absolute),
+                deadline=deadline,
+            )
+        except (OSError, ValueError):
+            return diagnostic_response({"code": "unavailable"})
+        if isinstance(invocation, str):
+            return diagnostic_response({"code": invocation})
+        diagnostic_owner = session
+
+        async def operate():
+            try:
+                result = await diagnostics.execute(invocation)
+                if result is None or invocation.cancelled:
+                    return None
+                budget = min(deadline, session.absolute, session.idle) - clock()
+                async with asyncio.timeout(max(0.0, budget)):
+                    if (
+                        await diagnostic_authorized(digest, session)
+                        and clock() < deadline
+                        and diagnostics.available()
+                        and not invocation.cancelled
+                    ):
+                        return result
+            except TimeoutError:
+                return None
+
+        task = asyncio.create_task(operate())
+        disconnected = asyncio.create_task(request.receive())
+        try:
+            while not task.done():
+                if (
+                    clock() >= deadline
+                    or lookup(request)[1] is not session
+                    or disconnected.done()
+                    or not diagnostics.available()
+                ):
+                    invocation.cancel()
+                    return diagnostic_response(
+                        {"code": "timeout" if clock() >= deadline else "cancelled"}
+                    )
+                await asyncio.wait(
+                    {task, disconnected},
+                    timeout=0.025,
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+            result = task.result()
+            if (
+                result is None
+                or disconnected.done()
+                or clock() >= deadline
+                or lookup(request)[1] is not session
+                or invocation.cancelled
+                or not diagnostics.available()
+            ):
+                code = (
+                    "timeout"
+                    if clock() >= deadline
+                    else ("cancelled" if invocation.cancelled else "unavailable")
+                )
+                return diagnostic_response({"code": code})
+            return diagnostic_response(
+                {
+                    "code": "completed",
+                    "ticket": str(ticket),
+                    "result": result.model_dump(mode="json", exclude_none=True),
+                }
+            )
+        finally:
+            disconnected.cancel()
+            if task.done():
+                diagnostics.release(invocation)
+            else:
+                invocation.cancel()
+                task.add_done_callback(lambda _: diagnostics.release(invocation))
+
 
 def create_owner_app(
-    directory: Path, port: int, *, client=dashboard_client, clock=monotonic
+    directory: Path,
+    port: int,
+    *,
+    client=dashboard_client,
+    clock=monotonic,
+    diagnostics: DiagnosticBridge | None = None,
 ) -> FastAPI:
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(_app):
+        yield
+        if diagnostics is not None:
+            await diagnostics.shutdown()
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost"])
     app.add_middleware(RequestTelemetry)
     mount_evidence_web(app, directory)
-    mount_owner_gateway(app, port, client=client, clock=clock)
+    mount_owner_gateway(app, port, client=client, clock=clock, diagnostics=diagnostics)
     return app
 
 
@@ -228,10 +439,17 @@ def main() -> None:
     parser.add_argument("--cert", type=Path, required=True)
     parser.add_argument("--key", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8443)
+    parser.add_argument("--diagnostics-catalog", type=Path)
     args = parser.parse_args()
+    diagnostics = None
+    if args.diagnostics_catalog:
+        try:
+            diagnostics = DiagnosticBridge(args.diagnostics_catalog)
+        except (OSError, ValueError):
+            pass
     with local_telemetry("owner"):
         uvicorn.run(
-            create_owner_app(args.frontend, args.port),
+            create_owner_app(args.frontend, args.port, diagnostics=diagnostics),
             host="127.0.0.1",
             port=args.port,
             ssl_certfile=args.cert,

@@ -120,6 +120,10 @@ The owner approved optional `dnspython==2.9.2` for message encoding and parsing,
 
 The owner accepted the implementation and F62-01 and F62-02 after independent review. Control frames have a separate 4 KiB limit, and unconfirmed cleanup suppresses results and retains worker capacity. This approval covers publication and hosted verification. Live trials and Phase 6.3 require separate approval. [Owner acceptance](VERIFICATION_INDEX.md#phase-62-owner-acceptance)
 
+## Phase 6.3 private MCP bridge
+
+The owner approved MCP 2.3.0 with bounded private stdio and a same-origin owner panel. A one-shot child lease confines each call to its original deadline and authorized target and operation. A separate cancellation marker and contained process cleanup preserve the supervisor's authority when protocol delivery fails. [Design and verification](STAGE_6_3_PRIVATE_MCP.md)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

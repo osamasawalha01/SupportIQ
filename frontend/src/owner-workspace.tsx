@@ -6,6 +6,7 @@ import type { DashboardReceiptViews, OperationalMeasurement } from './api/genera
 import type { DashboardSection, Locale } from './navigation'
 import { ownerCopy } from './owner-copy'
 import { OwnerMetrics } from './owner-metrics'
+import { DiagnosticsPanel } from './diagnostics-panel'
 
 type Notice = 'loading' | 'denied' | 'limited' | 'expired' | 'unavailable'
 const channelName = 'supportiq-owner-session'
@@ -204,6 +205,7 @@ export function OwnerWorkspace({ locale, page }: { locale: Locale; page: Dashboa
         <button type="button" className="secondary-action" onClick={() => void signOut()}>{copy.signOut}</button>
       </div>
       <OwnerMetrics locale={locale} page={page} view={view} status={session.status} operation={operation} />
+      {page === 'overview' && <DiagnosticsPanel key={session.csrf} locale={locale} csrf={session.csrf} />}
     </div>}
   </div>
 }

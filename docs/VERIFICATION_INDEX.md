@@ -88,6 +88,20 @@ The owner accepted Phase 6.2 and the independently reviewed F62-01 and F62-02 co
 
 Use the [CI workflow's main-branch runs](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml?query=branch%3Amain) for hosted evidence tied to the exact published commit. [Live egress, resource acceptance, and integration obligations](SECURITY.md#stage-6-integration-obligations) remain open.
 
+## Phase 6.3 offline verification
+
+The [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md) describes the fixture boundary and remaining native acceptance gates.
+
+- The Windows CPU receipt is `data/processed/phase63-verification/final-8c0cfd10e9/receipt.json` in ignored local storage. Its SHA-256 is `c9d7021257e1393023218288ab6693417109ec5ba3a12d6ae02185358abda149`. It binds 396 paths on base commit `0c9c79cecb11d75d62fead9b7c94d2a239245b13`. The pre- and post-run manifests both hash to `3a7730c92e7094217a86fd09a69b6f189a3a32aeaeda931e9dc817b04871e750`. Subsequent closeout edits are documentation-only. The non-documentation snapshot digest is `2bad4514f96273f6c5bf888e00c9ad50b6e0a6243d38b685521dcb570eb10ec2`.
+- On Python 3.12.12, 265 focused tests and 1,187 full CPU tests passed. The full suite skipped 29 tests requiring optional Qdrant or SQLAlchemy dependencies or a disposable native PostgreSQL cluster. Pure branch coverage passed all three gates at 2,753/3,216 aggregate (85.60%), 778/822 enrolled (94.65%), and 153/154 schemas (99.35%). The Phase 6.1 diagnostic policy and contract branches remained 68/68. The MCP protocol reached 52/60. The bridge and peer coverage were 39/60 and 9/16, including native Windows process startup and teardown. POSIX execution and live network behavior need separate evidence.
+- Node 26.14.0 and npm 11.21.3 passed contract regeneration, lint, strict TypeScript, seven unit tests, production build, and 12 Edge Playwright checks. API-only dependency isolation, Ruff lint and formatting, dependency checks, offline lock consistency, and whitespace passed. No hosted run was started.
+
+### Phase 6.3 independent review corrections
+
+- The corrected Windows receipt is `data/processed/phase63-verification/final-e7a10141a7/receipt.json` in ignored local storage (SHA-256 `c0707f82630a5f996c359d5a6425d5efdb5cd9896792e333d1e9a69f2be578fe`). It binds 396 paths on `0c9c79cecb11d75d62fead9b7c94d2a239245b13`. Both source manifests hash to `32321e865d556ec2c5904be0823663dbab878793eff6600008f905758b313ceb`. This index entry was added after the run and left all non-documentation fingerprints unchanged.
+- The full Windows CPU suite passed with 1,189 tests and 29 expected skips. The source-bound focused suite passed 267 tests. Pure branch coverage passed all gates at 2,761/3,224 aggregate (85.6390%), 777/822 enrolled (94.5255%), and 153/154 schemas (99.3506%). The Phase 6.1 policy and schema retained 68/68. The unchanged supervisor's collection loop recorded one fewer branch because an extra eligible poll iteration was absent in this run.
+- The React checks passed with seven unit tests and 13 Edge Playwright checks. Contract regeneration, lint, strict TypeScript, the production build, base dependency isolation, Ruff, offline lock verification, and whitespace also passed. [Corrections and catalog recovery procedure](STAGE_6_3_PRIVATE_MCP.md#independent-review-corrections)
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |

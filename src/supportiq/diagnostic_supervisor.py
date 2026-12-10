@@ -5,6 +5,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from math import isfinite
 from queue import Empty, Full, Queue
 from threading import Event, Lock, Thread
 from time import monotonic
@@ -210,7 +211,11 @@ class DiagnosticSupervisor:
         return call.done.wait(DEADLINE_SECONDS) and not call.cleanup_unconfirmed
 
     def admit(
-        self, request: DiagnosticRequest, owner: OwnerBinding | None
+        self,
+        request: DiagnosticRequest,
+        owner: OwnerBinding | None,
+        *,
+        deadline: float | None = None,
     ) -> UUID | str:
         request = DiagnosticRequest.model_validate_json(
             request.model_dump_json(exclude_unset=True)
@@ -222,6 +227,8 @@ class DiagnosticSupervisor:
             check = authorize(self._policy, request, owner, self._owner, now=started)
             if not isinstance(check, AuthorizedCheck):
                 return check
+            if deadline is not None and (not isfinite(deadline) or deadline <= started):
+                return "timeout"
             if self._active is not None:
                 if (
                     self._active.cleanup_unconfirmed
@@ -238,7 +245,9 @@ class DiagnosticSupervisor:
                 target=check.target,
                 resolver=self._policy.resolver_address,
                 started=started,
-                deadline=started + DEADLINE_SECONDS,
+                deadline=min(started + DEADLINE_SECONDS, deadline)
+                if deadline is not None
+                else started + DEADLINE_SECONDS,
             )
             call = _Call(call_id, check, start)
             self._active = call

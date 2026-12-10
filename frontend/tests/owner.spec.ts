@@ -29,7 +29,8 @@ const receipt = {
   local_generation: { state: 'unavailable', reason: 'missing' }, groq_generation: { state: 'unavailable', reason: 'missing' },
 } satisfies DashboardReceiptViews
 
-type Harness = { owner: boolean; suppressed: boolean; operations: number; remaining: number; delay?: Promise<void>; evaluationDelay?: () => Promise<void> }
+type Harness = { owner: boolean; suppressed: boolean; operations: number; remaining: number; delay?: Promise<void>; evaluationDelay?: () => Promise<void>;
+  diagnostics?: boolean; diagnosticRuns?: number; diagnosticCancels?: number; diagnosticDelay?: Promise<void> }
 
 const test = base.extend<{ harness: Harness }>({
   harness: async ({ context }, use) => {
@@ -60,6 +61,27 @@ const test = base.extend<{ harness: Harness }>({
         if (action === 'evaluation') {
           await state.evaluationDelay?.()
           return route.fulfill({ json: receipt })
+        }
+        if (action.startsWith('diagnostics')) {
+          if (!state.diagnostics) return route.fulfill({ status: 404 })
+          const ticket = '00000000-0000-4000-8000-000000000001'
+          if (action === 'diagnostics') return route.fulfill({
+            json: { code: 'ready', ticket, targets: [{ target_id: 'edge', operations: ['dns_lookup', 'tls_check'] }] },
+          })
+          expect(route.request().headers()['x-csrf-token']).toBe(csrf)
+          const payload = route.request().postDataJSON()
+          expect(payload.ticket).toBe(ticket)
+          if (action === 'diagnostics/cancel') {
+            state.diagnosticCancels = (state.diagnosticCancels ?? 0) + 1
+            return route.fulfill({ json: { code: 'cancelled' } })
+          }
+          state.diagnosticRuns = (state.diagnosticRuns ?? 0) + 1
+          await state.diagnosticDelay
+          return route.fulfill({ json: { code: 'completed', ticket, result: {
+            schema_version: 1, target_id: payload.target_id, operation: 'dns_lookup', code: 'observed',
+            measured_at_utc: '2030-01-01T00:00:00Z', duration_ms: 12,
+            observation: { operation: 'dns_lookup', record_type: 'AAAA', records: [{ value: '2001:db8::1', ttl_seconds: 60 }] },
+          } } }).catch(() => {})
         }
         return route.fulfill({ json: { csrf, remaining_ms: state.remaining, status: { schema_version: 1, status: 'ready', persistence: 'configured' } } })
       }
@@ -121,6 +143,62 @@ test('withholds a receipt arriving after the session deadline', async ({ page, h
   await expect(page.getByText('Owner access expired. Sign in again.')).toBeVisible()
   await expect(page.getByRole('table')).toHaveCount(0)
   expect(await page.locator('html').getAttribute('data-owner-view-disclosed')).toBeNull()
+})
+
+test('runs an explicit Arabic diagnostic and isolates its technical literals', async ({ page, harness }) => {
+  harness.owner = true
+  harness.diagnostics = true
+  await page.setViewportSize({ width: 320, height: 840 })
+  await page.goto(`${origin}/ar/dashboard`)
+  await page.getByLabel('نوع السجل').selectOption('AAAA')
+  expect(harness.diagnosticRuns ?? 0).toBe(0)
+  const run = page.getByRole('button', { name: 'شغّل الفحص' })
+  await run.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('2001:db8::1')).toHaveAttribute('dir', 'ltr')
+  await expect(page.getByRole('status')).toContainText('سُجّلت الملاحظة')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('cancels a pending diagnostic and withholds its delayed reply', async ({ page, harness }) => {
+  harness.owner = true
+  harness.diagnostics = true
+  let release = () => {}
+  harness.diagnosticDelay = new Promise<void>(resolve => { release = resolve })
+  try {
+    await page.goto(`${origin}/en/dashboard`)
+    await page.getByLabel('Record type').selectOption('AAAA')
+    await page.getByRole('button', { name: 'Run check' }).click()
+    await expect.poll(() => harness.diagnosticRuns).toBe(1)
+    await page.getByRole('button', { name: 'Cancel check' }).click()
+    await expect.poll(() => harness.diagnosticCancels).toBe(1)
+    release()
+    await expect(page.getByRole('status')).toContainText('Diagnostic cancelled')
+    await expect(page.getByText('2001:db8::1')).toHaveCount(0)
+  } finally { release() }
+})
+
+test('discards a diagnostic reply while hidden and allows another check', async ({ page, harness }) => {
+  harness.owner = true
+  harness.diagnostics = true
+  let release = () => {}
+  harness.diagnosticDelay = new Promise<void>(resolve => { release = resolve })
+  try {
+    await page.goto(`${origin}/en/dashboard`)
+    await page.getByLabel('Record type').selectOption('AAAA')
+    const run = page.getByRole('button', { name: 'Run check' })
+    await run.click()
+    await expect.poll(() => harness.diagnosticRuns).toBe(1)
+    // Model a reply arriving before the owner workspace processes visibilitychange.
+    await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, value: true }))
+    release()
+    await expect(run).toBeEnabled()
+    await expect(page.getByText('2001:db8::1')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Cancel check' })).toHaveCount(0)
+    await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, value: false }))
+    await run.click()
+    await expect(page.getByText('2001:db8::1')).toBeVisible()
+  } finally { release() }
 })
 
 test('clears protected results after logout, history restore, expiry and delayed responses', async ({ page, context, harness }) => {
