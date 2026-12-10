@@ -4,12 +4,12 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-| Item | Accepted Phase 6.1 checkpoint |
+| Item | Recorded checkpoint |
 | --- | --- |
 | Stage 5 release baseline | Stage 5 closed at `9e4558b2fabab102e485270f251a1b448a4e5948`. Public main and hosted CI #19 were verified in the accepted continuity audit. The released application archive retains this identity. |
 | Accepted release | Native Windows application archive `supportiq-9e4558b-windows.zip`; exact digests and verification are in the [verification index](VERIFICATION_INDEX.md#stage-55-final-release). |
 | Phase 6.1 | The owner accepted the continuity baseline, permanent documentation, and deterministic diagnostic implementation after independent review of the [source-bound verification](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance). Acceptance covers closeout, commit, push, and verification of hosted CI for that commit. |
-| Current gate | The owner accepted Phase 6.3 at `93c2d66` and independently verified CI #22. The Phase 6.4 disconnected fixture and resource results passed. Offline native trace review is partial because UDP control visibility was unconfirmed. Owner review remains open. [Phase 6.4 record](STAGE_6_4_NATIVE_ACCEPTANCE.md) |
+| Current gate | Stage 6 implementation is complete and owner-accepted through Phase 6.3 at `93c2d66`, with CI #22 independently verified. Phase 6.4 passed the disconnected fixture and resource checks. A separate observer run qualified all four loopback controls. The original fixture capture's UDP evidence remains partial. The owner deferred controlled live acceptance because no independently verified, isolated default-deny network is available. [Stage 6 closeout](STAGE_6_4_NATIVE_ACCEPTANCE.md) · [Deferred trial](STAGE_6_4_LIVE_ACCEPTANCE_PLAN.md) |
 
 ## Capability status
 
@@ -22,8 +22,9 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 | Experimental | Retained offline LangGraph/Ollama and opt-in Groq evaluation paths, dense model comparisons, alternative retrieval variants, and custody tooling. These preserve reproducibility. |
 | Rejected for adoption | Tested BGE reranking, tested automated incident merging, and tested generation or synthesis configurations that missed their gates. Reopen only with new evidence and owner approval. |
 | Disabled or deferred | Generated answers and safe answer streaming are disabled. Expanded held-out construction, cross-split verification, sealing, independent benchmark adjudication, and Docker deployment are deferred. |
-| Under review | Phase 6.4 disconnected fixtures and partial native trace verification. |
-| Planned | Separately approved live resolver and target acceptance, with verified TCP and UDP observer coverage. HTTPS HEAD requires a separate decision. |
+| Accepted synthetic and observer evidence | Phase 6.4 passed the disconnected fixtures. A separate targeted capture qualified TCP and UDP loopback visibility for both IP families. |
+| Deferred | Controlled live DNS/TLS acceptance and external-interface evidence. A new owner decision and a verified restricted route are required to resume. HTTPS HEAD remains a separate future decision. |
+| Proposed next milestone | Package the supported evidence-first workspace as a portfolio release and reproducible demo for owner review. [Roadmap proposal](ROADMAP.md#proposed-next-milestone) |
 
 ## Active inputs and limits
 

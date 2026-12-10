@@ -124,6 +124,10 @@ The owner accepted the implementation and F62-01 and F62-02 after independent re
 
 The owner approved MCP 2.3.0 with bounded private stdio and a same-origin owner panel. A one-shot child lease confines each call to its original deadline and authorized target and operation. A separate cancellation marker and contained process cleanup preserve the supervisor's authority when protocol delivery fails. [Design and verification](STAGE_6_3_PRIVATE_MCP.md)
 
+## Phase 6.4 controlled live acceptance deferral
+
+The owner deferred the approved DNS/TLS trial on 2026-12-10 because an independently verified isolated default-deny route is unavailable. The owner declined the temporary host firewall path requiring full snapshot restoration. Preserve the accepted implementation, successful disconnected fixtures, separate loopback observer qualification, and original trace limitations. Keep diagnostics disabled by default. Require a new owner decision, a verified restricted route, fresh resource preflight and observer controls, and the original security, resource, and cleanup gates before any future live acceptance. HTTPS HEAD requires its own decision. [Stage 6 closeout](STAGE_6_4_NATIVE_ACCEPTANCE.md) · [Preserved trial contract](STAGE_6_4_LIVE_ACCEPTANCE_PLAN.md)
+
 ## Open decisions
 
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

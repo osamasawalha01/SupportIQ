@@ -15,7 +15,7 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
    ```
 
 3. Read the [verification index](VERIFICATION_INDEX.md) and the relevant stage reports. Distinguish verified source, saved execution output, documented historical claims, owner reports, inferences, and gaps. Compare worktree fingerprints with recorded snapshots where they affect the task. Use the [engineering log](ENGINEERING_LOG.md) before repeating an experiment or diagnosing a recurring symptom.
-4. Check the latest explicit owner instruction. The owner accepted Phase 6.3 and approved disconnected Phase 6.4 fixtures. The recorded fixture gates passed. UDP positive-control visibility remains open. New captures, live target activation, commits, and pushes require separate approval.
+4. Check the latest explicit owner instruction. Stage 6 implementation is accepted through Phase 6.3. The disconnected Phase 6.4 fixtures passed, and a separate observer run verified TCP and UDP over both loopback families. The original fixture capture's UDP evidence remains partial. The owner deferred live DNS/TLS acceptance. Keep diagnostics disabled by default. A future live trial requires new owner approval and an independently verified isolated default-deny route.
 
 ## Mandatory phase closeout
 
@@ -27,4 +27,4 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
 
 ## First review to resume
 
-Open the [Phase 6.4 record](STAGE_6_4_NATIVE_ACCEPTANCE.md), the [source-bound receipt index](VERIFICATION_INDEX.md#phase-64-disconnected-fixture-and-trace-review), and the [live integration obligations](SECURITY.md#stage-6-integration-obligations). Preserve the earlier Phase 6.3 reports and local trace artifacts.
+Open the [Stage 6 closeout](STAGE_6_4_NATIVE_ACCEPTANCE.md), the [preparation receipt index](VERIFICATION_INDEX.md#phase-64-live-preparation), and the [proposed portfolio milestone](ROADMAP.md#proposed-next-milestone). Preserve the Phase 6.3 reports, fixture and observer receipts, and disabled trial catalog. The isolated network requirement remains unsatisfied. The historical firewall runbook is preparation evidence. The owner declined full policy snapshot restoration. Await owner approval before beginning portfolio release work.

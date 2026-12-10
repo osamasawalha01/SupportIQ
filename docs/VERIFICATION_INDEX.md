@@ -105,7 +105,27 @@ The [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md) describes the fixture boundary 
 ## Phase 6.4 disconnected fixture and trace review
 
 - The owner accepted Phase 6.3 and independently verified hosted CI #22 at `93c2d66da721f0c11de364f39bccb59432cd77ac`. The Phase 6.4 run used this exact commit. Its fixture receipt SHA-256 is `34d325283f1e2f49f86e92cd5883ddf27a212e1225699115eb9ef209ca87c788`. Both source manifests hash to `06a5e462346b99ec443c71ea2dd6291208d20a996a81b97d02405d35671abe6e`. The receipts and original traces remain in ignored local run directory `data/processed/phase64-fixture/run-7c68421d258a4c3b9b682309fa4095da`.
-- `native-trace-review.json` in that directory hashes to `b7b75067e9ed992448bae25195425dc32b60312c98e1685cbd6ca7cabaa3db6b`. It binds both ETLs, receipt, source manifests and shutdown markers. All 30 fixtures passed. All 96 diagnostic child lifetimes fit both capture windows. No event or buffer loss was reported. TCP control visibility was verified, and UDP control visibility remains open. The Phase 6.3 CPU and frontend evidence carries forward for unchanged application code. [Measurements and trace limitations](STAGE_6_4_NATIVE_ACCEPTANCE.md)
+- `native-trace-review.json` in that directory hashes to `b7b75067e9ed992448bae25195425dc32b60312c98e1685cbd6ca7cabaa3db6b`. It binds both ETLs, receipt, source manifests and shutdown markers. All 30 fixtures passed. All 96 diagnostic child lifetimes fit both capture windows. No event or buffer loss was reported. TCP control visibility was verified in this capture. Its UDP control remains unattributed. The Phase 6.3 CPU and frontend evidence carries forward for unchanged application code. [Measurements and trace limitations](STAGE_6_4_NATIVE_ACCEPTANCE.md)
+
+### Phase 6.4 targeted loopback observer
+
+The separate `data/processed/phase64-fixture/observer-udp-control-02` run passed four of four loopback controls at `4d9184c536cc30f5f593d764ad1f052e8aaf605d`. The ETL SHA-256 is `19edad12a8668344bbc44abb2612518b0378697f55c6f9ede1583658524ff163`. The `observer-review.json` SHA-256 is `7c668beb5416959a7c64cc4097a4f63fd00192ac8599bf8ddfc3505b947e9aac`. The receipt, its seven artifact hashes, and these five source fingerprints were verified. The preserved failed `observer-udp-control-01/capture.json` SHA-256 is `420b6bfe2215b0ef2ec1f9fc1a68b52b8b8e3dc23b40612256046225e219baf9`. [Control results and UTC verification](STAGE_6_4_NATIVE_ACCEPTANCE.md#targeted-loopback-observer-validation)
+
+| Source | SHA-256 |
+| --- | --- |
+| Ignored `observer.py` | `1f8769ea18196bd90d984d76e7dfede7c972fd23a7de41c720a9e602dff07baf` |
+| Ignored `read-etl.py` | `7e9809e426b651144c69be7f5a01d2b962916886332d1453a708525f9209403e` |
+| `scripts/stage43_memory_guard.py` | `626d22a2ce687cf9f63cf8f350b1b2a0eef259fd486bc2f87e0d813f5360b574` |
+| `scripts/stage43_pdh.py` | `7df4c8eb47ace75ae67be78b034acd08f4efeb7402eb86e847444ba22c54c32a` |
+| `scripts/stage55_trial.py` | `ac9ff51b12a968bc6f1bba388722a98f4e8a48510441fe169ef181e3af2a0ef1` |
+
+### Phase 6.4 live preparation
+
+The owner approved `one.one.one.one.` via `1.1.1.1:53`, with at most three serial requests and one TLS handshake to `1.0.0.1:443`. The preparation receipt is `data/processed/phase64-fixture/live-preparation/preparation.json` (ignored), SHA-256 `e6dffc38db13694c0276f1e12349634862a0c33f9b18c5181761d7fc16e8f6c3`. It records source commit `4d9184c536cc30f5f593d764ad1f052e8aaf605d`, the unchanged observer fingerprint, the exact three requests and the disabled catalog SHA-256 `0475355ff1f3895d41e39fdad23d1ba7baece2e73f8d3f8478d78f10501bd2bf`. The offline policy checks passed under Python 3.12.12 with the pinned optional packages present. Route verification blocked admission. Zero diagnostic requests, TLS handshakes, or collectors ran. Live resource measures and egress evidence remain unavailable. [Operator preflight and gates](STAGE_6_4_LIVE_ACCEPTANCE_PLAN.md#preparation-and-route-status)
+
+The owner subsequently approved Wi-Fi as the only live interface. Windows PowerShell 5.1.26100.10248 passed the ignored `test-firewall-window.ps1` offline checks against `firewall-window.ps1` SHA-256 `6720df244c73b972fc228a1d0488088a0769c56fd10d8dad2f4f2b6145b7affe`. Mocks verified that broader, inherited or mis-scoped allows are rejected and that narrow rollback restores only recorded entries and reports failures. Preparation ended before elevated policy setup, WFP verification, resource sampling, or fresh observer capture. No Windows firewall changes were applied. [Wi-Fi policy preparation](STAGE_6_4_LIVE_ACCEPTANCE_PLAN.md#preparation-and-route-status)
+
+The owner reported unconfigured local firewall profile values and declined full snapshot restoration. On 2026-12-10 the owner deferred controlled live acceptance because no independently verified isolated default-deny network was available. The preparation is historical and supplied no live DNS or TLS observations, external-interface trace, or live resource measurements. The source-bound fixture and separate loopback observer receipts retain their original results and scope. [Stage 6 closeout](STAGE_6_4_NATIVE_ACCEPTANCE.md)
 
 ## Historical evidence map
 
