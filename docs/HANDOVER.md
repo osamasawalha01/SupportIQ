@@ -15,7 +15,7 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
    ```
 
 3. Read the [verification index](VERIFICATION_INDEX.md) and the relevant stage reports. Distinguish verified source, saved execution output, documented historical claims, owner reports, inferences, and gaps. Compare worktree fingerprints with recorded snapshots where they affect the task. Use the [engineering log](ENGINEERING_LOG.md) before repeating an experiment or diagnosing a recurring symptom.
-4. Check the latest explicit owner instruction. The owner approved Phase 6.3 private MCP and owner UI work with offline fixtures. Review its exact verification before any commit. A live trial, deployment, or Phase 6.4 requires separate approval.
+4. Check the latest explicit owner instruction. The owner accepted Phase 6.3 and approved disconnected Phase 6.4 fixtures. The recorded fixture gates passed. UDP positive-control visibility remains open. New captures, live target activation, commits, and pushes require separate approval.
 
 ## Mandatory phase closeout
 
@@ -27,4 +27,4 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
 
 ## First review to resume
 
-Open the [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md), its [review corrections](STAGE_6_3_PRIVATE_MCP.md#independent-review-corrections), and the [live integration obligations](SECURITY.md#stage-6-integration-obligations). The [verification index](VERIFICATION_INDEX.md#phase-63-offline-verification) retains both source snapshots and their evidence limits.
+Open the [Phase 6.4 record](STAGE_6_4_NATIVE_ACCEPTANCE.md), the [source-bound receipt index](VERIFICATION_INDEX.md#phase-64-disconnected-fixture-and-trace-review), and the [live integration obligations](SECURITY.md#stage-6-integration-obligations). Preserve the earlier Phase 6.3 reports and local trace artifacts.

@@ -9,7 +9,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 | Stage 5 release baseline | Stage 5 closed at `9e4558b2fabab102e485270f251a1b448a4e5948`. Public main and hosted CI #19 were verified in the accepted continuity audit. The released application archive retains this identity. |
 | Accepted release | Native Windows application archive `supportiq-9e4558b-windows.zip`; exact digests and verification are in the [verification index](VERIFICATION_INDEX.md#stage-55-final-release). |
 | Phase 6.1 | The owner accepted the continuity baseline, permanent documentation, and deterministic diagnostic implementation after independent review of the [source-bound verification](VERIFICATION_INDEX.md#phase-61-source-bound-owner-acceptance). Acceptance covers closeout, commit, push, and verification of hosted CI for that commit. |
-| Current gate | The owner accepted Phase 6.2 at `0c9c79c` and independently verified CI #21. Phase 6.3 remains under owner review after the F63-01 and F63-02 corrections. Live activation and Phase 6.4 require separate approval. [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md) |
+| Current gate | The owner accepted Phase 6.3 at `93c2d66` and independently verified CI #22. The Phase 6.4 disconnected fixture and resource results passed. Offline native trace review is partial because UDP control visibility was unconfirmed. Owner review remains open. [Phase 6.4 record](STAGE_6_4_NATIVE_ACCEPTANCE.md) |
 
 ## Capability status
 
@@ -18,12 +18,12 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 | Implemented and supported | Trusted local evidence search with bilingual React and Streamlit fallback, source-mapped Cloudflare excerpts, verified index, 3,000-estimated-token profile, and one active search with explicit busy responses. |
 | Implemented, opt-in | Native PostgreSQL operations and structured feedback, owner knowledge-gap review with deterministic buckets, CPU dashboard with historical receipts and guarded operational aggregates, and bounded redacted telemetry. |
 | Implemented and owner-accepted | Phase 6.1 v1 diagnostic contracts and deterministic policy. |
-| Implemented and owner-accepted | Phase 6.2 optional DNS/TLS adapters and single-worker supervision. The application mounts no diagnostic route and ships with live diagnostics disabled. |
+| Implemented and owner-accepted | Phase 6.2 optional DNS/TLS adapters and single-worker supervision, plus the Phase 6.3 private MCP bridge and bilingual owner Diagnostics panel. Diagnostics remain disabled by default. |
 | Experimental | Retained offline LangGraph/Ollama and opt-in Groq evaluation paths, dense model comparisons, alternative retrieval variants, and custody tooling. These preserve reproducibility. |
 | Rejected for adoption | Tested BGE reranking, tested automated incident merging, and tested generation or synthesis configurations that missed their gates. Reopen only with new evidence and owner approval. |
 | Disabled or deferred | Generated answers and safe answer streaming are disabled. Expanded held-out construction, cross-split verification, sealing, independent benchmark adjudication, and Docker deployment are deferred. |
-| Under review | Private MCP stdio and bilingual owner Diagnostics panel. Diagnostics remain disabled by default. |
-| Planned | Phase 6.4 native acceptance. HTTPS HEAD requires a separate decision. |
+| Under review | Phase 6.4 disconnected fixtures and partial native trace verification. |
+| Planned | Separately approved live resolver and target acceptance, with verified TCP and UDP observer coverage. HTTPS HEAD requires a separate decision. |
 
 ## Active inputs and limits
 

@@ -102,6 +102,11 @@ The [Phase 6.3 record](STAGE_6_3_PRIVATE_MCP.md) describes the fixture boundary 
 - The full Windows CPU suite passed with 1,189 tests and 29 expected skips. The source-bound focused suite passed 267 tests. Pure branch coverage passed all gates at 2,761/3,224 aggregate (85.6390%), 777/822 enrolled (94.5255%), and 153/154 schemas (99.3506%). The Phase 6.1 policy and schema retained 68/68. The unchanged supervisor's collection loop recorded one fewer branch because an extra eligible poll iteration was absent in this run.
 - The React checks passed with seven unit tests and 13 Edge Playwright checks. Contract regeneration, lint, strict TypeScript, the production build, base dependency isolation, Ruff, offline lock verification, and whitespace also passed. [Corrections and catalog recovery procedure](STAGE_6_3_PRIVATE_MCP.md#independent-review-corrections)
 
+## Phase 6.4 disconnected fixture and trace review
+
+- The owner accepted Phase 6.3 and independently verified hosted CI #22 at `93c2d66da721f0c11de364f39bccb59432cd77ac`. The Phase 6.4 run used this exact commit. Its fixture receipt SHA-256 is `34d325283f1e2f49f86e92cd5883ddf27a212e1225699115eb9ef209ca87c788`. Both source manifests hash to `06a5e462346b99ec443c71ea2dd6291208d20a996a81b97d02405d35671abe6e`. The receipts and original traces remain in ignored local run directory `data/processed/phase64-fixture/run-7c68421d258a4c3b9b682309fa4095da`.
+- `native-trace-review.json` in that directory hashes to `b7b75067e9ed992448bae25195425dc32b60312c98e1685cbd6ca7cabaa3db6b`. It binds both ETLs, receipt, source manifests and shutdown markers. All 30 fixtures passed. All 96 diagnostic child lifetimes fit both capture windows. No event or buffer loss was reported. TCP control visibility was verified, and UDP control visibility remains open. The Phase 6.3 CPU and frontend evidence carries forward for unchanged application code. [Measurements and trace limitations](STAGE_6_4_NATIVE_ACCEPTANCE.md)
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |
