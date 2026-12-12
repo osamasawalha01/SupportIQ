@@ -1,0 +1,9 @@
+# Cloudflare corpus and index attribution
+
+Cloudflare and its contributors created the upstream [Cloudflare Developer Documentation](https://developers.cloudflare.com/). This bundle uses revision [`be75601da344ef0b015d0c3b6d31b97b26f684cd`](https://github.com/cloudflare/cloudflare-docs/tree/be75601da344ef0b015d0c3b6d31b97b26f684cd). The documentation and other content are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and upstream code is licensed under MIT, except where otherwise noted. See the [pinned license and legal notices](https://github.com/cloudflare/cloudflare-docs/blob/be75601da344ef0b015d0c3b6d31b97b26f684cd/README.md#license-and-legal-notices).
+
+The corpus release directory under `data/processed/releases/cloudflare` carries the upstream `LICENSE`, `LICENSE-CODE`, and `README.md` verbatim in `inputs/notices`. The release manifest, acquisition record, document records, and chunk records preserve source URLs, revision, paths, source ranges, and attribution. Qdrant point payloads identify the release and chunk. Use the chunk records to resolve the original sources and notices when sharing excerpts or the index.
+
+SupportIQ selected articles, normalized MDX, expanded reviewed partials, enriched metadata, split the text into chunks, and produced dense embeddings and a Qdrant index. External media and content with unresolved rights were excluded from the prepared corpus. Application evidence restrictions govern retrieval use and leave the upstream licensing rights in place. The upstream licenses do not grant trademark rights, and this distribution is independent of Cloudflare.
+
+The pinned Qwen/Qwen3-Embedding-0.6B model produced the indexed vectors. Obtain the weights separately from the [pinned Apache-2.0 model release](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3). Model weights are absent from this bundle.

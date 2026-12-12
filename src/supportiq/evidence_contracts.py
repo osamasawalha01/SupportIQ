@@ -95,6 +95,8 @@ class EvidenceError(Contract):
 class Health(Contract):
     status: Literal["live", "ready", "unavailable"]
     release_id: str | None = None
+    compute_device: Literal["cpu", "cuda"] | None = None
+    problem: Literal["cuda_unavailable"] | None = None
 
 
 def pinned_source_url(span: SourceSpan) -> str:

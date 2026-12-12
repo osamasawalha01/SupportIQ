@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { search, sourceUrl, submitFeedback } from './api/evidence'
+import { computeStatus, search, sourceUrl, submitFeedback } from './api/evidence'
 import type { Failure } from './api/evidence'
 import type { EvidenceResult, FeedbackCode, FeedbackGrant, FeedbackSubmission } from './api/generated/evidence/types.gen'
 import type { Locale } from './navigation'
@@ -22,8 +22,16 @@ export function SupportWorkspace({ locale }: { locale: Locale }) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<ReturnType<typeof searchFailure>>()
   const [result, setResult] = useState<EvidenceResult>()
+  const [device, setDevice] = useState<Awaited<ReturnType<typeof computeStatus>>>()
   const current = useRef<AbortController | null>(null)
   useEffect(() => () => current.current?.abort(), [])
+  useEffect(() => {
+    const controller = new AbortController()
+    void computeStatus(controller.signal).then((value) => {
+      if (!controller.signal.aborted) setDevice(value)
+    })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const grant = result?.feedback
@@ -63,6 +71,10 @@ export function SupportWorkspace({ locale }: { locale: Locale }) {
 
   return (
     <div className="mt-6">
+      {device === 'cuda_unavailable' && <p className="mb-3 text-red-900" role="alert">{copy.cudaUnavailable}</p>}
+      {(device === 'cpu' || device === 'cuda') && <p className="mb-3 text-sm text-ink-muted">
+        {copy.compute} <bdi dir="ltr">{device === 'cpu' ? 'CPU' : 'NVIDIA CUDA'}</bdi>
+      </p>}
       <form onSubmit={run} className="grid gap-3">
         <label className="font-semibold" htmlFor="support-query">{copy.label}</label>
         <textarea id="support-query" className="field resize-y" dir="auto" rows={3} value={query}

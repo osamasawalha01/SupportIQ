@@ -76,6 +76,28 @@ def package_inputs(tmp_path, monkeypatch):
     return repository, commit, frontend
 
 
+def test_review_package_fingerprints_current_allowlisted_source(
+    tmp_path, package_inputs, monkeypatch
+):
+    repository, commit, frontend = package_inputs
+    monkeypatch.setattr(deployment, "REVIEWER_PATHS", ("QUICKSTART.md",))
+    (repository / "QUICKSTART.md").write_text("Reviewer instructions", encoding="utf-8")
+    first, second = tmp_path / "review-a", tmp_path / "review-b"
+    digest = deployment.build_review(repository, frontend, first)
+    assert digest == deployment.build_review(repository, frontend, second)
+    manifest = deployment.verify(first, digest)
+    assert manifest.commit == commit
+    assert manifest.review_source_sha256 == deployment.review_source_digest(
+        manifest.files
+    )
+    assert (first / "uv.lock").read_text(encoding="utf-8") == "modified lock"
+    assert "src/supportiq/private-development.py" not in manifest.files
+    assert b"Reviewer instructions" in (first / "QUICKSTART.md").read_bytes()
+    archive = tmp_path / "review.zip"
+    deployment.archive(first, digest, archive)
+    assert deployment.unpack(archive, digest, tmp_path / "extracted") == manifest
+
+
 def test_packages_repeat_identically_and_verify_against_separate_checksum(
     tmp_path, package_inputs
 ):

@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Literal
 
+from supportiq.compute_device import ComputeMode
 from supportiq.data.chunk_models import ChunkRecord
 from supportiq.data.hybrid_baseline import open_pinned_live
 from supportiq.data.hybrid_retrieval import HybridRetriever
@@ -18,6 +19,7 @@ from supportiq.data.retrieval_context import (
     SelectedRetrieval,
     retrieve_context,
 )
+from supportiq.dense_encoder import Device
 from supportiq.evidence_contracts import EvidenceItem, EvidenceResult
 from supportiq.rag_evidence import issue_evidence
 from supportiq.retrieval import Retriever
@@ -71,11 +73,13 @@ class EvidenceService:
         *,
         evidence_budget: Literal[2000, 3000] | None = None,
         profile_sha256: str | None = None,
+        compute_device: Device | None = None,
     ) -> None:
         self.selected = selected
         self.scope = scope
         self.retriever = retriever
         self.profile_sha256 = profile_sha256
+        self.compute_device = compute_device
         self.evidence_budget = (
             selected.estimated_token_budget
             if evidence_budget is None
@@ -125,7 +129,10 @@ class EvidenceService:
 
 @contextmanager
 def open_evidence_service(
-    root: Path, *, profile: EvidenceProfile = DEFAULT_EVIDENCE_PROFILE
+    root: Path,
+    *,
+    profile: EvidenceProfile = DEFAULT_EVIDENCE_PROFILE,
+    compute_mode: ComputeMode = "auto",
 ):
     selected, evidence_budget, profile_sha256 = _verified_profile(root, profile)
     lexical_bytes = regular_file(
@@ -153,8 +160,14 @@ def open_evidence_service(
         "index_vectors_sha256": selected.index_vectors_sha256,
     }
     with open_pinned_live(
-        root, bundle, scope, lexical_config, receipt, "qwen3-0.6b"
-    ) as (lexical, dense, _encoder):
+        root,
+        bundle,
+        scope,
+        lexical_config,
+        receipt,
+        "qwen3-0.6b",
+        compute_mode=compute_mode,
+    ) as (lexical, dense, encoder):
         retriever = HybridRetriever(
             lexical,
             dense,
@@ -168,6 +181,7 @@ def open_evidence_service(
             retriever,
             evidence_budget=evidence_budget,
             profile_sha256=profile_sha256,
+            compute_device=encoder.device,
         )
         service.search("Cloudflare DNS records", "startup")
         yield service

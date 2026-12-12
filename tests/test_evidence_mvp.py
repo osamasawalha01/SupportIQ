@@ -147,14 +147,16 @@ def test_stage41_promoted_profile_matches_the_evaluation_receipts():
 
 
 @pytest.mark.parametrize(
-    ("flags", "expected"),
+    ("flags", "expected", "compute_mode"),
     [
-        ([], CANDIDATE_PROFILE),
-        (["--profile", "selected"], "selected"),
+        ([], CANDIDATE_PROFILE, "auto"),
+        (["--profile", "selected"], "selected", "auto"),
+        (["--compute-device", "cpu"], CANDIDATE_PROFILE, "cpu"),
+        (["--compute-device", "cuda"], CANDIDATE_PROFILE, "cuda"),
     ],
 )
 def test_evidence_cli_uses_promoted_default_and_explicit_rollback(
-    monkeypatch, flags, expected
+    monkeypatch, flags, expected, compute_mode
 ):
     import uvicorn
 
@@ -168,7 +170,10 @@ def test_evidence_cli_uses_promoted_default_and_explicit_rollback(
     monkeypatch.setattr(uvicorn, "run", server)
     monkeypatch.setattr(sys, "argv", ["supportiq.evidence_api", *flags])
     evidence_api.main()
-    assert app.call_args.args[0].keywords == {"profile": expected}
+    assert app.call_args.args[0].keywords == {
+        "profile": expected,
+        "compute_mode": compute_mode,
+    }
     assert server.call_args.kwargs["host"] == "127.0.0.1"
 
 

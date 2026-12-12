@@ -130,4 +130,7 @@ The owner deferred the approved DNS/TLS trial on 2026-12-10 because an independe
 
 ## Open decisions
 
+- Phase 7.2 preserves the accepted CUDA-built index for both query devices. CPU changes the inference precision for query encoding. The pinned corpus, model, index, release and retrieval settings remain authoritative. Preserve the Stage 5.5 archive for rollback. Handle the Python advisory findings and corpus/index redistribution clearance in the publication review. [Phase 7.2 review](STAGE_7_2_PORTFOLIO_PACKAGE.md)
+
+On 2026-12-12 the owner accepted the corpus/index distribution results and conditionally accepted residual risk from retaining Torch `2.10.0` and Transformers `4.57.6` for the restricted local portfolio release. The disposition relies on independently verified artifacts, a private local workspace, offline loading and the fixed Qwen inference allowlist. Arbitrary model sources, custom code, checkpoints, and adapters are outside the supported scope. The eight advisory dispositions remain open findings against the retained versions where applicable. Dependency modernization is a separate milestone. Any proposed upgrade requires encoder and index compatibility validation and owner approval. [Advisory dispositions](STAGE_7_2_ACCEPTANCE_GATES.md#advisory-dispositions)
 - Later stages will finalize workflow thresholds, feedback access, retention scheduling, deployment controls, and tool authorization within their own approval gates.

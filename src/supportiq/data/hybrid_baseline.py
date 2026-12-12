@@ -11,7 +11,9 @@ from pathlib import Path
 from time import perf_counter_ns
 from typing import Literal
 
+from supportiq.compute_device import ComputeMode, resolve_device
 from supportiq.dense_encoder import TorchEncoder
+from supportiq.portfolio_assets import verify_persisted_index
 from supportiq.retrieval import BM25, Retriever
 from supportiq.schemas._common import VersionedRecord
 from supportiq.schemas.benchmark_v2 import BenchmarkPartition
@@ -20,7 +22,13 @@ from .acquisition_io import AcquisitionError, safe_path
 from .chunk_models import ChunkRecord
 from .dense_assets import EncoderName, model_directory, read_spec, verify_artifacts
 from .dense_baseline import _runtime, distribution, index_identity
-from .dense_index import DenseRetriever, verify_index
+from .dense_index import (
+    DenseIndexManifest,
+    DenseRetriever,
+    IndexIdentity,
+    verify_index,
+    verify_model_pin,
+)
 from .hybrid_evaluation import (
     ReplayRetriever,
     SavedRanking,
@@ -125,22 +133,36 @@ def open_pinned_live(
     config: BaselineConfig,
     receipt: dict,
     model: EncoderName,
+    *,
+    compute_mode: ComputeMode = "cuda",
 ):
     """Open the committed retrieval components without a benchmark partition."""
-    from qdrant_client import QdrantClient
-
+    fingerprint = receipt["index_id"]
+    if model == "qwen3-0.6b":
+        verify_persisted_index(root, root, bundle.manifest.release_id, fingerprint)
+    index_path = safe_path(
+        root, f"data/processed/retrieval/dense-indexes/{fingerprint}"
+    )
+    pinned = DenseIndexManifest.model_validate_json(
+        regular_file(index_path, "manifest.json").read_bytes()
+    ).identity
+    if (
+        pinned.fingerprint != fingerprint
+        or pinned.release_id != bundle.manifest.release_id
+    ):
+        raise ValueError("index identity differs from the selected release or receipt")
     spec = read_spec(root, model)
+    verify_model_pin(pinned, model, spec)
     directory = model_directory(root, model, spec)
     verify_artifacts(directory, spec)
-    encoder = TorchEncoder(model, directory, spec, device="cuda")
-    encoder.torch.cuda.reset_peak_memory_stats()
-    identity = index_identity(bundle, model, spec, encoder)
-    if identity.fingerprint != receipt["index_id"]:
-        raise ValueError("live encoder does not match the committed index identity")
-    index_path = safe_path(
-        root, f"data/processed/retrieval/dense-indexes/{identity.fingerprint}"
-    )
-    regular_file(index_path, "manifest.json")
+    device = resolve_device(compute_mode)
+    encoder = TorchEncoder(model, directory, spec, device=device)
+    if device == "cuda":
+        encoder.torch.cuda.reset_peak_memory_stats()
+    current = index_identity(bundle, model, spec, encoder)
+    identity = _verified_query_identity(current, pinned, fingerprint)
+    from qdrant_client import QdrantClient
+
     with closing(QdrantClient(path=str(safe_path(index_path, "qdrant")))) as client:
         manifest = verify_index(client, index_path, identity, scope)
         if manifest.vectors_sha256 != receipt["index_vectors_sha256"]:
@@ -153,6 +175,31 @@ def open_pinned_live(
         )
         encoder.load()
         yield lexical, DenseRetriever(client, identity, scope, encoder), encoder
+
+
+def _verified_query_identity(
+    current: IndexIdentity, pinned: IndexIdentity, fingerprint: str
+) -> IndexIdentity:
+    if (
+        current.device == "cpu"
+        and pinned.device == "cuda"
+        and current.model == "qwen3-0.6b"
+    ):
+        # The existing index records how its *documents* were encoded. CPU
+        # queries use the same model and encoder in FP32 against those vectors.
+        torch = current.backends["torch"].split("+", 1)[0]
+        pinned_torch = pinned.backends["torch"]
+        if torch == pinned_torch.split("+", 1)[0]:
+            current = current.model_copy(
+                update={
+                    "device": "cuda",
+                    "cuda_build": pinned.cuda_build,
+                    "backends": {**current.backends, "torch": pinned_torch},
+                }
+            )
+    if pinned != current or pinned.fingerprint != fingerprint:
+        raise ValueError("live encoder does not match the committed index identity")
+    return pinned
 
 
 def compare(

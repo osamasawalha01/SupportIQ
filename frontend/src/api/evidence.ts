@@ -122,6 +122,23 @@ export function search(body: EvidenceQuery, signal: AbortSignal) {
   return post('/v1/evidence/search', body, evidenceResult, 12_000, signal)
 }
 
+export async function computeStatus(cancelled: AbortSignal): Promise<'cpu' | 'cuda' | 'cuda_unavailable' | undefined> {
+  try {
+    const response = await fetch('/health/ready', {
+      credentials: 'omit', cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.any([cancelled, AbortSignal.timeout(3_000)]),
+    })
+    const value = await readJson(response)
+    if (!record(value)) return undefined
+    if (response.status === 200 && value.status === 'ready' && nonempty(value.release_id)
+      && (value.compute_device === 'cpu' || value.compute_device === 'cuda')) return value.compute_device
+    if (response.status === 503 && value.status === 'unavailable' && value.problem === 'cuda_unavailable') return 'cuda_unavailable'
+  } catch {
+    // Search has its own readiness and error handling.
+  }
+  return undefined
+}
+
 export function submitFeedback(body: FeedbackSubmission, signal: AbortSignal) {
   return post('/v1/feedback', body, (value): value is FeedbackReceipt => record(value) && value.status === 'saved', 3_000, signal)
 }

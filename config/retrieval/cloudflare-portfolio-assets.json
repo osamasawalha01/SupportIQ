@@ -1,0 +1,108 @@
+{
+  "files": {
+    "ATTRIBUTION.md": {
+      "schema_version": 1,
+      "sha256": "2de14d2694b06f6d0b4f061e83c28fe42e28ba78c0d189bd90f151c08e0ee282",
+      "size": 1923
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/chunks.jsonl": {
+      "schema_version": 1,
+      "sha256": "bc4405fe8f811b124375a228a9d946a10abb5376aa7c678fed638f93b7411c20",
+      "size": 4292576
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/enriched.jsonl": {
+      "schema_version": 1,
+      "sha256": "f20b6d879ae51d87c69d6460066ee647c4c16ac468ee47cddf6e193861a47568",
+      "size": 2163490
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/acquisition.json": {
+      "schema_version": 1,
+      "sha256": "f899c064fa0f85dc3ebf0005e3ff0d55553836c42a0e9da8fdfe0c078147af06",
+      "size": 253823
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/chunking.json": {
+      "schema_version": 1,
+      "sha256": "d9c93e7d796fb6a7b24870ad6591be31c501347754bbdbc89e73fba0a721d5d0",
+      "size": 379
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/eda.json": {
+      "schema_version": 1,
+      "sha256": "f3239f4c021680c7eb8b4cd4ff9564b1538c815280c9e3fc960257b3ff6c6aaf",
+      "size": 88845
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/enrichment.json": {
+      "schema_version": 1,
+      "sha256": "617dec6f522dbf01b646441100f5b90d05833d540550f03d0b673e0037d2fe6f",
+      "size": 364
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/evidence-review.json": {
+      "schema_version": 1,
+      "sha256": "43ad89d66af952dd222dd10ee7aa9cedab01963f504a8078397d3aab10d1ebc0",
+      "size": 20056
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/notices/LICENSE": {
+      "schema_version": 1,
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "size": 18656
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/notices/LICENSE-CODE": {
+      "schema_version": 1,
+      "sha256": "246b89de9b9621800e31db8422c53fdcb41b942a0cc1f7733dc6736fe49e6670",
+      "size": 1088
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/notices/README.md": {
+      "schema_version": 1,
+      "sha256": "72af7df8c677e936f1dbde38d3e8609d37e25696988f2079a8812cc0498f8f06",
+      "size": 1808
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/preprocess.json": {
+      "schema_version": 1,
+      "sha256": "78019221038802d2c750f649ede6abc21960319e63ffe86bb26d31afd3bb0dfa",
+      "size": 518
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/reference-review.json": {
+      "schema_version": 1,
+      "sha256": "09674ce8e9b4be6d7995510e1ae04579d3c87571d9a737c7564c5d528ec7484b",
+      "size": 16882
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/selection.json": {
+      "schema_version": 1,
+      "sha256": "1d793e62b3319b1e2b331e9f779ac9a3ac29c35f48ea720a977df2e38ea63966",
+      "size": 76534
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/inputs/taxonomy.json": {
+      "schema_version": 1,
+      "sha256": "c4cc58e6694b081bbd8182c1bb732cc230b1bdfdb2bc634e7906771e4e9ce5b1",
+      "size": 16841
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/manifest.json": {
+      "schema_version": 1,
+      "sha256": "9a69a13cf1553bb7784476f8b442ba764c389aa202a8330698c2b3f44048606c",
+      "size": 52783
+    },
+    "data/processed/releases/cloudflare/cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249/prepared.jsonl": {
+      "schema_version": 1,
+      "sha256": "166762b8f38c8bbeff78d4353ef78b8b1163649a1a416b2e6d8c716117036076",
+      "size": 1739950
+    },
+    "data/processed/retrieval/dense-indexes/eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011/manifest.json": {
+      "schema_version": 1,
+      "sha256": "cb80d7c0f525694026307ced6d4dc0a9b608b3b27ca767f9fe154edf71aa004f",
+      "size": 857
+    },
+    "data/processed/retrieval/dense-indexes/eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011/qdrant/collection/chunks/storage.sqlite": {
+      "schema_version": 1,
+      "sha256": "a86d164a037f9b6b12d7e17d2f68aa43ecdf3fe82a026888cbf6a40b7dde3b16",
+      "size": 12857344
+    },
+    "data/processed/retrieval/dense-indexes/eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011/qdrant/meta.json": {
+      "schema_version": 1,
+      "sha256": "b1c32b90495334e894f40bf39aa338af191e89a8dac1018dd8f1e64ab6491ddd",
+      "size": 507
+    }
+  },
+  "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+  "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+  "schema_version": 1,
+  "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd"
+}

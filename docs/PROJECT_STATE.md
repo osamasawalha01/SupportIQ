@@ -24,7 +24,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 | Disabled or deferred | Generated answers and safe answer streaming are disabled. Expanded held-out construction, cross-split verification, sealing, independent benchmark adjudication, and Docker deployment are deferred. |
 | Accepted synthetic and observer evidence | Phase 6.4 passed the disconnected fixtures. A separate targeted capture qualified TCP and UDP loopback visibility for both IP families. |
 | Deferred | Controlled live DNS/TLS acceptance and external-interface evidence. A new owner decision and a verified restricted route are required to resume. HTTPS HEAD remains a separate future decision. |
-| Proposed next milestone | Package the supported evidence-first workspace as a portfolio release and reproducible demo for owner review. [Roadmap proposal](ROADMAP.md#proposed-next-milestone) |
+| Stage 7 | Portfolio release approved. Phase 7.1 readiness accepted. The owner accepted the compute and corpus/index gates and conditionally accepted the retained pins for the restricted local profile. The final Phase 7.2 candidate passed reproducible packaging, integrated regression, standalone installation and guarded bilingual retrieval smoke. Candidate acceptance remains with the owner. The Stage 5.5 archive remains the rollback baseline. [Final candidate](STAGE_7_2_PORTFOLIO_PACKAGE.md#final-phase-72-candidate) |
 
 ## Active inputs and limits
 

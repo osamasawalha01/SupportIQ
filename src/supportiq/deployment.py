@@ -41,6 +41,16 @@ TRACKED = (
     "reports/generation/stage-3-5-1/summary.json",
     "reports/generation/groq-feasibility/summary.json",
 )
+REVIEWER_PATHS = (
+    "QUICKSTART.md",
+    "config/retrieval/cloudflare-portfolio-assets.json",
+    "FRONTEND_LICENSES.txt",
+    "docs/PORTFOLIO_WALKTHROUGH.md",
+    "scripts/stage55_runtime.py",
+    "scripts/setup-supportiq.ps1",
+    "src/supportiq/compute_device.py",
+    "src/supportiq/portfolio_assets.py",
+)
 COMMIT = re.compile(r"[0-9a-f]{40}")
 COMPONENT = re.compile(r"[A-Za-z0-9._-]+")
 
@@ -53,6 +63,7 @@ class Artifact(VersionedRecord):
 class ApplicationManifest(VersionedRecord):
     commit: str = Field(pattern=r"^[0-9a-f]{40}$")
     files: dict[str, Artifact] = Field(min_length=1)
+    review_source_sha256: SHA256 | None = None
 
 
 def portable_parts(name: str) -> tuple[str, ...]:
@@ -128,6 +139,29 @@ def required_paths(files: set[str]) -> None:
             raise ValueError(f"required package entry absent: {entry}")
 
 
+def review_source_digest(files: dict[str, Artifact]) -> str:
+    return sha256(
+        json.dumps(
+            {
+                name: item.sha256
+                for name, item in files.items()
+                if not name.startswith("frontend/dist/")
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+    ).hexdigest()
+
+
+def validate_manifest(manifest: ApplicationManifest) -> None:
+    required_paths(set(manifest.files))
+    if manifest.review_source_sha256 is not None and (
+        not manifest.files.keys() >= set(REVIEWER_PATHS)
+        or manifest.review_source_sha256 != review_source_digest(manifest.files)
+    ):
+        raise ValueError("reviewer inventory or source fingerprint mismatch")
+
+
 def verify(root: Path, expected: str) -> ApplicationManifest:
     physical(root.absolute())
     path = root / MANIFEST
@@ -138,12 +172,77 @@ def verify(root: Path, expected: str) -> ApplicationManifest:
     if sha256(data).hexdigest() != expected:
         raise ValueError("manifest does not match the separately trusted digest")
     manifest = ApplicationManifest.model_validate_json(data)
-    required_paths(set(manifest.files))
+    validate_manifest(manifest)
     actual = inventory(root)
     del actual[MANIFEST]
     if actual != manifest.files:
         raise ValueError("package inventory or file checksum mismatch")
     return manifest
+
+
+def build_review(repository: Path, frontend: Path, output: Path) -> str:
+    """Package a reviewed working-tree candidate and label its actual base commit."""
+    repository = repository.absolute()
+    git = ["git", "-C", str(repository)]
+    commit = subprocess.check_output([*git, "rev-parse", "HEAD"]).decode().strip()
+    names = set(
+        subprocess.check_output(
+            [
+                *git,
+                "ls-files",
+                "-z",
+                "--cached",
+                "--",
+                *TRACKED,
+                *REVIEWER_PATHS,
+            ]
+        )
+        .decode("ascii")
+        .rstrip("\0")
+        .split("\0")
+    )
+    names.update(REVIEWER_PATHS)
+    static = inventory(frontend)
+    required_paths(names | {f"frontend/dist/{name}" for name in static})
+    if not names >= set(REVIEWER_PATHS):
+        raise ValueError("reviewer package prerequisites are missing")
+    physical(output.absolute().parent)
+    output.mkdir()
+    source = {name: repository.joinpath(*portable_parts(name)) for name in names}
+    source.update(
+        {
+            f"frontend/dist/{name}": frontend.joinpath(*portable_parts(name))
+            for name in static
+        }
+    )
+    for name, path in sorted(source.items()):
+        physical(path.parent)
+        info = ordinary(path)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("reviewer source is not an independent regular file")
+        target = output.joinpath(*portable_parts(name))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name == "README.md":
+            target.write_text(
+                "# SupportIQ reviewer package\n\n"
+                "[Windows quickstart](QUICKSTART.md) · "
+                "[Bilingual walkthrough](docs/PORTFOLIO_WALKTHROUGH.md) · "
+                f"[Source baseline](https://github.com/osamasawalha01/SupportIQ/tree/{commit})\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+        else:
+            target.write_bytes(path.read_bytes())
+    files = inventory(output)
+    return write_manifest(
+        output,
+        ApplicationManifest(
+            schema_version=1,
+            commit=commit,
+            files=files,
+            review_source_sha256=review_source_digest(files),
+        ),
+    )
 
 
 def build(repository: Path, commit: str, frontend: Path, output: Path) -> str:
@@ -189,9 +288,15 @@ def build(repository: Path, commit: str, frontend: Path, output: Path) -> str:
     manifest = ApplicationManifest(
         schema_version=1, commit=commit, files=inventory(output)
     )
+    return write_manifest(output, manifest)
+
+
+def write_manifest(output: Path, manifest: ApplicationManifest) -> str:
     data = (
         json.dumps(
-            manifest.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
+            manifest.model_dump(mode="json", exclude_none=True),
+            sort_keys=True,
+            separators=(",", ":"),
         )
         + "\n"
     ).encode()
@@ -241,7 +346,7 @@ def unpack(source: Path, expected: str, output: Path) -> ApplicationManifest:
         if sha256(data).hexdigest() != expected:
             raise ValueError("manifest does not match the separately trusted digest")
         manifest = ApplicationManifest.model_validate_json(data)
-        required_paths(set(manifest.files))
+        validate_manifest(manifest)
         if names != manifest.files.keys() | {MANIFEST} or len(
             {name.casefold() for name in names}
         ) != len(names):
@@ -273,6 +378,10 @@ def main() -> None:
     create.add_argument("commit")
     create.add_argument("frontend", type=Path)
     create.add_argument("output", type=Path)
+    review = commands.add_parser("build-review")
+    review.add_argument("repository", type=Path)
+    review.add_argument("frontend", type=Path)
+    review.add_argument("output", type=Path)
     check = commands.add_parser("verify")
     check.add_argument("root", type=Path)
     check.add_argument("expected_manifest_sha256")
@@ -284,6 +393,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "build":
         print(build(args.repository, args.commit, args.frontend, args.output))
+    elif args.command == "build-review":
+        print(build_review(args.repository, args.frontend, args.output))
     elif args.command == "verify":
         print(verify(args.root, args.expected_manifest_sha256).commit)
     elif args.command == "archive":

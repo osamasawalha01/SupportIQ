@@ -18,6 +18,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from supportiq.compute_device import CUDA_UNAVAILABLE, CudaUnavailableError
 from supportiq.data.retrieval_context import RetrievalExecutionError
 from supportiq.evidence_contracts import (
     ErrorCode,
@@ -187,6 +188,7 @@ def create_app(
         started = perf_counter()
         app.state.worker = None
         app.state.feedback_worker = None
+        app.state.startup_problem = None
         loop = asyncio.get_running_loop()
         with ExitStack() as stack:
             executor = stack.enter_context(
@@ -203,7 +205,10 @@ def create_app(
             try:
                 manager = loader()
                 service = await loop.run_in_executor(executor, manager.__enter__)
-            except Exception:
+            except Exception as error:
+                if isinstance(error, CudaUnavailableError):
+                    app.state.startup_problem = "cuda_unavailable"
+                    logging.getLogger(__name__).warning(CUDA_UNAVAILABLE)
                 event("startup_unavailable")
                 emit("readiness", "unavailable", elapsed=perf_counter() - started)
                 yield
@@ -242,9 +247,16 @@ def create_app(
         worker = app.state.worker
         if worker is None:
             return JSONResponse(
-                Health(status="unavailable").model_dump(), status_code=503
+                Health(
+                    status="unavailable", problem=app.state.startup_problem
+                ).model_dump(),
+                status_code=503,
             )
-        return Health(status="ready", release_id=worker.service.selected.release_id)
+        return Health(
+            status="ready",
+            release_id=worker.service.selected.release_id,
+            compute_device=worker.service.compute_device,
+        )
 
     @app.post(
         SEARCH,
@@ -382,6 +394,12 @@ def main() -> None:
         default=DEFAULT_EVIDENCE_PROFILE,
     )
     parser.add_argument(
+        "--compute-device",
+        choices=("auto", "cpu", "cuda"),
+        default="auto",
+        help="query encoder device selected at startup (restart to change)",
+    )
+    parser.add_argument(
         "--feedback-database",
         help="enable structured feedback using this local database",
     )
@@ -432,7 +450,12 @@ def main() -> None:
         repository = PostgresOperationalRepository(engine)
     try:
         app = create_app(
-            partial(open_evidence_service, Path.cwd(), profile=args.profile),
+            partial(
+                open_evidence_service,
+                Path.cwd(),
+                profile=args.profile,
+                compute_mode=args.compute_device,
+            ),
             feedback_repository=repository,
             frontend_directory=args.frontend,
         )

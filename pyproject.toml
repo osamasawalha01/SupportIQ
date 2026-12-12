@@ -13,6 +13,12 @@ dense = [
     "torch==2.10.0",
     "transformers==4.57.6",
 ]
+dense-cpu = [
+    "flagembedding==1.3.5",
+    "qdrant-client==1.16.2",
+    "torch==2.10.0",
+    "transformers==4.57.6",
+]
 tracking = [
     "alembic==1.17.2",
     "mlflow-skinny==3.18.0",
@@ -27,17 +33,26 @@ workflow = [
     "langchain-core==1.8.5",
     "langgraph==1.2.24",
 ]
-api = ["fastapi==0.165.0", "uvicorn==0.55.0"]
+api = ["fastapi==0.165.0", "markdown-it-py>=4,<5", "uvicorn==0.55.0"]
 ui = ["streamlit==1.68.0"]
+
+[tool.uv]
+conflicts = [[{ extra = "dense" }, { extra = "dense-cpu" }]]
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu128", marker = "(sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')" },
+    { index = "pytorch-cpu", extra = "dense-cpu", marker = "(sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')" },
+    { index = "pytorch-cu128", extra = "dense", marker = "(sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')" },
 ]
 
 [[tool.uv.index]]
 name = "pytorch-cu128"
 url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [dependency-groups]

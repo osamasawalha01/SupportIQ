@@ -1,5 +1,24 @@
-import { expect, it } from 'vitest'
-import { canonicalUrl, evidenceResult, readJson } from './evidence'
+import { expect, it, vi } from 'vitest'
+import { canonicalUrl, computeStatus, evidenceResult, readJson } from './evidence'
+
+it('shows only a verified effective device or the fixed unavailable code', async () => {
+  const fetcher = vi.fn()
+  vi.stubGlobal('fetch', fetcher)
+  try {
+    const signal = new AbortController().signal
+    fetcher.mockResolvedValueOnce(Response.json({ status: 'ready', release_id: 'pinned', compute_device: 'cpu' }))
+    await expect(computeStatus(signal)).resolves.toBe('cpu')
+    fetcher.mockResolvedValueOnce(Response.json({ status: 'ready', release_id: 'pinned', compute_device: 'cuda' }))
+    await expect(computeStatus(signal)).resolves.toBe('cuda')
+    fetcher.mockResolvedValueOnce(Response.json({ status: 'unavailable', problem: 'cuda_unavailable' }, { status: 503 }))
+    await expect(computeStatus(signal)).resolves.toBe('cuda_unavailable')
+    fetcher.mockResolvedValueOnce(Response.json({ status: 'ready', release_id: 'pinned', compute_device: 'other' }))
+    await expect(computeStatus(signal)).resolves.toBeUndefined()
+    expect(fetcher).toHaveBeenLastCalledWith('/health/ready', expect.objectContaining({ cache: 'no-store', credentials: 'omit' }))
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
 
 it('accepts only canonical HTTPS Cloudflare documentation destinations', () => {
   expect(canonicalUrl('https://developers.cloudflare.com/dns/')).toBe(true)

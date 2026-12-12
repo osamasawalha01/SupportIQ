@@ -6,34 +6,40 @@ from hashlib import sha256
 from pathlib import Path
 
 from supportiq.data.dense_assets import model_directory, read_spec, verify_artifacts
-from supportiq.data.dense_index import DenseIndexManifest
+from supportiq.data.dense_index import DenseIndexManifest, verify_model_pin
 from supportiq.data.release_models import record_bytes
 from supportiq.data.release_store import ActiveRelease, read_active, read_release
 from supportiq.deployment import MANIFEST, inventory, ordinary, physical, verify
 from supportiq.evidence_service import DEFAULT_EVIDENCE_PROFILE, read_evidence_profile
+from supportiq.portfolio_assets import (
+    INDEX_FILES,
+    INDEXES,
+    LOCAL_LOCK,
+    REGISTRY,
+    verify_distribution,
+    verify_persisted_index,
+)
 
-REGISTRY = Path("data/processed/releases/cloudflare")
-INDEXES = Path("data/processed/retrieval/dense-indexes")
-INDEX_FILES = {
-    "manifest.json",
-    "qdrant/.lock",
-    "qdrant/meta.json",
-    "qdrant/collection/chunks/storage.sqlite",
-}
 ENCODER = "qwen3-0.6b"
 
 
-def asset_plan(package: Path, assets: Path) -> dict[Path, Path]:
+def asset_plan(
+    package: Path, assets: Path, model_assets: Path | None = None
+) -> dict[Path, Path]:
     assets = assets.absolute()
     selected, _ = read_evidence_profile(package, DEFAULT_EVIDENCE_PROFILE)
     registry = assets / REGISTRY
     physical(registry.absolute())
     active_files = inventory(registry / selected.release_id)
-    pointer = registry / "active.json"
-    ordinary(pointer)
-    active = read_active(registry)
-    if active is None or active.active != selected.release_id:
-        raise ValueError("source asset registry does not point to the selected release")
+    if model_assets is None:
+        ordinary(registry / "active.json")
+        active = read_active(registry)
+        if active is None or active.active != selected.release_id:
+            raise ValueError(
+                "source asset registry does not point to the selected release"
+            )
+    elif verify_distribution(assets).release_id != selected.release_id:
+        raise ValueError("asset distribution does not match the selected release")
     bundle = read_release(registry, selected.release_id)
     if (
         sha256(record_bytes(bundle.manifest)).hexdigest()
@@ -41,8 +47,7 @@ def asset_plan(package: Path, assets: Path) -> dict[Path, Path]:
     ):
         raise ValueError("source corpus manifest differs from the selected receipt")
     index = INDEXES / selected.index_id
-    if set(inventory(assets / index)) != INDEX_FILES:
-        raise ValueError("source Qdrant index has unexpected or missing files")
+    verify_persisted_index(package, assets, selected.release_id, selected.index_id)
     metadata = DenseIndexManifest.model_validate_json(
         (assets / index / "manifest.json").read_bytes()
     )
@@ -56,21 +61,29 @@ def asset_plan(package: Path, assets: Path) -> dict[Path, Path]:
             "source Qdrant index manifest differs from the selected receipt"
         )
     spec = read_spec(package, ENCODER)
-    model = model_directory(assets, ENCODER, spec)
+    verify_model_pin(metadata.identity, ENCODER, spec)
+    model_root = assets if model_assets is None else model_assets.absolute()
+    model = model_directory(model_root, ENCODER, spec)
     physical(model.absolute())
     for entry in model.iterdir():
         ordinary(entry)
     verify_artifacts(model, spec)
-    model_relative = model.relative_to(assets)
-    paths = (
-        [REGISTRY / selected.release_id / item for item in active_files]
-        + [index / item for item in INDEX_FILES]
-        + [model_relative / item for item in spec.files]
-    )
-    return {path: assets / path for path in paths}
+    model_relative = model.relative_to(model_root)
+    paths = [REGISTRY / selected.release_id / item for item in active_files] + [
+        index / item for item in INDEX_FILES
+    ]
+    return {path: assets / path for path in paths} | {
+        model_relative / item: model / item for item in spec.files
+    }
 
 
-def stage(package: Path, digest: str, output: Path, assets: Path | None) -> None:
+def stage(
+    package: Path,
+    digest: str,
+    output: Path,
+    assets: Path | None,
+    model_assets: Path | None = None,
+) -> None:
     manifest = verify(package, digest)
     output = output.absolute()
     physical(output.parent)
@@ -78,7 +91,7 @@ def stage(package: Path, digest: str, output: Path, assets: Path | None) -> None
         raise ValueError("runtime workspace must be separate from the verified package")
     copies = {Path(name): package / name for name in (*manifest.files, MANIFEST)}
     if assets is not None:
-        copies.update(asset_plan(package, assets))
+        copies.update(asset_plan(package, assets, model_assets))
     size = sum(source.stat().st_size for source in copies.values())
     # Leave room for local SQLite journals and temporary shutdown files.
     if shutil.disk_usage(output.parent).free < size + 256 * 2**20:
@@ -122,7 +135,9 @@ def verify_workspace(package: Path, digest: str, workspace: Path) -> None:
         | {MANIFEST, (REGISTRY / "active.json").as_posix()}
         | {name.as_posix() for name in assets}
     )
-    if observed.keys() != expected:
+    selected, _ = read_evidence_profile(workspace, DEFAULT_EVIDENCE_PROFILE)
+    local_lock = (INDEXES / selected.index_id / LOCAL_LOCK).as_posix()
+    if observed.keys() - {local_lock} != expected:
         raise ValueError("unexpected or missing staged runtime files")
 
 
@@ -132,9 +147,16 @@ def main() -> None:
     parser.add_argument("expected_manifest_sha256")
     parser.add_argument("output", type=Path)
     parser.add_argument("--retrieval-assets", type=Path)
+    parser.add_argument("--model-assets", type=Path)
     args = parser.parse_args()
+    if args.model_assets is not None and args.retrieval_assets is None:
+        parser.error("--model-assets requires --retrieval-assets")
     stage(
-        args.package, args.expected_manifest_sha256, args.output, args.retrieval_assets
+        args.package,
+        args.expected_manifest_sha256,
+        args.output,
+        args.retrieval_assets,
+        args.model_assets,
     )
 
 

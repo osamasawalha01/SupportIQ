@@ -145,6 +145,14 @@ export type FeedbackSubmission = {
  */
 export type Health = {
     /**
+     * Compute Device
+     */
+    compute_device?: 'cpu' | 'cuda' | null;
+    /**
+     * Problem
+     */
+    problem?: 'cuda_unavailable' | null;
+    /**
      * Release Id
      */
     release_id?: string | null;

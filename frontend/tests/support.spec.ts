@@ -27,7 +27,8 @@ function response(query: string) {
 
 const test = base.extend<{ auditRequests: void }, { origin: string }>({
   origin: [async ({}, use) => {
-    const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, plugins: [{
+    const outDir = process.env.SUPPORTIQ_PHASE72_DIST
+    const server = await preview({ build: outDir ? { outDir } : undefined, preview: { host: '127.0.0.1', port: 0 }, plugins: [{
       name: 'fixture-search', configurePreviewServer(server) {
         server.middlewares.use(searchPath, (request, reply) => {
           let body = ''
@@ -61,6 +62,20 @@ const test = base.extend<{ auditRequests: void }, { origin: string }>({
     await use(undefined)
     expect(unexpected).toEqual([])
   }, { auto: true }],
+})
+
+test('reports the effective compute device in both languages', async ({ page, origin }) => {
+  let device = 'cpu'
+  await page.route('**/health/ready', (route) => route.fulfill({
+    json: { status: 'ready', release_id: 'synthetic-release', compute_device: device },
+  }))
+  await page.goto(`${origin}/en`)
+  await expect(page.getByText('Search device')).toBeVisible()
+  await expect(page.getByText('CPU', { exact: true })).toHaveAttribute('dir', 'ltr')
+  device = 'cuda'
+  await page.goto(`${origin}/ar`)
+  await expect(page.getByText('جهاز تشغيل البحث')).toBeVisible()
+  await expect(page.getByText('NVIDIA CUDA', { exact: true })).toHaveAttribute('dir', 'ltr')
 })
 
 test('renders 30 warm HTTP responses and preserves bilingual evidence', async ({ page, origin }) => {

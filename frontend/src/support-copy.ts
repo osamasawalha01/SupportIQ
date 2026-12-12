@@ -4,6 +4,7 @@ export const feedbackCodes = ['useful', 'irrelevant_evidence', 'missing_detail',
 
 export const supportCopy = {
   en: {
+    compute: 'Search device', cudaUnavailable: 'NVIDIA CUDA is unavailable. Check the driver and CUDA installation or restart in CPU mode.',
     label: 'What do you need help with?', placeholder: 'For example, how do I troubleshoot Error 522?',
     search: 'Search evidence', searching: 'Searching Cloudflare documentation…', cancel: 'Cancel search',
     invalid: 'Enter a question of 1 to 2,000 characters.', empty: 'No eligible evidence found. Try a more specific question.',
@@ -19,6 +20,7 @@ export const supportCopy = {
     codes: { useful: 'Useful', irrelevant_evidence: 'Irrelevant evidence', missing_detail: 'Missing detail', wrong_language: 'Wrong language', citation_issue: 'Citation issue' },
   },
   ar: {
+    compute: 'جهاز تشغيل البحث', cudaUnavailable: 'تقنية NVIDIA CUDA غير متاحة. تحقق من برنامج التشغيل وتثبيت CUDA أو أعد التشغيل في وضع CPU.',
     label: 'بماذا تحتاج إلى مساعدة؟', placeholder: 'مثلاً، كيف أشخّص الخطأ 522؟',
     search: 'ابحث عن الأدلة', searching: 'جارٍ البحث في وثائق Cloudflare…', cancel: 'ألغِ البحث',
     invalid: 'أدخل سؤالاً يتراوح طوله بين حرف واحد و٢٠٠٠ حرف.', empty: 'لم يُعثر على أدلة مؤهلة للعرض. جرّب سؤالاً أكثر تحديداً.',

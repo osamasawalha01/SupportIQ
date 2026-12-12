@@ -16,7 +16,7 @@ from supportiq.retrieval import SearchHit
 from supportiq.schemas._common import SHA256, VersionedRecord
 
 from .chunk_models import ChunkRecord
-from .dense_assets import EncoderName
+from .dense_assets import EncoderName, ModelSpec
 from .release_models import ReleaseId, record_bytes, regular_file
 
 _COLLECTION = "chunks"
@@ -44,6 +44,16 @@ class DenseIndexManifest(VersionedRecord):
     identity: IndexIdentity
     chunk_count: int
     vectors_sha256: SHA256
+
+
+def verify_model_pin(
+    identity: IndexIdentity, model: EncoderName, spec: ModelSpec
+) -> None:
+    if (
+        identity.model != model
+        or identity.model_pin_sha256 != sha256(record_bytes(spec)).hexdigest()
+    ):
+        raise ValueError("model specification differs from the trusted index identity")
 
 
 def _point_id(identity: IndexIdentity, chunk_id: str) -> str:

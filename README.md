@@ -4,6 +4,8 @@
 
 SupportIQ is a local-first Arabic–English technical support workspace grounded in official Cloudflare documentation. It retrieves source-mapped evidence for DNS, SSL/TLS, HTTP and origin, caching, security, and general diagnostics. Generated answers are disabled in the supported product. Start with the [current project state](docs/PROJECT_STATE.md) or the [session handover](docs/HANDOVER.md).
 
+[Windows reviewer quickstart](QUICKSTART.md) · [Bilingual no-install walkthrough](docs/PORTFOLIO_WALKTHROUGH.md)
+
 ## Implemented
 
 - **Versioned corpus.** Pinned Cloudflare MDX, reviewed textual dependencies, validated releases and rollback, and 1,243 structure-aware chunks from 152 articles. Chunks keep canonical URLs, source ranges, and evidence restrictions.

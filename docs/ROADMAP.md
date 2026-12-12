@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-**Current gate.** Stage 6 implementation is complete through Phase 6.3. The Phase 6.4 disconnected fixtures and separate four-control loopback observer qualification passed. The owner deferred controlled live acceptance. [Project state](PROJECT_STATE.md) · [Handover](HANDOVER.md)
+**Current gate.** Stage 7 portfolio release is approved. Phase 7.1 is accepted and Phase 7.2 is under owner review. The owner deferred Stage 6 controlled live acceptance. [Project state](PROJECT_STATE.md) · [Handover](HANDOVER.md)
 
 Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. Stage 3 delivered the evidence-first local MVP and closed generator feasibility as a negative result. Stage 4.1 promoted the 3,000-estimated-token budget while preserving the 2,000-token rollback. Stage 4.2 reproduced the development evaluation and prepared the independent review materials. Human adjudication remains pending. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Stage 4.1 closeout](STAGE_4_1_RETRIEVAL_RUNTIME.md) · [Stage 4.2 evaluation](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
@@ -41,11 +41,16 @@ Deterministic integrity and security gates are strict. AI quality and performanc
 
 HTTPS HEAD requires a separate decision after DNS and TLS acceptance. Grounded generation and streaming, independent benchmark adjudication, the expanded holdout, manual bilingual screen-reader verification, and multi-user capacity remain deferred or pending. [Security obligations](SECURITY.md#stage-6-integration-obligations)
 
-## Proposed next milestone
+## Stage 7 portfolio release
 
 Prepare a portfolio release and reproducible walkthrough of the evidence-first product already supported on native Windows. A reviewer should be able to launch the verified package, run an English and an Arabic support query, open a pinned source citation, and see an owner dashboard built from approved historical receipts or clearly labeled synthetic data. Document the release commit and package checksums, expected hardware, setup and rollback. Preserve the verified Stage 5.5 archive identity if using that package. A package representing a later commit needs its own integrity verification. [Native package and operator runbook](STAGE_5_5_NATIVE_RELEASE.md)
 
-Pair the walkthrough with a short engineering case study. Show the multilingual retrieval comparisons, the promoted 3,000-estimated-token profile, the development evidence coverage of 99/120 overall and 30/48 for multi-document formulations, and one example where measured results prevented adoption. Label single-active-search capacity, deferred live diagnostics and generation, and pending independent review. Keep the package and demo free of private records and unapproved assets. This is a proposal for owner approval. [Development receipt](STAGE_4_2_DEVELOPMENT_EVALUATION.md) · [Generator and retrieval audit](STAGE_3_5_CLOSEOUT.md)
+Pair the walkthrough with a short engineering case study. Show the multilingual retrieval comparisons, the promoted 3,000-estimated-token profile, the development evidence coverage of 99/120 overall and 30/48 for multi-document formulations, and one example where measured results prevented adoption. Label single-active-search capacity, deferred live diagnostics and generation, and pending independent review. Keep the package and demo free of private records and unapproved assets. [Development receipt](STAGE_4_2_DEVELOPMENT_EVALUATION.md) · [Generator and retrieval audit](STAGE_3_5_CLOSEOUT.md)
+
+- **7.1 accepted.** Rehash the Stage 5.5 baseline and retain it for rollback. Prepare a separate reviewer package for current source.
+- **7.2 candidate ready for owner acceptance.** Startup compute selection, separate authenticated assets, locked CPU-only setup and the reviewer materials passed candidate verification. The accepted dependency risk is limited to the restricted local profile. [Final candidate](STAGE_7_2_PORTFOLIO_PACKAGE.md#final-phase-72-candidate)
+- **7.3 and publication pending approval.** Verify the exact accepted source release and provide release artifacts and checksums through the approved distribution channel.
+- **Future dependency modernization requires separate approval.** Establish compatible patched wheels and a refreshed lock, then validate model and tokenizer loading, CPU/CUDA encoding, index identity, and ranking parity before considering adoption. [Patched dependency evaluation](STAGE_7_2_ACCEPTANCE_GATES.md#patched-dependency-evaluation)
 
 ## Stage 1 implementation plan
 
