@@ -128,6 +128,10 @@ The owner approved MCP 2.3.0 with bounded private stdio and a same-origin owner 
 
 The owner deferred the approved DNS/TLS trial on 2026-12-10 because an independently verified isolated default-deny route is unavailable. The owner declined the temporary host firewall path requiring full snapshot restoration. Preserve the accepted implementation, successful disconnected fixtures, separate loopback observer qualification, and original trace limitations. Keep diagnostics disabled by default. Require a new owner decision, a verified restricted route, fresh resource preflight and observer controls, and the original security, resource, and cleanup gates before any future live acceptance. HTTPS HEAD requires its own decision. [Stage 6 closeout](STAGE_6_4_NATIVE_ACCEPTANCE.md) · [Preserved trial contract](STAGE_6_4_LIVE_ACCEPTANCE_PLAN.md)
 
+## Retrieval optimization closeout
+
+The owner accepted the failure audit and the bounded CPU-only fusion and packing experiments. Retain depth-20 RRF and 3,000-estimated-token whole-chunk rank-order packing. Neither experiment produced an adoption candidate. Preserve the historical 2,000-token rollback. Reopen only with new evidence and owner approval. [Retrieval optimization closeout](RETRIEVAL_OPTIMIZATION_CLOSEOUT.md)
+
 ## Open decisions
 
 - Phase 7.2 preserves the accepted CUDA-built index for both query devices. CPU changes the inference precision for query encoding. The pinned corpus, model, index, release and retrieval settings remain authoritative. Preserve the Stage 5.5 archive for rollback. Handle the Python advisory findings and corpus/index redistribution clearance in the publication review. [Phase 7.2 review](STAGE_7_2_PORTFOLIO_PACKAGE.md)

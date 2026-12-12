@@ -143,6 +143,10 @@ The owner accepted the RAM results and closed device verification. The asset arc
 
 The final candidate at `data/processed/phase72/final-rc` supersedes the preliminary review archive for current packaging. Its separately recorded `candidate-checksums.json` has SHA-256 `bf5a12655badff51c1086825d3f4ea68b2c7fcc226dfb1128c53a77afc9a418c`. The directory holds the full regression output, coverage JSON and branch check for 1,244 passing tests and 29 skips, plus `regression-inputs.sha256` digest `6dc78c16e4f16e479b577baec9d1d8401baf5c69b46c7051ec2a1f8d0370ce91`. The offline standalone integrity receipt confirms imports from the isolated package. The two `smoke-preflight-blocked-*.json` files preserve the rejected RAM preflights. The subsequent successful `native-smoke.json` has SHA-256 `529271fb224f8cdd6c97a0861e308ee91613af9eaa6973319275a133e376b895` and records verified bilingual retrieval with zero active Job Object members after shutdown. [Final candidate verification](STAGE_7_2_PORTFOLIO_PACKAGE.md#final-phase-72-candidate)
 
+## Retrieval optimization replay
+
+Source `2a895fa`. The offline audit reproduced the Stage 4.2 receipt from authenticated, saved rankings. Five fusion arms and eight packing arms each processed 240 development formulations. The two runs of each experiment produced byte-identical outputs. Citation and eligibility checks found zero violations. The closeout indexes local artifacts and SHA-256 fingerprints. Existing native verification remains authoritative for latency and capacity. [Retrieval optimization closeout](RETRIEVAL_OPTIMIZATION_CLOSEOUT.md) ? [Aggregate receipt](../reports/retrieval/optimization-closeout/summary.json)
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |
