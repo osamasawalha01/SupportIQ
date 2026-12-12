@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "release_commit": "cd06d67aa3ed36be5e1a9be86920cb08ee70c3e1",
+  "accepted_application_source_commit": "2a895fa10689189323d3e9edc9c048ce295e4f9f",
+  "application_build_base_commit": "c6f2770e45af799dfc99099b982ca359052da2e6",
+  "packaged_source_sha256": "fd83ae91ae3ceabc02fa34c915c28fee3fa1c4e2731bb45832c750ba6dd38455",
+  "verified_phase72_receipt_sha256": "bf5a12655badff51c1086825d3f4ea68b2c7fcc226dfb1128c53a77afc9a418c",
+  "source_comparison": {
+    "accepted_source_exact_git_blobs": 136,
+    "tag_target_exact_git_blobs": 135,
+    "generated_package_readme": "README.md",
+    "archived_earlier_documentation_at_tag_target": [
+      "docs/PORTFOLIO_WALKTHROUGH.md"
+    ],
+    "manifest_authenticated_frontend_outputs": 3
+  },
+  "application": {
+    "file": "supportiq-phase72-windows-rc-final.zip",
+    "bytes": 2638550,
+    "sha256": "0b70822c2b0f70c0fac1a891ffe8309016b01a154b5e69f0e68acb5b7a5bce68",
+    "manifest_sha256": "083e63e072a8d6a56ee65024bb4ccdf400c605f7337c1d9708c7f416ec18f81e",
+    "payload_members": 140
+  },
+  "corpus_index": {
+    "file": "supportiq-cloudflare-corpus-index.zip",
+    "bytes": 21617214,
+    "sha256": "979c9176f101e127b4ddcefb4cb382a8d971376db77fc66419654652f9e2fe0e",
+    "manifest_sha256": "04291e6983ee75c7cded4b9597eaa85d78525f45245167ae0371f315b6d6876c",
+    "payload_members": 20,
+    "release_id": "cf-1c3060114ded4dc19eb6b2240709aaaabf5e3796b3094a4b8064d084284b9249",
+    "index_id": "eb2ce293aefb1dbcae3fa49938a2556660940983ec27da706efc001f00161011",
+    "upstream_commit": "be75601da344ef0b015d0c3b6d31b97b26f684cd"
+  },
+  "installer": {
+    "file": "setup-supportiq.ps1",
+    "bytes": 4950,
+    "sha256": "3404b34038a62e035cd00a587b0a5cb089ccd88399335f903433ab01f3dd8396"
+  },
+  "model": {
+    "repository": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "bundled": false
+  },
+  "profile": "stage41-budget3000"
+}

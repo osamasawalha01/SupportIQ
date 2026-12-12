@@ -51,3 +51,7 @@ The four reviewed PNGs are unchanged copies of existing browser captures. The so
 | `evidence-ar.png` | `phase52-browser/ar.png` | `5f67c470deb2f3d589a5a77e7cd170c6fa2bd3d263c4840885a62164ec1563bb` |
 | `dashboard-en.png` | `phase53-verify/owner-4d23a7ab/owner-en.png` | `b0fb11369014adb569c6da68ddafc7a5b604345c1b8e33f047c2c189157d28ff` |
 | `dashboard-ar.png` | `phase53-verify/fixtures/owner-fixture-ar.png` | `d38e25834355879c31a34878cb66c08d291c338381d1b0d0b3f2c355250c3d1c` |
+
+## Owner-approved portfolio tag
+
+The owner approved GitHub pre-release tag `v0.1.0` at accepted portfolio commit `cd06d67aa3ed36be5e1a9be86920cb08ee70c3e1`. Comparison of the unchanged archive against that commit matched 135 Git blobs. The archive retains the earlier `docs/PORTFOLIO_WALKTHROUGH.md` in addition to the generated README and three authenticated frontend outputs. The accepted application source `2a895fa` retains the original 136-blob match. The owner reported independent verification of hosted CI #27 at that exact target. Tag creation and distribution await final verification and explicit authorization. [Release preparation and verification](STAGE_7_4_RELEASE_PREPARATION.md)

@@ -56,3 +56,9 @@ At source `2a895fa`, fixed-ranking replay reproduced the Stage 4.2 receipt. Of 2
 ## Phase 7.3 portfolio presentation
 
 Rehashed the owner-accepted archives and reconciled packaged source with both `2a895fa` and `8f8774c7`. The manifest retains the original pre-commit base `c6f2770`. The portfolio materials separate archived source and build outputs, browser fixture captures and native trials, and development retrieval and unmeasured generation quality. The owner accepted the presentation, case study, diagrams, walkthrough, and provenance. The focused publication inspection confirmed screenshot privacy and fixture labeling, matched README metrics to accepted receipts, and preserved the restricted-use and capability caveats. Reused prior verification without starting services or rebuilding archives. [Release provenance](PORTFOLIO_RELEASE_PROVENANCE.md)
+
+## Phase 7.4 release preparation
+
+Prepared the proposed `v0.1.0` portfolio pre-release at `cd06d67`. A fresh Git blob comparison found one additional documentation difference relative to the accepted application commit: the ZIP carries the earlier walkthrough. The archive, production source, lockfile, model and retrieval profile remain unchanged. Verified the notices within both archives and copied the manifest-authenticated installer bytes to the ignored handoff directory. [Release preparation](STAGE_7_4_RELEASE_PREPARATION.md)
+
+The owner approved the version, title, pre-release classification, fixed tag target and four release assets. The owner reported independent verification that hosted CI #27 succeeded at the tag target. Release notes now distinguish the verified offline cache-backed install from the documented, independently unverified fresh public provisioning path. The operator will perform publication manually after final verification and explicit authorization.

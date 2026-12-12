@@ -153,6 +153,12 @@ At checkpoint `8f8774c7`, SHA-256 and exact inventory checks authenticated the u
 
 The owner accepted the Phase 7.3 deliverables. Publication-readiness inspection checked the four images visually and checked their PNG metadata and hashes. The walkthrough labels both search images as seeded fixtures and both dashboard cohorts as synthetic. No credentials, private records, personal filesystem paths, or sensitive operational information were found in the four images. README metrics match the accepted receipts. The materials preserve the evidence-only runtime, one-active-search capacity, deferred live diagnostics, and scoped dependency residual risk. Existing CPU regression, native smoke, retrieval performance, and diagnostic receipts retain their original scope. The owner reported hosted CI #25 passed for `2a895fa`.
 
+## Phase 7.4 release preparation
+
+At `cd06d67`, rechecked both ZIP hashes, both manifests, the 140 and 20 payload member hashes, the exact installer bytes and bundled notices. The application matches 136 committed file blobs at `2a895fa` and 135 at the proposed tag target `cd06d67`, where the walkthrough was updated. The original build base, generated package README and prior frontend build evidence retain their identities. This check was byte-based. Prior installation, evaluation and benchmark receipts retain their original scope. [Release verification and inventory](STAGE_7_4_RELEASE_PREPARATION.md) | [Proposed checksum receipt](../reports/release/supportiq-v0.1.0-checksums.json)
+
+The owner accepted Phase 7.4 and reported independently verifying successful hosted CI #27 on `cd06d67aa3ed36be5e1a9be86920cb08ee70c3e1`. This is the fixed `v0.1.0` GitHub pre-release tag target. Installation evidence remains the Phase 7.2 verified offline cache-backed setup. The separately documented fresh public dependency provisioning path is independently unverified. [Release notes](RELEASE_NOTES_V0_1_0.md)
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |
