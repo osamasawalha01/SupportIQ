@@ -52,3 +52,7 @@ This register links phase transitions, negative results, and incidents to Git an
 ## Retrieval optimization follow-up
 
 At source `2a895fa`, fixed-ranking replay reproduced the Stage 4.2 receipt. Of 21 incomplete formulations, 17 first failed candidate retrieval, two first failed fusion, and two first failed packing. Depth 30 supplied six more complete candidate unions. The new-tail variant moved four into the top 20, where all four failed packing. The final packing comparison recovered one signed-delegation formulation with the late reserve and displaced two previous successes. The owner accepted the results and closed the cycle without a profile change. [Retrieval optimization closeout](RETRIEVAL_OPTIMIZATION_CLOSEOUT.md)
+
+## Phase 7.3 portfolio presentation
+
+Rehashed the owner-accepted archives and reconciled packaged source with both `2a895fa` and `8f8774c7`. The manifest retains the original pre-commit base `c6f2770`. The portfolio materials separate archived source and build outputs, browser fixture captures and native trials, and development retrieval and unmeasured generation quality. The owner accepted the presentation, case study, diagrams, walkthrough, and provenance. The focused publication inspection confirmed screenshot privacy and fixture labeling, matched README metrics to accepted receipts, and preserved the restricted-use and capability caveats. Reused prior verification without starting services or rebuilding archives. [Release provenance](PORTFOLIO_RELEASE_PROVENANCE.md)

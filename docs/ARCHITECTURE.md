@@ -6,17 +6,22 @@ Stage 1.4 uses the verified acquisition artifact as its trust boundary. It expan
 
 ## Offline data and release pipeline
 
-```text
-Official Cloudflare MDX at a pinned commit + curated source manifest
-  -> verified raw snapshot -> read-only EDA and review
-  -> parse, clean, classify, enrich, deduplicate
-  -> validate documents -> chunk by structure -> validate JSONL and provenance
-  -> versioned corpus release -> eligible input for retrieval indexing
-
-Human-authored scenarios + frozen corpus release
-  -> grouped language variants and expected outcomes -> human review
-  -> versioned development and held-out benchmark
+```mermaid
+flowchart LR
+    MDX["Pinned Cloudflare MDX and curated selection"] --> RAW["Verify raw snapshot and dependencies"]
+    RAW --> PREP["Parse without execution, normalize and enrich"]
+    PREP --> CHUNK["Structure-aware chunks and source ranges"]
+    CHUNK --> REL["Immutable corpus release"]
+    REL --> INDEX["Build and verify local index"]
+    REL --> MAP["Map required facts to pinned source ranges"]
+    DEV["AI-assisted development scenarios and paired languages"] --> MAP
+    INDEX --> RANK["Saved retrieval rankings"]
+    RANK --> REPLAY["Offline replay and evidence scorer"]
+    MAP --> REPLAY
+    REPLAY --> REP["Evaluation receipts and local MLflow"]
 ```
+
+Benchmark mappings inform offline scoring only. The owner accepted the development set. Independent human adjudication is pending, and the sealed holdout is deferred.
 
 The ingestion manifest records the upstream commit and selected files. Extracted sections link back to a source path and location. Each chunk preserves its document identity, heading path, and source references. A citation can display a verified canonical URL and retain an immutable upstream revision and source locator for evaluation and debugging. Referenced partials that contribute evidence carry their own lineage. The roadmap defines the release and incremental rebuild checks. [Cloudflare docs repository conventions](https://github.com/cloudflare/cloudflare-docs/blob/production/AGENTS.md)
 
@@ -26,14 +31,23 @@ The public knowledge release and benchmark are independent data products. Benchm
 
 ## Supported request path
 
-```text
-React or Streamlit -> loopback FastAPI -> server-resolved public release scope
-  -> one retrieval worker -> BM25 + Qwen3/Qdrant -> RRF and evidence packing
-  -> eligible excerpts and pinned source references, or a typed outcome
-  -> optional separate feedback worker after an evidence response is prepared
-
-React owner HTTPS gateway or Streamlit dashboard -> CPU dashboard API
-  -> verified historical receipts and optional privacy-protected PostgreSQL aggregates
+```mermaid
+flowchart TD
+    UI["Bilingual React or Streamlit"] --> API["Loopback evidence API and server-selected scope"]
+    API --> W["One retrieval worker"]
+    W --> BM["BM25"]
+    W --> D["Auto / CPU / CUDA query encoder and verified local Qdrant"]
+    BM --> RRF["RRF top 20"]
+    D --> RRF
+    RRF --> PACK["Whole-chunk rank-order pack, 3,000 estimated tokens"]
+    PACK --> CARD["Eligibility checks and pinned citations"]
+    CARD --> UI
+    CARD -. "Optional observation and structured feedback" .-> PG["Native PostgreSQL"]
+    PG --> REV["Separate authorized reviewer workflow"]
+    PG --> GUARD["Read-only aggregate access and disclosure guard"]
+    GUARD --> DASH["CPU dashboard API"]
+    REC["Verified historical and synthetic receipts"] --> DASH
+    DASH --> OWNER["Owner HTTPS gateway or Streamlit dashboard"]
 ```
 
 Use simple provider-neutral records for chunks, scoped queries, evidence, citations, and outcomes. Keep provider types in adapters and validate external boundaries with Pydantic. Introduce interfaces where the active stage has an implementation or a concrete need to swap providers.

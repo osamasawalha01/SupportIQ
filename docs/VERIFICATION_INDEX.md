@@ -147,6 +147,12 @@ The final candidate at `data/processed/phase72/final-rc` supersedes the prelimin
 
 Source `2a895fa`. The offline audit reproduced the Stage 4.2 receipt from authenticated, saved rankings. Five fusion arms and eight packing arms each processed 240 development formulations. The two runs of each experiment produced byte-identical outputs. Citation and eligibility checks found zero violations. The closeout indexes local artifacts and SHA-256 fingerprints. Existing native verification remains authoritative for latency and capacity. [Retrieval optimization closeout](RETRIEVAL_OPTIMIZATION_CLOSEOUT.md) ? [Aggregate receipt](../reports/retrieval/optimization-closeout/summary.json)
 
+## Phase 7.3 portfolio and provenance verification
+
+At checkpoint `8f8774c7`, SHA-256 and exact inventory checks authenticated the unchanged application and asset ZIPs, their manifests, all 140 application and 20 asset payload members, and the installer. The accepted Phase 7.2 commit and Phase 7.3 checkpoint each match 136 packaged Git blobs byte for byte. The package-generated README and three manifest-authenticated frontend outputs are documented separately. The saved independent application build still matches the accepted ZIP. Four unchanged browser captures are indexed with provenance. [Archive identities, source comparison, and image fingerprints](PORTFOLIO_RELEASE_PROVENANCE.md)
+
+The owner accepted the Phase 7.3 deliverables. Publication-readiness inspection checked the four images visually and checked their PNG metadata and hashes. The walkthrough labels both search images as seeded fixtures and both dashboard cohorts as synthetic. No credentials, private records, personal filesystem paths, or sensitive operational information were found in the four images. README metrics match the accepted receipts. The materials preserve the evidence-only runtime, one-active-search capacity, deferred live diagnostics, and scoped dependency residual risk. Existing CPU regression, native smoke, retrieval performance, and diagnostic receipts retain their original scope. The owner reported hosted CI #25 passed for `2a895fa`.
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |
