@@ -70,6 +70,7 @@ def portable_parts(name: str) -> tuple[str, ...]:
     parts = tuple(name.split("/"))
     if any(
         not COMPONENT.fullmatch(part)
+        or "env" in part.casefold().split(".")[1:]
         or part in {".", ".."}
         or part.endswith(".")
         or PureWindowsPath(part).is_reserved()

@@ -1,6 +1,37 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+*.[eE][nN][vV] export-ignore
+*.[eE][nN][vV].* export-ignore
+*.[eE][nN][vV]~* export-ignore
+**/.supportiq/** export-ignore
+*.dpapi export-ignore
+*.cer export-ignore
+*.pem export-ignore
+*.key export-ignore
+owner.json export-ignore
+users.json export-ignore
+monitor.json export-ignore
+provider.json export-ignore
+credentials.json export-ignore
+**/.secrets/** export-ignore
+*.crt export-ignore
+*.der export-ignore
+*.p7b export-ignore
+*.jks export-ignore
+*.p12 export-ignore
+*.pfx export-ignore
+*.dump export-ignore
+*.pgdump export-ignore
+*.sql.gz export-ignore
+*.sqlite export-ignore
+*.sqlite3 export-ignore
+*.db export-ignore
+**/postgres_data/** export-ignore
+**/pgdata/** export-ignore
+data/processed/** export-ignore
+*.safetensors export-ignore
+*.gguf export-ignore
 
 # A raw acquisition is a byte-for-byte copy of the upstream Git blob.
 data/raw/** -text !eol

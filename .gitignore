@@ -16,10 +16,22 @@ __pycache__/
 /frontend/test-results/
 
 # Secrets and environment variables
-.env
-.env.*
-!.env.example
+*.[eE][nN][vV]
+*.[eE][nN][vV].*
+*.[eE][nN][vV]~*
+!/.env.example
 .secrets/
+.supportiq/
+*.dpapi
+*.cer
+owner.json
+users.json
+monitor.json
+provider.json
+*.crt
+*.der
+*.p7b
+*.jks
 credentials.json
 *.key
 *.pem
@@ -76,6 +88,10 @@ logs/
 # Local database storage
 qdrant_storage/
 postgres_data/
+pgdata/
+*.dump
+*.pgdump
+*.sql.gz
 *.sqlite
 *.sqlite-*
 *.sqlite3

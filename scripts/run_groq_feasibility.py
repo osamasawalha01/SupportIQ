@@ -26,6 +26,7 @@ from groq_generation import (
     reservation,
 )
 from groq_resume import resume_queue, writer
+from provider_keys import provider_key
 from pydantic import TypeAdapter
 
 from supportiq.data.acquisition_io import AcquisitionError
@@ -281,7 +282,7 @@ def summarize():
 
 
 def live(args, drafts, clarifications, release_id):
-    key = os.environ.get("GROQ_API_KEY")
+    key = provider_key("GROQ_API_KEY")
     if not key:
         raise StudyStop("groq_key_unavailable")
     if not args.confirm_free_public or min(args.rpm, args.tpm, args.rpd, args.tpd) <= 0:

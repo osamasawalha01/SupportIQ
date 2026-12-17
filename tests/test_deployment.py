@@ -26,6 +26,10 @@ from supportiq import deployment
         "a/trailing.",
         "a/trailing ",
         "a//x",
+        ".env",
+        "frontend/dist/.env.local",
+        "src/supportiq/secret.ENV",
+        "assets/dev.env.production",
     ],
 )
 def test_rejects_paths_with_unsafe_windows_or_posix_meaning(name):

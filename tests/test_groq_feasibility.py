@@ -352,7 +352,8 @@ def test_resume_dispatches_only_pending_case(tmp_path, monkeypatch):
     assert runner.read_rows(usage)[-1]["retry"] is True
 
 
-def test_live_requires_key_and_free_public_confirmation(monkeypatch):
+def test_live_requires_key_and_free_public_confirmation(monkeypatch, tmp_path):
+    monkeypatch.setattr("provider_keys.ENV_FILE", tmp_path / ".env")
     args = Namespace(confirm_free_public=False)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(StudyStop, match="groq_key_unavailable"):
