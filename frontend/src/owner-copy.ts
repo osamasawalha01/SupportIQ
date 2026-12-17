@@ -1,8 +1,8 @@
 export const ownerCopy = {
   en: {
-    secret: 'Owner secret', signIn: 'Sign in', signOut: 'Sign out', refresh: 'Refresh operational data',
-    secure: 'Open the trusted HTTPS localhost address to sign in.', loading: 'Checking owner access…',
-    denied: 'Sign-in failed. Check the owner secret.', expired: 'Owner access expired. Sign in again.',
+    secret: 'Password', signIn: 'Sign in', signOut: 'Sign out', refresh: 'Refresh operational data',
+    secure: 'Open the trusted HTTPS localhost address to sign in.', loading: 'Checking access…',
+    denied: 'Sign-in failed. Check your username and password.', expired: 'Session expired. Sign in again.',
     limited: 'Too many sign-in attempts. Wait one minute and try again.', unavailable: 'Unavailable',
     disabled: 'Disabled', suppressed: 'Suppressed', configured: 'Configured', visible: 'Visible',
     persistence: 'Operational persistence', cohort: 'Closed UTC week beginning',
@@ -26,9 +26,9 @@ export const ownerCopy = {
     drafts: 'Historical draft correctness', incomplete: 'Incomplete evaluation',
   },
   ar: {
-    secret: 'سرّ المالك', signIn: 'سجّل الدخول', signOut: 'سجّل الخروج', refresh: 'حدّث البيانات التشغيلية',
+    secret: 'كلمة المرور', signIn: 'سجّل الدخول', signOut: 'سجّل الخروج', refresh: 'حدّث البيانات التشغيلية',
     secure: 'افتح عنوان HTTPS المحلي الموثوق لتسجيل الدخول.', loading: 'جارٍ التحقّق من صلاحية الدخول…',
-    denied: 'تعذّر تسجيل الدخول. تحقّق من سرّ المالك.', expired: 'انتهت جلسة المالك. سجّل الدخول مجدداً.',
+    denied: 'تعذّر تسجيل الدخول. تحقّق من كلمة المرور.', expired: 'انتهت الجلسة. سجّل الدخول مجدداً.',
     limited: 'تجاوزت حدّ محاولات الدخول. انتظر دقيقة وحاول مجدداً.', unavailable: 'غير متاح',
     disabled: 'معطّل', suppressed: 'محجوب', configured: 'مُهيّأ', visible: 'ظاهر',
     persistence: 'حفظ البيانات التشغيلية', cohort: 'أسبوع مغلق بتوقيت UTC يبدأ في',

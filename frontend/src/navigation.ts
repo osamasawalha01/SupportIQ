@@ -3,9 +3,11 @@ export type Locale = (typeof locales)[number]
 
 export const dashboardSections = [
   'overview',
+  'conversations',
   'retrieval-quality',
   'knowledge-review',
   'corpus-and-experiments',
+  'settings',
 ] as const
 
 export type DashboardSection = (typeof dashboardSections)[number]

@@ -22,7 +22,7 @@ describe('browser API snapshots', () => {
     expect(schema.components.schemas.EvidenceError.properties.code.$ref).toBe('#/components/schemas/ErrorCode')
     expect(schema.components.schemas.ErrorCode.enum).toEqual(expect.arrayContaining(failures))
     expect(Object.keys(schema.paths)).toEqual([
-      '/health/live', '/health/ready', '/v1/evidence/search', '/v1/feedback',
+      '/health/live', '/health/ready', '/v1/conversation/events', '/v1/evidence/search', '/v1/feedback',
     ])
   })
 
@@ -31,7 +31,7 @@ describe('browser API snapshots', () => {
     const states = ['visible', 'suppressed', 'disabled', 'unavailable'] satisfies OperationalMeasurement['state'][]
 
     expect(Object.keys(schema.paths)).toEqual([
-      '/v1/dashboard/corpus', '/v1/dashboard/evaluation', '/v1/dashboard/operations', '/v1/dashboard/status',
+      '/v1/dashboard/conversations', '/v1/dashboard/corpus', '/v1/dashboard/evaluation', '/v1/dashboard/operations', '/v1/dashboard/providers', '/v1/dashboard/status',
     ])
     for (const operations of Object.values(schema.paths) as Record<string, object>[]) {
       expect(Object.keys(operations)).toEqual(['get'])

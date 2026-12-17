@@ -64,6 +64,87 @@ const test = base.extend<{ auditRequests: void }, { origin: string }>({
   }, { auto: true }],
 })
 
+test('links only categorical activity to a monitored conversation', async ({ page, origin }) => {
+  await page.route('**/health/ready', route => route.fulfill({json:{
+    status:'ready', release_id:'fixture', compute_device:'cpu', conversation_monitoring:true,
+  }}))
+  const events: unknown[] = []
+  await page.route('**/v1/conversation/events',route=>{
+    events.push(route.request().postDataJSON())
+    return route.fulfill({status:events.length === 3 ? 503 : 204})
+  })
+  let id: string | undefined
+  await page.route(`**${searchPath}`,route=>{
+    id = route.request().postDataJSON().conversation
+    return route.fulfill({json:response('DNS')})
+  })
+  await page.goto(`${origin}/en`)
+  await expect(page.getByText(/Activity metadata/)).toBeVisible()
+  const box = page.locator('#support-query')
+  await box.fill('مرحبا!')
+  await box.press('Enter')
+  await expect.poll(()=>events.length).toBe(1)
+  await box.fill('DNS record failure')
+  await box.press('Enter')
+  await expect(page.getByRole('button',{name:'Search again'})).toBeVisible()
+  expect(id).toMatch(/^[a-f0-9-]{36}$/)
+  await page.getByRole('button',{name:'Mark resolved'}).click()
+  await expect.poll(()=>events.length).toBe(2)
+  await page.getByRole('button',{name:'Reopen chat'}).click()
+  await expect(page.getByText(/could not be confirmed/)).toBeVisible()
+  expect(events).toEqual([{kind:'greeting',language:'ar',conversation:id},
+    {kind:'resolved',conversation:id},{kind:'reopened',conversation:id}])
+  await page.setViewportSize({ width: 320, height: 600 })
+  await page.locator('a[lang=ar]').click()
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl')
+  expect(await page.locator('.chat-feed').evaluate(el=>el.clientHeight)).toBeGreaterThanOrEqual(256)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('keeps contextual chat local, repeats the same request and persists only theme', async ({ page, origin }) => {
+  const calls: unknown[] = []
+  await page.route(`**${searchPath}`, route => {
+    calls.push(route.request().postDataJSON())
+    return route.fulfill({ json: response('DNS') })
+  })
+  await page.goto(`${origin}/en`)
+  const box = page.locator('#support-query')
+  async function send(text: string) {
+    await box.fill(text)
+    await box.press('Enter')
+  }
+  await send('مرحبا!')
+  await expect(page.getByRole('status')).toContainText('أهلًا')
+  await send('help')
+  await expect(page.getByRole('status')).toContainText('Which Cloudflare')
+  expect(calls).toHaveLength(0)
+  await send('DNS record failure')
+  const again = page.getByRole('button', { name: 'Search again' })
+  await expect(again).toBeVisible()
+  await send('What about CNAME?')
+  await expect(again).toBeVisible()
+  await again.click()
+  await expect(again).toBeVisible()
+  const follow = { query: 'What about CNAME?', previous_question: 'DNS record failure' }
+  expect(calls).toEqual([{ query: 'DNS record failure' }, follow, follow])
+  await page.getByRole('button', { name: 'Mark resolved' }).click()
+  await expect(page.getByRole('button', { name: 'Reopen chat' })).toBeVisible()
+  await page.getByRole('button', { name: 'New chat' }).first().click()
+  await expect(page.locator('.turn')).toHaveCount(0)
+  await send('What about TLS?')
+  await expect(again).toBeVisible()
+  expect(calls.at(-1)).toEqual({ query: 'What about TLS?' })
+  await page.getByRole('link', { name: 'العربية' }).click()
+  await expect(page.locator('.turn')).toHaveCount(1)
+  const theme = page.getByRole('button', { name: 'الوضع الداكن' })
+  await theme.click()
+  const selected = await page.locator('html').getAttribute('data-theme')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', selected!)
+  await expect(page.locator('.turn')).toHaveCount(0)
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['supportiq.theme'])
+})
+
 test('reports the effective compute device in both languages', async ({ page, origin }) => {
   let device = 'cpu'
   await page.route('**/health/ready', (route) => route.fulfill({
@@ -87,7 +168,7 @@ test('renders 30 warm HTTP responses and preserves bilingual evidence', async ({
     await page.setViewportSize(locale === 'en' ? { width: 1280, height: 1000 } : { width: 390, height: 980 })
     await page.goto(`${origin}/${locale}`)
     const query = page.locator('#support-query')
-    const button = page.locator('button[type=submit]').first()
+    const button = page.locator('.composer button[type=submit]')
     await query.fill(exampleQueries[0]!)
     await button.click()
     await expect(page.locator('[data-evidence-result]')).toBeVisible()
@@ -95,7 +176,7 @@ test('renders 30 warm HTTP responses and preserves bilingual evidence', async ({
       const text = exampleQueries[index % exampleQueries.length]! + ` (${index + 1})`
       await query.fill(text)
       await page.evaluate((expected) => {
-        const form = document.querySelector('form')!
+        const form = document.querySelector<HTMLFormElement>('.composer')!
         form.addEventListener('submit', () => {
           performance.clearResourceTimings()
           performance.clearMeasures('evidence-paint')
@@ -116,21 +197,23 @@ test('renders 30 warm HTTP responses and preserves bilingual evidence', async ({
       timings.push(await measured.jsonValue() as number)
       await expect(page.locator('.evidence-card')).toHaveCount(response(text).evidence.length)
     }
+    await page.locator('[data-evidence-result] .sources > summary').click()
     await expect(page.getByText('<img src=x onerror=alert(1)>', { exact: false })).toBeVisible()
     await expect(page.locator('img')).toHaveCount(0)
     await expect(page.locator('.source-link').first()).toHaveAttribute('href', response('example').evidence[0]!.canonical_url)
-    await page.locator('summary').first().click()
-    await expect(page.locator('details a').first()).toHaveAttribute('href', /github\.com\/cloudflare\/cloudflare-docs\/blob\/be75601.*#L15-L22$/)
+    await page.locator('.evidence-card summary').first().click()
+    await expect(page.locator('.evidence-card details a').first()).toHaveAttribute('href', /github\.com\/cloudflare\/cloudflare-docs\/blob\/be75601.*#L15-L22$/)
     if (locale === 'ar') {
       await page.setViewportSize({ width: 320, height: 980 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
       await page.setViewportSize({ width: 390, height: 1200 })
     }
     if (artifactDirectory) {
+      await page.locator('[data-evidence-result] .sources > summary').click()
       await query.fill(exampleQueries[locale === 'en' ? 0 : 1]!)
       await button.click()
       await expect(page.locator('.evidence-card')).toHaveCount(1)
-      await page.locator('summary').first().click()
+      await page.locator('[data-evidence-result] .sources > summary').click()
       await page.evaluate(() => scrollTo(0, 0))
       await page.screenshot({ path: join(artifactDirectory, `${locale}.png`) })
     }
@@ -158,7 +241,7 @@ test('retries an unconfirmed feedback write with the exact payload', async ({ pa
   })
   await page.goto(`${origin}/en`)
   await page.getByLabel('What do you need help with?').fill(query)
-  await page.getByRole('button', { name: 'Search evidence' }).click()
+  await page.getByRole('button', { name: 'Send message' }).click()
   await page.getByLabel('Feedback reason').selectOption('citation_issue')
   await page.getByLabel('Citation', { exact: true }).selectOption('chunk-0')
   await page.getByRole('button', { name: 'Send feedback' }).click()
@@ -195,12 +278,12 @@ test('distinguishes empty results, busy, timeout, unavailable and malformed resp
     ['retrieval_unavailable', 'Search is unavailable.'], ['invalid source', 'unexpected response'],
   ] as const) {
     await page.locator('#support-query').fill(query)
-    await page.getByRole('button', { name: 'Search evidence' }).click()
+    await page.getByRole('button', { name: 'Send message' }).click()
     await expect(page.getByRole('alert')).toContainText(message)
     await expect(page.locator('.evidence-card')).toHaveCount(0)
   }
   await page.locator('#support-query').fill('empty')
-  await page.getByRole('button', { name: 'Search evidence' }).click()
+  await page.getByRole('button', { name: 'Send message' }).click()
   await expect(page.getByRole('status')).toContainText('No eligible evidence found.')
   await expect(page.getByLabel('Feedback reason')).toHaveCount(0)
 })
@@ -220,7 +303,7 @@ test('ignores pending search and feedback when results are replaced', async ({ p
     await route.fulfill({ json: { status: 'saved' } }).catch(() => {})
   })
   await page.goto(`${origin}/en`)
-  const submit = page.getByRole('button', { name: 'Search evidence' })
+  const submit = page.getByRole('button', { name: 'Send message' })
   const textbox = page.locator('#support-query')
   try {
     await textbox.fill('first request')
@@ -261,14 +344,14 @@ test('allows general feedback for an empty result with a live grant', async ({ p
   })
   await page.goto(`${origin}/en`)
   await page.locator('#support-query').fill('empty with grant')
-  await page.getByRole('button', { name: 'Search evidence' }).click()
+  await page.getByRole('button', { name: 'Send message' }).click()
   await expect(page.getByText('No eligible evidence found.', { exact: false })).toBeVisible()
   await page.getByLabel('Feedback reason').selectOption('missing_detail')
   await expect(page.getByLabel('Citation', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Send feedback' }).click()
   await expect(page.getByText('Feedback saved.')).toBeVisible()
   await page.locator('#support-query').fill('expired')
-  await page.getByRole('button', { name: 'Search evidence' }).click()
+  await page.getByRole('button', { name: 'Send message' }).click()
   await expect(page.locator('[data-evidence-result]')).toHaveAttribute('data-evidence-result', 'expired')
   await expect(page.getByLabel('Feedback reason')).toHaveCount(0)
 })

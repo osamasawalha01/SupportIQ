@@ -1,0 +1,26 @@
+export const chatCopy = {
+  en: {
+    newChat: 'New chat', history: 'Chats', remove: 'Delete chat', temporary: 'This tab only · up to 8 chats and 30 messages per chat. Refreshing clears them.',
+    mode: 'Documentation mode', policy: 'AI answers are off. I can look up Cloudflare documentation and show the original sources.',
+    welcome: 'What can I help you with?', examples: ['Troubleshoot Error 522', 'Check DNS settings', 'Explore SSL/TLS'],
+    greet: 'Hello! What Cloudflare issue are you seeing?', clarify: 'Which Cloudflare service are you using, and what error or symptom do you see?',
+    context: 'Use context for follow-ups', used: 'Previous question used', cancelled: 'Search cancelled.', again: 'Search again',
+    found: 'I found possible references, but I can’t verify an answer yet.',
+    resolve: 'Mark resolved', reopen: 'Reopen chat', resolved: 'Resolved', earlier: 'View earlier sources', sources: 'Sources',
+    privacy: 'Leave out passwords, API keys and personal data.', unavailable: 'Feedback unavailable for this response.',
+    session: 'Feedback stays in server memory for this session.', integrity: 'Source verification failed. No evidence was shown.',
+    tooLong: 'The combined questions exceed 2,000 characters. Shorten your message or turn off context.',
+  },
+  ar: {
+    newChat: 'محادثة جديدة', history: 'المحادثات', remove: 'حذف المحادثة', temporary: 'في علامة التبويب هذه فقط، حتى ٨ محادثات و٣٠ رسالة لكل محادثة. التحديث يمسحها.',
+    mode: 'وضع الوثائق', policy: 'إجابات الذكاء الاصطناعي متوقفة. يمكنني البحث في وثائق Cloudflare وعرض المصادر الأصلية.',
+    welcome: 'كيف يمكنني مساعدتك؟', examples: ['تشخيص الخطأ 522', 'التحقق من إعدادات DNS', 'استكشاف SSL/TLS'],
+    greet: 'أهلًا! ما المشكلة التي تواجهها في Cloudflare؟', clarify: 'ما خدمة Cloudflare التي تستخدمها؟ وما رسالة الخطأ أو المشكلة التي تظهر لك؟',
+    context: 'استخدام السياق لأسئلة المتابعة', used: 'السؤال السابق المستخدم', cancelled: 'أُلغي البحث.', again: 'إعادة البحث',
+    found: 'وجدت مراجع قد تفيدك. لا أستطيع تأكيد إجابة عن سؤالك حاليًا.',
+    resolve: 'تم حل المشكلة', reopen: 'إعادة فتح المحادثة', resolved: 'محلولة', earlier: 'عرض المصادر السابقة', sources: 'المصادر',
+    privacy: 'لا تُدخل كلمات مرور أو مفاتيح API أو بيانات شخصية.', unavailable: 'الملاحظات غير متاحة لهذا الرد.',
+    session: 'تُحفظ الملاحظات مؤقتًا في ذاكرة الخادم لهذه الجلسة.', integrity: 'تعذّر التحقق من المصادر، لذلك لم تُعرض أي وثائق.',
+    tooLong: 'مجموع السؤالين يتجاوز ٢٠٠٠ حرف. اختصر الرسالة أو أوقف استخدام السياق.',
+  },
+}

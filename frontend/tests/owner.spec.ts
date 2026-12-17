@@ -29,7 +29,7 @@ const receipt = {
   local_generation: { state: 'unavailable', reason: 'missing' }, groq_generation: { state: 'unavailable', reason: 'missing' },
 } satisfies DashboardReceiptViews
 
-type Harness = { owner: boolean; suppressed: boolean; operations: number; remaining: number; delay?: Promise<void>; evaluationDelay?: () => Promise<void>;
+type Harness = { role?:'user'|'admin'; temporary?:boolean; owner: boolean; suppressed: boolean; operations: number; remaining: number; delay?: Promise<void>; evaluationDelay?: () => Promise<void>;
   diagnostics?: boolean; diagnosticRuns?: number; diagnosticCancels?: number; diagnosticDelay?: Promise<void> }
 
 const test = base.extend<{ harness: Harness }>({
@@ -45,10 +45,33 @@ const test = base.extend<{ harness: Harness }>({
         expect(route.request().headers()['x-supportiq']).toBe('dashboard')
         if (action === 'login') state.owner = true
         if (!state.owner) return route.fulfill({ status: 401, json: { error: 'session_required' } })
+        if(action==='password') {
+          state.owner=false
+          state.temporary=false
+          return route.fulfill({json:{changed:true}})
+        }
+        if(action==='users') return route.fulfill({json:{users:[]}})
+        if(action==='manage') return route.fulfill({json:{users:[{id:'example',name:'Demo Person',username:'demo',active:true,temporary:true}]}})
         if (action === 'logout') {
           expect(route.request().headers()['x-csrf-token']).toBe(csrf)
           state.owner = false
           return route.fulfill({ status: 204 })
+        }
+        if(state.role==='user'){
+          expect(['session','login']).toContain(action)
+          return route.fulfill({json:{role:'user',temporary:state.temporary,csrf,remaining_ms:state.remaining}})
+        }
+        if (['providers','preference','conversations'].includes(action)) {
+          expect(route.request().headers()['x-csrf-token']).toBe(csrf)
+          if (action === 'providers') await state.delay
+          if (action === 'conversations') return route.fulfill({ json: { enabled: true, rows: [{
+            scope: 'fc82ccec-0000-4000-8000-000000000001', started: '2026-12-08T12:00:00Z', updated: '2026-12-08T12:01:12Z',
+            turns: 3, responses: 3, latest_signal: 'fc82ccec-0000-4000-8000-000000000002',
+            searches: 2, languages: ['ar'], latency_ms: 210, empty_count: 1, failures: null,
+            votes: 1, useful: 0, feedback: ['missing_detail'], resolved: true, provider: 'documentation',
+          }] } })
+          return route.fulfill({json:{active:false, models:{disabled:'—',ollama:'qwen3:8b'}, configured:{ollama:true},
+            selected:action==='preference' ? route.request().postDataJSON().selected : 'disabled'}})
         }
         if (action === 'operations') {
           expect(route.request().headers()['x-csrf-token']).toBe(csrf)
@@ -83,7 +106,7 @@ const test = base.extend<{ harness: Harness }>({
             observation: { operation: 'dns_lookup', record_type: 'AAAA', records: [{ value: '2001:db8::1', ttl_seconds: 60 }] },
           } } }).catch(() => {})
         }
-        return route.fulfill({ json: { csrf, remaining_ms: state.remaining, status: { schema_version: 1, status: 'ready', persistence: 'configured' } } })
+        return route.fulfill({ json: { role:state.role,csrf, remaining_ms: state.remaining, status: { schema_version: 1, status: 'ready', persistence: 'configured' } } })
       }
       if (/^\/assets\/[A-Za-z0-9_.-]+\.(js|css)$/.test(path)) {
         return route.fulfill({ body: await readFile(resolve('dist', path.slice(1))), contentType: path.endsWith('.js') ? 'text/javascript' : 'text/css' })
@@ -97,7 +120,8 @@ const test = base.extend<{ harness: Harness }>({
 test('gates four bilingual pages and renders receipt provenance', async ({ page, harness }) => {
   await page.goto(`${origin}/en/dashboard/retrieval-quality`)
   await expect(page.getByRole('table')).toHaveCount(0)
-  await page.getByLabel('Owner secret').fill('synthetic secret')
+  await page.getByLabel('Username').fill('test-owner')
+  await page.getByLabel('Password').fill('synthetic secret')
   await page.getByRole('button', { name: 'Sign in' }).click()
   await expect(page.getByRole('table')).toContainText('99 / 120')
   await expect(page.getByText('fixture-benchmark', { exact: true })).toBeHidden()
@@ -140,7 +164,7 @@ test('withholds a receipt arriving after the session deadline', async ({ page, h
     }).observe(document, { childList: true, subtree: true })
   })
   await page.goto(`${origin}/en/dashboard/retrieval-quality`)
-  await expect(page.getByText('Owner access expired. Sign in again.')).toBeVisible()
+  await expect(page.getByText('Session expired. Sign in again.')).toBeVisible()
   await expect(page.getByRole('table')).toHaveCount(0)
   expect(await page.locator('html').getAttribute('data-owner-view-disclosed')).toBeNull()
 })
@@ -216,7 +240,7 @@ test('clears protected results after logout, history restore, expiry and delayed
     await refresh.click()
     await expect.poll(() => harness.operations).toBe(1)
     await page.getByRole('button', { name: 'Sign out' }).click()
-    await expect(page.getByLabel('Owner secret')).toBeVisible()
+    await expect(page.getByLabel('Password')).toBeVisible()
     release()
     await expect(page.locator('[data-operational-state]')).toHaveCount(0)
     await expect(other.locator('[data-owner-view]')).toHaveCount(0)
@@ -227,9 +251,106 @@ test('clears protected results after logout, history restore, expiry and delayed
     harness.remaining = 1_000
     await page.goto(`${origin}/en/dashboard/retrieval-quality`)
     await expect(page.getByRole('table')).toBeVisible()
-    await expect(page.getByText('Owner access expired. Sign in again.')).toBeVisible()
+    await expect(page.getByText('Session expired. Sign in again.')).toBeVisible()
     await expect(page.getByRole('table')).toHaveCount(0)
   } finally {
     release()
   }
+})
+
+test('reviewer drilldown, knowledge signals and inactive preference', async ({page,harness})=>{
+  harness.owner = true
+  await page.goto(`${origin}/en/dashboard/conversations`)
+  await page.getByText(/#fc82ccec/).click()
+  await expect(page.getByText('72.0')).toBeVisible()
+  await expect(page.getByText('Missing detail')).toBeVisible()
+  await page.goto(`${origin}/en/dashboard/knowledge-review`)
+  await page.getByText('Refresh conversation activity').click()
+  await expect(page.getByText(/#fc82ccec/)).toBeVisible()
+  await page.goto(`${origin}/en/dashboard/settings`)
+  await page.getByRole('button',{name:'Select ollama'}).click()
+  await expect(page.getByRole('button',{name:'Selected ollama'})).toBeDisabled()
+  await expect(page.getByText('Answer generation is disabled')).toBeVisible()
+  await page.goto(`${origin}/ar/dashboard/conversations`)
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl')
+  await expect(page.getByText(/#fc82ccec/)).toBeVisible()
+})
+
+test('unified login directs Admin to settings and permits same-session chat',async({page,harness})=>{
+  harness.role='admin'
+  await page.goto(origin+'/en')
+  await page.getByLabel('Username').fill('admin')
+  await page.getByLabel('Password',{exact:true}).fill('synthetic example')
+  await page.getByRole('button',{name:'Sign in'}).click()
+  await expect(page).toHaveURL(origin+'/en/dashboard')
+  let release!: () => void
+  harness.delay = new Promise<void>(done => { release = done })
+  const checking = page.waitForRequest(request => request.url().endsWith('/providers'))
+  await page.locator('a[href="/en/dashboard/settings"]').click()
+  await checking
+  await expect(page.getByText('Manage users')).toHaveCount(0)
+  release()
+  await page.getByText('Manage users').click()
+  await page.getByLabel('Full name').fill('Demo Person')
+  await page.getByLabel('Username').fill('demo')
+  await page.getByLabel('Temporary password').fill('synthetic example')
+  await page.getByLabel('Confirm password').fill('synthetic example')
+  await page.getByRole('button',{name:'Create user'}).click()
+  await expect(page.getByRole('button',{name:'Deactivate'})).toBeVisible()
+  await page.locator('a.brand').click()
+  await expect(page.getByText('Adam · AI assistant')).toBeVisible()
+})
+
+test('temporary login, private streamed chat, cancellation, Arabic and logout',async({page,harness})=>{
+  harness.role='user'
+  harness.temporary=true
+  async function login(){
+    await page.getByLabel('Username').fill('demo')
+    await page.getByLabel('Password',{exact:true}).fill('synthetic example')
+    await page.getByRole('button',{name:'Sign in'}).click()
+  }
+  await page.goto(origin+'/en/dashboard')
+  await login()
+  await expect(page).toHaveURL(origin+'/en')
+  await expect(page.locator('textarea')).toHaveCount(0)
+  await page.getByLabel('Current password').fill('synthetic example')
+  await page.getByLabel('New password').fill('changed synthetic example')
+  await page.getByLabel('Confirm password').fill('changed synthetic example')
+  await page.getByRole('button',{name:'Save'}).click()
+  await login()
+  await expect(page.getByText('Admin dashboard')).toHaveCount(0)
+  let release!:()=>void
+  const wait=new Promise<void>(resolve=>{release=resolve})
+  let delayed!:()=>void
+  const sent=new Promise<void>(resolve=>{delayed=resolve})
+  await page.route('**/v1/chat/turn',async route=>{
+    expect(route.request().headers()['x-csrf-token']).toBe(csrf)
+    const {query}=route.request().postDataJSON()
+    if(query==='late'){delayed();await wait}
+    const frames=[{event:'start',conversation:'demo',monitoring:true},{event:'greeting',text:query==='hello'?'Hi, I’m Adam':query==='late'?'LATE RESULT':'أنا آدم'}]
+    await route.fulfill({contentType:'application/x-ndjson',body:frames.map(x=>JSON.stringify(x)+'\n').join('')}).catch(()=>{})
+  })
+  async function ask(q:string) {
+    await page.locator('textarea').fill(q)
+    await page.locator('textarea').press('Enter')
+  }
+  await ask('hello')
+  await expect(page.getByText('Hi, I’m Adam')).toBeVisible()
+  await ask('late')
+  await sent
+  await page.getByRole('button',{name:'Cancel search'}).click()
+  release()
+  await expect(page.getByText('Search cancelled.')).toBeVisible()
+  await page.getByRole('button',{name:'Dark mode'}).click()
+  await page.setViewportSize({width:360,height:780})
+  await page.locator('a[lang=ar]').click()
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl')
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await ask('مرحبا')
+  await expect(page.getByText('أنا آدم',{exact:true})).toBeVisible()
+  await expect(page.getByText('LATE RESULT')).toHaveCount(0)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await page.locator('a[lang=en]').click()
+  await page.getByRole('button',{name:'Sign out'}).click()
+  await expect(page.locator('textarea')).toHaveCount(0)
 })

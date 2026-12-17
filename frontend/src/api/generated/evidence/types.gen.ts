@@ -6,6 +6,24 @@ export type ClientOptions = {
 
 export type Capability = string;
 
+/**
+ * ChatEvent
+ */
+export type ChatEvent = {
+    /**
+     * Conversation
+     */
+    conversation: string;
+    /**
+     * Kind
+     */
+    kind: 'resolved' | 'reopened' | 'greeting' | 'clarification';
+    /**
+     * Language
+     */
+    language?: 'en' | 'ar' | 'mixed' | 'und';
+};
+
 export type ChunkId = string;
 
 export type ErrorCode = 'invalid_request' | 'body_too_large' | 'unsupported_media_type' | 'not_ready' | 'busy' | 'retrieval_unavailable' | 'deadline_exceeded' | 'integrity_error' | 'internal_error' | 'feedback_unavailable' | 'invalid_feedback_capability' | 'feedback_citation_unavailable' | 'feedback_conflict';
@@ -76,6 +94,14 @@ export type EvidenceItem = {
  */
 export type EvidenceQuery = {
     /**
+     * Conversation
+     */
+    conversation?: string | null;
+    /**
+     * Previous Question
+     */
+    previous_question?: string | null;
+    /**
      * Query
      */
     query: string;
@@ -119,6 +145,10 @@ export type FeedbackGrant = {
      * Expires At
      */
     expires_at: string;
+    /**
+     * Temporary
+     */
+    temporary?: boolean;
 };
 
 /**
@@ -141,6 +171,16 @@ export type FeedbackSubmission = {
 };
 
 /**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
+};
+
+/**
  * Health
  */
 export type Health = {
@@ -148,6 +188,10 @@ export type Health = {
      * Compute Device
      */
     compute_device?: 'cpu' | 'cuda' | null;
+    /**
+     * Conversation Monitoring
+     */
+    conversation_monitoring?: boolean;
     /**
      * Problem
      */
@@ -199,6 +243,34 @@ export type SourceSpan = {
     start_line: number;
 };
 
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type LiveHealthLiveGetData = {
     body?: never;
     path?: never;
@@ -239,6 +311,31 @@ export type ReadyHealthReadyGetResponses = {
 };
 
 export type ReadyHealthReadyGetResponse = ReadyHealthReadyGetResponses[keyof ReadyHealthReadyGetResponses];
+
+export type ChatEventV1ConversationEventsPostData = {
+    body: ChatEvent;
+    path?: never;
+    query?: never;
+    url: '/v1/conversation/events';
+};
+
+export type ChatEventV1ConversationEventsPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ChatEventV1ConversationEventsPostError = ChatEventV1ConversationEventsPostErrors[keyof ChatEventV1ConversationEventsPostErrors];
+
+export type ChatEventV1ConversationEventsPostResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ChatEventV1ConversationEventsPostResponse = ChatEventV1ConversationEventsPostResponses[keyof ChatEventV1ConversationEventsPostResponses];
 
 export type SearchV1EvidenceSearchPostData = {
     body: EvidenceQuery;

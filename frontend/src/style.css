@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #eff6fa;
+  --color-ink-muted: #b7ccdb;
+  --color-canvas: #0c151f;
+  --color-white: #142330;
+  --color-line: #425667;
+  --color-accent: #70e3ca;
+  --color-accent-light: #183b3c;
+}
+
 @theme {
   --color-ink: #132839;
   --color-ink-muted: #465d70;
@@ -22,6 +33,53 @@
 }
 
 @layer components {
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  button:not(:disabled):hover { filter: brightness(0.92); }
+  .chat-layout { @apply grid min-w-0 gap-4 md:grid-cols-[14rem_minmax(0,1fr)]; }
+  .chat-rail { @apply min-w-0 py-2 md:pe-3; }
+  .chat-list { @apply flex gap-1 overflow-x-auto md:grid md:overflow-visible; }
+  .chat-list button { @apply max-w-full min-w-0 shrink-0 justify-between gap-2; }
+  .chat-body {
+    @apply min-w-0 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6;
+    display: flex;
+    flex-direction: column;
+    height: max(37rem, calc(100dvh - 8rem));
+  }
+  .chat-feed { @apply relative min-h-0 grow overflow-y-auto; overflow-wrap: anywhere; }
+  .rating-form { @apply mt-2 grid min-w-0 items-center gap-2 text-sm; }
+  .rating-form button { @apply mt-1; }
+  @media (min-width: 40rem) {
+    .rating-form { grid-template-columns: auto minmax(0, 1fr); }
+    .rating-form button { grid-column: 2; }
+  }
+  .welcome { @apply flex min-h-full flex-col items-center justify-center gap-6 py-8 text-center; }
+  .welcome svg { color: var(--color-accent); }
+  .turn { @apply grid min-w-0 gap-3 py-4 pe-2 leading-7; grid-template-columns: minmax(0,1fr); }
+  .user-message { @apply max-w-[88%] justify-self-end whitespace-pre-wrap rounded-2xl bg-accent-light px-4 py-2; }
+  .sources { @apply my-2 rounded-lg border border-line p-3; }
+  .sources > summary { @apply font-semibold text-accent; }
+  .sources[open] > summary { @apply mb-3; }
+  .composer { @apply flex items-end gap-2 rounded-2xl border border-ink-muted bg-canvas p-2; }
+  .composer:focus-within { box-shadow: 0 0 0 2px var(--color-accent); }
+  .composer textarea { @apply max-h-36 min-w-0 grow resize-none bg-transparent p-2 outline-none; }
+  .composer textarea::placeholder { color: var(--color-ink-muted); }
+  .field { border-color: var(--color-ink-muted); }
+  input { accent-color: var(--color-accent); }
+  @media (max-width: 47.99rem) {
+    .chat-rail { @apply flex flex-wrap items-center gap-2 p-0; }
+    .chat-rail > button { @apply mt-0 w-auto; }
+    .chat-rail h2 { @apply sr-only; }
+    .chat-rail > p { @apply order-last m-0; }
+    .chat-list { @apply order-3 w-full; }
+    .chat-list:has(button:only-child), .chat-rail:not(:has(.primary-action:enabled)):has(.chat-list button:only-child) > .primary-action { display: none; }
+    .chat-body { height: auto; }
+    /* Keep the transcript usable when RTL controls wrap or the keyboard opens. */
+    .chat-feed { flex: none; height: clamp(16rem, 43dvh, 36rem); }
+    .composer { @apply flex-col items-stretch; }
+    .welcome { @apply gap-3 py-3; }
+    .welcome h2 { @apply text-2xl; }
+  }
   .brand {
     @apply inline-flex items-center gap-3 rounded-lg text-lg font-semibold;
   }

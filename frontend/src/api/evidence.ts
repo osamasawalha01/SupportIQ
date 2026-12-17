@@ -1,5 +1,5 @@
 import type {
-  ErrorCode, EvidenceItem, EvidenceQuery, EvidenceResult, FeedbackReceipt, FeedbackSubmission, SourceSpan,
+  ChatEvent, ErrorCode, EvidenceItem, EvidenceQuery, EvidenceResult, FeedbackReceipt, FeedbackSubmission, SourceSpan,
 } from './generated/evidence/types.gen'
 
 const MAX_RESPONSE_BYTES = 256 * 1024
@@ -51,18 +51,18 @@ export function sourceUrl(span: SourceSpan): string {
   return `https://github.com/cloudflare/cloudflare-docs/blob/${span.source.commit}/${path}#L${span.start_line}-L${span.end_line}`
 }
 
-function evidenceItem(value: unknown): value is EvidenceItem {
+function evidenceItem(value: unknown, reference=false): value is EvidenceItem {
   return record(value) && positive(value.rank)
-    && [value.evidence_id, value.chunk_id, value.document_id, value.title, value.excerpt, value.attribution, value.license].every(nonempty)
+    && [value.evidence_id, value.chunk_id, value.document_id, value.title, reference ? "reference" : value.excerpt, value.attribution, value.license].every(nonempty)
     && Array.isArray(value.headings) && value.headings.every(nonempty)
     && typeof value.canonical_url === 'string' && canonicalUrl(value.canonical_url)
     && Array.isArray(value.source_spans) && value.source_spans.length > 0 && value.source_spans.every(sourceSpan)
 }
 
-export function evidenceResult(value: unknown): value is EvidenceResult {
+export function evidenceResult(value: unknown, reference=false): value is EvidenceResult {
   if (!record(value) || !nonempty(value.request_id) || !nonempty(value.release_id)
     || typeof value.retrieval_ms !== 'number' || !Number.isFinite(value.retrieval_ms) || value.retrieval_ms < 0
-    || !Array.isArray(value.evidence) || value.evidence.length > 20 || !value.evidence.every(evidenceItem)) return false
+    || !Array.isArray(value.evidence) || value.evidence.length > 20 || !value.evidence.every(item=>evidenceItem(item,reference))) return false
   if (value.status !== (value.evidence.length ? 'evidence_found' : 'no_eligible_evidence')) return false
   const grant = value.feedback
   return grant == null || (record(grant) && typeof grant.capability === 'string' && /^[A-Za-z0-9_-]{43}$/.test(grant.capability)
@@ -119,10 +119,20 @@ async function post<T>(path: '/v1/evidence/search' | '/v1/feedback', body: Evide
 }
 
 export function search(body: EvidenceQuery, signal: AbortSignal) {
-  return post('/v1/evidence/search', body, evidenceResult, 12_000, signal)
+  return post('/v1/evidence/search', body, value=>evidenceResult(value), 12_000, signal)
 }
 
-export async function computeStatus(cancelled: AbortSignal): Promise<'cpu' | 'cuda' | 'cuda_unavailable' | undefined> {
+export async function recordEvent(body: ChatEvent) {
+  try {
+    const response = await fetch('/v1/conversation/events', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(3000),
+    })
+    return response.status === 204
+  } catch { return false }
+}
+
+export async function computeStatus(cancelled: AbortSignal, monitoring?: (enabled: boolean) => void): Promise<'cpu' | 'cuda' | 'cuda_unavailable' | undefined> {
   try {
     const response = await fetch('/health/ready', {
       credentials: 'omit', cache: 'no-store', redirect: 'error',
@@ -131,7 +141,10 @@ export async function computeStatus(cancelled: AbortSignal): Promise<'cpu' | 'cu
     const value = await readJson(response)
     if (!record(value)) return undefined
     if (response.status === 200 && value.status === 'ready' && nonempty(value.release_id)
-      && (value.compute_device === 'cpu' || value.compute_device === 'cuda')) return value.compute_device
+      && (value.compute_device === 'cpu' || value.compute_device === 'cuda')) {
+      if (!cancelled.aborted) monitoring?.(value.conversation_monitoring === true)
+      return value.compute_device
+    }
     if (response.status === 503 && value.status === 'unavailable' && value.problem === 'cuda_unavailable') return 'cuda_unavailable'
   } catch {
     // Search has its own readiness and error handling.

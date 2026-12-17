@@ -34,7 +34,7 @@ test('loads the English workspace with keyboard access to main content', async (
   await expect(page).toHaveURL(/\/en$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
-  await expect(page.getByRole('heading', { name: 'Evidence search' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Support chat' })).toBeVisible()
   await page.keyboard.press('Tab')
   const skip = page.getByRole('link', { name: 'Skip to main content' })
   await expect(skip).toBeFocused()

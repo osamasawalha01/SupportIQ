@@ -14,7 +14,13 @@ ROUTES = (
     (
         "evidence",
         frozenset(
-            {"/health/live", "/health/ready", "/v1/evidence/search", "/v1/feedback"}
+            {
+                "/health/live",
+                "/health/ready",
+                "/v1/evidence/search",
+                "/v1/feedback",
+                "/v1/conversation/events",
+            }
         ),
     ),
     (
@@ -25,6 +31,8 @@ ROUTES = (
                 "/v1/dashboard/evaluation",
                 "/v1/dashboard/corpus",
                 "/v1/dashboard/operations",
+                "/v1/dashboard/conversations",
+                "/v1/dashboard/providers",
             }
         ),
     ),

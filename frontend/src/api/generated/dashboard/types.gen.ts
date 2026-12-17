@@ -19,6 +19,90 @@ export type ArtifactUnavailable = {
 };
 
 /**
+ * ConversationRow
+ */
+export type ConversationRow = {
+    /**
+     * Empty Count
+     */
+    empty_count: number;
+    /**
+     * Failures
+     */
+    failures: Array<'busy' | 'not_ready' | 'deadline_exceeded' | 'retrieval_unavailable' | 'integrity_error' | 'internal_error'> | null;
+    /**
+     * Feedback
+     */
+    feedback: Array<FeedbackCode> | null;
+    /**
+     * Languages
+     */
+    languages: Array<Language> | null;
+    /**
+     * Latency Ms
+     */
+    latency_ms: number | null;
+    /**
+     * Latest Signal
+     */
+    latest_signal: string | null;
+    /**
+     * Provider
+     */
+    provider: 'documentation';
+    /**
+     * Resolved
+     */
+    resolved: boolean;
+    /**
+     * Responses
+     */
+    responses: number;
+    /**
+     * Scope
+     */
+    scope: string;
+    /**
+     * Searches
+     */
+    searches: number;
+    /**
+     * Started
+     */
+    started: string;
+    /**
+     * Turns
+     */
+    turns: number;
+    /**
+     * Updated
+     */
+    updated: string;
+    /**
+     * Useful
+     */
+    useful: number;
+    /**
+     * Votes
+     */
+    votes: number;
+};
+
+/**
+ * Conversations
+ */
+export type Conversations = {
+    /**
+     * Enabled
+     */
+    enabled: boolean;
+    /**
+     * Rows
+     */
+    rows: Array<ConversationRow>;
+};
+
+/**
  * CorpusManifestView
  */
 export type CorpusManifestView = {
@@ -123,6 +207,8 @@ export type EvidenceComparison = {
 
 export type EvidenceSlice = 'overall' | 'straightforward' | 'multi_document' | 'en' | 'msa' | 'ar_jo' | 'ar_en_mixed';
 
+export type FeedbackCode = 'useful' | 'irrelevant_evidence' | 'missing_detail' | 'wrong_language' | 'citation_issue';
+
 /**
  * Fraction
  */
@@ -177,6 +263,8 @@ export type HistoricalLatency = {
     warm_requests: PositiveCount;
 };
 
+export type Language = 'en' | 'ar' | 'ar-msa' | 'ar-jo' | 'mixed' | 'und';
+
 /**
  * OperationalCohort
  *
@@ -220,6 +308,29 @@ export type OperationalMeasurement = {
 };
 
 export type PositiveCount = number;
+
+/**
+ * ProviderState
+ */
+export type ProviderState = {
+    /**
+     * Active
+     */
+    active?: false;
+    /**
+     * Configured
+     */
+    configured: {
+        [key in Selection]?: boolean;
+    };
+    /**
+     * Models
+     */
+    models: {
+        [key in Selection]?: string;
+    };
+    selected: Selection;
+};
 
 export type ReleaseId = string;
 
@@ -277,6 +388,8 @@ export type RetrievalReceiptView = {
     scorer_version: string;
 };
 
+export type Selection = 'disabled' | 'ollama' | 'gemini' | 'openrouter' | 'groq';
+
 /**
  * SyntheticGroupingView
  */
@@ -317,6 +430,22 @@ export type SyntheticGroupingView = {
     performance_sha256: string;
     precision: Fraction;
 };
+
+export type ConversationsV1DashboardConversationsGetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/dashboard/conversations';
+};
+
+export type ConversationsV1DashboardConversationsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: Conversations;
+};
+
+export type ConversationsV1DashboardConversationsGetResponse = ConversationsV1DashboardConversationsGetResponses[keyof ConversationsV1DashboardConversationsGetResponses];
 
 export type CorpusV1DashboardCorpusGetData = {
     body?: never;
@@ -367,6 +496,22 @@ export type OperationsV1DashboardOperationsGetResponses = {
 };
 
 export type OperationsV1DashboardOperationsGetResponse = OperationsV1DashboardOperationsGetResponses[keyof OperationsV1DashboardOperationsGetResponses];
+
+export type ProviderConfigV1DashboardProvidersGetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/dashboard/providers';
+};
+
+export type ProviderConfigV1DashboardProvidersGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProviderState;
+};
+
+export type ProviderConfigV1DashboardProvidersGetResponse = ProviderConfigV1DashboardProvidersGetResponses[keyof ProviderConfigV1DashboardProvidersGetResponses];
 
 export type StatusV1DashboardStatusGetData = {
     body?: never;
