@@ -77,7 +77,7 @@ def kill_tree(process):
 
 
 @contextmanager
-def watched_server(name):
+def watched_server(name, *, executable="ollama", version="0.32.9"):
     if available() < 4 * GIB:
         raise RuntimeError("RAM preflight below 4 GiB")
     with socket.socket() as probe:
@@ -108,7 +108,7 @@ def watched_server(name):
         ) as tracking,
     ):
         process = subprocess.Popen(
-            ["ollama", "serve"],
+            [executable, "serve"],
             env=env,
             stdout=server_log,
             stderr=subprocess.STDOUT,
@@ -212,7 +212,7 @@ def watched_server(name):
                     sleep(0.2)
                     continue
                 if (
-                    identity["version"] != "0.32.9"
+                    identity["version"] != version
                     or b"Ollama cloud disabled: true" not in log.read_bytes()
                 ):
                     raise RuntimeError(
