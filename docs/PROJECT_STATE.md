@@ -4,11 +4,11 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-**v0.2.0 development checkpoint pushed to main at `3bc6e06`.** [CI #29](https://github.com/osamasawalha01/SupportIQ/actions/runs/50044352242) passed React but failed two Python diagnostic tests. The [local deadline correction](ENGINEERING_LOG.md#ci-29-diagnostic-deadline) awaits owner review and hosted verification. The owner [closed model experimentation](DECISIONS.md#v020-documentation-mode). Adam remains in documentation mode.
+**v0.2.0 local development checkpoint.** The owner accepted the [Adam context closeout](ENGINEERING_LOG.md#adam-context-closeout) for a local commit. It retains explicit context controls and clearer clarification text. The routing change was rejected. [CI #30](https://github.com/osamasawalha01/SupportIQ/actions/runs/50046246992) covers the parent `09e8f068f6044e79189403f656f8e40adeb718d2` after the [diagnostic deadline correction](ENGINEERING_LOG.md#ci-29-diagnostic-deadline). Adam remains in documentation mode and the owner [closed model experimentation](DECISIONS.md#v020-documentation-mode).
 
 **Final acceptance remains open.** The owner accepted the [authenticated Adam revision](ENGINEERING_LOG.md#authenticated-adam-review) and multi-user PostgreSQL checks. [Disposable PostgreSQL account verification passed](ENGINEERING_LOG.md#jais-hardware-and-postgresql-account-verification). [Resident Jais qualification](ENGINEERING_LOG.md#jais-resident-qualification) passed both warm hardware checks but failed quality (6/16 fully correct, 0/8 multi-document). Natural generation and verified answer streaming remain outstanding. Keep generation disabled. Preserve the [permanent setup](ENGINEERING_LOG.md#permanent-local-setup).
 
-The answer transport passed synthetic checks. No qualified generator or semantic router is active. Natural troubleshooting in all four language variants, reliable semantic verification, verified live answer streaming and live handoff remain outstanding. Keep the accepted retrieval profile, security boundaries and published release unchanged. No Git or publishing action is approved.
+The answer transport passed synthetic checks. No qualified generator or semantic router is active. Natural troubleshooting in all four language variants, reliable semantic verification, verified live answer streaming and live handoff remain outstanding. Keep the accepted retrieval profile, security boundaries and published release unchanged. No push or publication is approved.
 
 | Item | Recorded checkpoint |
 | --- | --- |

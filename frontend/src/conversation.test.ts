@@ -5,6 +5,31 @@ import type { Turn } from './conversation'
 describe('chat context and lifecycle', () => {
   const root: Turn = { ...startTurn('Error 522', [], true), state: 'sources' }
 
+  it('keeps confirmed context within the issue and respects cancellation and opting out', () => {
+    const detail = startTurn('Only with the firewall enabled', [root], true, undefined, 'continue')
+    const completed: Turn = { ...detail, state: 'sources' }
+    const turns = [root, completed]
+    const follow = startTurn('What about port 443?', turns, true, undefined, 'auto')
+    expect(follow.request.previous_question).toBe('Error 522\nOnly with the firewall enabled')
+    expect(startTurn('DNSSEC', turns, true, undefined, 'auto').request).toEqual({ query: 'DNSSEC' })
+    const fresh = startTurn('The code is 525', turns, false, undefined, 'off')
+    expect(startTurn('Why?', [...turns, { ...fresh, state: 'sources' }], true, undefined, 'auto').request)
+      .toEqual({ query: 'Why?', previous_question: 'The code is 525' })
+    expect(startTurn('Why?', [root, { ...detail, state: 'cancelled' }], true, undefined, 'continue').request)
+      .toEqual({ query: 'Why?' })
+    expect(startTurn(follow.request.query, turns, false, follow.request, 'off').request)
+      .toEqual({ query: 'What about port 443?' })
+  })
+
+  it('drops older context at the existing combined limit without cutting the latest literal', () => {
+    const last: Turn = {
+      ...root,
+      request: { query: 'Only over TLSv1.3', previous_question: 'أ'.repeat(1940) },
+    }
+    const turn = startTurn('What about that timeout on the proxied hostname?', [last], true, undefined, 'auto')
+    expect(turn.request.previous_question).toBe('Only over TLSv1.3')
+  })
+
   it('handles greetings, ambiguity and mixed follow-ups without answering technical questions', () => {
     for (const q of ['Hi!', 'أهلًا وسهلًا', 'السلام عليكم', 'هلا']) {
       expect(startTurn(q, [], true).state).toBe('greeting')

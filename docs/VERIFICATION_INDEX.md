@@ -2,7 +2,11 @@
 
 This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
 
-[CI #29 diagnostic deadline](ENGINEERING_LOG.md#ci-29-diagnostic-deadline) · Reproduction, local boundary checks and regression results. Hosted confirmation pending.
+[Adam context comparison](ENGINEERING_LOG.md#adam-context-comparison) · Frozen development and transfer results for the rejected candidate.
+
+[Adam context closeout](ENGINEERING_LOG.md#adam-context-closeout) · Retained behavior, browser lifecycle verification and paired Streamlit coverage diagnosis.
+
+[CI #29 diagnostic deadline](ENGINEERING_LOG.md#ci-29-diagnostic-deadline) · Reproduction and fix. [CI #30 passed](https://github.com/osamasawalha01/SupportIQ/actions/runs/50046246992) at `09e8f06`.
 
 [Development checkpoint review](ENGINEERING_LOG.md#development-checkpoint-review) · Local regression, branch gates, browser and contract checks, Git exclusions and unresolved product limits.
 

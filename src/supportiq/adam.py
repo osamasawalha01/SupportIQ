@@ -202,9 +202,9 @@ class Chats:
                     )
                     if kind == "greeting"
                     else (
-                        "ما الخدمة التي تستخدمها، وما الخطأ الذي يظهر لك؟"
+                        "ما الخدمة التي تستخدمها؟ ما رسالة الخطأ التي تظهر لك، أو ماذا يحدث عندما تحاول؟"
                         if ar
-                        else "Which service are you using, and what went wrong?"
+                        else "Which service are you using? What error do you see, or what happens when you try?"
                     )
                 )
                 yield event(kind, text=text, unsynced=failed)

@@ -354,3 +354,53 @@ test('temporary login, private streamed chat, cancellation, Arabic and logout',a
   await page.getByRole('button',{name:'Sign out'}).click()
   await expect(page.locator('textarea')).toHaveCount(0)
 })
+
+test('keeps authenticated issue context within the selected chat and lifecycle', async ({ page, harness }) => {
+  harness.role = 'user'
+  harness.temporary = false
+  const requests: { query: string; previous_question?: string; conversation?: string }[] = []
+  await page.route('**/v1/chat/turn', async route => {
+    const body = route.request().postDataJSON()
+    requests.push(body)
+    const frames = [
+      { event: 'start', conversation: body.conversation ?? `chat-${requests.length}`, monitoring: false },
+      { event: 'references', data: {
+        status: 'no_eligible_evidence', request_id: 'synthetic', release_id: 'synthetic',
+        retrieval_ms: 1, evidence: [], feedback: null,
+      } },
+    ]
+    await route.fulfill({ contentType: 'application/x-ndjson', body: frames.map(frame => JSON.stringify(frame) + '\n').join('') })
+  })
+  await page.route('**/v1/chat/event', route => route.fulfill({ json: { updated: true } }))
+  await page.route('**/v1/chat/delete', route => route.fulfill({ json: { deleted: true } }))
+  await page.goto(origin + '/en')
+  await page.getByLabel('Username').fill('demo')
+  await page.getByLabel('Password', { exact: true }).fill('synthetic example')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  const context = page.getByRole('combobox', { name: 'Context for this message' })
+  const submit = async (query: string) => {
+    const expected = requests.length + 1
+    await page.locator('textarea').fill(query)
+    await page.locator('textarea').press('Enter')
+    await expect.poll(() => requests.length).toBe(expected)
+    await expect(page.getByRole('button', { name: 'Search again' })).toBeVisible()
+  }
+  await submit('Error 522')
+  await context.selectOption('continue')
+  await submit('Only after enabling the firewall')
+  await submit('What about TLS?')
+  expect(requests.at(-1)?.previous_question).toBe('Error 522\nOnly after enabling the firewall')
+  await context.selectOption('off')
+  await submit('Correction: the error is 525')
+  expect(requests.at(-1)?.previous_question).toBeUndefined()
+  await submit('What about the origin?')
+  expect(requests.at(-1)?.previous_question).toBe('Correction: the error is 525')
+  await page.getByRole('button', { name: 'Mark resolved' }).click()
+  await page.getByRole('button', { name: /Reopen chat/ }).click()
+  await context.selectOption('continue')
+  await submit('What about DNS?')
+  expect(requests.at(-1)?.previous_question).toBeUndefined()
+  await page.getByRole('button', { name: 'Delete chat' }).click()
+  await submit('DNSSEC')
+  expect(requests.at(-1)).toEqual({ query: 'DNSSEC' })
+})

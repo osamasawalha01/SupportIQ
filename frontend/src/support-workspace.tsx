@@ -2,7 +2,7 @@ import { streamTurn } from './api/chat'
 import { privatePost, OwnerRequestError } from './api/owner'
 import { chatCopy } from './chat-copy'
 import { clearGrant, newChat, startTurn, updateChat } from './conversation'
-import type { Conversation, Turn } from './conversation'
+import type { ContextMode, Conversation, Turn } from './conversation'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { computeStatus, recordEvent, search, sourceUrl, submitFeedback } from './api/evidence'
@@ -30,6 +30,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
   const latest = chat.turns.at(-1)
   const pending = latest?.state === 'searching'
   const [context, setContext] = useState(true)
+  const [contextMode, setContextMode] = useState<ContextMode>('auto')
   const [tracking, setTracking] = useState(false)
   const [unsynced, setUnsynced] = useState(false)
   const [invalid, setInvalid] = useState('')
@@ -70,6 +71,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     setQuery('')
     setInvalid('')
     setContext(true)
+    setContextMode('auto')
     if(remove && csrf && next.handle) void privatePost('chat/delete',csrf,{conversation:next.handle}).catch(()=>setUnsynced(true))
     const rest = chats.filter(c => c.id !== next.id)
     setChats(remove ? (rest.length ? rest : [newChat()]) : [next, ...rest].slice(0, 8))
@@ -81,7 +83,8 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
   }
 
   function resolve() {
-    setChats([{ ...chat, resolved: !chat.resolved }, ...chats.slice(1)])
+    setChats([{ ...chat, resolved: !chat.resolved, contextBoundary: latest?.id }, ...chats.slice(1)])
+    setContextMode('auto')
     if(csrf && chat.handle) {
       void privatePost('chat/event',csrf,{conversation:chat.handle,kind:chat.resolved?'reopened':'resolved'}).catch(()=>setUnsynced(true))
     } else if (!csrf && tracking) void recordEvent({ conversation: chat.id, kind: chat.resolved ? 'reopened' : 'resolved' })
@@ -95,14 +98,19 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
       setInvalid(copy.invalid)
       return
     }
-    const turn = startTurn(text, chat.turns, context && !chat.resolved, replay?.request)
+    const boundary = chat.turns.findIndex(turn => turn.id === chat.contextBoundary)
+    const history = chat.turns.slice(boundary + 1)
+    const useContext = csrf
+      ? contextMode !== 'off' && !chat.resolved && (!replay || history.includes(replay))
+      : context && !chat.resolved
+    const turn = startTurn(text, history, useContext, replay?.request, csrf ? contextMode : undefined)
     if (turn.request.previous_question && Array.from(turn.request.previous_question + '\n' + turn.request.query).length > 2000) {
       setInvalid(labels.tooLong)
       return
     }
     setInvalid('')
     if (!replay) setQuery('')
-    if(csrf) turn.state='searching'
+    if (csrf) setContextMode('auto')
     put(turn)
     input.current?.focus()
     if (turn.state !== 'searching') {
@@ -175,7 +183,16 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
           onSaved={() => setChats(all => clearGrant(all, turn.id, 'saved'))} />)}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm text-ink-muted">
-        <label className="flex items-center gap-2"><input type="checkbox" checked={context} onChange={e => setContext(e.target.checked)} />{labels.context}</label>
+        {csrf ? <>
+          <label className="flex flex-wrap items-center gap-2">{labels.contextMode}
+            <select className="field" value={contextMode} disabled={pending} onChange={e => setContextMode(e.target.value as ContextMode)}>
+              <option value="auto">{labels.auto}</option>
+              <option value="continue">{labels.continueIssue}</option>
+              <option value="off">{labels.fresh}</option>
+            </select>
+          </label>
+          <details><summary>{labels.human}</summary><p>{labels.humanHelp}</p></details>
+        </> : <label className="flex items-center gap-2"><input type="checkbox" checked={context} onChange={e => setContext(e.target.checked)} />{labels.context}</label>}
         {latest && !pending && !['greeting','clarify'].includes(latest.state) &&
           <button className="min-h-10 text-accent underline" onClick={() => void run(latest)}>↻ {labels.again}</button>}
       </div>

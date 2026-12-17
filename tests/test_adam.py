@@ -253,6 +253,20 @@ def test_stream(integrated, service):
     assert follow()[-1]["code"] == "integrity_error"
 
 
+def test_existing_clarification_asks_for_error_and_preserves_search(
+    integrated, service
+):
+    c, _, _, _ = integrated
+    login(c)
+    for query, detail in (("help me", "What error"), ("مش شغال", "رسالة الخطأ")):
+        result = frames(c, query)
+        assert result[-1]["event"] == "clarification"
+        assert detail in result[-1]["text"]
+    service.retriever.search.assert_not_called()
+    for query in ("522", "٥٢٢", "DNS"):
+        assert frames(c, query)[-1]["event"] == "references"
+
+
 def test_invalid_actions_and_rate_limits(integrated):
     c, users, _, clock = integrated
     assert login(c, "").status_code == 400

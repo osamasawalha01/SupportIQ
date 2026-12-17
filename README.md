@@ -66,7 +66,7 @@ Coverage counts all required reference evidence among the 120 answerable formula
 
 ## Run or review
 
-Use the [GitHub walkthrough](docs/PORTFOLIO_WALKTHROUGH.md) without installing anything. The [Windows quickstart](QUICKSTART.md) covers authenticated package and asset setup, device selection, and offline use after provisioning. CPU setup does not require CUDA. The runtime uses no paid service. The verified archives remain local pending publication approval.
+Use the [GitHub walkthrough](docs/PORTFOLIO_WALKTHROUGH.md) without installing anything. The [Windows quickstart](QUICKSTART.md) covers authenticated package and asset setup, device selection, and offline use after provisioning. CPU setup does not require CUDA. The runtime uses no paid service. The verified archives are available in the [published v0.1.0 portfolio preview](https://github.com/osamasawalha01/SupportIQ/releases/tag/v0.1.0).
 
 The restricted portfolio release retains Torch 2.10.0 and Transformers 4.57.6 under a scoped residual-risk decision. Use a trusted private workspace, independently authenticated artifacts, and the pinned local model and index. Arbitrary models, checkpoints, adapters, and remote code are outside the supported workflow. [Eight advisory dispositions](docs/STAGE_7_2_ACCEPTANCE_GATES.md#advisory-dispositions)
 

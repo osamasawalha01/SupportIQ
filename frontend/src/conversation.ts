@@ -14,7 +14,8 @@ export type Turn = {
   feedbackStatus?: 'saved' | 'expired'
 }
 
-export type Conversation = { id: string; handle?:string; turns: Turn[]; resolved: boolean }
+export type Conversation = { id: string; handle?:string; turns: Turn[]; resolved: boolean; contextBoundary?: string }
+export type ContextMode = 'auto' | 'continue' | 'off'
 
 export function newChat(): Conversation {
   return { id: crypto.randomUUID(), turns: [], resolved: false }
@@ -24,13 +25,29 @@ const greeting = /^(?:hi(?: there)?|hey|hello|good (?:morning|evening|afternoon)
 const vague = /^(?:help(?: me)?|i need help|it (?:doesn't|does not) work|مساعدة|ساعدني|بدي مساعدة|مش شغال|لا يعمل)$/u
 const follow = /^(?:(?:what about|how about|and|why|how (?:can|do) i (?:fix|check) (?:it|that)|does (?:it|that)|is (?:it|that)|what (?:if|else)|then)(?: |$)|(?:وماذا عن|ماذا عن|طيب|وكيف|وشو|شو اعمل|كيف احلها|كيف اصلحه|ليش|لماذا|وبعدين|وهل)(?: |$))/u
 
-export function startTurn(text: string, turns: Turn[], useContext: boolean, replay?: EvidenceQuery): Turn {
+export function startTurn(text: string, turns: Turn[], useContext: boolean, replay?: EvidenceQuery, mode?: ContextMode): Turn {
   const query = text.trim()
   const normalized = query.toLowerCase().replace(/[\u064b-\u065f\u0640]/gu, '').replace(/[أإآ]/gu, 'ا')
     .replace(/[\s?!؟.,،!]+$/u, '').replace(/\s+/gu, ' ')
   const previous = [...turns].reverse().find(t => t.state !== 'clarify')
   const topic = previous?.request.previous_question ?? previous?.request.query
   const contextual = useContext && previous?.state === 'sources' && follow.test(normalized)
+  if (mode !== undefined) {
+    // The server decides intent. The browser supplies only this tab's bounded context.
+    const prior = useContext && replay ? replay.previous_question
+      : useContext && previous?.state === 'sources' && (contextual || mode === 'continue')
+        ? [previous.request.previous_question, previous.request.query].filter(Boolean).join('\n')
+        : undefined
+    let context = prior
+    if (context && Array.from(context + '\n' + query).length > 2000) {
+      const recent = replay ? undefined : previous?.request.query
+      context = recent && Array.from(recent + '\n' + query).length <= 2000 ? recent : undefined
+    }
+    return {
+      id: crypto.randomUUID(), request: context ? { query, previous_question: context } : { query },
+      state: 'searching', started: Date.now(),
+    }
+  }
   const request = replay ?? (contextual && topic ? { query, previous_question: topic } : { query })
   const state = !replay && greeting.test(normalized) ? 'greeting'
     : !replay && (vague.test(normalized) || (!request.previous_question && /^(?:why|how|ليش|لماذا|وبعدين|شو اعمل|كيف احلها)$/u.test(normalized))) ? 'clarify'
