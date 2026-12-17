@@ -2,6 +2,8 @@
 
 This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
 
+[CI #29 diagnostic deadline](ENGINEERING_LOG.md#ci-29-diagnostic-deadline) · Reproduction, local boundary checks and regression results. Hosted confirmation pending.
+
 [Development checkpoint review](ENGINEERING_LOG.md#development-checkpoint-review) · Local regression, branch gates, browser and contract checks, Git exclusions and unresolved product limits.
 
 [Resident Jais qualification](ENGINEERING_LOG.md#jais-resident-qualification) passed both warm hardware checks but failed quality (6/16 fully correct, 0/8 multi-document).

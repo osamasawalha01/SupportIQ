@@ -5,6 +5,7 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from io import BytesIO
+from math import inf, nextafter
 from queue import Queue
 from threading import Event
 from time import monotonic
@@ -14,7 +15,7 @@ from uuid import uuid4
 import pytest
 
 from supportiq import diagnostic_supervisor as supervisor
-from supportiq import diagnostic_worker
+from supportiq import diagnostic_transport, diagnostic_worker
 from supportiq.diagnostic_ipc import (
     CONTROL_BYTES,
     REPLY_BYTES,
@@ -629,12 +630,53 @@ def test_real_stalled_child_is_terminated_and_pipes_are_drained():
 
 
 def test_worker_rejects_missing_or_invalid_start_before_access(monkeypatch):
+    now = 60.000000002
+    monkeypatch.setattr(diagnostic_worker, "monotonic", lambda: now)
     data = BytesIO()
     write_frame(
-        data, start().model_copy(update={"resolver": "127.0.0.1"}), CONTROL_BYTES
+        data,
+        start().model_copy(
+            update={"resolver": "127.0.0.1", "started": now, "deadline": now + 5}
+        ),
+        CONTROL_BYTES,
     )
     data.seek(0)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="outside the public destination policy"):
         diagnostic_worker.serve(data, BytesIO())
     with pytest.raises(ProtocolError):
         diagnostic_worker.serve(BytesIO(), BytesIO())
+
+
+def test_worker_deadline_boundaries(monkeypatch):
+    now = 60.000000002
+    limit = now + 5
+    excessive = nextafter(limit, inf)
+    monkeypatch.setattr(diagnostic_worker, "monotonic", lambda: now)
+    monkeypatch.setattr(diagnostic_transport, "monotonic", lambda: now)
+    assert limit - now > 5
+    assert diagnostic_transport.remaining(limit) == 5
+    assert diagnostic_transport.remaining(now + 1) == 1
+    for deadline in (now - 1, now, excessive):
+        with pytest.raises(diagnostic_transport.ProbeFailure, match="timeout"):
+            diagnostic_transport.remaining(deadline)
+
+    def serve(started, deadline):
+        source, sink = BytesIO(), BytesIO()
+        frame = start().model_copy(update={"started": started, "deadline": deadline})
+        write_frame(source, frame, CONTROL_BYTES)
+        source.seek(0)
+        diagnostic_worker.serve(source, sink)
+        sink.seek(0)
+        return read_frame(sink, REPLY_BYTES)
+
+    for started, deadline in (
+        (now, now),
+        (now, now - 1),
+        (now, excessive),
+        (now + 1, now + 2),
+    ):
+        with pytest.raises(ProtocolError, match="invalid start"):
+            serve(started, deadline)
+    expired = serve(now - 1, now)
+    assert isinstance(expired, Result)
+    assert expired.result.code == "timeout"

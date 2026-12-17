@@ -4,7 +4,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-**v0.2.0 development checkpoint awaiting Git review.** The owner [rejected the tested Jais configuration and closed model experimentation](DECISIONS.md#v020-documentation-mode). The [checkpoint verification](ENGINEERING_LOG.md#development-checkpoint-review) covers the authenticated documentation workspace. It does not qualify Adam as a conversational AI agent.
+**v0.2.0 development checkpoint pushed to main at `3bc6e06`.** [CI #29](https://github.com/osamasawalha01/SupportIQ/actions/runs/50044352242) passed React but failed two Python diagnostic tests. The [local deadline correction](ENGINEERING_LOG.md#ci-29-diagnostic-deadline) awaits owner review and hosted verification. The owner [closed model experimentation](DECISIONS.md#v020-documentation-mode). Adam remains in documentation mode.
 
 **Final acceptance remains open.** The owner accepted the [authenticated Adam revision](ENGINEERING_LOG.md#authenticated-adam-review) and multi-user PostgreSQL checks. [Disposable PostgreSQL account verification passed](ENGINEERING_LOG.md#jais-hardware-and-postgresql-account-verification). [Resident Jais qualification](ENGINEERING_LOG.md#jais-resident-qualification) passed both warm hardware checks but failed quality (6/16 fully correct, 0/8 multi-document). Natural generation and verified answer streaming remain outstanding. Keep generation disabled. Preserve the [permanent setup](ENGINEERING_LOG.md#permanent-local-setup).
 

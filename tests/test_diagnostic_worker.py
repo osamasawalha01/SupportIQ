@@ -2,13 +2,13 @@
 
 from datetime import UTC, datetime
 from io import BytesIO
-from time import monotonic
 from uuid import uuid4
 
 import pytest
 
 from supportiq import diagnostic_dns as dns
 from supportiq import diagnostic_tls as tls
+from supportiq import diagnostic_transport as transport
 from supportiq import diagnostic_worker as worker
 from supportiq.diagnostic_ipc import (
     CONTROL_BYTES,
@@ -41,7 +41,9 @@ def test_worker_script_keeps_gates_and_typed_outcomes(monkeypatch, scenario):
             schema_version=1, target_id="edge", operation="dns_lookup", record_type="A"
         )
     )
-    now = monotonic()
+    now = 60.000000002  # (now + 5) - now rounds above five.
+    monkeypatch.setattr(worker, "monotonic", lambda: now)
+    monkeypatch.setattr(transport, "monotonic", lambda: now)
     start = Start(
         call_id=uuid4(),
         generation=1,

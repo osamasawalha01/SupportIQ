@@ -30,7 +30,7 @@ def serve(reader: BinaryIO, writer: BinaryIO) -> None:
         not isinstance(start, Start)
         or start.target.target_id != start.request.target_id
         or start.request.operation not in start.target.operations
-        or not 0 < start.deadline - start.started <= DEADLINE_SECONDS
+        or not start.started < start.deadline <= start.started + DEADLINE_SECONDS
         or monotonic() < start.started
     ):
         raise ProtocolError("invalid start")

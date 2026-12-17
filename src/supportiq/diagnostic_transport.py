@@ -15,10 +15,11 @@ class ProbeFailure(Exception):
 
 
 def remaining(deadline: float) -> float:
-    seconds = deadline - monotonic()
-    if not 0 < seconds <= DEADLINE_SECONDS:
+    now = monotonic()
+    if not now < deadline <= now + DEADLINE_SECONDS:
         raise ProbeFailure("timeout")
-    return seconds
+    # Subtracting the timestamps can round a valid full budget above the cap.
+    return min(deadline - now, DEADLINE_SECONDS)
 
 
 def connect(sock: socket.socket, address: Address, port: int, deadline: float) -> None:

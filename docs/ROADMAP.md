@@ -1,6 +1,6 @@
 # SupportIQ roadmap
 
-**Current gate.** Await owner review of the [v0.2.0 development checkpoint](ENGINEERING_LOG.md#development-checkpoint-review). The owner accepted the corrected application and local account checks, rejected the tested Jais configuration and closed the experiment cycle. Free qualified generation, verified technical delivery and real escalation remain open. Preserve the retrieval profile and deferred live diagnostics.
+**Current gate.** The v0.2.0 development checkpoint is on main. Await review of the [CI #29 diagnostic deadline correction](ENGINEERING_LOG.md#ci-29-diagnostic-deadline). Free qualified generation, verified technical delivery and real escalation remain open. Preserve the retrieval profile and deferred live diagnostics.
 
 Stages 1 and 2 are complete for development purposes. The active Cloudflare release has 152 articles and 1,243 chunks. The owner-accepted development benchmark has 60 scenario groups, 48 scenario families, and 240 multilingual formulations. The project owner deferred Stage 1.8.3 on December 2, 2026. Stage 3 delivered the evidence-first local MVP and closed generator feasibility as a negative result. Stage 4.1 promoted the 3,000-estimated-token budget while preserving the 2,000-token rollback. Stage 4.2 reproduced the development evaluation and prepared the independent review materials. Human adjudication remains pending. [Holdout decision](DECISIONS.md#stage-18-closeout) · [Stage 4.1 closeout](STAGE_4_1_RETRIEVAL_RUNTIME.md) · [Stage 4.2 evaluation](STAGE_4_2_DEVELOPMENT_EVALUATION.md)
 
