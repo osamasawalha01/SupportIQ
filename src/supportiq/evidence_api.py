@@ -2,15 +2,17 @@
 
 import argparse
 import asyncio
+import hmac
 import json
 import logging
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, asynccontextmanager
 from functools import partial
 from pathlib import Path
 from time import perf_counter
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -21,6 +23,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from supportiq.compute_device import CUDA_UNAVAILABLE, CudaUnavailableError
 from supportiq.data.retrieval_context import RetrievalExecutionError
 from supportiq.evidence_contracts import (
+    ChatEvent,
     ErrorCode,
     EvidenceError,
     EvidenceQuery,
@@ -35,6 +38,7 @@ from supportiq.evidence_feedback import (
     FeedbackBusy,
     FeedbackDeadline,
     FeedbackWorker,
+    SessionFeedback,
     query_language,
 )
 from supportiq.evidence_service import (
@@ -54,6 +58,7 @@ from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
 
 SEARCH = "/v1/evidence/search"
 FEEDBACK = "/v1/feedback"
+EVENTS = "/v1/conversation/events"
 BODY_LIMIT = 32 * 1024
 FEEDBACK_BODY_LIMIT = 2 * 1024
 LOG = logging.getLogger("supportiq.evidence")
@@ -100,7 +105,7 @@ class SearchBodyLimit:
         if (
             scope["type"] != "http"
             or scope.get("method") != "POST"
-            or path not in (SEARCH, FEEDBACK)
+            or path not in (SEARCH, FEEDBACK, EVENTS)
         ):
             await self.app(scope, receive, send)
             return
@@ -178,10 +183,43 @@ def create_app(
     *,
     deadline_seconds: float = 5.0,
     feedback_repository: FeedbackRepository | None = None,
+    chat_writer=None,
     frontend_directory: Path | None = None,
 ) -> FastAPI:
     if loader is None:
         loader = partial(open_evidence_service, Path.cwd())
+
+    # The browser's random tab-local handle never becomes a DB scope or a read grant.
+    scope_key = os.urandom(32)
+
+    def scope_for(handle: UUID) -> UUID:
+        return UUID(
+            bytes=hmac.digest(scope_key, handle.bytes, "sha256")[:16], version=4
+        )
+
+    pending_event = None
+
+    async def store_event(handle, kind, language, ms=0):
+        nonlocal pending_event
+        worker = app.state.feedback_worker
+        if (
+            not handle
+            or not chat_writer
+            or not worker
+            or (pending_event and not pending_event.done())
+        ):
+            return False
+        pending_event = asyncio.get_running_loop().run_in_executor(
+            worker.executor, chat_writer, scope_for(handle), kind, language, ms
+        )
+        pending_event.add_done_callback(
+            lambda f: None if f.cancelled() else f.exception()
+        )
+        try:
+            await asyncio.wait_for(asyncio.shield(pending_event), OBSERVATION_DEADLINE)
+        except Exception:
+            return False
+        return True
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -242,6 +280,11 @@ def create_app(
     async def live() -> Health:
         return Health(status="live")
 
+    @app.post(EVENTS, status_code=204)
+    async def chat_event(body: ChatEvent, request: Request):
+        if not await store_event(body.conversation, body.kind, body.language):
+            return failure("feedback_unavailable", request.state.request_id)
+
     @app.get("/health/ready", response_model=Health, responses={503: {"model": Health}})
     async def ready():
         worker = app.state.worker
@@ -252,8 +295,11 @@ def create_app(
                 ).model_dump(),
                 status_code=503,
             )
+        if getattr(app.state, "private_workspace", False):
+            return JSONResponse({"status": "ready"})
         return Health(
             status="ready",
+            conversation_monitoring=chat_writer is not None,
             release_id=worker.service.selected.release_id,
             compute_device=worker.service.compute_device,
         )
@@ -268,9 +314,20 @@ def create_app(
     )
     async def search(body: EvidenceQuery, request: Request):
         request_id = request.state.request_id
+        arrival = perf_counter()
+
+        async def rejected(reason):
+            await store_event(
+                body.conversation,
+                reason,
+                query_language(body.query),
+                round((perf_counter() - arrival) * 1000),
+            )
+            return failure(reason, request_id)
+
         worker = app.state.worker
         if worker is None:
-            return failure("not_ready", request_id)
+            return await rejected("not_ready")
         if worker.busy:
             emit(
                 "worker",
@@ -279,7 +336,7 @@ def create_app(
                 worker="retrieval",
                 request_id=request_id,
             )
-            return failure("busy", request_id)
+            return await rejected("busy")
         started = perf_counter()
         emit(
             "worker",
@@ -290,7 +347,7 @@ def create_app(
         )
         try:
             result = await asyncio.wait_for(
-                asyncio.shield(worker.submit(body.query, request_id)),
+                asyncio.shield(worker.submit(body.retrieval_query, request_id)),
                 timeout=deadline_seconds,
             )
         except TimeoutError:
@@ -301,13 +358,13 @@ def create_app(
                 worker="retrieval",
                 request_id=request_id,
             )
-            return failure("deadline_exceeded", request_id)
+            return await rejected("deadline_exceeded")
         except RetrievalExecutionError:
-            return failure("retrieval_unavailable", request_id)
+            return await rejected("retrieval_unavailable")
         except ValueError:
-            return failure("integrity_error", request_id)
+            return await rejected("integrity_error")
         except Exception:
-            return failure("internal_error", request_id)
+            return await rejected("internal_error")
         emit(
             "worker",
             "completed",
@@ -316,6 +373,8 @@ def create_app(
             request_id=request_id,
             elapsed=perf_counter() - started,
         )
+        if hasattr(request.state, "chat_live") and not request.state.chat_live():
+            return failure("invalid_request", request_id)
         feedback_worker = app.state.feedback_worker
         payload = result.model_dump(mode="json", exclude={"feedback"})
         outcome = "disabled"
@@ -326,6 +385,9 @@ def create_app(
                     result,
                     query_language(body.query),
                     worker.service.profile_sha256,
+                    scope_for(body.conversation)
+                    if body.conversation and chat_writer
+                    else None,
                     deadline=OBSERVATION_DEADLINE,
                     request_id=request_id,
                     operation="grant",
@@ -379,6 +441,10 @@ def create_app(
             headers={"Cache-Control": "no-store"},
         )
 
+    app.state.chat_search = search
+    app.state.chat_feedback = feedback
+    app.state.chat_event = chat_event
+    app.state.monitoring = chat_writer is not None
     if frontend_directory is not None:
         mount_evidence_web(app, frontend_directory)
     return app
@@ -412,17 +478,17 @@ def main() -> None:
     parser.add_argument(
         "--owner-cert",
         type=Path,
-        help="enable the owner gateway with this trusted localhost certificate",
+        help="enable the Admin gateway with this trusted localhost certificate",
     )
     parser.add_argument(
-        "--owner-key", type=Path, help="TLS private key for the owner gateway"
+        "--owner-key", type=Path, help="TLS private key for the Admin gateway"
     )
     args = parser.parse_args()
     if bool(args.owner_cert) != bool(args.owner_key) or (
         args.owner_cert and not args.frontend
     ):
         parser.error(
-            "the owner gateway requires --frontend, --owner-cert and --owner-key together"
+            "the Admin gateway requires --frontend, --owner-cert and --owner-key together"
         )
     os.environ.update(
         HF_HUB_OFFLINE="1",
@@ -434,6 +500,10 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING)
     engine = repository = None
     if args.feedback_database:
+        if not args.owner_cert:
+            parser.error(
+                "Persistent monitoring requires the authenticated HTTPS gateway."
+            )
         from getpass import getpass
 
         try:
@@ -448,6 +518,8 @@ def main() -> None:
             feedback_runtime=True,
         )
         repository = PostgresOperationalRepository(engine)
+    else:
+        repository = SessionFeedback()
     try:
         app = create_app(
             partial(
@@ -457,18 +529,30 @@ def main() -> None:
                 compute_mode=args.compute_device,
             ),
             feedback_repository=repository,
+            chat_writer=repository.record_chat_event if engine is not None else None,
             frontend_directory=args.frontend,
         )
         if args.owner_cert:
+            from supportiq.owner_account import ACCOUNT, OwnerAccount
             from supportiq.owner_web import mount_owner_gateway
+            from supportiq.users import Users
 
-            mount_owner_gateway(app, 8000)
+            directory = Users(
+                ACCOUNT.with_name("users.json"), OwnerAccount.load(ACCOUNT).username
+            )
+            app.state.private_workspace = True
+            mount_owner_gateway(app, 8000, users=directory)
         with local_telemetry("evidence"):
             uvicorn.run(
                 app,
                 host="127.0.0.1",
                 port=8000,
                 workers=1,
+                # Windows Proactor can leave TLS transports open after browser resets.
+                loop="asyncio:SelectorEventLoop"
+                if sys.platform == "win32" and args.owner_cert
+                else "auto",
+                timeout_graceful_shutdown=5,
                 access_log=False,
                 proxy_headers=False,
                 ssl_certfile=args.owner_cert,

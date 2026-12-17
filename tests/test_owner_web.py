@@ -55,6 +55,43 @@ def login(client):
     return client.post(f"{PREFIX}/login", json={"secret": SECRET}, headers=POST)
 
 
+def test_administration_boundary(owner):
+    from supportiq.administration import Conversations, ProviderState
+
+    client, upstream, _ = owner
+    upstream.conversations.return_value = Conversations(enabled=True, rows=[])
+    upstream.providers.return_value = ProviderState(
+        selected="disabled", models={"disabled": "-"}, configured={}
+    )
+    reply = client.post(
+        f"{PREFIX}/login", json=dict(secret=SECRET, username="owner"), headers=POST
+    )
+    upstream.sign_in.assert_called_once_with(SECRET, "owner")
+    headers = POST | {"X-CSRF-Token": reply.json()["csrf"]}
+    for op in ["conversations", "providers", "preference"]:
+        route = f"{PREFIX}/{op}"
+        assert client.post(route, headers=POST).status_code == 403
+        assert (
+            client.post(
+                route, headers=headers | {"Origin": "https://other.invalid"}
+            ).status_code
+            == 403
+        )
+        if op == "preference":
+            assert (
+                client.post(route, headers=headers, json={"active": True}).status_code
+                == 400
+            )
+            assert (
+                client.post(
+                    route, headers=headers, json={"selected": "disabled"}
+                ).status_code
+                == 200
+            )
+        else:
+            assert client.post(route, headers=headers).status_code == 200
+
+
 def test_cookie_authentication_and_no_credential_disclosure(owner, caplog):
     client, upstream, _ = owner
     assert client.get("/ar/dashboard").status_code == 200

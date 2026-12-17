@@ -19,7 +19,9 @@ def local_http(monkeypatch):
     monkeypatch.setattr(client, "HTTPConnection", request)
     yield connection, response
     if connection.request.called:
-        request.assert_called_with("127.0.0.1", 8766, timeout=3.5)
+        body = connection.request.call_args.kwargs.get("body")
+        named = body and b'"username"' in body
+        request.assert_called_with("127.0.0.1", 8766, timeout=12 if named else 3.5)
         connection.close.assert_called()
 
 
@@ -85,3 +87,11 @@ def test_transport_failure_does_not_echo_exception(local_http):
     with pytest.raises(client.DashboardRejected) as failure:
         client.status(TOKEN)
     assert failure.value.status == 503 and "private" not in str(failure.value)
+
+
+def test_named_admin_login_has_bounded_hash_time(local_http):
+    _, response = local_http
+    response.read.return_value = (
+        f'{{"schema_version":1,"token":"{TOKEN}","expires_in_seconds":900}}'.encode()
+    )
+    assert client.sign_in("synthetic example", "demo").token == TOKEN

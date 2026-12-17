@@ -14,6 +14,8 @@ CSP = (
 PAGES = (
     "",
     "/dashboard",
+    "/dashboard/conversations",
+    "/dashboard/settings",
     "/dashboard/retrieval-quality",
     "/dashboard/knowledge-review",
     "/dashboard/corpus-and-experiments",
@@ -34,7 +36,8 @@ def mount_evidence_web(app: FastAPI, directory: Path) -> None:
         origin = f"{request.url.scheme}://{request.url.netloc}"
         if (
             request.method == "POST"
-            and request.url.path in {"/v1/evidence/search", "/v1/feedback"}
+            and request.url.path
+            in {"/v1/evidence/search", "/v1/feedback", "/v1/conversation/events"}
             and (
                 (origins or sites)
                 and (origins != [origin] or sites not in ([], ["same-origin"]))

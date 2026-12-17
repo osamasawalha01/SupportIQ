@@ -7,20 +7,62 @@ from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from secrets import token_urlsafe
 from time import monotonic
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from supportiq.evidence_contracts import (
     EvidenceResult,
     FeedbackGrant,
     FeedbackSubmission,
 )
-from supportiq.persistence import FeedbackRepository, GrantPersistenceError
-from supportiq.schemas.persistence import Language, Observation
+from supportiq.persistence import (
+    FeedbackRepository,
+    GrantPersistenceError,
+    InvalidCapability,
+    RecordConflict,
+    UnknownEvidence,
+)
+from supportiq.schemas.persistence import ChunkId, FeedbackCode, Language, Observation
 from supportiq.telemetry import emit
 
 CAPABILITY_TTL = timedelta(minutes=10)
 OBSERVATION_DEADLINE = 0.35
 FEEDBACK_DEADLINE = 0.75
+
+
+class SessionFeedback:
+    """Bounded, process-only feedback for the single feedback worker."""
+
+    def __init__(self) -> None:
+        self._grants: dict[str, tuple[datetime, tuple[str, ...]]] = {}
+        self._votes: dict[str, tuple[FeedbackCode, ChunkId | None]] = {}
+
+    def issue_feedback_observation(
+        self,
+        scope: UUID,
+        record: Observation,
+        capability_sha256: str,
+        expires_at: datetime,
+    ) -> None:
+        now = datetime.now(UTC)
+        for digest, (expiry, _) in list(self._grants.items()):
+            if expiry <= now:
+                del self._grants[digest]
+                self._votes.pop(digest, None)
+        if len(self._grants) >= 1024 or capability_sha256 in self._grants:
+            raise GrantPersistenceError("unknown")
+        self._grants[capability_sha256] = (expires_at, record.citations)
+
+    def submit_capability_feedback(
+        self, capability_sha256: str, code: FeedbackCode, citation: ChunkId | None
+    ) -> None:
+        grant = self._grants.get(capability_sha256)
+        if grant is None or grant[0] <= datetime.now(UTC):
+            raise InvalidCapability
+        if citation is not None and citation not in grant[1]:
+            raise UnknownEvidence
+        vote = (code, citation)
+        if self._votes.setdefault(capability_sha256, vote) != vote:
+            raise RecordConflict
 
 
 def query_language(query: str) -> Language:
@@ -36,7 +78,11 @@ class EvidenceFeedback:
         self.repository = repository
 
     def observe(
-        self, result: EvidenceResult, language: Language, profile_sha256: str
+        self,
+        result: EvidenceResult,
+        language: Language,
+        profile_sha256: str,
+        scope: UUID | None = None,
     ) -> FeedbackGrant:
         record = Observation(
             observation_id=uuid4(),
@@ -50,9 +96,10 @@ class EvidenceFeedback:
         grant = FeedbackGrant(
             capability=token_urlsafe(32),
             expires_at=datetime.now(UTC) + CAPABILITY_TTL,
+            temporary=isinstance(self.repository, SessionFeedback),
         )
         self.repository.issue_feedback_observation(
-            uuid4(),
+            scope or uuid4(),
             record,
             sha256(grant.capability.encode("ascii")).hexdigest(),
             grant.expires_at,

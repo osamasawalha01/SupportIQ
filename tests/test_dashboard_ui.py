@@ -169,14 +169,14 @@ def test_session_loss_clears_protected_output_even_if_revocation_fails(
     assert not app.exception
     assert ui._SESSION not in app.session_state
     assert "4 / 8" not in content(app) and TOKEN not in content(app)
-    assert app.text_input[0].label == "Owner secret"
+    assert app.text_input[0].label == "Admin secret"
     api.sign_out.assert_called_with(TOKEN)
 
 
 @pytest.mark.parametrize(
     ("status", "error"),
     [
-        (401, "owner secret was rejected"),
+        (401, "Admin secret was rejected"),
         (429, "Too many attempts"),
         (503, "is unavailable"),
     ],

@@ -19,6 +19,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.requests import ClientDisconnect
 
 from supportiq import dashboard_client
+from supportiq.adam import Chats, protect
+from supportiq.administration import Preference
 from supportiq.dashboard_auth import IDLE_SECONDS, SESSION_SECONDS
 from supportiq.diagnostic_bridge import DiagnosticBridge
 from supportiq.diagnostic_mcp_protocol import strict_object
@@ -26,6 +28,7 @@ from supportiq.evidence_web import mount_evidence_web
 from supportiq.schemas.dashboard import OwnerLogin
 from supportiq.schemas.diagnostics import DEADLINE_SECONDS, DiagnosticRequest
 from supportiq.telemetry import RequestTelemetry, emit, local_telemetry
+from supportiq.users import COMMAND, Change, User, Users
 
 COOKIE = "__Host-supportiq-owner"
 PREFIX = "/v1/browser-dashboard"
@@ -38,6 +41,8 @@ class Session:
     csrf: str = field(repr=False)
     absolute: float
     idle: float
+    user: User | None = None
+    chats: Chats = field(default_factory=Chats, repr=False)
     diagnostic_ticket: UUID | None = None
     pending_diagnostic_ticket: UUID | None = None
 
@@ -63,6 +68,7 @@ def mount_owner_gateway(
     *,
     client=dashboard_client,
     clock=monotonic,
+    users: Users | None = None,
     diagnostics: DiagnosticBridge | None = None,
 ) -> None:
     origin = f"https://localhost:{port}" if port != 443 else "https://localhost"
@@ -115,7 +121,25 @@ def mount_owner_gateway(
         digest = (
             sha256(handle.encode("ascii")).digest() if HANDLE.fullmatch(handle) else b""
         )
-        return digest, sessions.get(digest)
+        session = sessions.get(digest)
+        if (
+            session
+            and session.user
+            and users.rows.get(session.user.id) is not session.user
+        ):
+            drop(digest)
+            return digest, None
+        return digest, session
+
+    attempts = []
+
+    def limited():
+        now = clock()
+        attempts[:] = [t for t in attempts if now - t < 60]
+        if len(attempts) >= 5:
+            return True
+        attempts.append(now)
+        return False
 
     def invalid(status: int = 401) -> Response:
         return JSONResponse(
@@ -133,6 +157,14 @@ def mount_owner_gateway(
 
     def session_data(session: Session) -> dict:
         return {
+            **(
+                {
+                    "role": "user" if session.user else "admin",
+                    "temporary": bool(session.user and session.user.temporary),
+                }
+                if users
+                else {}
+            ),
             "csrf": session.csrf,
             "remaining_ms": max(
                 0, int((min(session.idle, session.absolute) - clock()) * 1000)
@@ -156,8 +188,20 @@ def mount_owner_gateway(
         except (ValueError, ValidationError, TimeoutError, ClientDisconnect):
             return invalid(400)
         started = clock()
+        user = None
+        if users and (not body.username or limited()):
+            return invalid(429 if body.username else 400)
         try:
-            grant = await dispatch(client.sign_in, body.secret)
+            if users:
+                user = await dispatch(users.login, body.username, body.secret)
+            if not user:
+                grant = await dispatch(
+                    client.sign_in,
+                    body.secret,
+                    *([body.username] if body.username else []),
+                )
+        except PermissionError:
+            return invalid()
         except dashboard_client.DashboardRejected as exc:
             return invalid(exc.status if exc.status in (400, 401, 429) else 503)
         previous, _ = lookup(request)
@@ -166,10 +210,16 @@ def mount_owner_gateway(
             drop(next(iter(sessions)))
         handle = token_urlsafe(32)
         session = Session(
-            grant.token,
+            "" if user else grant.token,
             token_urlsafe(32),
-            started + min(grant.expires_in_seconds, SESSION_SECONDS),
+            started
+            + (
+                SESSION_SECONDS
+                if user
+                else min(grant.expires_in_seconds, SESSION_SECONDS)
+            ),
             started + IDLE_SECONDS,
+            user=user,
         )
         sessions[sha256(handle.encode("ascii")).digest()] = session
         response = JSONResponse(session_data(session))
@@ -195,7 +245,8 @@ def mount_owner_gateway(
         if operation == "logout":
             drop(digest)
             try:
-                await dispatch(client.sign_out, session.bearer)
+                if not session.user:
+                    await dispatch(client.sign_out, session.bearer)
             except dashboard_client.DashboardRejected:
                 pass
             response = Response(status_code=204)
@@ -203,8 +254,53 @@ def mount_owner_gateway(
                 COOKIE, secure=True, httponly=True, samesite="strict"
             )
             return response
+        if session.user and operation == "session":
+            return JSONResponse(session_data(session))
+        if session.user and operation != "password":
+            return invalid(403)
         try:
-            value = await dispatch(reads[operation], session.bearer)
+            if users and operation in ("users", "manage", "password"):
+                if operation == "password":
+                    if not session.user:
+                        return invalid(403)
+                    if limited():
+                        return invalid(429)
+                    command = Change.model_validate_json(await read_body(request, 2048))
+                    if lookup(request)[1] is not session:
+                        return invalid()
+                    await dispatch(users.apply, command, session.user)
+                    drop(digest)
+                    return JSONResponse({"changed": True})
+                command = (
+                    COMMAND.validate_json(await read_body(request, 2048))
+                    if operation == "manage"
+                    else None
+                )
+                await dispatch(client.status, session.bearer)
+                if lookup(request)[1] is not session:
+                    return invalid()
+                if command:
+                    await dispatch(users.apply, command)
+                if lookup(request)[1] is not session:
+                    return invalid()
+                session.idle = clock() + IDLE_SECONDS
+                return JSONResponse({"users": users.public()})
+            if operation == "preference":
+                try:
+                    choice = Preference.model_validate_json(
+                        await read_body(request, 256)
+                    )
+                except (ValueError, TimeoutError, ClientDisconnect):
+                    return invalid(400)
+                value = await dispatch(client.providers, session.bearer, choice)
+            elif operation in ("conversations", "providers"):
+                value = await dispatch(getattr(client, operation), session.bearer)
+            else:
+                value = await dispatch(reads[operation], session.bearer)
+        except (ValueError, TimeoutError, ClientDisconnect):
+            return invalid(400)
+        except OSError:
+            return invalid(503)
         except dashboard_client.DashboardRejected as exc:
             if exc.status == 401:
                 drop(digest)
@@ -212,9 +308,11 @@ def mount_owner_gateway(
             return invalid(503)
         if lookup(request)[1] is not session:
             return invalid()
-        if operation == "operations":
+        if operation in ("operations", "preference", "conversations", "providers"):
             session.idle = clock() + IDLE_SECONDS
-        payload = value.model_dump(mode="json", exclude_none=True)
+        payload = value.model_dump(
+            mode="json", exclude_none=operation != "conversations"
+        )
         if operation == "session":
             payload = {**session_data(session), "status": payload}
         return JSONResponse(payload)
@@ -229,8 +327,52 @@ def mount_owner_gateway(
 
     for operation in ("session", "evaluation"):
         mount(operation, "GET")
-    for operation in ("operations", "logout"):
+    for operation in (
+        "operations",
+        "logout",
+        "preference",
+        "conversations",
+        "providers",
+    ):
         mount(operation, "POST")
+
+    if users:
+        for action in ("users", "manage", "password"):
+            mount(action, "POST")
+        protect(app, lookup)
+
+        @app.post("/v1/chat/{action}", include_in_schema=False)
+        async def chat(action: str, request: Request):
+            if not boundary(request):
+                return invalid(403)
+            _, session = lookup(request)
+            if not session:
+                return invalid()
+            if not csrf_ok(request, session) or (
+                session.user and session.user.temporary
+            ):
+                return invalid(403)
+            try:
+                data = await read_body(request, 32768)
+
+                def valid():
+                    return lookup(request)[1] is session
+
+                if not valid():
+                    return invalid()
+                if not session.user:
+                    await dispatch(client.status, session.bearer)
+                    if not valid():
+                        return invalid()
+                session.idle = clock() + IDLE_SECONDS
+                request.state.request_id = uuid4().hex
+                return await session.chats.handle(action, data, request, valid)
+            except PermissionError:
+                return invalid(403)
+            except (ValueError, TimeoutError, ClientDisconnect):
+                return invalid(400)
+            except dashboard_client.DashboardRejected as exc:
+                return invalid(401 if exc.status == 401 else 503)
 
     if diagnostics is None:
         return
@@ -256,7 +398,11 @@ def mount_owner_gateway(
         if not boundary(request):
             return diagnostic_response({"code": "denied"}, 403)
         digest, session = lookup(request)
-        if session is None or not await diagnostic_authorized(digest, session):
+        if (
+            session is None
+            or session.user
+            or not await diagnostic_authorized(digest, session)
+        ):
             return diagnostic_response({"code": "denied"}, 401)
         if not diagnostics.available():
             return diagnostic_response({"code": "unavailable"})
@@ -279,7 +425,7 @@ def mount_owner_gateway(
         if action not in ("run", "cancel") or not boundary(request):
             return diagnostic_response({"code": "denied"}, 403)
         digest, session = lookup(request)
-        if session is None or not csrf_ok(request, session):
+        if session is None or session.user or not csrf_ok(request, session):
             return diagnostic_response({"code": "denied"}, 403)
         try:
             payload = strict_object(await read_body(request, 4096))

@@ -4,6 +4,7 @@ from http.client import HTTPConnection, HTTPException
 
 from pydantic import BaseModel, ValidationError
 
+from supportiq.administration import Conversations, Preference, ProviderState
 from supportiq.schemas.dashboard import (
     DashboardReceiptViews,
     DashboardStatus,
@@ -30,10 +31,14 @@ def _request[T: BaseModel](
     contract: type[T] | None,
     *,
     token: str | None = None,
-    login: OwnerLogin | None = None,
+    login: OwnerLogin | Preference | None = None,
     passive: bool = False,
 ) -> T | None:
-    connection = HTTPConnection("127.0.0.1", 8766, timeout=3.5)
+    connection = HTTPConnection(
+        "127.0.0.1",
+        8766,
+        timeout=12 if isinstance(login, OwnerLogin) and login.username else 3.5,
+    )
     headers = {"Accept": "application/json"}
     if passive:
         headers["X-SupportIQ-Session-Check"] = "passive"
@@ -45,7 +50,7 @@ def _request[T: BaseModel](
         connection.request(
             method,
             _PREFIX + endpoint,
-            body=login.model_dump_json().encode() if login else None,
+            body=login.model_dump_json(exclude_none=True).encode() if login else None,
             headers=headers,
         )
         with connection.getresponse() as response:
@@ -65,9 +70,9 @@ def _request[T: BaseModel](
         connection.close()
 
 
-def sign_in(secret: str) -> SessionGrant:
+def sign_in(secret: str, username: str | None = None) -> SessionGrant:
     try:
-        login = OwnerLogin(secret=secret)
+        login = OwnerLogin(secret=secret, username=username)
     except ValidationError:
         raise DashboardRejected(400) from None
     return _request("POST", "session", SessionGrant, login=login)
@@ -83,6 +88,20 @@ def status(token: str, *, passive: bool = False) -> DashboardStatus:
 
 def operations(token: str) -> OperationalMeasurement:
     return _request("GET", "operations", OperationalMeasurement, token=token)
+
+
+def conversations(token: str):
+    return _request("GET", "conversations", Conversations, token=token)
+
+
+def providers(token: str, preference: Preference | None = None):
+    return _request(
+        "POST" if preference else "GET",
+        "providers",
+        ProviderState,
+        token=token,
+        login=preference,
+    )
 
 
 def evaluation(token: str) -> DashboardReceiptViews:

@@ -18,6 +18,7 @@ from pydantic import ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.requests import ClientDisconnect
 
+from supportiq.administration import Conversations, Preference, ProviderState, providers
 from supportiq.dashboard_auth import (
     AuthenticationDenied,
     LoginLimited,
@@ -51,7 +52,7 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-async def _login_body(request: Request) -> OwnerLogin:
+async def _login_body(request: Request, contract=OwnerLogin):
     media_type = (
         request.headers.get("content-type", "").partition(";")[0].strip().lower()
     )
@@ -72,7 +73,7 @@ async def _login_body(request: Request) -> OwnerLogin:
                 if len(body) + len(chunk) > LOGIN_LIMIT:
                     raise HTTPException(413, "body_too_large")
                 body.extend(chunk)
-        return OwnerLogin.model_validate_json(bytes(body))
+        return contract.model_validate_json(bytes(body))
     except (ClientDisconnect, ValidationError):
         raise HTTPException(400, "invalid_login_request") from None
     except TimeoutError:
@@ -85,6 +86,8 @@ def create_dashboard_app(
     *,
     guard: CohortReleaseGuard | None = None,
     snapshot: SnapshotLoader | None = None,
+    conversation_reader=None,
+    settings_file: Path | None = None,
     now: Callable[[], datetime] = _now,
     deadline: float = 2.5,
 ) -> FastAPI:
@@ -138,7 +141,9 @@ def create_dashboard_app(
     async def login(request: Request):
         body = await _login_body(request)
         try:
-            return SessionGrant(schema_version=1, token=sessions.login(body.secret))
+            return SessionGrant(
+                schema_version=1, token=sessions.login(body.secret, body.username)
+            )
         except AuthenticationDenied:
             raise HTTPException(401, "owner_login_rejected") from None
         except LoginLimited:
@@ -164,6 +169,47 @@ def create_dashboard_app(
     async def evaluation(request: Request):
         require_owner(request)
         return receipts
+
+    async def owner_work(request, fn, *args):
+        require_owner(request)
+        pending = app.state.pending
+        if pending is not None and not pending.done():
+            raise HTTPException(503, "owner_busy")
+        task = asyncio.get_running_loop().run_in_executor(app.state.worker, fn, *args)
+        app.state.pending = task
+        task.add_done_callback(_consume)
+        try:
+            value = await asyncio.wait_for(asyncio.shield(task), deadline)
+        except PermissionError:
+            raise HTTPException(403, "owner_domain_denied") from None
+        except Exception:
+            raise HTTPException(503, "owner_data_unavailable") from None
+        require_owner(request)
+        return value
+
+    @app.get("/v1/dashboard/conversations", response_model=Conversations)
+    async def conversations(request: Request):
+        require_owner(request)
+        if conversation_reader is None:
+            return Conversations(enabled=False, rows=[])
+        return await owner_work(request, conversation_reader)
+
+    @app.get("/v1/dashboard/providers", response_model=ProviderState)
+    @app.post(
+        "/v1/dashboard/providers", response_model=ProviderState, include_in_schema=False
+    )
+    async def provider_config(request: Request):
+        require_owner(request)
+        selection = (
+            await _login_body(request, Preference) if request.method == "POST" else None
+        )
+        return await owner_work(
+            request,
+            providers,
+            root,
+            settings_file or Path.home() / ".supportiq" / "provider.json",
+            selection,
+        )
 
     @app.get(
         "/v1/dashboard/corpus", response_model=CorpusManifestView | ArtifactUnavailable
@@ -259,11 +305,17 @@ def main() -> None:
     parser.add_argument("--database")
     parser.add_argument("--database-port", type=int, default=5432)
     parser.add_argument("--owner-id", type=UUID)
+    parser.add_argument("--local-account", action="store_true")
+    parser.add_argument(
+        "--review-monitor",
+        action="store_true",
+        help="Use the separately authorized reviewer role for redacted conversation details",
+    )
     parser.add_argument("--domain-id", type=UUID)
     parser.add_argument("--guard-db", type=Path)
     parser.add_argument("--guard-witness", type=Path)
     args = parser.parse_args()
-    guard = snapshot = engine = None
+    guard = snapshot = engine = reviewer_engine = conversation_reader = None
     try:
         if args.database or args.action == "initialize-guard":
             if not (args.domain_id and args.guard_db and args.guard_witness):
@@ -277,8 +329,12 @@ def main() -> None:
         if args.action == "initialize-guard":
             guard.initialize(_now())
             return
+        from supportiq.owner_account import ACCOUNT, OwnerAccount
+
         sessions = OwnerSessions(
-            bytes.fromhex(os.environ["SUPPORTIQ_DASHBOARD_OWNER_VERIFIER"])
+            OwnerAccount.load(ACCOUNT)
+            if args.local_account or ACCOUNT.exists()
+            else bytes.fromhex(os.environ["SUPPORTIQ_DASHBOARD_OWNER_VERIFIER"])
         )
         if args.database:
             from supportiq.postgres import local_engine
@@ -302,10 +358,40 @@ def main() -> None:
                     review_domain_id=args.domain_id,
                 ),
             )
+        if args.review_monitor:
+            if not args.database or not isinstance(sessions.verifier, OwnerAccount):
+                parser.error("Monitoring requires the database and local Admin account")
+            from functools import partial
+
+            from supportiq.postgres_review import PostgresOwnerReview, release_sections
+
+            reviewer_engine = local_engine(
+                "supportiq_reviewer",
+                getpass("Reviewer database password: "),
+                database=args.database,
+                port=args.database_port,
+                feedback_runtime=True,
+            )
+            review = PostgresOwnerReview(
+                reviewer_engine,
+                partial(
+                    release_sections, Path.cwd() / "data/processed/releases/cloudflare"
+                ),
+            )
+            context = OwnerReviewContext(
+                schema_version=1,
+                owner_id=args.owner_id,
+                review_domain_id=args.domain_id,
+            )
+            conversation_reader = partial(review.conversations, context)
         with local_telemetry("dashboard"):
             uvicorn.run(
                 create_dashboard_app(
-                    Path.cwd(), sessions, guard=guard, snapshot=snapshot
+                    Path.cwd(),
+                    sessions,
+                    guard=guard,
+                    snapshot=snapshot,
+                    conversation_reader=conversation_reader,
                 ),
                 host="127.0.0.1",
                 port=args.port,
@@ -314,11 +400,13 @@ def main() -> None:
                 limit_concurrency=12,
                 timeout_keep_alive=2,
             )
-    except (KeyError, ValueError, OSError, ImportError) as error:
+    except (KeyError, TypeError, ValueError, OSError, ImportError) as error:
         parser.exit(
             2, f"Dashboard configuration or startup failed ({type(error).__name__}).\n"
         )
     finally:
+        if reviewer_engine is not None:
+            reviewer_engine.dispose()
         if engine is not None:
             engine.dispose()
 

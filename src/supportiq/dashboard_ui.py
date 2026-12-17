@@ -1,4 +1,4 @@
-"""Bilingual, server-side Streamlit client for the local owner dashboard."""
+"""Bilingual, server-side Streamlit client for the local Admin dashboard."""
 
 from dataclasses import dataclass, replace
 from html import escape
@@ -196,7 +196,7 @@ def _overview(
             language("Dashboard API", "واجهة لوحة المتابعة"),
             language("Ready", "جاهزة"),
             language(
-                "Local owner session verified", "تم التحقق من جلسة المالك المحلية"
+                "Local Admin session verified", "تم التحقق من جلسة المسؤول المحلية"
             ),
         )
         + _card(
@@ -462,7 +462,7 @@ def _knowledge(language: Language, view: DashboardReceiptViews) -> None:
         )
         + "</section>"
     )
-    content += f"<p>{language('Confirm a corpus gap through owner review and pinned evidence. This page reports no operational gap count.', 'يتطلب تأكيد فجوة في المجموعة مراجعة المالك وأدلة مثبّتة. لا تعرض هذه الصفحة أعداد الفجوات التشغيلية.')}</p>"
+    content += f"<p>{language('Confirm a corpus gap through Admin review and pinned evidence. This page reports no operational gap count.', 'يتطلب تأكيد فجوة في المجموعة مراجعة المسؤول وأدلة مثبّتة. لا تعرض هذه الصفحة أعداد الفجوات التشغيلية.')}</p>"
     content += f'<p class="dash-muted">{_date_note(language)}</p>'
     content += _source(
         language,
@@ -670,7 +670,7 @@ def render() -> None:
     st.html(_STYLE)
     st.html(
         f'<header class="dash-head" lang="{code}" dir="{language.direction}">'
-        f'<p><bdi dir="ltr">SupportIQ</bdi> · {language("Owner dashboard", "لوحة المالك")}</p>'
+        f'<p><bdi dir="ltr">SupportIQ</bdi> · {language("Admin dashboard", "لوحة المسؤول")}</p>'
         f"<h1>{language('Quality &amp; Knowledge', 'الجودة والمعرفة')}</h1></header>"
     )
     if _SESSION in st.session_state:
@@ -685,7 +685,7 @@ def render() -> None:
         )
     with st.form("dashboard_login", clear_on_submit=True):
         secret = st.text_input(
-            language("Owner secret", "رمز المالك السري"), type="password", max_chars=64
+            language("Admin secret", "رمز المسؤول السري"), type="password", max_chars=64
         )
         submitted = st.form_submit_button(
             language("Sign in", "تسجيل الدخول"), type="primary"
@@ -696,7 +696,7 @@ def render() -> None:
             grant = client.sign_in(secret)
         except client.DashboardRejected as error:
             messages = {
-                401: language("The owner secret was rejected.", "رُفض رمز المالك."),
+                401: language("The Admin secret was rejected.", "رُفض رمز المسؤول."),
                 429: language(
                     "Too many attempts. Wait one minute.",
                     "محاولات كثيرة. انتظر دقيقة واحدة.",

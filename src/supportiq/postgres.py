@@ -134,6 +134,21 @@ class PostgresOperationalRepository:
             self._insert_observation(conn, scope, record)
         return record.observation_id
 
+    def record_chat_event(self, scope, kind, language, latency_ms):
+        from uuid import uuid4
+
+        with self.engine.begin() as conn:
+            _set_scope(conn, scope)
+            conn.execute(
+                text("""
+                INSERT INTO supportiq.conversation_event(scope,id,kind,language,latency_ms)
+                VALUES (:scope,:id,:kind,:language,:ms)
+            """),
+                dict(
+                    scope=scope, id=uuid4(), kind=kind, language=language, ms=latency_ms
+                ),
+            )
+
     def issue_feedback_observation(
         self,
         scope: UUID,
@@ -340,6 +355,12 @@ class PostgresRetentionRepository:
             ).rowcount
             cutoff = {"cutoff": as_of - timedelta(days=30)}
             conn.execute(
+                text(
+                    "DELETE FROM supportiq.conversation_event WHERE created_at <= :cutoff"
+                ),
+                cutoff,
+            )
+            conn.execute(
                 text("""
                     UPDATE supportiq.feedback f SET observation_id=NULL, chunk_id=NULL
                     FROM supportiq.observation o
@@ -405,6 +426,10 @@ class PostgresRetentionRepository:
         with self.engine.begin() as conn:
             _lock_operational_writes(conn)
             conn.execute(
+                text("DELETE FROM supportiq.conversation_event WHERE scope=:scope"),
+                {"scope": scope},
+            )
+            conn.execute(
                 text("DELETE FROM supportiq.feedback WHERE scope=:scope"),
                 {"scope": scope},
             )
@@ -415,6 +440,9 @@ class PostgresRetentionRepository:
 
 
 def _lock_operational_writes(conn) -> None:
+    conn.execute(
+        text("LOCK TABLE supportiq.conversation_event IN SHARE ROW EXCLUSIVE MODE")
+    )
     # Serialize maintenance writes in the same lock order. Plain reads can continue.
     conn.execute(text("LOCK TABLE supportiq.observation IN SHARE ROW EXCLUSIVE MODE"))
     conn.execute(text("LOCK TABLE supportiq.feedback IN SHARE ROW EXCLUSIVE MODE"))

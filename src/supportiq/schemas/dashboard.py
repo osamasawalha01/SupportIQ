@@ -3,7 +3,7 @@
 from datetime import date, timedelta
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import ConfigDict, Field, model_validator
 
 from ._common import SHA256, Contract, GitCommit, VersionedRecord
 from .knowledge_gap import ReleaseId
@@ -17,6 +17,8 @@ type EvidenceSlice = Literal[
 
 
 class OwnerLogin(Contract):
+    model_config = ConfigDict(hide_input_in_errors=True)
+    username: str | None = Field(default=None, strict=True, max_length=48, repr=False)
     secret: Annotated[str, Field(strict=True, max_length=64, repr=False)]
 
 

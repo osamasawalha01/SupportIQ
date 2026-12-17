@@ -100,6 +100,20 @@ class PostgresOwnerReview:
                 raise PermissionError("owner review access denied") from None
             raise ReviewUnavailable("local review store unavailable") from None
 
+    def conversations(self, owner: OwnerReviewContext):
+        from supportiq.administration import ConversationRow, Conversations
+
+        with self._transaction(owner, readonly=True) as (conn, _):
+            rows = conn.execute(
+                text("""
+                SELECT * FROM supportiq.review_conversations
+                ORDER BY updated DESC, scope LIMIT 50
+            """)
+            ).mappings()
+            return Conversations(
+                enabled=True, rows=[ConversationRow.model_validate(row) for row in rows]
+            )
+
     @staticmethod
     def _rows(conn, window, now):
         rows = conn.execute(

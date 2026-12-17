@@ -46,7 +46,7 @@ from supportiq.evidence_contracts import (
     FeedbackSubmission,
     pinned_source_url,
 )
-from supportiq.evidence_feedback import FeedbackWorker
+from supportiq.evidence_feedback import FeedbackWorker, SessionFeedback
 from supportiq.evidence_service import (
     CANDIDATE_CONFIG,
     CANDIDATE_PROFILE,
@@ -94,15 +94,51 @@ def service():
     return EvidenceService(config, {"one": chunk}, retriever)
 
 
-def client_for(service, *, deadline=5.0, repository=None):
+def client_for(service, *, deadline=5.0, repository=None, writer=None):
     @contextmanager
     def loader():
         yield service
 
     return TestClient(
-        create_app(loader, deadline_seconds=deadline, feedback_repository=repository),
+        create_app(
+            loader,
+            deadline_seconds=deadline,
+            feedback_repository=repository,
+            chat_writer=writer,
+        ),
         base_url="http://127.0.0.1",
     )
+
+
+def test_redacted_linkage(service):
+    from uuid import uuid4
+
+    from supportiq.evidence_api import EVENTS
+
+    repo = Mock()
+    service.profile_sha256 = "b" * 64
+    handle = str(uuid4())
+    body = dict(conversation=handle, kind="greeting", language="ar")
+    with client_for(service, repository=repo, writer=repo.record_chat_event) as client:
+        assert client.get("/health/ready").json()["conversation_monitoring"]
+        for extra in [dict(kind="internal_error"), dict(text="private")]:
+            response = client.post(EVENTS, json=body | extra)
+            assert response.status_code == 422 and "private" not in response.text
+        assert not repo.record_chat_event.called
+        assert client.post(EVENTS, json=body).status_code == 204
+        scope = repo.record_chat_event.call_args.args[0]
+        assert str(scope) != handle
+        request = dict(conversation=handle, query="private query")
+        assert client.post(SEARCH, json=request).status_code == 200
+        assert repo.issue_feedback_observation.call_args.args[0] == scope
+        assert client.post(EVENTS, json=body | dict(kind="resolved")).status_code == 204
+        assert repo.record_chat_event.call_args.args[:2] == (scope, "resolved")
+        service.retriever.search.side_effect = ValueError
+        assert client.post(SEARCH, json=request).status_code == 500
+        assert repo.record_chat_event.call_args.args[:2] == (scope, "integrity_error")
+        assert "private" not in repr(repo.mock_calls)
+        repo.record_chat_event.side_effect = RuntimeError("private")
+        assert client.post(EVENTS, json=body).status_code == 503
 
 
 def test_stage41_profile_changes_only_the_budget():
@@ -175,6 +211,7 @@ def test_evidence_cli_uses_promoted_default_and_explicit_rollback(
         "compute_mode": compute_mode,
     }
     assert server.call_args.kwargs["host"] == "127.0.0.1"
+    assert server.call_args.kwargs["timeout_graceful_shutdown"] == 5
 
 
 @pytest.mark.parametrize(
@@ -543,6 +580,35 @@ def test_loader_rejects_wrong_release_before_loading_native_resources(
         with module.open_evidence_service(Path.cwd()):
             pytest.fail("unverified service opened")
     load_native.assert_not_called()
+
+
+def test_context_and_temporary_feedback(service):
+    service.profile_sha256 = "b" * 64
+    repo = SessionFeedback()
+    with client_for(service, repository=repo) as client:
+        for prior in (" ", "x" * 1999, "\x00"):
+            bad = client.post(
+                SEARCH, json={"previous_question": prior, "query": "why?"}
+            )
+            assert bad.status_code == 422 and "why?" not in bad.text
+        service.retriever.search.assert_not_called()
+        result = client.post(SEARCH, json={"query": "ليش؟", "previous_question": "DNS"})
+        service.retriever.search.assert_called_once_with("DNS\nليش؟", limit=20)
+        grant = result.json()["feedback"]
+        assert grant["temporary"] is True
+        body = {"capability": grant["capability"], "code": "useful", "citation": "one"}
+        assert (
+            client.post(FEEDBACK, json=body | {"citation": "other"}).status_code == 422
+        )
+        for _ in range(2):
+            assert client.post(FEEDBACK, json=body).status_code == 200
+        assert client.post(FEEDBACK, json=body | {"citation": None}).status_code == 409
+        assert (
+            client.post(FEEDBACK, json=body | {"capability": "x" * 43}).status_code
+            == 403
+        )
+        assert grant["capability"] not in repr(vars(repo))
+        assert "ليش" not in repr(vars(repo))
 
 
 def test_feedback_requires_a_committed_observation_and_submits_only_hashes(

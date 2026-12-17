@@ -8,6 +8,8 @@ from hashlib import sha256
 from secrets import token_urlsafe
 from time import monotonic
 
+from supportiq.owner_account import OwnerAccount
+
 OWNER_SECRET = re.compile(r"siq-owner\.[A-Za-z0-9_-]{43}")
 SESSION_TOKEN = re.compile(r"siq-dashboard\.[A-Za-z0-9_-]{43}")
 SESSION_SECONDS = 900
@@ -25,8 +27,13 @@ class LoginLimited(Exception):
 class OwnerSessions:
     """Store digests and monotonic expiry only. Used by a single ASGI worker."""
 
-    def __init__(self, verifier: bytes, clock: Callable[[], float] = monotonic):
-        if len(verifier) != sha256().digest_size:
+    def __init__(
+        self, verifier: bytes | OwnerAccount, clock: Callable[[], float] = monotonic
+    ):
+        if (
+            not isinstance(verifier, OwnerAccount)
+            and len(verifier) != sha256().digest_size
+        ):
             raise ValueError("invalid dashboard owner verifier")
         self.verifier = verifier
         self.clock = clock
@@ -40,15 +47,22 @@ class OwnerSessions:
             if min(absolute, idle) > now
         }
 
-    def login(self, secret: str) -> str:
+    def login(self, secret: str, username: str | None = None) -> str:
         now = self.clock()
         while self.attempts and self.attempts[0] <= now - 60:
             self.attempts.popleft()
         if len(self.attempts) >= 5:
             raise LoginLimited
         self.attempts.append(now)
-        if not OWNER_SECRET.fullmatch(secret) or not hmac.compare_digest(
-            sha256(secret.encode("ascii")).digest(), self.verifier
+        if isinstance(self.verifier, OwnerAccount):
+            if not self.verifier.accepts(username or "", secret):
+                raise AuthenticationDenied
+        elif (
+            username
+            or not OWNER_SECRET.fullmatch(secret)
+            or not hmac.compare_digest(
+                sha256(secret.encode("ascii")).digest(), self.verifier
+            )
         ):
             raise AuthenticationDenied
         self._purge(now)

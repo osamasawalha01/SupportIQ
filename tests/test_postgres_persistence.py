@@ -218,6 +218,130 @@ def test_dashboard_read_role_and_migration_rollback(trial):
             )
 
 
+def test_conversation_monitor(trial):
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+
+    from supportiq.postgres import (
+        PostgresOperationalRepository,
+        PostgresRetentionRepository,
+        local_engine,
+    )
+    from supportiq.postgres_review import PostgresOwnerReview
+    from supportiq.schemas.knowledge_gap import OwnerReviewContext
+
+    engines, _, port = trial
+    app, admin = engines["supportiq_app"], engines["supportiq_migrate"]
+    role = "supportiq_reviewer"
+    reviewer = local_engine(
+        role,
+        os.environ.get("SUPPORTIQ_TEST_PASSWORD_SUPPORTIQ_REVIEWER")
+        or getpass("Reviewer password: "),
+        database=DB,
+        port=port,
+    )
+    read = PostgresOwnerReview(reviewer, lambda _: {})
+    principal = OwnerReviewContext(
+        schema_version=1, owner_id=uuid4(), review_domain_id=uuid4()
+    )
+    scope = uuid4()
+    store = PostgresOperationalRepository(app)
+    maintenance = PostgresRetentionRepository(admin)
+    try:
+        with admin.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO supportiq.review_owner(owner_id,domain_id) VALUES (:o,:d)"
+                ),
+                dict(o=principal.owner_id, d=principal.review_domain_id),
+            )
+        store.record_chat_event(scope, "greeting", "en", 0)
+        item = observation("a")
+        store.record_observation(scope, item)
+        store.record_feedback(scope, feedback(item, "a"))
+        empty = observation()
+        store.record_observation(scope, empty)
+        store.record_chat_event(scope, "busy", "mixed", 2)
+        store.record_chat_event(scope, "resolved", "und", 0)
+        row = next(r for r in read.conversations(principal).rows if r.scope == scope)
+        assert (
+            row.turns,
+            row.searches,
+            row.empty_count,
+            row.latency_ms,
+            row.votes,
+            row.useful,
+        ) == (4, 2, 1, 55, 1, 0)
+        assert (
+            row.failures == ["busy"]
+            and row.feedback == ["missing_detail"]
+            and row.resolved
+        )
+        assert (
+            row.responses == 3
+            and row.latest_signal == empty.observation_id
+            and set(row.languages) == {"en", "ar-jo", "mixed"}
+            and row.updated >= row.started
+        )
+        with pytest.raises(PermissionError):
+            read.conversations(
+                principal.model_copy(update={"review_domain_id": uuid4()})
+            )
+        with pytest.raises(DBAPIError), app.begin() as conn:
+            conn.execute(text("SELECT * FROM supportiq.review_conversations"))
+        with pytest.raises(DBAPIError):
+            store.record_chat_event(scope, "private text", "en", 1)
+        maintenance.delete_scope(scope)
+        assert not any(r.scope == scope for r in read.conversations(principal).rows)
+    finally:
+        reviewer.dispose()
+        with admin.begin() as conn:
+            conn.execute(text("DELETE FROM supportiq.review_owner"))
+
+
+def test_conversation_event_maintenance(trial):
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+
+    from supportiq.postgres import (
+        PostgresOperationalRepository,
+        PostgresRetentionRepository,
+        _lock_operational_writes,
+    )
+
+    engines, _, _ = trial
+    admin, app = engines["supportiq_migrate"], engines["supportiq_app"]
+    scope = uuid4()
+    store = PostgresOperationalRepository(app)
+    with admin.begin() as owner:
+        _lock_operational_writes(owner)
+        with pytest.raises(DBAPIError) as blocked, app.begin() as writer:
+            writer.execute(text("SET LOCAL lock_timeout = '150ms'"))
+            writer.execute(
+                text("LOCK TABLE supportiq.conversation_event IN ROW EXCLUSIVE MODE")
+            )
+        assert blocked.value.orig.sqlstate == "55P03"
+    store.record_chat_event(scope, "greeting", "ar", 0)
+    store.record_chat_event(scope, "resolved", "und", 0)
+    now = datetime.now(UTC)
+    with admin.begin() as conn:
+        conn.execute(
+            text("""
+            UPDATE supportiq.conversation_event SET created_at=:boundary
+            WHERE scope=:scope AND kind='greeting'
+        """),
+            {"boundary": now - timedelta(days=30), "scope": scope},
+        )
+    retention = PostgresRetentionRepository(admin)
+    retention.purge(now)
+    with admin.connect() as conn:
+        assert conn.scalars(
+            text("SELECT kind FROM supportiq.conversation_event WHERE scope=:scope"),
+            {"scope": scope},
+        ).all() == ["resolved"]
+    retention.delete_scope(scope)
+
+
 def test_concurrent_writes_scope_citations_and_rollback(trial):
     from sqlalchemy import text
     from sqlalchemy.exc import DBAPIError, IntegrityError
@@ -468,8 +592,8 @@ def test_evaluation_identity_and_disposable_backup_restore(trial, tmp_path):
 
 def test_capability_authorization_idempotency_expiry_and_revocation(trial):
     from sqlalchemy import text
-    from sqlalchemy.exc import IntegrityError
 
+    from supportiq.persistence import GrantPersistenceError
     from supportiq.postgres import (
         PostgresOperationalRepository,
         PostgresRetentionRepository,
@@ -490,8 +614,9 @@ def test_capability_authorization_idempotency_expiry_and_revocation(trial):
     expires = datetime.now(UTC) + timedelta(minutes=10)
     repository.issue_feedback_observation(scope, item, grant, expires)
     repository.issue_feedback_observation(other_scope, other, other_grant, expires)
-    with pytest.raises(IntegrityError):
+    with pytest.raises(GrantPersistenceError) as rejected:
         repository.issue_feedback_observation(uuid4(), rolled_back, grant, expires)
+    assert rejected.value.outcome == "transaction_failure"
     with owner.connect() as conn:
         assert (
             conn.scalar(
