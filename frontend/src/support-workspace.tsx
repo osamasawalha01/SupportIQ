@@ -78,8 +78,8 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     input.current?.focus()
   }
 
-  function put(turn: Turn) {
-    setChats(all => all.map(c => c.id === chat.id ? updateChat(c, turn) : c))
+  function put(turn: Turn, resetContext = false) {
+    setChats(all => all.map(c => c.id === chat.id ? updateChat(c, turn, resetContext) : c))
   }
 
   function resolve() {
@@ -111,7 +111,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     setInvalid('')
     if (!replay) setQuery('')
     if (csrf) setContextMode('auto')
-    put(turn)
+    put(turn, Boolean(csrf) && contextMode === 'off')
     input.current?.focus()
     if (turn.state !== 'searching') {
       const ar = /\p{Script=Arabic}/u.test(text)

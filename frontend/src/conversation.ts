@@ -55,10 +55,15 @@ export function startTurn(text: string, turns: Turn[], useContext: boolean, repl
   return { id: crypto.randomUUID(), request, state, started: Date.now() }
 }
 
-export function updateChat(chat: Conversation, turn: Turn): Conversation {
+export function updateChat(chat: Conversation, turn: Turn, resetContext = false): Conversation {
   const last = chat.turns.at(-1)
   const turns = last?.id === turn.id ? chat.turns.slice(0,-1) : chat.turns.slice(-29)
-  return { ...chat, resolved: false, turns: [...turns, turn] }
+  return {
+    ...chat,
+    resolved: false,
+    contextBoundary: resetContext ? last?.id : chat.contextBoundary,
+    turns: [...turns, turn],
+  }
 }
 
 export function clearGrant(chats: Conversation[], id: string, status: 'saved' | 'expired') {

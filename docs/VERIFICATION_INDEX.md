@@ -2,6 +2,10 @@
 
 This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
 
+[Adam Start fresh lifecycle review](ENGINEERING_LOG.md#adam-start-fresh-lifecycle-review) · Baseline reproduction, frontend verification and consolidation checks for the owner-approved correction of prior-issue context after clarification.
+
+[Adam architecture feasibility](ENGINEERING_LOG.md#adam-architecture-feasibility) · Local checkpoint `f4a1e06`, source digest match, saved coverage recheck, paired development analysis and resource estimates. No new inference or integrated measurement.
+
 [Adam context comparison](ENGINEERING_LOG.md#adam-context-comparison) · Frozen development and transfer results for the rejected candidate.
 
 [Adam context closeout](ENGINEERING_LOG.md#adam-context-closeout) · Retained behavior, browser lifecycle verification and paired Streamlit coverage diagnosis.

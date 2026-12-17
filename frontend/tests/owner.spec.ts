@@ -404,3 +404,73 @@ test('keeps authenticated issue context within the selected chat and lifecycle',
   await submit('DNSSEC')
   expect(requests.at(-1)).toEqual({ query: 'DNSSEC' })
 })
+
+for (const { language, routeLocale, fresh, follow, explicit } of [
+  { language: 'English', routeLocale: 'en', fresh: 'help me', follow: 'What about TLS?', explicit: 'Origin port 443' },
+  { language: 'Arabic', routeLocale: 'ar', fresh: 'مش شغال', follow: 'طيب شو أعمل؟', explicit: 'المنفذ 443' },
+  { language: 'mixed Arabic-English', routeLocale: 'ar', fresh: 'help me', follow: 'طيب شو أعمل مع TLS؟', explicit: 'الـorigin على port 443' },
+]) {
+  test(`keeps a fresh issue separate after clarification and retry in ${language}`, async ({ page, harness }) => {
+    harness.role = 'user'
+    harness.temporary = false
+    const requests: { query: string; previous_question?: string }[] = []
+    await page.route('**/v1/chat/turn', async route => {
+      const body = route.request().postDataJSON()
+      requests.push(body)
+      const evidence = body.query === 'Error 522' ? [{
+        rank: 1, evidence_id: 'e1', chunk_id: 'synthetic-522', document_id: 'cloudflare-522',
+        title: 'Error 522', headings: ['Troubleshooting'],
+        canonical_url: 'https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/',
+        source_spans: [{ start_line: 15, end_line: 22, source: {
+          commit: 'be75601da344ef0b015d0c3b6d31b97b26f684cd', path: 'src/content/docs/support/error-522.mdx', sha256: '1'.repeat(64),
+        } }], attribution: 'Cloudflare and contributors', license: 'CC BY 4.0',
+      }] : []
+      const frames = [
+        { event: 'start', conversation: body.conversation ?? 'issue-chat', monitoring: false },
+        body.query === fresh ? { event: 'clarification', text: 'Clarification fixture' } : { event: 'references', data: {
+          status: evidence.length ? 'evidence_found' : 'no_eligible_evidence', request_id: 'synthetic', release_id: 'synthetic',
+          retrieval_ms: 1, evidence, feedback: null,
+        } },
+      ]
+      await route.fulfill({ contentType: 'application/x-ndjson', body: frames.map(frame => JSON.stringify(frame) + '\n').join('') })
+    })
+    await page.goto(`${origin}/en`)
+    await page.getByLabel('Username').fill('demo')
+    await page.getByLabel('Password', { exact: true }).fill('synthetic example')
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    if (routeLocale === 'ar') await page.locator('a[lang=ar]').click()
+    const context = page.getByRole('combobox', { name: /Context for this message|سياق هذه الرسالة/ })
+    const again = page.getByRole('button', { name: /Search again|إعادة البحث/ })
+    const submit = async (query: string) => {
+      const count = requests.length
+      await page.locator('textarea').fill(query)
+      await page.locator('textarea').press('Enter')
+      await expect.poll(() => requests.length).toBe(count + 1)
+      await expect(context).toBeEnabled()
+    }
+    await submit('Error 522')
+    await expect(again).toBeVisible()
+    await context.selectOption('off')
+    await submit(fresh)
+    await expect(page.getByText('Clarification fixture')).toBeVisible()
+    expect(requests.at(-1)?.previous_question).toBeUndefined()
+    await expect(context).toHaveValue('auto')
+    await submit(follow)
+    expect.soft(requests.at(-1)?.previous_question, 'automatic follow-up after reset').toBeUndefined()
+    await again.click()
+    await expect.poll(() => requests.length).toBe(4)
+    await expect(context).toBeEnabled()
+    expect.soft(requests.at(-1)?.previous_question, 'retry of automatic follow-up').toBeUndefined()
+    await context.selectOption('off')
+    await submit(fresh)
+    await context.selectOption('continue')
+    await submit(explicit)
+    expect.soft(requests.at(-1)?.previous_question, 'explicit continuation after reset').toBeUndefined()
+    await context.selectOption('continue')
+    await submit(follow)
+    expect(requests.at(-1)?.previous_question).toBe(explicit)
+    await again.click()
+    await expect.poll(() => requests.length).toBe(8)
+    expect(requests.at(-1)?.previous_question).toBe(explicit)
+  })
+}

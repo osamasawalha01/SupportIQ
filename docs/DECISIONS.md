@@ -136,7 +136,9 @@ The owner accepted the failure audit and the bounded CPU-only fusion and packing
 
 On 2026-12-17 the owner accepted the [resident qualification results](ENGINEERING_LOG.md#jais-resident-qualification), rejected Jais 3 7B Q4_K_M in the tested configuration for production generation and closed this experimentation cycle. Preloading resolved the warm hardware check. Sufficient-evidence drafting still scored 6/16 overall and 0/8 multi-document. Preserve the installed models, isolated adapters and evidence. No generator is qualified. Provider preference cannot activate inference or fallback.
 
-Retain Adam in documentation mode on the authenticated local workspace. Progress events, references and a synthetic verified-stream test do not establish conversational AI readiness. Preserve all [product requirements](REQUIREMENTS.md), the accepted retrieval profile and the published v0.1.0 assets. The development checkpoint awaits owner review. Product acceptance remains open.
+Retain Adam in documentation mode on the authenticated local workspace. Progress events, references and a synthetic verified-stream test do not establish conversational AI readiness. Preserve all [product requirements](REQUIREMENTS.md), the accepted retrieval profile and the published v0.1.0 assets. Product acceptance remains open.
+
+On 2026-12-17 the owner approved the retained [context and lifecycle improvements](ENGINEERING_LOG.md#adam-context-closeout) as a local development checkpoint only (`f4a1e06`). The numeric routing change was rejected. Approval for the [architecture investigation](ENGINEERING_LOG.md#adam-architecture-feasibility) covers analysis only. No design adoption, further experiment or push was approved. The owner subsequently accepted the feasibility findings as evidence for keeping technical generation disabled and approved the [Start fresh lifecycle correction](ENGINEERING_LOG.md#adam-start-fresh-lifecycle-review) and continuity records for local consolidation.
 
 ## Open decisions
 

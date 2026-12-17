@@ -30,6 +30,20 @@ describe('chat context and lifecycle', () => {
     expect(turn.request.previous_question).toBe('Only over TLSv1.3')
   })
 
+  it('keeps the reset before the fresh turn through clarification and history eviction', () => {
+    const original = updateChat(newChat(), root)
+    const fresh = startTurn('Help me', [], false, undefined, 'off')
+    let chat = updateChat(original, fresh, true)
+    expect(chat.contextBoundary).toBe(root.id)
+    chat = updateChat(chat, { ...fresh, state: 'clarify' })
+    expect(chat.contextBoundary).toBe(root.id)
+    expect(chat.turns.map(turn => turn.id)).toEqual([root.id, fresh.id])
+    for (let i = 0; i < 29; i++) chat = updateChat(chat, startTurn(String(i), [], true))
+    expect(chat.turns).toHaveLength(30)
+    expect(chat.turns[0]?.id).toBe(fresh.id)
+    expect(chat.turns.some(turn => turn.id === chat.contextBoundary)).toBe(false)
+  })
+
   it('handles greetings, ambiguity and mixed follow-ups without answering technical questions', () => {
     for (const q of ['Hi!', 'أهلًا وسهلًا', 'السلام عليكم', 'هلا']) {
       expect(startTurn(q, [], true).state).toBe('greeting')
