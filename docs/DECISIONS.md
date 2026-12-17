@@ -132,6 +132,12 @@ The owner deferred the approved DNS/TLS trial on 2026-12-10 because an independe
 
 The owner accepted the failure audit and the bounded CPU-only fusion and packing experiments. Retain depth-20 RRF and 3,000-estimated-token whole-chunk rank-order packing. Neither experiment produced an adoption candidate. Preserve the historical 2,000-token rollback. Reopen only with new evidence and owner approval. [Retrieval optimization closeout](RETRIEVAL_OPTIMIZATION_CLOSEOUT.md)
 
+## v0.2.0 documentation mode
+
+On 2026-12-17 the owner accepted the [resident qualification results](ENGINEERING_LOG.md#jais-resident-qualification), rejected Jais 3 7B Q4_K_M in the tested configuration for production generation and closed this experimentation cycle. Preloading resolved the warm hardware check. Sufficient-evidence drafting still scored 6/16 overall and 0/8 multi-document. Preserve the installed models, isolated adapters and evidence. No generator is qualified. Provider preference cannot activate inference or fallback.
+
+Retain Adam in documentation mode on the authenticated local workspace. Progress events, references and a synthetic verified-stream test do not establish conversational AI readiness. Preserve all [product requirements](REQUIREMENTS.md), the accepted retrieval profile and the published v0.1.0 assets. The development checkpoint awaits owner review. Product acceptance remains open.
+
 ## Open decisions
 
 - Phase 7.2 preserves the accepted CUDA-built index for both query devices. CPU changes the inference precision for query encoding. The pinned corpus, model, index, release and retrieval settings remain authoritative. Preserve the Stage 5.5 archive for rollback. Handle the Python advisory findings and corpus/index redistribution clearance in the publication review. [Phase 7.2 review](STAGE_7_2_PORTFOLIO_PACKAGE.md)

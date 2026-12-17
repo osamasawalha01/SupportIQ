@@ -2,18 +2,36 @@
 
 [![CI status](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/osamasawalha01/SupportIQ/actions/workflows/ci.yml)
 
-**A local-first, bilingual technical support workspace grounded in official Cloudflare documentation.** SupportIQ retrieves ranked source excerpts for English and Arabic questions and links each result to the documentation and its exact lines at a pinned revision. The owner workspace uses structured feedback, reproducible evaluation, and human review to investigate gaps in support evidence.
+**A local-first, bilingual technical support workspace grounded in official Cloudflare documentation.** Adam (آدم) is the assistant in the authenticated workspace. During review he can ask for clarification and show optional references to pinned documentation. Technical generation is disabled. The Admin workspace uses structured feedback, reproducible evaluation, and human review to investigate gaps in support evidence.
 
 [No-install demo](docs/PORTFOLIO_WALKTHROUGH.md) · [Engineering case study](docs/ENGINEERING_CASE_STUDY.md) · [Windows quickstart](QUICKSTART.md) · [Release provenance](docs/PORTFOLIO_RELEASE_PROVENANCE.md)
 
+For the **provisioned v0.2 working tree** on Windows, use the HTTPS commands below. Plain `python start.py` is a standalone, unauthenticated evidence demo without persistent monitoring. Wait for the English and Arabic links. Stop with Ctrl+C. Use `--device cpu` for CPU operation. This requires the built React workspace, verified local retrieval assets and the locked Python runtime. The launcher uses the workspace dense environment when present. Override with `--python PATH` for another provisioned interpreter.
+
+For Admin access, run `python start.py --create-owner` once, supply the [trusted localhost certificate and key](docs/SECURITY.md#local-admin-setup-and-recovery), then use `python start.py --admin`. Add `--monitor` only for a provisioned PostgreSQL installation. The published package retains its own quickstart.
+
+On the **already provisioned owner workstation**, use the private helper from the repository root in PowerShell. It starts the dedicated PostgreSQL cluster and launches both workspaces with monitoring. Keep the helper and its protected configuration outside the repository.
+
+```powershell
+.\data\processed\retrieval\.venv-dense\Scripts\python.exe -I -B "$HOME\.supportiq\local_review.py" run
+```
+
+For a manually provisioned installation, start PostgreSQL first, complete [local monitoring setup](docs/SECURITY.md#local-admin-setup-and-recovery) and supply the guard key in the server environment. Use the following command **instead of the helper** and enter the database passwords at the private prompts.
+
+```powershell
+.\data\processed\retrieval\.venv-dense\Scripts\python.exe -B start.py --admin --monitor
+```
+
+After the ready message, open [English chat](https://localhost:8000/en), [Arabic chat](https://localhost:8000/ar), [English administration](https://localhost:8000/en/dashboard) or [Arabic administration](https://localhost:8000/ar/dashboard). One sign-in serves both interfaces. Admin lands on Overview and can open chat or create users in System settings. Give each user a unique temporary password privately. They must change it and sign in again before chatting. History is temporary. Documentation mode remains active. Qualified technical generation and verified answer streaming are outstanding requirements.
+
 ![English evidence search showing the Error 522 fixture, source references, and feedback controls](docs/media/portfolio/evidence-en.png)
 
-*React browser fixture using a synthetic support question and seeded evidence. The [walkthrough](docs/PORTFOLIO_WALKTHROUGH.md) includes the Arabic workspace and owner dashboard.*
+*React browser fixture using a synthetic support question and seeded evidence. The [walkthrough](docs/PORTFOLIO_WALKTHROUGH.md) includes the Arabic workspace and Admin dashboard.*
 
 ## What ships
 
-- **Evidence search.** React and FastAPI provide English and Arabic RTL views with source headings, excerpts, attribution, and pinned citations. Streamlit remains a local fallback. Select Auto, CPU, or NVIDIA CUDA at startup and see the effective device in either language.
-- **Knowledge intelligence.** A separate CPU-capable owner dashboard displays verified historical receipts and privacy-guarded operational aggregates. Optional PostgreSQL stores structured feedback. The reviewer workflow groups signals for inspection and requires requested changes to go through human review and the corpus release process.
+- **Evidence search.** The isolated evidence demo and FastAPI provide English and Arabic RTL views with source headings, excerpts, attribution, and pinned citations. Streamlit remains a local fallback. Select Auto, CPU, or NVIDIA CUDA at startup and see the effective device in either language.
+- **Knowledge intelligence.** A separate CPU-capable Admin dashboard displays verified historical receipts and privacy-guarded operational aggregates. Optional PostgreSQL stores structured feedback. The reviewer workflow groups signals for inspection and requires requested changes to go through human review and the corpus release process.
 - **Reproducible AI engineering.** An immutable corpus preserves 152 Cloudflare articles in 1,243 provenance-tracked chunks. The multilingual development benchmark covers 60 scenario groups and 48 families. Offline replay and local MLflow preserve experiment comparisons and failed alternatives.
 
 ## Architecture
@@ -21,16 +39,18 @@
 ```mermaid
 flowchart LR
     A["Pinned Cloudflare corpus"] --> B["Verify release, model and index"]
-    U["English or Arabic question"] --> API["React or Streamlit → local FastAPI"]
+    U["English or Arabic question"] --> API["HTTPS sign-in → React chat → local FastAPI"]
+    D["Separate evidence demo or Streamlit"] --> R
     B --> R["BM25 + Qwen3 / local Qdrant"]
     API --> R
     R --> P["Depth-20 RRF → whole-chunk packing"]
-    P --> C["Eligible excerpts and pinned citations"]
+    P --> C["Adam shows pinned references in documentation mode"]
+    P --> E["Separate evidence tool can show eligible excerpts"]
     C -. "Optional structured feedback" .-> DB["PostgreSQL"]
-    DB --> O["Owner review and guarded reporting"]
+    DB --> O["Admin review and guarded reporting"]
 ```
 
-Search runs with the generator, PostgreSQL, and diagnostics off by default. Benchmark gold is confined to offline evaluation. [System architecture and trust boundaries](docs/ARCHITECTURE.md)
+Technical generation is disabled in every startup mode. Only monitored startup uses PostgreSQL. Without it, feedback is temporary. Diagnostics are off by default. Benchmark gold is confined to offline evaluation. [System architecture and trust boundaries](docs/ARCHITECTURE.md)
 
 ## Results and limits
 

@@ -2,6 +2,24 @@
 
 This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
 
+[Development checkpoint review](ENGINEERING_LOG.md#development-checkpoint-review) · Local regression, branch gates, browser and contract checks, Git exclusions and unresolved product limits.
+
+[Resident Jais qualification](ENGINEERING_LOG.md#jais-resident-qualification) passed both warm hardware checks but failed quality (6/16 fully correct, 0/8 multi-document).
+
+[Jais residency and checkpoint review](ENGINEERING_LOG.md#jais-residency-and-checkpoint-review) · Cold runner timing, memory admission and Git scope. Earlier blocked attempt.
+
+[Jais hardware and PostgreSQL account verification](ENGINEERING_LOG.md#jais-hardware-and-postgresql-account-verification) · Runtime and model pins, 4K timeout, native resource samples and three-account disposable PostgreSQL journey. No generator quality measurement.
+
+[Authenticated Adam review](ENGINEERING_LOG.md#authenticated-adam-review) · Integrated session and stream tests, temporary HTTPS browser journey, role isolation and regression coverage. Technical answer quality remains unqualified.
+
+[Native monitoring and startup](ENGINEERING_LOG.md#native-monitoring-and-startup) · Final PostgreSQL checks, Edge over HTTPS with synthetic retrieval and focused launcher checks. Supersedes the earlier native memory block.
+
+[Admin and conversation integration](ENGINEERING_LOG.md#owner-and-conversation-integration) · Targeted live CPU retrieval, temporary feedback, local account security, isolated PostgreSQL and browser fixtures. No claim of generated-answer accuracy or deployment readiness.
+
+[Live monitored application](ENGINEERING_LOG.md#live-monitored-application) · Locked offline dependencies, native CUDA retrieval, browser and database reconciliation, shutdown, resource and regression evidence. Temporary provisioning only.
+
+[Permanent local setup](ENGINEERING_LOG.md#permanent-local-setup) · Local database, certificate trust, launcher readiness, latency definitions and pre-commit scope. No new generation qualification.
+
 ## Stage 5.5 final release
 
 | Item | Verified identity or scope |
@@ -159,6 +177,22 @@ At `cd06d67`, rechecked both ZIP hashes, both manifests, the 140 and 20 payload 
 
 The owner accepted Phase 7.4 and reported independently verifying successful hosted CI #27 on `cd06d67aa3ed36be5e1a9be86920cb08ee70c3e1`. This is the fixed `v0.1.0` GitHub pre-release tag target. Installation evidence remains the Phase 7.2 verified offline cache-backed setup. The separately documented fresh public dependency provisioning path is independently unverified. [Release notes](RELEASE_NOTES_V0_1_0.md)
 
+## v0.2.0 generation review
+
+The owner reports CI #28 passed at `641a9de` and all four GitHub asset digests matched at publication. Local `git rev-parse 'v0.1.0^{commit}'` returned the approved `cd06d67` target. The [saved-draft comparison](ENGINEERING_LOG.md#v020-generation-review) checks citation inventory and token use on 16 development drafts. It inherits the original grades. That review involved no new inference, remote audit, or independent scoring.
+
+The subsequent [question-part experiment](ENGINEERING_LOG.md#question-part-experiment) ran 16/16 authorized local calls. Candidate technical correctness was 3/16 overall and 0/8 multi-document. The original 7/16 control receipt remains intact. The shuffled paired regrade scored it 6/16. Independent review remains pending.
+
+[Offline verifier review](ENGINEERING_LOG.md#offline-verifier-review) · [Fixture and blinded packet builder](../scripts/semantic_review.py). 33 development records, 13 replayable assessments, six structural failures and 14 drafts without verification. No inference or new human grading.
+
+[Bounded CPU composition](ENGINEERING_LOG.md#bounded-cpu-composition) · [Frozen composer](../scripts/source_clauses.py) · [Offline replay](../scripts/replay_clauses.py). 28 development formulations and eight separate wording checks. Technical coverage 11/16, multi-document 4/8, useful clarification 0/4. Two false answers on two transfer negatives. No runtime promotion.
+
+[Multilingual model and evidence review](ENGINEERING_LOG.md#multilingual-model-and-evidence-review). Offline article availability check on 21 missing development packs and overlap with the frozen 16. No measured recovery or new model performance in that review.
+
+[Section recovery replay](ENGINEERING_LOG.md#bounded-section-recovery) · [Selector](../scripts/recover_sections.py) · [Replay](../scripts/replay_sections.py). Candidate 101/120, 34/48 multi-document, 67/72 straightforward. Frozen cohort 13/16 and 5/8 multi-document. Failed. Static Gemma checks only.
+
+[Gemma QAT qualification](ENGINEERING_LOG.md#gemma-qat-qualification) · [Isolated diagnostic](../scripts/qualify_gemma.py). Five verified blobs, one 4K attempt stopped by the RAM guard during warm-up, zero completed responses. No quality, latency or tokenizer-parity claim.
+
 ## Historical evidence map
 
 | Evidence family | Authoritative artifact and boundaries |
@@ -169,6 +203,22 @@ The owner accepted Phase 7.4 and reported independently verifying successful hos
 | Budget and development scoring | [Paired replay and live profile](STAGE_4_1_RETRIEVAL_RUNTIME.md) and [Stage 4.2 machine receipt](../reports/evaluation/stage-4-2/retrieval-receipt.json). 99/120 overall and 30/48 multi-document are all-required evidence coverage over development, with measure-specific denominators. These do not measure runtime answer accuracy. |
 | Experimental generation | [Grounded workflow](STAGE_3_2_GROUNDED_RAG.md) and [generator closeout and experiment records](STAGE_3_5_CLOSEOUT.md#experiment-records). Historical quality and resource measurements remain scoped to their configurations, evidence and sample sets. |
 | Feedback, review, dashboard and recovery | [Native feedback](STAGE_4_3_FEEDBACK.md), [rejected metadata grouping](STAGE_4_4_PHASE_2.md), [dashboard resource and privacy gates](STAGE_4_5_CLOSEOUT.md), and [Stage 4.6 acceptance](STAGE_4_6_ACCEPTANCE.md). The integration used frozen input ranks with real HTTP and disposable PostgreSQL. Use separate live receipts for performance. |
-| Browser, security and telemetry | [React evidence](STAGE_5_2_EVIDENCE_WEB.md), [owner HTTPS and live feedback](STAGE_5_3_OWNER_WEB.md), and [observability and CI incidents](STAGE_5_4_OBSERVABILITY.md). Telemetry overhead used synthetic persistence and frozen CPU evidence. Historical hosted failures and corrections remain recorded. |
+| Browser, security and telemetry | [React evidence](STAGE_5_2_EVIDENCE_WEB.md), [Admin HTTPS and live feedback](STAGE_5_3_OWNER_WEB.md), and [observability and CI incidents](STAGE_5_4_OBSERVABILITY.md). Telemetry overhead used synthetic persistence and frozen CPU evidence. Historical hosted failures and corrections remain recorded. |
 
 The accepted continuity audit archive SHA-256 is `c95d17268664138906ef05d092866df55554698ade5a4690efd6167040085228`. Its portable file, commit, claim, and receipt indexes supplement these links. Do not copy the archive, temporary local paths, credentials, or non-exportable artifacts into Git.
+
+[Hydrogen free-tier check](ENGINEERING_LOG.md#hydrogen-free-tier-check) · [Runner](../scripts/run_hydrogen.py) · [Offline tests](../tests/test_hydrogen.py). Verified quota snapshot and frozen inputs only.
+
+[Hydrogen live attempt](ENGINEERING_LOG.md#hydrogen-live-attempt) · One HTTP 503, zero scorable drafts, 15 unsent. No quality verdict.
+
+[Hydrogen second attempt](ENGINEERING_LOG.md#hydrogen-second-attempt) · Repeated HTTP 503, no model quality verdict.
+
+[OpenRouter Gemma preflight](ENGINEERING_LOG.md#openrouter-gemma-preflight) · [Runner](../scripts/run_openrouter.py) · [Tests](../tests/test_openrouter.py). Public route and frozen inputs verified. No live inference.
+
+[Development provider credentials](ENGINEERING_LOG.md#development-provider-credentials) · Local precedence and environment file exclusions. Frozen OpenRouter requests unchanged.
+
+[OpenRouter Gemma live attempt](ENGINEERING_LOG.md#openrouter-gemma-live-attempt) · HTTP 429 with 50 free daily requests remaining. No scorable answers.
+
+[Jais runtime gate](ENGINEERING_LOG.md#jais-runtime-gate) · Installed loader rejected k2-horizon before acquisition. No inference or answer-quality measurement.
+
+[Customer chat integration](ENGINEERING_LOG.md#customer-chat-integration) · Working-tree contracts, temporary feedback, React chat and themes. Synthetic browser and Python regressions only. AI qualification remains open.
