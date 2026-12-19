@@ -1,6 +1,56 @@
 # SupportIQ verification index
 
+[Shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) · Reproduced retrieval of an evicted source. Explicit and legacy selection now use the same bounded dialogue. Gateway regression includes routing, retrieval and mocked drafting.
+
+[Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) · Private chat lifecycle and security tests, multilingual browser fixtures and exact offline reproduction of 48 development dialogue inputs. No model-quality evidence.
+
+[Gemini sufficiency screen](ENGINEERING_LOG.md#gemini-sufficiency-screen) · 48 native counts, three calls, 2/3 combined. Mandatory stop on contradictory R03 output and failed correction.
+
+[Information sufficiency offline validation](ENGINEERING_LOG.md#information-sufficiency-offline-validation) · 48 development fixtures, eight separate counterexamples and 1,613 denial controls. Constructed proposals only, no model measurements.
+
+[Search sufficiency review](ENGINEERING_LOG.md#search-sufficiency-review) · Offline inspection of 24 development contrasts. No new model or operational evidence.
+
+[Gemini language policy screen](ENGINEERING_LOG.md#gemini-language-policy-screen) · Three development decisions, 3/3 exact history, 2/3 combined. Mandatory stop on the mixed-language correction. No qualification.
+
+[Gemini v2 development stop](ENGINEERING_LOG.md#gemini-v2-development-stop) · 48 native counts, one inference. Intent and context passed together. AI review flagged English internal prose in an MSA case. Customer-facing language quality remains unmeasured.
+
+[Understanding contract v2](ENGINEERING_LOG.md#understanding-contract-v2) · 48 reconstructed development inputs and 1,254 denial controls. Constructed records only. No Gemini regrade, inference or production authorization test.
+
+[Gemini development screen stop](ENGINEERING_LOG.md#gemini-development-screen-stop) · 48/48 native counts, one MSA inference. Correct intent, failed context and combined score. No broader qualification.
+
+[Gemini development screen preflight](ENGINEERING_LOG.md#gemini-development-screen-preflight) · Offline request and scorer controls passed. Free project limits observed. Native counts incomplete, zero inference calls and no model scores.
+
 This page locates evidence and defines what it supports. Stage reports and machine-readable receipts remain the detailed records. Distinguish direct source inspection, verified saved output, documented historical measurements, and pending checks. An unchanged fingerprint shows byte identity with its recorded snapshot. It does not by itself prove which bytes an earlier run executed.
+
+[Verifier-first development screen](ENGINEERING_LOG.md#verifier-first-development-screen) · Eight ordinary-retrieval packs verified, 16 provisional controls prepared, independent review pending and zero inference calls.
+
+[Corrected verifier review materials](ENGINEERING_LOG.md#corrected-verifier-review-materials) · Explicit timer-boundary questions, balanced presentation, original evidence retained and offline review export checked.
+
+[Verifier screen preflight stop](ENGINEERING_LOG.md#verifier-screen-preflight-stop) · 16/16 AI-assisted control judgments matched. Five RAM samples were below the admission gate. Zero verifier calls.
+
+[Verifier screen unsafe approval](ENGINEERING_LOG.md#verifier-screen-unsafe-approval) · The second attempt passed preflight and stopped at call 2 of 16. One incomplete answer rejected and one approved. No complete controls reached.
+
+[Main-generator candidate review](ENGINEERING_LOG.md#main-generator-candidate-review) · Installed-artifact inventory, frozen-plan fingerprint and primary-source checks for a direct Workers AI candidate. No inference.
+
+[Workers AI draft screen credential stop](ENGINEERING_LOG.md#workers-ai-draft-screen-credential-stop) · One canary and 16 drafts frozen locally. Account verification blocked by missing credentials. Zero calls.
+
+[Direct Gemini Gemma canary stop](ENGINEERING_LOG.md#direct-gemini-gemma-draft-screen-canary-stop) · Model and Free-tier quota verified. One synthetic canary returned HTTP 503. Zero drafts sent.
+
+[Workers AI credential exposure stop](ENGINEERING_LOG.md#workers-ai-credential-exposure-stop) · Original freeze verified, model search succeeded, and dashboard inspection stopped before quota verification or inference.
+
+[Workers AI replacement credential check](ENGINEERING_LOG.md#workers-ai-replacement-credential-check) · Different credential verified for the approved model. Plan and quota unverified. Zero inference calls.
+
+[Workers AI drafting screen early stop](ENGINEERING_LOG.md#workers-ai-drafting-screen-early-stop) · Canary passed. Two of four multi-document drafts passed. The next request was withheld because the 7/8 threshold became unreachable.
+
+[Workers AI provider-neutral draft closeout](ENGINEERING_LOG.md#workers-ai-provider-neutral-draft-closeout) · Two valid drafts, zero complete under the unchanged rubric. Candidate stopped.
+
+[Adam semantic routing feasibility](ENGINEERING_LOG.md#adam-semantic-routing-feasibility) · Saved replay and source review only. Classifier accuracy and runtime costs are unmeasured.
+
+[Adam semantic routing resource stop](ENGINEERING_LOG.md#adam-semantic-routing-resource-stop) · RAM fell to 1.978 GiB during encoder startup. Zero of 80 candidate cases evaluated.
+
+[Adam controlled semantic routing result](ENGINEERING_LOG.md#adam-controlled-semantic-routing-result) · 80/80 completed under guard. Routing 64/80, fresh exact context 4/16, stale context 15/80. Failed.
+
+[Adam contrastive calibration stop](ENGINEERING_LOG.md#adam-contrastive-calibration-stop) · Combined 117/200 independent and 127/200 joint. Both missed routing, clarification, context and safety gates. No benchmark or challenge run.
 
 [Adam Start fresh lifecycle review](ENGINEERING_LOG.md#adam-start-fresh-lifecycle-review) · Baseline reproduction, frontend verification and consolidation checks for the owner-approved correction of prior-issue context after clarification.
 
@@ -232,3 +282,7 @@ The accepted continuity audit archive SHA-256 is `c95d17268664138906ef05d092866d
 [Jais runtime gate](ENGINEERING_LOG.md#jais-runtime-gate) · Installed loader rejected k2-horizon before acquisition. No inference or answer-quality measurement.
 
 [Customer chat integration](ENGINEERING_LOG.md#customer-chat-integration) · Working-tree contracts, temporary feedback, React chat and themes. Synthetic browser and Python regressions only. AI qualification remains open.
+
+[Adam contextual data and architecture review](ENGINEERING_LOG.md#adam-contextual-data-and-architecture-review) · Duplicate and label counts on saved data. No new model performance measurement.
+
+[Adam matched conversation review packet](ENGINEERING_LOG.md#adam-matched-conversation-review-packet) · 32 matched pairs, 64 dialogues. Structural checks and scoring controls only. Independent review pending.

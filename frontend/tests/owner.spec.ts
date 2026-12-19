@@ -358,13 +358,13 @@ test('temporary login, private streamed chat, cancellation, Arabic and logout',a
 test('keeps authenticated issue context within the selected chat and lifecycle', async ({ page, harness }) => {
   harness.role = 'user'
   harness.temporary = false
-  const requests: { query: string; previous_question?: string; conversation?: string }[] = []
+  const requests: { query: string; thread: string; parent?: string; mode: string; conversation?: string }[] = []
   await page.route('**/v1/chat/turn', async route => {
     const body = route.request().postDataJSON()
     requests.push(body)
     const frames = [
       { event: 'start', conversation: body.conversation ?? `chat-${requests.length}`, monitoring: false },
-      { event: 'references', data: {
+      { event: 'references', receipt: 'receipt-' + requests.length, data: {
         status: 'no_eligible_evidence', request_id: 'synthetic', release_id: 'synthetic',
         retrieval_ms: 1, evidence: [], feedback: null,
       } },
@@ -389,20 +389,24 @@ test('keeps authenticated issue context within the selected chat and lifecycle',
   await context.selectOption('continue')
   await submit('Only after enabling the firewall')
   await submit('What about TLS?')
-  expect(requests.at(-1)?.previous_question).toBe('Error 522\nOnly after enabling the firewall')
+  expect(requests[1]).toMatchObject({ parent: 'receipt-1', mode: 'continue' })
+  expect(requests.at(-1)).toMatchObject({ parent: 'receipt-2', mode: 'continue' })
   await context.selectOption('off')
   await submit('Correction: the error is 525')
-  expect(requests.at(-1)?.previous_question).toBeUndefined()
+  expect(requests.at(-1)?.mode).toBe('fresh')
+  expect(requests.at(-1)?.parent).toBeUndefined()
   await submit('What about the origin?')
-  expect(requests.at(-1)?.previous_question).toBe('Correction: the error is 525')
+  expect(requests.at(-1)?.parent).toBe('receipt-4')
   await page.getByRole('button', { name: 'Mark resolved' }).click()
   await page.getByRole('button', { name: /Reopen chat/ }).click()
   await context.selectOption('continue')
   await submit('What about DNS?')
-  expect(requests.at(-1)?.previous_question).toBeUndefined()
+  expect(requests.at(-1)?.parent).toBeUndefined()
   await page.getByRole('button', { name: 'Delete chat' }).click()
   await submit('DNSSEC')
-  expect(requests.at(-1)).toEqual({ query: 'DNSSEC' })
+  expect(requests.at(-1)).toEqual({ query: 'DNSSEC', thread: expect.any(String), mode: 'auto' })
+  expect(requests.at(-1)?.thread).not.toEqual(requests[0]?.thread)
+  for (const body of requests) expect(body).not.toHaveProperty('previous_question')
 })
 
 for (const { language, routeLocale, fresh, follow, explicit } of [
@@ -413,7 +417,7 @@ for (const { language, routeLocale, fresh, follow, explicit } of [
   test(`keeps a fresh issue separate after clarification and retry in ${language}`, async ({ page, harness }) => {
     harness.role = 'user'
     harness.temporary = false
-    const requests: { query: string; previous_question?: string }[] = []
+    const requests: { query: string; previous_question?: string; parent?: string; mode: string }[] = []
     await page.route('**/v1/chat/turn', async route => {
       const body = route.request().postDataJSON()
       requests.push(body)
@@ -427,7 +431,7 @@ for (const { language, routeLocale, fresh, follow, explicit } of [
       }] : []
       const frames = [
         { event: 'start', conversation: body.conversation ?? 'issue-chat', monitoring: false },
-        body.query === fresh ? { event: 'clarification', text: 'Clarification fixture' } : { event: 'references', data: {
+        body.query === fresh ? { event: 'clarification', receipt: 'r'+requests.length, text: 'Clarification fixture' } : { event: 'references', receipt: 'r'+requests.length, data: {
           status: evidence.length ? 'evidence_found' : 'no_eligible_evidence', request_id: 'synthetic', release_id: 'synthetic',
           retrieval_ms: 1, evidence, feedback: null,
         } },
@@ -454,23 +458,28 @@ for (const { language, routeLocale, fresh, follow, explicit } of [
     await submit(fresh)
     await expect(page.getByText('Clarification fixture')).toBeVisible()
     expect(requests.at(-1)?.previous_question).toBeUndefined()
+    expect(requests.at(-1)?.parent).toBeUndefined()
+    expect(requests.at(-1)?.mode).toBe('fresh')
     await expect(context).toHaveValue('auto')
     await submit(follow)
     expect.soft(requests.at(-1)?.previous_question, 'automatic follow-up after reset').toBeUndefined()
+    expect(requests.at(-1)?.parent).toBe('r2')
     await again.click()
     await expect.poll(() => requests.length).toBe(4)
     await expect(context).toBeEnabled()
     expect.soft(requests.at(-1)?.previous_question, 'retry of automatic follow-up').toBeUndefined()
+    expect(requests.at(-1)).toEqual(requests[2])
     await context.selectOption('off')
     await submit(fresh)
     await context.selectOption('continue')
     await submit(explicit)
     expect.soft(requests.at(-1)?.previous_question, 'explicit continuation after reset').toBeUndefined()
+    expect(requests.at(-1)).toMatchObject({ parent: 'r5', mode: 'continue' })
     await context.selectOption('continue')
     await submit(follow)
-    expect(requests.at(-1)?.previous_question).toBe(explicit)
+    expect(requests.at(-1)?.parent).toBe('r6')
     await again.click()
     await expect.poll(() => requests.length).toBe(8)
-    expect(requests.at(-1)?.previous_question).toBe(explicit)
+    expect(requests.at(-1)).toEqual(requests[6])
   })
 }

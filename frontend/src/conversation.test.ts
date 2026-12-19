@@ -1,9 +1,31 @@
 import { describe, expect, it } from 'vitest'
-import { clearGrant, newChat, startTurn, updateChat } from './conversation'
+import { clearGrant, newChat, privateTurn, startTurn, turnPayload, updateChat } from './conversation'
 import type { Turn } from './conversation'
 
 describe('chat context and lifecycle', () => {
   const root: Turn = { ...startTurn('Error 522', [], true), state: 'sources' }
+
+  it('sends only the current customer text and server receipt, even on replay', () => {
+    const chat = updateChat(newChat(), { ...root, receipt: 'first', answer: 'private assistant text' })
+    const next = privateTurn('What about TLS?', chat, 'auto')
+    const completed: Turn = { ...next, receipt: 'second', state: 'sources' }
+    const after = updateChat(chat, completed)
+    const expected = { thread: chat.id, conversation: 'handle', query: 'What about TLS?', parent: 'first', mode: 'continue' }
+    expect(turnPayload(chat.id, 'handle', next)).toEqual(expected)
+    expect(turnPayload(chat.id, 'handle', privateTurn('', after, 'auto', completed))).toEqual(expected)
+    expect(privateTurn('why', after, 'off').parent).toBeUndefined()
+    expect(privateTurn('why', { ...after, contextBoundary: completed.id }, 'continue', completed).parent).toBeUndefined()
+  })
+
+  it('continues a clarification and never acknowledges an interrupted response', () => {
+    const chat = updateChat(newChat(), { ...root, state: 'clarify', receipt: 'question' })
+    const reply = privateTurn('طلع Safari', chat, 'auto')
+    expect(reply.parent).toBe('question')
+    const cancelled = updateChat(chat, { ...reply, state: 'cancelled' })
+    expect(privateTurn('next', cancelled, 'auto').parent).toBe('question')
+    const fresh = updateChat(chat, { ...privateTurn('help', chat, 'off'), state: 'cancelled' }, true)
+    expect(privateTurn('next', fresh, 'auto').parent).toBeUndefined()
+  })
 
   it('keeps confirmed context within the issue and respects cancellation and opting out', () => {
     const detail = startTurn('Only with the firewall enabled', [root], true, undefined, 'continue')

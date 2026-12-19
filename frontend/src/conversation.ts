@@ -3,6 +3,10 @@ import type { Failure } from './api/evidence'
 
 export type Turn = {
   id: string
+  receipt?: string
+  parent?: string
+  mode?: 'auto' | 'continue' | 'fresh'
+  usedContext?: boolean
   request: EvidenceQuery
   state: 'greeting' | 'clarify' | 'searching' | 'cancelled' | 'failed' | 'sources'
   result?: EvidenceResult
@@ -33,7 +37,7 @@ export function startTurn(text: string, turns: Turn[], useContext: boolean, repl
   const topic = previous?.request.previous_question ?? previous?.request.query
   const contextual = useContext && previous?.state === 'sources' && follow.test(normalized)
   if (mode !== undefined) {
-    // The server decides intent. The browser supplies only this tab's bounded context.
+    // This local hint selects continuity only. No prior text is sent to private chat.
     const prior = useContext && replay ? replay.previous_question
       : useContext && previous?.state === 'sources' && (contextual || mode === 'continue')
         ? [previous.request.previous_question, previous.request.query].filter(Boolean).join('\n')
@@ -53,6 +57,24 @@ export function startTurn(text: string, turns: Turn[], useContext: boolean, repl
     : !replay && (vague.test(normalized) || (!request.previous_question && /^(?:why|how|ليش|لماذا|وبعدين|شو اعمل|كيف احلها)$/u.test(normalized))) ? 'clarify'
       : 'searching'
   return { id: crypto.randomUUID(), request, state, started: Date.now() }
+}
+
+export function privateTurn(text: string, chat: Conversation, mode: ContextMode, replay?: Turn): Turn {
+  const boundary = chat.turns.findIndex(t => t.id === chat.contextBoundary)
+  const history = chat.turns.slice(boundary + 1)
+  const fresh = mode === 'off' || chat.resolved || Boolean(replay && !history.includes(replay))
+  const turn = startTurn(replay?.request.query ?? text, history, !fresh, replay?.request, mode)
+  const last = history.at(-1)
+  return {
+    ...turn,
+    request: { query: turn.request.query },
+    parent: fresh ? undefined : replay ? replay.parent : last?.receipt ?? last?.parent,
+    mode: fresh ? 'fresh' : replay ? replay.mode : mode === 'continue' || turn.request.previous_question ? 'continue' : 'auto',
+  }
+}
+
+export function turnPayload(thread: string, conversation: string | undefined, turn: Turn) {
+  return { query: turn.request.query, conversation, thread, parent: turn.parent, mode: turn.mode }
 }
 
 export function updateChat(chat: Conversation, turn: Turn, resetContext = false): Conversation {

@@ -3,13 +3,13 @@
 import asyncio
 import json
 import re
-from collections import deque
 from hashlib import sha256
 from uuid import uuid4
 
 from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 
-from supportiq.evidence_contracts import ChatEvent, EvidenceQuery, FeedbackSubmission
+from supportiq.chat_history import Chat, ChatTurn, Exchange
+from supportiq.evidence_contracts import ChatEvent, FeedbackSubmission
 from supportiq.evidence_feedback import query_language
 from supportiq.generation import (
     AnswerDraft,
@@ -107,18 +107,24 @@ class Chats:
     async def handle(self, action, data, request, valid):
         state = request.app.state
         if action == "turn":
-            body = EvidenceQuery.model_validate_json(data)
-            key = body.conversation
+            turn = ChatTurn.model_validate_json(data)
+            key = turn.conversation
             if key is None:
                 key = uuid4()
+                chat = Chat(turn.thread)
+                body, dialogue = chat.begin(
+                    turn.model_copy(update={"conversation": key})
+                )
                 if len(self.live) >= 32:
                     del self.live[next(iter(self.live))]
-                self.live[key] = deque(maxlen=30)
-                body = body.model_copy(update={"conversation": key})
-            if key not in self.live:
+                self.live[key] = chat
+            elif key in self.live:
+                chat = self.live[key]
+                body, dialogue = chat.begin(turn)
+            else:
                 raise PermissionError
             return StreamingResponse(
-                self.stream(body, request, valid),
+                self.stream(body, request, valid, dialogue),
                 media_type="application/x-ndjson",
                 headers={"Cache-Control": "no-store"},
             )
@@ -131,30 +137,48 @@ class Chats:
         key = next((k for k in self.live if str(k) == handle), None)
         if not key:
             raise PermissionError
+        chat = self.live[key]
+        if action != "feedback" and payload.pop("thread", None) != (
+            str(chat.thread) if chat.thread else None
+        ):
+            raise PermissionError
         if action == "delete":
+            if payload:
+                raise ValueError
             del self.live[key]
             return JSONResponse({"deleted": True})
         if action == "feedback":
             vote = FeedbackSubmission.model_validate(payload)
-            if sha256(vote.capability.encode()).digest() not in self.live[key]:
+            if sha256(vote.capability.encode()).digest() not in chat.grants:
                 raise PermissionError
             return await state.chat_feedback(vote, request)
         if action != "event" or payload.get("kind") not in ("resolved", "reopened"):
             raise ValueError
         update = ChatEvent(conversation=key, **payload)
+        chat.clear()
         response = await state.chat_event(update, request) if state.monitoring else None
         return response or JSONResponse({"updated": True})
 
-    async def stream(self, body, request, valid):
+    async def stream(self, body, request, valid, dialogue):
         key = body.conversation
         state = request.app.state
 
         def live():
-            return valid() and key in self.live
+            return (
+                valid() and key in self.live and self.live[key].active == dialogue.key
+            )
+
+        def complete(kind, reply, **values):
+            self.live[key].pending = Exchange(
+                dialogue.key, body.query, reply, kind, bool(body.previous_question)
+            )
+            return event(kind, receipt=str(dialogue.key), **values)
 
         if not live():
             return
         yield event("start", conversation=str(key), monitoring=state.monitoring)
+        if not live():
+            return
         lang = query_language(body.query)
         ar = lang in ("ar", "mixed")
         engine = getattr(state, "qualified_engine", None)
@@ -162,7 +186,7 @@ class Chats:
         if engine:
             try:
                 async with asyncio.timeout(3):
-                    kind = await engine.route(body)
+                    kind = await engine.route(body, dialogue=dialogue.sources()[0])
                 if kind not in (
                     "greeting",
                     "clarification",
@@ -178,14 +202,12 @@ class Chats:
             if not live():
                 return
             if kind in ("unsupported", "escalate"):
-                yield event(
-                    "clarification",
-                    text=(
-                        "لا أستطيع تأكيد حل. تواصل مع فريق الدعم مع وصف المشكلة دون معلومات حساسة."
-                        if ar
-                        else "I can’t verify a solution. Contact support with a description of the issue, leaving out sensitive information."
-                    ),
+                text = (
+                    "لا أستطيع تأكيد حل. تواصل مع فريق الدعم مع وصف المشكلة دون معلومات حساسة."
+                    if ar
+                    else "I can’t verify a solution. Contact support with a description of the issue, leaving out sensitive information."
                 )
+                yield complete("clarification", text, text=text)
                 return
         if kind != "search":
             failed = state.monitoring and bool(
@@ -207,10 +229,10 @@ class Chats:
                         else "Which service are you using? What error do you see, or what happens when you try?"
                     )
                 )
-                yield event(kind, text=text, unsynced=failed)
+                yield complete(kind, text, text=text, unsynced=failed)
             return
         request.state.chat_live = live
-        yield event("search")
+        yield event("search", used_context=bool(body.previous_question))
         if not live():
             return
         response = await state.chat_search(body, request)
@@ -220,8 +242,11 @@ class Chats:
         if response.status_code != 200:
             yield event("error", code=result["code"])
             return
+        replies = []
         if engine and result["evidence"]:
             yield event("verify")
+            if not live():
+                return
             try:
                 frames = await approved(
                     engine, body, result, state.worker.service.scope
@@ -231,11 +256,13 @@ class Chats:
             for frame in frames:
                 if not live():
                     return
+                if text := json.loads(frame).get("text"):
+                    replies.append(text)
                 yield frame
         if not live():
             return
         if grant := result.get("feedback"):
-            self.live[key].append(sha256(grant["capability"].encode()).digest())
+            self.live[key].grants.append(sha256(grant["capability"].encode()).digest())
         for item in result["evidence"]:
             del item["excerpt"]
-        yield event("references", data=result)
+        yield complete("references", "\n".join(replies) or None, data=result)

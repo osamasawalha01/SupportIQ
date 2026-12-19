@@ -305,22 +305,26 @@ def test_revoked_stream_does_not_deliver():
     from uuid import uuid4
 
     from supportiq.adam import Chats
-    from supportiq.evidence_contracts import EvidenceQuery
+    from supportiq.chat_history import Chat, ChatTurn
 
     async def check():
         chats = Chats()
         key = uuid4()
-        chats.live[key] = []
+        chats.live[key] = Chat(None)
         request = Mock()
         request.app.state.monitoring = False
         request.app.state.qualified_engine = None
-        body = EvidenceQuery(query="origin failure", conversation=key)
-        stream = chats.stream(body, request, lambda: True)
+        body, dialogue = chats.live[key].begin(
+            ChatTurn(query="origin failure", conversation=key)
+        )
+        stream = chats.stream(body, request, lambda: True, dialogue)
         assert json.loads(await anext(stream))["event"] == "start"
         assert json.loads(await anext(stream))["event"] == "search"
         del chats.live[key]
         assert not [s async for s in stream]
-        assert not [s async for s in chats.stream(body, request, lambda: False)]
+        assert not [
+            s async for s in chats.stream(body, request, lambda: False, dialogue)
+        ]
         request.app.state.chat_search.assert_not_called()
 
     asyncio.run(check())

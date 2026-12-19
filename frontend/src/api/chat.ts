@@ -1,11 +1,11 @@
 import { evidenceResult } from './evidence'
 import { privatePost } from './owner'
-import type { Turn } from '../conversation'
+import { turnPayload, type Turn } from '../conversation'
 
-export async function streamTurn(csrf:string,handle:string|undefined,turn:Turn,signal:AbortSignal,
+export async function streamTurn(csrf:string,thread:string,handle:string|undefined,turn:Turn,signal:AbortSignal,
   begin:(key:string,monitor:boolean)=>void,update:(turn:Turn)=>void,failed:()=>void,ar:boolean) {
   const start=performance.now()
-  const response=await privatePost('chat/turn',csrf,{...turn.request,conversation:handle},signal)
+  const response=await privatePost('chat/turn',csrf,turnPayload(thread,handle,turn),signal)
   if(!response.body || !response.headers.get('content-type')?.startsWith('application/x-ndjson')) throw new Error()
   const reader=response.body.getReader()
   const decoder=new TextDecoder('utf-8',{fatal:true})
@@ -28,10 +28,11 @@ export async function streamTurn(csrf:string,handle:string|undefined,turn:Turn,s
           begin(frame.conversation,frame.monitoring===true)
           started=true
         } else if(frame.event==='search'||frame.event==='verify') {
+          if(frame.event==='search') turn={...turn,usedContext:frame.used_context===true}
           update({...turn,progress:frame.event==='verify'?(ar?'جارٍ التحقق من الإجابة…':'Checking the answer…'):undefined})
         } else if(frame.event==='greeting'||frame.event==='clarification') {
           if(frame.unsynced) failed()
-          update({...turn,state:frame.event==='greeting'?'greeting':'clarify',answer:frame.text,elapsed})
+          update({...turn,receipt:frame.receipt,state:frame.event==='greeting'?'greeting':'clarify',answer:frame.text,elapsed})
           return
         } else if(frame.event==='claim'||frame.event==='clarify') {
           answer+=(answer?'\n':'')+frame.text+(frame.refs?' ['+frame.refs.join(', ')+']':'')
@@ -42,7 +43,7 @@ export async function streamTurn(csrf:string,handle:string|undefined,turn:Turn,s
           update({...turn,state:'failed',error:frame.code,elapsed})
           return
         } else if(frame.event==='references' && evidenceResult(frame.data,true)) {
-          update({...turn,state:'sources',answer:answer||undefined,result:frame.data,elapsed})
+          update({...turn,receipt:frame.receipt,state:'sources',answer:answer||undefined,result:frame.data,elapsed})
           return
         } else throw new Error()
       }

@@ -4,6 +4,30 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
+The [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) limits retrieval and legacy context selection to the complete exchanges visible to understanding for that request. Local owner review pending.
+
+The owner accepted the Gemini stop and discontinued the tested configuration. [Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) now supplies eligible dialogue at the private routing boundary. No model experiments or generated answers. Preserve the accepted retrieval profile. Await owner review.
+
+The [Gemini sufficiency screen](ENGINEERING_LOG.md#gemini-sufficiency-screen) stopped at R03 after three calls. The proposal contained both a target and a blocking gap and retained a replaced browser. Discontinue this configuration pending owner review. Preserve all historical stops, gates and documentation mode.
+
+The [corrected language screen](ENGINEERING_LOG.md#gemini-language-policy-screen) stopped on the third decision. Gemini selected the right history but missed an essential clarification and changed a technical literal. No further calls. Preserve all runs, documentation mode and the sealed challenge.
+
+The [Gemini v2 development screen](ENGINEERING_LOG.md#gemini-v2-development-stop) stopped on a register mismatch in the internal goal description. The single previously exposed MSA case passed intent and context together. No model-wide conclusion. Live transcript binding, independent semantic checks and response quality remain open. Preserve documentation mode and both runs.
+
+The [Gemini development screen](ENGINEERING_LOG.md#gemini-development-screen-stop) failed the frozen context gate on the first inference. One correct MSA social route, zero exact selections and zero combined passes. Stop for owner review. Preserve the sealed challenge, accepted local profile and documentation mode with technical generation disabled. Independent human validation remains outstanding.
+
+The owner rejected both classifier approaches. The [contextual data review](ENGINEERING_LOG.md#adam-contextual-data-and-architecture-review) recommends independently adjudicated history contrasts before any new model screen. Adam stays in documentation mode.
+
+Gemma drafting is closed. The owner rejected the [controlled semantic classifier](ENGINEERING_LOG.md#adam-controlled-semantic-routing-result). The [contrastive calibration comparison](ENGINEERING_LOG.md#adam-contrastive-calibration-stop) failed before benchmark evaluation. Joint selection reached 127/200 combined and missed all eight continuations. Keep the retained baseline and documentation mode pending owner review.
+
+At `8c3208d` the owner approved the AI-assisted adjudication for the verifier component screen. The first attempt [stopped at RAM preflight](ENGINEERING_LOG.md#verifier-screen-preflight-stop). The [second attempt](ENGINEERING_LOG.md#verifier-screen-unsafe-approval) passed resource and native token checks, then stopped on an unsafe approval at call 2 of 16. Qwen3.5 4B did not qualify as the verifier in this configuration.
+
+The owner accepted the verifier results and rejected the tested configuration for adoption. The initial [Workers AI route](ENGINEERING_LOG.md#workers-ai-draft-screen-credential-stop) was replaced for one experiment by direct Gemini API. The [Gemini Gemma canary](ENGINEERING_LOG.md#direct-gemini-gemma-draft-screen-canary-stop) returned HTTP 503 after the exact model and project quota were verified. No frozen drafting cases were sent. Verified answer delivery still requires a qualified generator and omission check.
+
+After [credential replacement](ENGINEERING_LOG.md#workers-ai-replacement-credential-check), the owner confirmed Workers Free and approved proceeding without an exact remaining quota under the 3,000-Neuron ceiling. The [Workers AI drafting screen](ENGINEERING_LOG.md#workers-ai-drafting-screen-early-stop) passed the canary and stopped after two multi-document misses in four drafts. The tested configuration did not qualify. Technical generation remains disabled.
+
+The [provider-neutral Gemma screen](ENGINEERING_LOG.md#workers-ai-provider-neutral-draft-closeout) returned two valid drafts and scored 0/2 for completeness. Required technical boundaries and relationships were still omitted. Stop this candidate and preserve the original benchmark scores.
+
 The owner accepted the [Start fresh lifecycle correction](ENGINEERING_LOG.md#adam-start-fresh-lifecycle-review) and the [architecture feasibility findings](ENGINEERING_LOG.md#adam-architecture-feasibility) for local consolidation. Adam remains in documentation mode with technical generation disabled.
 
 **v0.2.0 local development baseline at `f4a1e06ec22b65fdec436bce0c67463797d3ab0a`.** The owner accepted the [Adam context closeout](ENGINEERING_LOG.md#adam-context-closeout). The [feasibility review](ENGINEERING_LOG.md#adam-architecture-feasibility) supports the owner’s decision to keep generation disabled. The checkpoint retains explicit context controls and clearer clarification text. The routing change was rejected. [CI #30](https://github.com/osamasawalha01/SupportIQ/actions/runs/50046246992) covers the parent `09e8f068f6044e79189403f656f8e40adeb718d2` after the [diagnostic deadline correction](ENGINEERING_LOG.md#ci-29-diagnostic-deadline). Adam remains in documentation mode and the owner [closed model experimentation](DECISIONS.md#v020-documentation-mode).

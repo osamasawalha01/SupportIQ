@@ -2,6 +2,14 @@
 
 Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and evidence rather than relying on conversation memory.
 
+Latest work is [bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) with the [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) on local HEAD 8c3208d. Review the private chat changes, including new chat_history.py and test_chat_history.py. Conversation memory is temporary. The server supplies eligible original spans to the optional routing hook. Semantic selection, approved application of corrections and verified generation remain unqualified. Stop for owner review. Preserve all prior experiments and leave the challenge sealed.
+
+Stop for owner review of the [Gemini sufficiency screen](ENGINEERING_LOG.md#gemini-sufficiency-screen). Preserve sufficiency-v1/gemini-01/ and all prior receipts. Do not retry, resume the 45 unsent cases or regrade the invalid proposal. Keep the sealed challenge untouched and technical generation disabled.
+
+Stop for owner review of the [Gemini development screen](ENGINEERING_LOG.md#gemini-development-screen-stop). Rotation and preflight completed. R01 triggered the mandatory stop. Preserve both execution records. Do not resume the remaining 47, retry, tune or open the challenge. Keep both classifiers closed and technical generation disabled.
+
+Gemma experiments are closed. The owner rejected the previous semantic classifier. Resume at review of the [contrastive calibration stop](ENGINEERING_LOG.md#adam-contrastive-calibration-stop). Neither selector qualified. Preserve the original benchmark, separate calibration receipts and unseen challenge requirement. Keep technical generation disabled.
+
 ## Mandatory session start
 
 1. Read [AGENTS.md](../AGENTS.md), [project state](PROJECT_STATE.md), [requirements](REQUIREMENTS.md), and the active [roadmap](ROADMAP.md) section. Read the relevant [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), and [security boundaries](SECURITY.md).
@@ -26,6 +34,14 @@ Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and
 5. State what changed, what verified, and what is pending. Stop for owner review before advancing, committing, pushing, or deploying. Only transfer sanitized receipts and public metadata. Leave private holdout contents, credentials, keys, raw logs, and operational records in their protected environments.
 
 ## First review to resume
+
+The first verifier attempt [stopped at RAM preflight](ENGINEERING_LOG.md#verifier-screen-preflight-stop). The [second attempt](ENGINEERING_LOG.md#verifier-screen-unsafe-approval) stopped on an unsafe approval at call 2 of 16. Preserve both receipts and the AI-assisted adjudication. The owner accepted the results and rejected the configuration for adoption. The [direct Gemini Gemma screen](ENGINEERING_LOG.md#direct-gemini-gemma-draft-screen-canary-stop) ended on its one canary with HTTP 503 and zero drafts sent. Preserve the [Workers AI packet](ENGINEERING_LOG.md#workers-ai-draft-screen-credential-stop) separately and resume at owner review. Technical generation remains disabled.
+
+The [Workers AI return attempt](ENGINEERING_LOG.md#workers-ai-credential-exposure-stop) sent zero inference requests after its configured token appeared in a browser observation. The [replacement credential check](ENGINEERING_LOG.md#workers-ai-replacement-credential-check) verified model access with a different token. The subsequent [approved Free-plan screen](ENGINEERING_LOG.md#workers-ai-drafting-screen-early-stop) passed the canary and stopped after four drafts. Two multi-document misses made qualification unreachable. Preserve the results, avoid rerunning this configuration and keep technical generation disabled.
+
+The [provider-neutral Gemma screen](ENGINEERING_LOG.md#workers-ai-provider-neutral-draft-closeout) exhausted the two authorized calls on HTTP 524 and TLS 525. Both failed completeness. Preserve the isolated receipts and do not continue qualification with this candidate.
+
+The [corrected review materials](ENGINEERING_LOG.md#corrected-verifier-review-materials), adjudication and both execution receipts are in the ignored v2 review directory. Keep the first packet and offline scoring key separate from verifier inputs.
 
 Local consolidation closes the approved [Start fresh lifecycle correction](ENGINEERING_LOG.md#adam-start-fresh-lifecycle-review) and the architecture feasibility review. The owner confirmed documentation mode with technical generation disabled. Further implementation requires separate approval.
 

@@ -1,7 +1,7 @@
 import { streamTurn } from './api/chat'
 import { privatePost, OwnerRequestError } from './api/owner'
 import { chatCopy } from './chat-copy'
-import { clearGrant, newChat, startTurn, updateChat } from './conversation'
+import { clearGrant, newChat, privateTurn, startTurn, updateChat } from './conversation'
 import type { ContextMode, Conversation, Turn } from './conversation'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -33,6 +33,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
   const [contextMode, setContextMode] = useState<ContextMode>('auto')
   const [tracking, setTracking] = useState(false)
   const [unsynced, setUnsynced] = useState(false)
+  const [changing, setChanging] = useState(false)
   const [invalid, setInvalid] = useState('')
   const input = useRef<HTMLTextAreaElement>(null)
   const feed = useRef<HTMLDivElement>(null)
@@ -72,8 +73,11 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     setInvalid('')
     setContext(true)
     setContextMode('auto')
-    if(remove && csrf && next.handle) void privatePost('chat/delete',csrf,{conversation:next.handle}).catch(()=>setUnsynced(true))
     const rest = chats.filter(c => c.id !== next.id)
+    const discarded = remove ? next : rest[7]
+    if (csrf && discarded?.handle) void privatePost('chat/delete', csrf, {
+      conversation: discarded.handle, thread: discarded.id,
+    }).catch(() => setUnsynced(true))
     setChats(remove ? (rest.length ? rest : [newChat()]) : [next, ...rest].slice(0, 8))
     input.current?.focus()
   }
@@ -86,13 +90,15 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     setChats([{ ...chat, resolved: !chat.resolved, contextBoundary: latest?.id }, ...chats.slice(1)])
     setContextMode('auto')
     if(csrf && chat.handle) {
-      void privatePost('chat/event',csrf,{conversation:chat.handle,kind:chat.resolved?'reopened':'resolved'}).catch(()=>setUnsynced(true))
+      setChanging(true)
+      void privatePost('chat/event',csrf,{conversation:chat.handle,thread:chat.id,kind:chat.resolved?'reopened':'resolved'})
+        .catch(()=>setUnsynced(true)).finally(()=>setChanging(false))
     } else if (!csrf && tracking) void recordEvent({ conversation: chat.id, kind: chat.resolved ? 'reopened' : 'resolved' })
       .then(ok => { if (!ok) setUnsynced(true) })
   }
 
   async function run(replay?: Turn) {
-    if (current.current) return
+    if (current.current || changing) return
     const text = replay?.request.query ?? query
     if (!text.trim() || Array.from(text).length > 2000) {
       setInvalid(copy.invalid)
@@ -100,10 +106,8 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     }
     const boundary = chat.turns.findIndex(turn => turn.id === chat.contextBoundary)
     const history = chat.turns.slice(boundary + 1)
-    const useContext = csrf
-      ? contextMode !== 'off' && !chat.resolved && (!replay || history.includes(replay))
-      : context && !chat.resolved
-    const turn = startTurn(text, history, useContext, replay?.request, csrf ? contextMode : undefined)
+    const turn = csrf ? privateTurn(text, chat, contextMode, replay)
+      : startTurn(text, history, context && !chat.resolved, replay?.request)
     if (turn.request.previous_question && Array.from(turn.request.previous_question + '\n' + turn.request.query).length > 2000) {
       setInvalid(labels.tooLong)
       return
@@ -124,7 +128,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
     if(csrf) {
       const live=()=>current.current===attempt && !attempt.signal.aborted
       try {
-        await streamTurn(csrf,chat.handle,turn,attempt.signal,(handle,enabled)=>{
+        await streamTurn(csrf,chat.id,chat.handle,turn,attempt.signal,(handle,enabled)=>{
           if(!live()) return
           setTracking(enabled)
           setChats(all=>all.map(c=>c.id===chat.id?{...c,handle}:c))
@@ -159,18 +163,21 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
         <span className="truncate" dir="auto">{c.turns[0]?.request.query ?? labels.newChat}</span>
         {c.resolved && <span aria-label={labels.resolved}>✓</span>}
       </button>)}</div>
-      <p className="mt-4 text-xs leading-5 text-ink-muted">{labels.temporary}</p>
+      <p className="mt-4 text-xs leading-5 text-ink-muted">{csrf
+        ? locale === 'ar' ? 'تعرض علامة التبويب حتى ٨ محادثات و٣٠ تبادلًا لكل محادثة. يمسح التحديث العرض، وقد يبقى سياق محدود في ذاكرة الخادم حتى انتهاء الجلسة.'
+          : 'This tab shows up to 8 chats and 30 exchanges per chat. Refresh clears the view. Limited context may remain in server memory until the session ends.'
+        : labels.temporary}</p>
       {latest && <button className="mt-3 min-h-10 text-sm underline" disabled={pending} onClick={() => change(chat, true)}>{labels.remove}</button>}
     </aside>
     <section className="chat-body">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <h2 className="text-xl font-semibold">{csrf ? (locale==='ar'?'آدم · مساعد ذكاء اصطناعي':'Adam · AI assistant') : labels.mode}</h2>
-        {latest && !pending && <button className="secondary-action text-sm" aria-pressed={chat.resolved}
+        {latest && !pending && <button className="secondary-action text-sm" disabled={changing} aria-pressed={chat.resolved}
           onClick={resolve}>
           {chat.resolved ? '✓ ' + labels.reopen : labels.resolve}</button>}
       </div>
       <p className="py-3 text-sm text-ink-muted">{csrf ? (locale==='ar'?'الإجابات التقنية المولّدة معطّلة. يمكنني البحث عن مراجع وتسجيل الملاحظات للمراجعة.':'Generated technical answers are off. I can find references and collect feedback for review.') : labels.policy}</p>
-      {tracking && <p className="text-xs text-ink-muted">{locale === 'ar' ? 'تُحفظ بيانات النشاط دون نص الرسائل. الحذف هنا يزيل النسخة المحلية فقط.' : 'Activity metadata is saved without message text. Deleting a chat clears only this local view.'}</p>}
+      {tracking && <p className="text-xs text-ink-muted">{locale === 'ar' ? 'تُحفظ بيانات النشاط دون نص الرسائل. لا يؤدي حذف المحادثة إلى حذف بيانات النشاط.' : 'Activity metadata is saved without message text. Deleting a chat keeps that metadata.'}</p>}
       {unsynced && <p role="alert">{locale === 'ar' ? 'تعذّر تأكيد حفظ بعض التغييرات.' : 'Some activity updates could not be confirmed.'}</p>}
       <div ref={feed} className="chat-feed" aria-label={labels.history} role="region" tabIndex={0}>
         {!latest && <div className="welcome">
@@ -206,7 +213,7 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
             if (e.key === 'Escape' && pending) cancel()
           }} />
         {pending ? <button className="secondary-action" type="button" onClick={cancel}>{copy.cancel}</button>
-          : <button className="primary-action" type="submit">{copy.search}</button>}
+          : <button className="primary-action" disabled={changing} type="submit">{copy.search}</button>}
       </form>
       <div className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-ink-muted">
         <span>{labels.privacy}</span>
@@ -231,7 +238,8 @@ function Message({ csrf,handle,turn, locale, active, onSaved }: Access & { turn:
     : result?.evidence.length ? text.found : supportCopy[language].empty)
   return <article className="turn">
     <p className="user-message" dir="auto">{request.query}</p>
-    {request.previous_question && <p className="text-xs text-ink-muted">{text.used} · <bdi>{request.previous_question}</bdi></p>}
+    {turn.usedContext && <p className="text-xs text-ink-muted">{text.used}</p>}
+    {!csrf && request.previous_question && <p className="text-xs text-ink-muted">{text.used} · <bdi>{request.previous_question}</bdi></p>}
     {csrf && <strong>{language==='ar'?'آدم':'Adam'}</strong>}
     <p className="whitespace-pre-wrap" dir="auto" role={active ? error ? 'alert' : 'status' : undefined}>{info}</p>
     {result && <section aria-label={copy.results} data-evidence-result={active ? result.request_id : undefined}>
