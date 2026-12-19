@@ -371,7 +371,12 @@ test('keeps authenticated issue context within the selected chat and lifecycle',
     ]
     await route.fulfill({ contentType: 'application/x-ndjson', body: frames.map(frame => JSON.stringify(frame) + '\n').join('') })
   })
-  await page.route('**/v1/chat/event', route => route.fulfill({ json: { updated: true } }))
+  let acknowledge!: () => void
+  const reopened = new Promise<void>(resolve => { acknowledge = resolve })
+  await page.route('**/v1/chat/event', async route => {
+    if (route.request().postDataJSON().kind === 'reopened') await reopened
+    await route.fulfill({ json: { updated: true } })
+  })
   await page.route('**/v1/chat/delete', route => route.fulfill({ json: { deleted: true } }))
   await page.goto(origin + '/en')
   await page.getByLabel('Username').fill('demo')
@@ -398,7 +403,16 @@ test('keeps authenticated issue context within the selected chat and lifecycle',
   await submit('What about the origin?')
   expect(requests.at(-1)?.parent).toBe('receipt-4')
   await page.getByRole('button', { name: 'Mark resolved' }).click()
+  const reopening = page.waitForRequest(request =>
+    request.url().endsWith('/v1/chat/event') && request.postDataJSON().kind === 'reopened')
   await page.getByRole('button', { name: /Reopen chat/ }).click()
+  try {
+    await reopening
+    await expect(page.locator('textarea')).toBeDisabled()
+    await expect(page.locator('.composer button[type=submit]')).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Search again' })).toBeDisabled()
+  } finally { acknowledge() }
+  await expect(page.locator('textarea')).toBeEditable()
   await context.selectOption('continue')
   await submit('What about DNS?')
   expect(requests.at(-1)?.parent).toBeUndefined()
@@ -442,7 +456,13 @@ for (const { language, routeLocale, fresh, follow, explicit } of [
     await page.getByLabel('Username').fill('demo')
     await page.getByLabel('Password', { exact: true }).fill('synthetic example')
     await page.getByRole('button', { name: 'Sign in' }).click()
-    if (routeLocale === 'ar') await page.locator('a[lang=ar]').click()
+    await expect(page.getByRole('combobox', { name: 'Context for this message' })).toBeEnabled()
+    if (routeLocale === 'ar') {
+      await page.locator('a[lang=ar]').click()
+      // Layout sets lang and moves focus to main in the same navigation effect.
+      await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+      await expect(page.getByRole('combobox', { name: 'سياق هذه الرسالة' })).toBeEnabled()
+    }
     const context = page.getByRole('combobox', { name: /Context for this message|سياق هذه الرسالة/ })
     const again = page.getByRole('button', { name: /Search again|إعادة البحث/ })
     const submit = async (query: string) => {

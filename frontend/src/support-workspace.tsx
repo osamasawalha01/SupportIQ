@@ -201,12 +201,12 @@ export function SupportWorkspace({ locale,csrf }: { locale: Locale; csrf?:string
           <details><summary>{labels.human}</summary><p>{labels.humanHelp}</p></details>
         </> : <label className="flex items-center gap-2"><input type="checkbox" checked={context} onChange={e => setContext(e.target.checked)} />{labels.context}</label>}
         {latest && !pending && !['greeting','clarify'].includes(latest.state) &&
-          <button className="min-h-10 text-accent underline" onClick={() => void run(latest)}>↻ {labels.again}</button>}
+          <button className="min-h-10 text-accent underline" disabled={changing} onClick={() => void run(latest)}>↻ {labels.again}</button>}
       </div>
       {invalid && <p role="alert">{invalid}</p>}
       <form className="composer" onSubmit={e => { e.preventDefault(); void run() }}>
         <label className="sr-only" htmlFor="support-query">{copy.label}</label>
-        <textarea ref={input} id="support-query" dir="auto" rows={2} value={query} autoComplete="off"
+        <textarea ref={input} id="support-query" dir="auto" rows={2} value={query} disabled={changing} autoComplete="off"
           placeholder={copy.placeholder} onChange={e => setQuery(e.target.value)}
           onKeyDown={e => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void run() }

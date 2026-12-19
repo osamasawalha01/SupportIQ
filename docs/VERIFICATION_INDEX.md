@@ -1,5 +1,7 @@
 # SupportIQ verification index
 
+[Composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) · CI 50534156862 failed two Chromium tests. Controlled timing reproduced both symptoms. Local Edge passed 10/10 focused executions and 23/23 across the suite.
+
 [Shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) · Reproduced retrieval of an evicted source. Explicit and legacy selection now use the same bounded dialogue. Gateway regression includes routing, retrieval and mocked drafting.
 
 [Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) · Private chat lifecycle and security tests, multilingual browser fixtures and exact offline reproduction of 48 development dialogue inputs. No model-quality evidence.

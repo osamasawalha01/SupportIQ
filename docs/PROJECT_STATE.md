@@ -4,7 +4,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-The [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) limits retrieval and legacy context selection to the complete exchanges visible to understanding for that request. Local owner review pending.
+The owner accepted and pushed `b702430`, including the [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction). Hosted Chromium passed 21/23. The local [composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) passed 23/23 on Edge. Owner review and hosted verification remain open.
 
 The owner accepted the Gemini stop and discontinued the tested configuration. [Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) now supplies eligible dialogue at the private routing boundary. No model experiments or generated answers. Preserve the accepted retrieval profile. Await owner review.
 
