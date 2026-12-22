@@ -28,6 +28,7 @@ class Exchange:
     reply: str | None
     kind: str
     linked: bool = False
+    legacy_boundary: bool = False
 
     @property
     def size(self):
@@ -42,10 +43,17 @@ class Dialogue:
     current: str
     key: UUID = field(default_factory=uuid4)
 
+    def legacy_entries(self):
+        """A selection decision cuts older search links, not interpretation history."""
+        for entry in reversed(self.history):
+            yield entry
+            if entry.legacy_boundary:
+                break
+
     def previous_question(self):
         """Filter only after complete exchanges have been bounded for this turn."""
         parts = []
-        for entry in reversed(self.history):
+        for entry in self.legacy_entries():
             if entry.kind == "clarification":
                 continue
             if entry.kind != "references":
@@ -127,7 +135,7 @@ class Chat:
         if turn.previous_question:
             candidates = [dialogue.previous_question()]
             candidates.extend(
-                e.query for e in dialogue.history if e.kind == "references"
+                e.query for e in dialogue.legacy_entries() if e.kind == "references"
             )
             prior = next((v for v in candidates if v == turn.previous_question), None)
             if prior is None:

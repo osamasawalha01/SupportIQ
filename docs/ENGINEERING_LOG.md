@@ -787,3 +787,30 @@ At `b702430`, [React job 155927129103](https://github.com/osamasawalha01/Support
 - Deferring the navigation effect's main focus until between fill and keyboard Enter left focus on main, the first draft intact and zero requests. This simulated interleaving explains the symptom. Hosted logs lack a focus trace. The test now waits for authenticated context controls before switching and for the Arabic document language and localized controls before typing. The support component retains its session key across locale changes. No change to navigation, authorization or context policy.
 
 Windows, Node 26.14.0, installed Edge channel. SHA-256 `e7872a1196939175a16d9bfec729648606dcdbd455b4b349cf6bb41aa210e7db` using the sorted path method above for frontend/src/support-workspace.tsx and frontend/tests/owner.spec.ts. `vite build --outDir .contracts/ci-50534-final/dist` passed. From that build's parent with SUPPORTIQ_PLAYWRIGHT_CHANNEL=msedge, `playwright test --config ../../playwright.config.ts --retries=0 -g 'keeps authenticated issue|in mixed Arabic-English' --repeat-each=5` passed 10/10. Removing the filter and repetition passed 23/23. `vitest run` passed 15/15, `tsc --noEmit` and `eslint . --max-warnings=0` passed. Reuse unchanged Python and coverage evidence above. Bundled Chromium unavailable locally. Hosted confirmation pending.
+
+The owner subsequently confirmed hosted CI #32 passed on `4847ca8`. This closes the pending composer check.
+
+## Per-turn semantic context
+
+2026-12-22, Windows, HEAD `4847ca8`. The owner accepted the recommendation against persistent semantic state and authorized [bounded per-turn selection](ARCHITECTURE.md#per-turn-semantic-context). The server reconstructs approved prior text from the same eligible snapshot used for routing. The original question remains intact. A separate acceptance hook must approve the preview before search. Verification receives the same generation request plus the reviewed dialogue and selection. No semantic engine, approver, provider integration or technical generation activated. No frontend contract, retrieval profile or threshold changes.
+
+The sorted UTF-8 repository path, NUL and binary file SHA-256 method gives `bc1e45c7cb9fafde62a31a5fb8912916d23252d6e4e442602d8b51adce5717b2` for src/supportiq/adam.py, src/supportiq/semantic_context.py and tests/test_semantic_context.py. Repository venv Python 3.12.12, Ruff 0.17.6, offline CI environment. Synthetic inputs and mocks only.
+
+- `python -B -m pytest -q tests/test_semantic_context.py tests/test_chat_history.py tests/test_adam.py --tb=short` passed 47/47. Initial privacy assertion matched the package name. Corrected it to check the actual fixture value. Checks include source and approval forgery, partial and multiple replacements, Arabic and English literals, empty selection, session and thread boundaries, eviction, reset, retry, cancellation, deletion and stale approvals.
+- `ruff check .` and `ruff format --check .` passed, 313 files formatted correctly.
+- With `COVERAGE_FILE=.coverage-semantic-context`, `python -B -m pytest -q --tb=short --cov=supportiq --cov-branch --cov-report=json:coverage-semantic-context.json` passed 1,339 with 31 skipped in 142.43 s. `python -B scripts/check_branch_coverage.py coverage-semantic-context.json` passed aggregate 3091/3608 (85.6707%), enrolled 796/844 (94.3128%) and schemas 153/154 (99.3506%). The new semantic_context.py covered 65/65 statements and 12/12 branches.
+
+Reuse the unchanged frontend evidence from CI #32. No model accuracy, real acceptance policy, integrated latency or hardware performance measured. Multi-token meaning and sufficiency require separate review. The owner accepted the bilingual worksheet and deferred human adjudication. Stop for independent review.
+
+## Semantic context review corrections
+
+Windows, HEAD `4847ca8`, repository venv Python 3.12.12, Ruff 0.17.6 and offline CI flags as above. Verified the original three-file fingerprint before editing. Before changing behavior, `python -B -m pytest -q tests/test_semantic_context.py -k "bare_search_without or rejected_correction_blocks" --tb=short` failed five of six synthetic cases. The legacy control passed. An unregistered engine reached search and verification without a hook. Both refused and structurally invalid corrections allowed the old port back into threaded retrieval and returned HTTP 200 on explicit legacy reuse.
+
+The same six passed after requiring server registration by engine identity for bare legacy search and bounding both legacy projections at the completed selection decision. Original dialogue remains available for interpretation. Added checks for engine replacement, approval timeout, retry of an unacknowledged clarification and ordinary follow-up after a newer search. Existing cancellation, supersession, session, deletion, reset, resolution, reopening and approval tests remain in the focused run.
+
+Refreshed SHA-256 `4e6e037aa3badc80104b1e8b13cc7cbb2b5b30ece77f84c9563b3d83b522169f` using the same sorted path method over src/supportiq/{adam,chat_history,semantic_context}.py and tests/test_{adam,chat_history,semantic_context}.py.
+
+- `python -B -m pytest -q tests/test_semantic_context.py tests/test_chat_history.py tests/test_adam.py --tb=short` passed 55/55. `ruff check .` and `ruff format --check .` passed with 313 files formatted correctly.
+- With `COVERAGE_FILE=.coverage-semantic-review`, `python -B -m pytest -q --tb=short --cov=supportiq --cov-branch --cov-report=json:coverage-semantic-review.json` passed 1,347 with 31 skipped in 116.74 s. `python -B scripts/check_branch_coverage.py coverage-semantic-review.json` passed aggregate 3099/3614 (85.7499%), enrolled 796/844 (94.3128%) and schemas 153/154 (99.3506%).
+
+Unchanged frontend behavior and contracts retain CI #32 evidence. No model inference, live authorization qualification or production activation. Await independent review.

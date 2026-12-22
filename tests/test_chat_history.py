@@ -212,6 +212,7 @@ def test_evicted_context_stays_out_of_routing_retrieval_and_drafting(
     engine.route.return_value = "search"
     engine.draft.side_effect = TimeoutError
     c.app.state.qualified_engine = engine
+    c.app.state.legacy_search_engine = engine
     result = frames(c, query, **key, parent=reply["receipt"], mode="continue")
     rows = engine.route.call_args.kwargs["dialogue"]
     assert [row["role"] for row in rows] == ["user", "assistant", "user"]

@@ -1,6 +1,10 @@
 # SupportIQ verification index
 
-[Composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) · CI 50534156862 failed two Chromium tests. Controlled timing reproduced both symptoms. Local Edge passed 10/10 focused executions and 23/23 across the suite.
+[Semantic context review corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) · Reproduced the bare search bypass and stale context through both legacy paths. Checked explicit engine registration, receipt boundaries and retained interpretation history.
+
+[Per-turn semantic context](ENGINEERING_LOG.md#per-turn-semantic-context) · Synthetic span, approval, lifecycle and downstream consistency checks. Model accuracy, production authorization and integrated latency remain unmeasured.
+
+[Composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) · CI 50534156862 failed two Chromium tests. Controlled timing reproduced both symptoms. Local Edge passed 10/10 focused executions and 23/23 across the suite. Owner confirmed hosted CI #32 passed on `4847ca8`.
 
 [Shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) · Reproduced retrieval of an evicted source. Explicit and legacy selection now use the same bounded dialogue. Gateway regression includes routing, retrieval and mocked drafting.
 

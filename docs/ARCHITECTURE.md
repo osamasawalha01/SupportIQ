@@ -18,6 +18,16 @@ A qualified engine would route intent, draft against issued passages, check lang
 
 The [preferred experimental direction](ENGINEERING_LOG.md#adam-matched-conversation-review-packet) reuses one instruction-following model for contextual understanding and evidence-grounded drafting. Search uses the accepted local profile. Independent verification must see the eligible conversation, full evidence and complete draft before technical release. The owner discontinued the tested Gemini configuration. Production qualification remains provider-specific and free local operation remains required.
 
+### Per-turn semantic context
+
+The optional qualified router may return a [Selection](../src/supportiq/semantic_context.py) instead of a search label. Its server adapter binds the proposed source references to the opaque invocation token supplied to `route`. The token stays inside the server. The gateway reconstructs customer text from the original bounded dialogue, independently of the mutable rows passed to routing. Each prior span names an issued sentence and optional half-open Python character offsets. Retained spans follow source order. Each superseded span must point to a retained span from a later customer turn or a span in the current turn. Partial corrections require a complete, disjoint partition at whitespace boundaries. The original current question always stays intact.
+
+Injected engines default to semantic routing. Within the three-second routing budget, the independent server hook `accept_context(preview)` must explicitly accept this exact proposed search. It must check meaning, scope, completeness, literal integrity and readiness. A bare semantic search, missing approval, refusal or invalid selection yields clarification. Hook exceptions stop the attempt without a completion. Only an engine explicitly registered by the server as the identical `legacy_search_engine` object can use the old route signature and return a bare search without an acceptance hook. No hook or engine ships enabled. Documentation mode needs neither.
+
+Retrieval and drafting use the same approved prior text joined by newlines and the current question. The server verifier additionally receives the bounded dialogue and selection for interpretation and provenance. Dialogue does not establish documentary support. Existing citation and whole-answer checks still apply.
+
+A semantic search completion or clarification caused by a rejected selection or bare search marks a legacy search boundary on the exchange. Both continuation and explicit prior-text validation stop before older searches. A completed search at the boundary can itself be referenced. Ordinary clarifications remain transparent to search. The bounded dialogue stays available for interpretation. The boundary follows the same receipt, retry and eviction rules as its exchange. No selections or fact summaries are persisted. [Verification](ENGINEERING_LOG.md#semantic-context-review-corrections)
+
 ### Information sufficiency contract
 
 The [offline implementation](ENGINEERING_LOG.md#information-sufficiency-offline-validation) supersedes the v2 wire format for future experiments. One provider-neutral request contains instructions, eligible role text with server-issued references and a closed response schema. One proposed interpretation contains five fields.

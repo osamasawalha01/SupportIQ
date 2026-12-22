@@ -4,7 +4,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-The owner accepted and pushed `b702430`, including the [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction). Hosted Chromium passed 21/23. The local [composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) passed 23/23 on Edge. Owner review and hosted verification remain open.
+The owner confirmed that hosted CI #32 passed on `4847ca8` with the [composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction). Local [semantic context review corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) close the missing-approval bypass and legacy reuse of older searches after a rejected correction. Await independent review. No qualified engine or acceptance service is installed. Adam remains in documentation mode with technical generation disabled.
 
 The owner accepted the Gemini stop and discontinued the tested configuration. [Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) now supplies eligible dialogue at the private routing boundary. No model experiments or generated answers. Preserve the accepted retrieval profile. Await owner review.
 

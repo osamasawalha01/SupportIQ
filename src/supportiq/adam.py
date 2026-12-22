@@ -9,7 +9,7 @@ from uuid import uuid4
 from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 
 from supportiq.chat_history import Chat, ChatTurn, Exchange
-from supportiq.evidence_contracts import ChatEvent, FeedbackSubmission
+from supportiq.evidence_contracts import ChatEvent, EvidenceQuery, FeedbackSubmission
 from supportiq.evidence_feedback import query_language
 from supportiq.generation import (
     AnswerDraft,
@@ -23,6 +23,7 @@ from supportiq.rag_evidence import (
     resolve_claims,
     validate_clarification,
 )
+from supportiq.semantic_context import Selection, project
 
 
 def protect(app, lookup):
@@ -68,7 +69,23 @@ def intent(body):
     return "search"
 
 
-async def approved(engine, body, result, scope):
+async def select_context(body, dialogue, selection, attempt, accept):
+    """Never fall back to the search chain after a rejected selection."""
+    try:
+        preview = project(dialogue, attempt, selection)
+        candidate = EvidenceQuery(
+            query=dialogue.current,
+            conversation=body.conversation,
+            previous_question=preview.previous_question,
+        )
+    except ValueError:
+        return None
+    if accept is None or await accept(preview) is not True:
+        return None
+    return preview, candidate
+
+
+async def approved(engine, body, result, scope, live, context):
     """Only a server-injected qualified engine may draft AND verify. None shipped."""
     evidence = {
         item["evidence_id"]: scope[item["chunk_id"]] for item in result["evidence"]
@@ -83,7 +100,10 @@ async def approved(engine, body, result, scope):
     )
     async with asyncio.timeout(25):
         draft = await engine.draft(request)
-        if await engine.language_and_safety_ok(request, draft) is not True:
+        if (
+            not live()
+            or await engine.language_and_safety_ok(request, draft) is not True
+        ):
             return []
         if isinstance(draft, ClarificationDraft):
             validate_clarification(draft.question, body.query)
@@ -92,7 +112,12 @@ async def approved(engine, body, result, scope):
             return []
         claims = tuple(draft.claims)
         resolved = resolve_claims(claims, evidence, result["release_id"])
-        if assess_support(await engine.verify(request, claims), claims, evidence):
+        if not live():
+            return []
+        review = {"context": context} if context is not None else {}
+        if assess_support(
+            await engine.verify(request, claims, **review), claims, evidence
+        ):
             return []
         return [
             event("claim", text=c.text, refs=[ref.evidence_id for ref in c.citations])
@@ -162,6 +187,8 @@ class Chats:
     async def stream(self, body, request, valid, dialogue):
         key = body.conversation
         state = request.app.state
+        context = None
+        legacy_boundary = False
 
         def live():
             return (
@@ -170,7 +197,12 @@ class Chats:
 
         def complete(kind, reply, **values):
             self.live[key].pending = Exchange(
-                dialogue.key, body.query, reply, kind, bool(body.previous_question)
+                dialogue.key,
+                body.query,
+                reply,
+                kind,
+                linked=not legacy_boundary and bool(body.previous_question),
+                legacy_boundary=legacy_boundary,
             )
             return event(kind, receipt=str(dialogue.key), **values)
 
@@ -186,8 +218,30 @@ class Chats:
         if engine:
             try:
                 async with asyncio.timeout(3):
-                    kind = await engine.route(body, dialogue=dialogue.sources()[0])
-                if kind not in (
+                    attempt = object()
+                    legacy = getattr(state, "legacy_search_engine", None) is engine
+                    rows = dialogue.sources()[0]
+                    if legacy:
+                        kind = await engine.route(body, dialogue=rows)
+                    else:
+                        kind = await engine.route(body, dialogue=rows, attempt=attempt)
+                    if not live():
+                        return
+                    accept = getattr(state, "accept_context", None)
+                    if type(kind) is Selection:
+                        legacy_boundary = True
+                        accepted = await select_context(
+                            body, dialogue, kind, attempt, accept
+                        )
+                        if accepted is None:
+                            kind = "clarification"
+                        else:
+                            context, body = accepted
+                            kind = "search"
+                    elif kind == "search" and (not legacy or accept is not None):
+                        legacy_boundary = True
+                        kind = "clarification"
+                if type(kind) is not str or kind not in (
                     "greeting",
                     "clarification",
                     "search",
@@ -249,7 +303,7 @@ class Chats:
                 return
             try:
                 frames = await approved(
-                    engine, body, result, state.worker.service.scope
+                    engine, body, result, state.worker.service.scope, live, context
                 )
             except Exception:
                 frames = [event("unavailable")]

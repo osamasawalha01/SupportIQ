@@ -2,7 +2,7 @@
 
 Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and evidence rather than relying on conversation memory.
 
-The owner pushed the accepted [bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) and [shared context window correction](ENGINEERING_LOG.md#shared-context-window-correction) as `b702430`. Review the uncommitted [composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction) for the two hosted browser failures. Hosted Chromium remains unverified on the fix. Conversation memory is temporary. Semantic selection, application of corrections and verified generation remain unqualified. Preserve prior experiments and leave the challenge sealed.
+The owner confirmed hosted CI #32 passed on `4847ca8`. Independently review the uncommitted [semantic context corrections](ENGINEERING_LOG.md#semantic-context-review-corrections), especially server registration of legacy engines and receipt-scoped limits on legacy search. The [per-turn integration](ENGINEERING_LOG.md#per-turn-semantic-context) has only synthetic, mocked evidence. The owner declined persistent semantic state. The bilingual worksheet is accepted and human adjudication deferred. Keep generation disabled, preserve prior experiments and leave the challenge sealed.
 
 Stop for owner review of the [Gemini sufficiency screen](ENGINEERING_LOG.md#gemini-sufficiency-screen). Preserve sufficiency-v1/gemini-01/ and all prior receipts. Do not retry, resume the 45 unsent cases or regrade the invalid proposal. Keep the sealed challenge untouched and technical generation disabled.
 

@@ -205,6 +205,7 @@ def test_stream(integrated, service):
     engine.language_and_safety_ok.return_value = True
     engine.route.return_value = "search"
     c.app.state.qualified_engine = engine
+    c.app.state.legacy_search_engine = engine
     engine.draft.return_value = AnswerDraft(
         outcome="answer",
         question=None,
