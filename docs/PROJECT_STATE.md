@@ -4,7 +4,7 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
-The owner confirmed the push of `50def92` and hosted CI #33. The [semantic context corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) passed independent review. [Conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) closes both local Qwen configurations. No diagnostic reached semantic review. The compact contract has constructed offline evidence only. Adam stays in documentation mode with technical generation disabled. No qualified conversational engine or independent acceptance service is installed.
+The owner confirmed CI #34 on `fc788c5`. [Pre-retrieval contextual clarification](ENGINEERING_LOG.md#pre-retrieval-contextual-clarification) has a cancellation correction pending independent review. A server-injected engine can propose one question bound to the current selection. Delivery requires separate safety and semantic approval. No qualified engine or acceptance service is installed. Adam remains in documentation mode with technical generation disabled. Both [conversational configurations](ENGINEERING_LOG.md#conversational-performance-closeout) remain closed.
 
 ### Earlier checkpoints
 

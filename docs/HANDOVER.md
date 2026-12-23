@@ -2,7 +2,7 @@
 
 Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and evidence rather than relying on conversation memory.
 
-Resume from `50def92` on main. The owner confirmed the push and CI #33. Read the [conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) before proposing work. The GLM preflight and tested Qwen configurations are closed. Do not resume any run, repeat R10, revise the 2B schema or regrade the disputed handoff labels. Keep the challenge sealed. Preserve server authorization, free local operation, retrieval settings and all gates. Adam remains in documentation mode with technical generation disabled.
+Resume from `fc788c5` on main (owner-confirmed CI #34). Review the uncommitted [contextual clarification integration](ENGINEERING_LOG.md#pre-retrieval-contextual-clarification). Check suppressed task cancellation, the exact-question approval boundary, active receipts and legacy isolation. The tests use synthetic judgments. Trusted offer issuance remains deferred. An assistant-only topic still requires clarification when the customer evidence is insufficient. Keep the [closed configurations](ENGINEERING_LOG.md#conversational-performance-closeout) and sealed challenge untouched. Preserve all retrieval, privacy and safety gates. Adam remains in documentation mode with generation disabled.
 
 Await owner review. A separate timing measurement would require explicit approval. No live work, integration, commit or push is authorized by this handover.
 

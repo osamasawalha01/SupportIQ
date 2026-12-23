@@ -23,7 +23,7 @@ from supportiq.rag_evidence import (
     resolve_claims,
     validate_clarification,
 )
-from supportiq.semantic_context import Selection, project
+from supportiq.semantic_context import ContextualClarification, Selection, project
 
 
 def protect(app, lookup):
@@ -85,18 +85,48 @@ async def select_context(body, dialogue, selection, attempt, accept):
     return preview, candidate
 
 
+def customer_history(previous_question):
+    return (
+        (HistoryTurn(role="user", content=previous_question),)
+        if previous_question
+        else ()
+    )
+
+
+async def review_question(engine, proposal, dialogue, attempt, accept, live):
+    """Never give a question approval search authority or use legacy context."""
+    question = proposal.question
+    if (
+        accept is None
+        or type(proposal.selection) is not Selection
+        or type(question) is not str
+    ):
+        return None
+    preview = project(dialogue, attempt, proposal.selection)
+    draft = ClarificationDraft(
+        outcome="clarify", claims=[], question=question, reason=None
+    )
+    EvidenceQuery.validate_query(question)
+    validate_clarification(question, dialogue.current)
+    request = GenerationRequest(
+        query=dialogue.current, history=customer_history(preview.previous_question)
+    )
+    if await engine.language_and_safety_ok(request, draft) is not True or not live():
+        return None
+    if draft.question != question or await accept(preview, question) is not True:
+        return None
+    return question
+
+
 async def approved(engine, body, result, scope, live, context):
     """Only a server-injected qualified engine may draft AND verify. None shipped."""
     evidence = {
         item["evidence_id"]: scope[item["chunk_id"]] for item in result["evidence"]
     }
-    history = (
-        (HistoryTurn(role="user", content=body.previous_question),)
-        if body.previous_question
-        else ()
-    )
     request = GenerationRequest(
-        query=body.query, history=history, evidence=passages(evidence)
+        query=body.query,
+        history=customer_history(body.previous_question),
+        evidence=passages(evidence),
     )
     async with asyncio.timeout(25):
         draft = await engine.draft(request)
@@ -191,6 +221,11 @@ class Chats:
         legacy_boundary = False
 
         def live():
+            # A callback can swallow CancelledError while leaving cancellation pending.
+            # Inside the routing timeout, asyncio still owns its deadline cancellation.
+            task = asyncio.current_task()
+            if task is not None and task.cancelling():
+                raise asyncio.CancelledError
             return (
                 valid() and key in self.live and self.live[key].active == dialogue.key
             )
@@ -215,9 +250,10 @@ class Chats:
         ar = lang in ("ar", "mixed")
         engine = getattr(state, "qualified_engine", None)
         kind = intent(body)
+        proposal = question = None
         if engine:
             try:
-                async with asyncio.timeout(3):
+                async with asyncio.timeout(3) as budget:
                     attempt = object()
                     legacy = getattr(state, "legacy_search_engine", None) is engine
                     rows = dialogue.sources()[0]
@@ -228,7 +264,23 @@ class Chats:
                     if not live():
                         return
                     accept = getattr(state, "accept_context", None)
-                    if type(kind) is Selection:
+                    if type(kind) is ContextualClarification:
+                        legacy_boundary = True
+                        proposal, kind = kind, "clarification"
+                        question = await review_question(
+                            engine,
+                            proposal,
+                            dialogue,
+                            attempt,
+                            getattr(state, "accept_clarification", None),
+                            live,
+                        )
+                        if (
+                            budget.expired()
+                            or asyncio.get_running_loop().time() >= budget.when()
+                        ):
+                            question = None
+                    elif type(kind) is Selection:
                         legacy_boundary = True
                         accepted = await select_context(
                             body, dialogue, kind, attempt, accept
@@ -250,9 +302,11 @@ class Chats:
                 ):
                     raise ValueError
             except Exception:
-                if live():
-                    yield event("error", code="internal_error")
-                return
+                if proposal is None:
+                    if live():
+                        yield event("error", code="internal_error")
+                    return
+                question = None
             if not live():
                 return
             if kind in ("unsupported", "escalate"):
@@ -283,6 +337,8 @@ class Chats:
                         else "Which service are you using? What error do you see, or what happens when you try?"
                     )
                 )
+                if question is not None and proposal.question is question:
+                    text = question
                 yield complete(kind, text, text=text, unsynced=failed)
             return
         request.state.chat_live = live

@@ -1,5 +1,7 @@
 # SupportIQ verification index
 
+[Pre-retrieval contextual clarification](ENGINEERING_LOG.md#pre-retrieval-contextual-clarification) · [Synthetic tests](../tests/test_contextual_clarification.py) exercise attempt-bound question approval, correction boundaries, suppressed task cancellation, stale delivery and generic fallback. No live semantic capability measured.
+
 [Conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) · Owner-confirmed push and CI #33 at `50def92`. Five local freezes and first-attempt receipts checked. Four structural stops and one cancelled timeout. No semantic assessment. Includes worksheet disputes, offline interpretation evidence and timing limits.
 
 [Semantic context review corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) · Reproduced the bare search bypass and stale context through both legacy paths. Checked explicit engine registration, receipt boundaries and retained interpretation history.

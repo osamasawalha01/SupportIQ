@@ -25,6 +25,14 @@ class Selection:
 
 
 @dataclass(frozen=True, repr=False, slots=True)
+class ContextualClarification:
+    """A proposed question and the attempt-bound selection it depends on."""
+
+    selection: Selection
+    question: str
+
+
+@dataclass(frozen=True, repr=False, slots=True)
 class Context:
     """Structural preview for independent acceptance and subsequent verification."""
 
