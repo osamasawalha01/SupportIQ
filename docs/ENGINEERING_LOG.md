@@ -814,3 +814,50 @@ Refreshed SHA-256 `4e6e037aa3badc80104b1e8b13cc7cbb2b5b30ece77f84c9563b3d83b5221
 - With `COVERAGE_FILE=.coverage-semantic-review`, `python -B -m pytest -q --tb=short --cov=supportiq --cov-branch --cov-report=json:coverage-semantic-review.json` passed 1,347 with 31 skipped in 116.74 s. `python -B scripts/check_branch_coverage.py coverage-semantic-review.json` passed aggregate 3099/3614 (85.7499%), enrolled 796/844 (94.3128%) and schemas 153/154 (99.3506%).
 
 Unchanged frontend behavior and contracts retain CI #32 evidence. No model inference, live authorization qualification or production activation. Await independent review.
+
+## Conversational performance closeout
+
+2026-12-23, Windows, `50def9279ca67b5c34ce5f4c7c6c3545e8537710`. The owner confirmed independent review, push and hosted CI #33. Local HEAD and origin/main match. No remote check. The earlier CI #32 checkpoint is superseded. Adam stays in documentation mode. Technical generation remains disabled.
+
+### Evaluation and configuration decisions
+
+- Close the public preflight for OpenRouter `z-ai/glm-5.3-flash:free` without a trial. No qualifying endpoint or specific historical blocker is independently documented in the reviewed records. No current availability, quota or quality claim. Do not reopen the provider investigation.
+- Previous exact role/text reconciliation of `adam-conversation-64-8c3208d/development/bilingual-review-24.md` (SHA-256 `5e75ef55f25a233a5439e7a603ff1e13ccb033a20aa40e38ad244e05f279e47a`) found 24 unique matches against development inputs and sufficiency controls. Owner-supplied AI-assisted judgments disagreed only on 02/R43 and 05/R19 (SEARCH versus frozen ESCALATE). Proposed distinction for bilingual human review across the handoff family, including R08/R39, is official contact instructions versus intervention. Neither authorizes transfer. No human validation of actions or context selections, relabeling or retrospective scoring.
+- Qwen3.5-2B Q8_0 revisions 2–5 are closed. No revision 6. The separate 4B Q4_K_M interpretation v1 is also closed. Preserve all attempts. No inference retry or schema tuning. No semantic judgment was reached in any run. Four structural failures on one repeated input and one transport failure cannot measure multilingual intelligence.
+- The earlier 4B offline preparation recorded 47 passing tests, including a full simulated run. Constructed witnesses covered 48/48 development conversations (24 matched pairs, eight corrections and 16 clarifications) and 8/8 controls. The 16 scoring hashes and order match 2B v5. The compact proposal combines purpose and readiness in intent, identifies sources in use, pairs old/new references in replace and supplies missing information and a question only when blocked or unclear. Actual customer-span projection was exercised with mock acceptance. Assistant cues convey no facts or authority. Withhold search if the approved customer text cannot establish the topic. Contextual clarification delivery and independent semantic acceptance remain unqualified. These inherited tests were not rerun.
+
+### Local measurement register
+
+Read-only checks under ignored `data/processed/` using the locked venv with `python -B -X utf8`. Directories are `adam-qwen2b-50def92-vN` and `adam-interpretation-50def92-v1`. Compare SHA-256 of each freeze.json with execution-01/run.json, hash every files entry, then match 01-start.json to the first payload and native.json. All five matched. Each counted 16 inputs, started only R10, wrote 01-failure.json and stopped before a proposal. No review or qualification credit. Cold includes setup, identity and native preflight. Times below are seconds. Prompt and decode are native timing summaries. Wall includes local attempt work. The final chat column is server HTTP duration.
+
+| Run | Cold | Input / output | Wall | Prompt | Decode | Decode tokens/s | Final chat | Stop |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 2B v2 | 33.078 | 460 / 55 | 1.812 | 0.41263 | 1.01660 | 54.10 | 1.758 | ValueError, cause unrecoverable |
+| 2B v3 | 18.891 | 460 / 55 | 1.531 | 0.32396 | 0.95628 | 57.51 | 1.508 | assistant_fact |
+| 2B v4 | 23.062 | 460 / 55 | 1.734 | 0.45485 | 0.91222 | 60.29 | 1.704 | missing_required_gap |
+| 2B v5 | 16.125 | 460 / 58 | 2.390 | 0.47346 | 1.51611 | 38.26 | 2.330 | unauthorized_assistant_target |
+| 4B v1 | 44.703 | 371 preflight / unknown | 3.000 | — | — | — | 2.974 | transport timeout |
+
+| Run | Freeze SHA-256 |
+| --- | --- |
+| 2B v2 | `6df1bd258d479ed5822bc81b94eeaf9237b6352e29f863b66825065004091816` |
+| 2B v3 | `981e7b5a7271d2dbf0276ae997d265ab6163ded08bf5fbd3b02decedc3e8e084` |
+| 2B v4 | `f8905887c0c7a8b37ebccd85b621e354d462313f1a915d85b0f4cb65ad38d445` |
+| 2B v5 | `4dd085cb9b733479dc09b3283b715b21946217be18abd6f53e83e537e89817dc` |
+| 4B v1 | `678485e0123f8fe5f3b9edfe1412a20cb71cfe9dabf837ab8ec6533e351cffe6` |
+
+Only numeric timing, layer, slot and cancellation metadata were extracted from diagnostic-server.log. No content retained. Cross-check diagnostic-resources.jsonl, diagnostic-guard.jsonl, diagnostic-minimum.json and diagnostic-preflight.json. All preflights passed. All 25/25 or 33/33 layers loaded to GPU. The immediate active-runner check, slot activity, zero observed model CPU offload where sampled and no recorded reload support residency during dispatch. Board peaks were 3,015 MiB for 2B and 3,757 MiB for 4B. Samples are host-wide and intermittent. No continuous placement guarantee. One v5 guard interval reached 1,705.34 pages out/s without a sustained stop.
+
+The owner's 4B observations agree with local records. The 44 board samples and 55 guard samples cover the run, with 4.648 GiB minimum fast-sampled available RAM, 75.26% peak commit, 6.857 GiB minimum commit headroom and zero sampled page-outs/s. HTTP 500 coincided with cancellation and slot release. The slot advanced beyond the 371-token input to a 382-token counter. This indicates progress only. No completed token accounting or native phase summary survived. Do not derive output count, rate or time to first token from that counter. The roughly 26 ms difference between wall and HTTP durations does not isolate orchestration. Grammar compilation, scheduling, monitoring cost, first-token latency and steady-state routing remain unmeasured.
+
+For comparison only, [historical 4B local drafting](STAGE_3_1_LOCAL_GENERATION.md) at 4K recorded a 12.30 s cold first request, 4.31/7.81 s warm p50/p95 and 55.15 median tokens/s. The [combined retrieval run](STAGE_3_2_GROUNDED_RAG.md) peaked at 5,281 MiB. The earlier 4B verifier (freeze `ab2c4a846ec31a58d8af910d03638930125a333787d278a3a84228b72adf6add`, `verifier-first-8c3208d-review-v2/execution-attempt-02`) recorded native prompt times 14.501 and 1.409 s and decode times 2.572 and 0.219 s for different requests. These workloads cannot isolate a warm-up penalty or predict conversational latency.
+
+### Deadline and next decision
+
+Git history (`git show 0a65513:src/supportiq/adam.py`) first shows 3 s around engine.route as an engineering timeout. No measured rationale or original user study for that exact value was found. The development protocol preserves it. At `50def92`, [Adam](../src/supportiq/adam.py) includes source construction, semantic routing, projection and independent search acceptance in that same deadline. The human diagnostic pause of 180 s is outside it and cannot substitute for production acceptance. The [requirements](REQUIREMENTS.md) preserve 30 s integrated p95 and a separate 90 s qualification limit. The diagnostic cold cap is also 90 s. The 3 s route, [5 s search default](../src/supportiq/evidence_api.py) and 25 s drafting/safety/verification block can total 33 s before other work. Individual limits do not establish integrated compliance.
+
+Bind eligible history before interpretation. Validate and independently accept before search. Retrieve before drafting. Resolve and verify the complete answer before release, rechecking liveness. Independent readiness checks, resident resource preparation within guards, monitoring and nontechnical progress can overlap where safe. Never speculate on customer retrieval or stream unverified content. The diagnostic builds its payload before timing, then hashes and flushes an exclusive marker, checks the runner, calls the server and validates. Synthetic snapshot reconstruction and duplicate source enumeration could be avoided by reusing the server snapshot. Validation was never reached on the 4B timeout. No evidence that removing local work would recover enough time.
+
+**Decision pending approval.** Hardware fit was observed in isolation. The timed path failed and sustained feasibility is unknown. Before any further candidate work, request one instrumented, non-benchmark synthetic timing probe with the same workload class and guards. Capture monotonic server phase boundaries for queue, grammar setup, prefill, first token and decode progress plus client dispatch and cancellation. Retain counters even on abort, never content. Stop at 3 s or any existing guard. No retry. Only if the first completes safely, allow one distinct length-matched resident request to bound first-use cost without exact prompt replay. A dominant one-time cost would justify investigating safe resident preparation. Sustained decode or prefill exhaustion would rule out that compute path under the current budget. Inconclusive attribution or no measured acceptance headroom gives no basis to proceed. No implementation, live probe, model reopening or provider change is authorized.
+
+Remaining gates include natural English, MSA, Jordanian and mixed conversation, independent acceptance, reliable ordinary retrieval and multi-document drafting, completeness and citation verification, safe delivery, real authorized escalation and integrated performance. Preserve free local operation, provider independence, the accepted retrieval profile and all privacy, authorization and quality controls.

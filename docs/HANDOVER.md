@@ -2,6 +2,12 @@
 
 Start here when resuming SupportIQ in ChatGPT or Codex. Use repository state and evidence rather than relying on conversation memory.
 
+Resume from `50def92` on main. The owner confirmed the push and CI #33. Read the [conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) before proposing work. The GLM preflight and tested Qwen configurations are closed. Do not resume any run, repeat R10, revise the 2B schema or regrade the disputed handoff labels. Keep the challenge sealed. Preserve server authorization, free local operation, retrieval settings and all gates. Adam remains in documentation mode with technical generation disabled.
+
+Await owner review. A separate timing measurement would require explicit approval. No live work, integration, commit or push is authorized by this handover.
+
+### Historical checkpoints
+
 The owner confirmed hosted CI #32 passed on `4847ca8`. Independently review the uncommitted [semantic context corrections](ENGINEERING_LOG.md#semantic-context-review-corrections), especially server registration of legacy engines and receipt-scoped limits on legacy search. The [per-turn integration](ENGINEERING_LOG.md#per-turn-semantic-context) has only synthetic, mocked evidence. The owner declined persistent semantic state. The bilingual worksheet is accepted and human adjudication deferred. Keep generation disabled, preserve prior experiments and leave the challenge sealed.
 
 Stop for owner review of the [Gemini sufficiency screen](ENGINEERING_LOG.md#gemini-sufficiency-screen). Preserve sufficiency-v1/gemini-01/ and all prior receipts. Do not retry, resume the 45 unsent cases or regrade the invalid proposal. Keep the sealed challenge untouched and technical generation disabled.

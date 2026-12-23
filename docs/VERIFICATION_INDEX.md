@@ -1,5 +1,7 @@
 # SupportIQ verification index
 
+[Conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) · Owner-confirmed push and CI #33 at `50def92`. Five local freezes and first-attempt receipts checked. Four structural stops and one cancelled timeout. No semantic assessment. Includes worksheet disputes, offline interpretation evidence and timing limits.
+
 [Semantic context review corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) · Reproduced the bare search bypass and stale context through both legacy paths. Checked explicit engine registration, receipt boundaries and retained interpretation history.
 
 [Per-turn semantic context](ENGINEERING_LOG.md#per-turn-semantic-context) · Synthetic span, approval, lifecycle and downstream consistency checks. Model accuracy, production authorization and integrated latency remain unmeasured.

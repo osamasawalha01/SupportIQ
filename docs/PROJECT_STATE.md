@@ -4,6 +4,10 @@ Use this page for the active product and review checkpoint. The [roadmap](ROADMA
 
 ## Current checkpoint
 
+The owner confirmed the push of `50def92` and hosted CI #33. The [semantic context corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) passed independent review. [Conversational performance closeout](ENGINEERING_LOG.md#conversational-performance-closeout) closes both local Qwen configurations. No diagnostic reached semantic review. The compact contract has constructed offline evidence only. Adam stays in documentation mode with technical generation disabled. No qualified conversational engine or independent acceptance service is installed.
+
+### Earlier checkpoints
+
 The owner confirmed that hosted CI #32 passed on `4847ca8` with the [composer readiness correction](ENGINEERING_LOG.md#composer-readiness-correction). Local [semantic context review corrections](ENGINEERING_LOG.md#semantic-context-review-corrections) close the missing-approval bypass and legacy reuse of older searches after a rejected correction. Await independent review. No qualified engine or acceptance service is installed. Adam remains in documentation mode with technical generation disabled.
 
 The owner accepted the Gemini stop and discontinued the tested configuration. [Bounded role-aware history](ENGINEERING_LOG.md#bounded-role-aware-history) now supplies eligible dialogue at the private routing boundary. No model experiments or generated answers. Preserve the accepted retrieval profile. Await owner review.
